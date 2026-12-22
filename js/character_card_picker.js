@@ -1,0 +1,354 @@
+import { app } from "../../scripts/app.js";
+import { api } from "../../scripts/api.js";
+
+const NODE_CLASS = "ArtsyStages_LoadCharacterCard";
+const STYLE_ID = "artsy-stages-character-card-css";
+
+function loadStyles() {
+  if (document.getElementById(STYLE_ID)) {
+    return;
+  }
+  const link = document.createElement("link");
+  link.id = STYLE_ID;
+  link.rel = "stylesheet";
+  link.href = new URL("./character_card_picker.css", import.meta.url).href;
+  document.head.appendChild(link);
+}
+
+async function apiJson(path, options) {
+  const response = await api.fetchApi(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || `Request failed (${response.status})`);
+  }
+  return data;
+}
+
+function matchesFilter(card, keyword) {
+  if (!keyword) {
+    return true;
+  }
+  const haystack = [card.name, card.id, card.path, card.folder, card.filename, card.lora, card.trigger]
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(keyword);
+}
+
+function stopNodeDrag(element) {
+  for (const eventName of ["pointerdown", "mousedown", "dblclick", "wheel", "keydown"]) {
+    element.addEventListener(eventName, (event) => event.stopPropagation());
+  }
+}
+
+function openEditor({ title, path, folder, filename, yamlText, folders, overwrite, onSaved }) {
+  const backdrop = document.createElement("div");
+  backdrop.className = "artsy-modal-backdrop";
+  const editor = document.createElement("div");
+  editor.className = "artsy-editor";
+  stopNodeDrag(editor);
+
+  const folderOptions = ["", ...(folders || [])]
+    .filter((value, index, all) => all.indexOf(value) === index)
+    .map((value) => `<option value="${value}">${value || "(cards root)"}</option>`)
+    .join("");
+
+  editor.innerHTML = `
+    <h3>${title}</h3>
+    <div class="artsy-editor-path">
+      <label>Folder
+        <select name="folder">${folderOptions}</select>
+      </label>
+      <label>New folder
+        <input name="new_folder" placeholder="optional/subfolder" />
+      </label>
+      <label>Filename
+        <input name="filename" placeholder="character.yaml" />
+      </label>
+    </div>
+    <label class="artsy-yaml-label">YAML
+      <textarea class="artsy-yaml" spellcheck="false"></textarea>
+    </label>
+    <div class="hint">Paste or edit the full card YAML. Subfolders are created as needed.</div>
+    <div class="error" hidden></div>
+    <div class="artsy-editor-actions">
+      <button type="button" class="primary" data-action="save">Save</button>
+      <button type="button" data-action="cancel">Cancel</button>
+    </div>
+  `;
+
+  const folderSelect = editor.querySelector('[name="folder"]');
+  const newFolderInput = editor.querySelector('[name="new_folder"]');
+  const filenameInput = editor.querySelector('[name="filename"]');
+  const yamlInput = editor.querySelector(".artsy-yaml");
+  folderSelect.value = folder || "";
+  filenameInput.value = filename || "";
+  yamlInput.value = yamlText || "";
+  if (overwrite) {
+    filenameInput.disabled = true;
+    folderSelect.disabled = true;
+    newFolderInput.disabled = true;
+  }
+
+  const errorBox = editor.querySelector(".error");
+  const close = () => backdrop.remove();
+
+  editor.querySelector('[data-action="cancel"]').onclick = close;
+  backdrop.addEventListener("click", (event) => {
+    if (event.target === backdrop) {
+      close();
+    }
+  });
+
+  editor.querySelector('[data-action="save"]').onclick = async () => {
+    errorBox.hidden = true;
+    const chosenFolder = (newFolderInput.value || folderSelect.value || "").trim();
+    try {
+      const payload = overwrite
+        ? { path, yaml: yamlInput.value, overwrite: true }
+        : { folder: chosenFolder, filename: filenameInput.value, yaml: yamlInput.value, overwrite: false };
+      const saved = await apiJson("/artsy_stages/character_cards/item", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      close();
+      onSaved(saved.path);
+    } catch (error) {
+      errorBox.hidden = false;
+      errorBox.textContent = error.message;
+    }
+  };
+
+  backdrop.appendChild(editor);
+  document.body.appendChild(backdrop);
+  yamlInput.focus();
+}
+
+function attachPicker(node) {
+  if (node.__artsyCardPicker) {
+    return;
+  }
+  node.__artsyCardPicker = true;
+  loadStyles();
+
+  const cardWidget = node.widgets?.find((widget) => widget.name === "card");
+  if (cardWidget) {
+    cardWidget.hidden = true;
+    cardWidget.computeSize = () => [0, -4];
+    cardWidget.draw = () => {};
+    if (cardWidget.element) {
+      cardWidget.element.style.display = "none";
+    }
+  }
+
+  const root = document.createElement("div");
+  root.className = "artsy-card-picker";
+  stopNodeDrag(root);
+  root.innerHTML = `
+    <div class="artsy-card-toolbar">
+      <input type="search" placeholder="Filter cards" />
+      <button type="button" data-action="favorites" title="Show favorites only">★</button>
+      <button type="button" data-action="refresh" title="Refresh">↻</button>
+    </div>
+    <div class="artsy-card-actions">
+      <button type="button" class="primary" data-action="new">New card</button>
+      <button type="button" data-action="edit">Edit selected</button>
+    </div>
+    <div class="artsy-card-list"></div>
+    <div class="artsy-card-status">No card selected</div>
+  `;
+
+  const filterInput = root.querySelector('input[type="search"]');
+  const listEl = root.querySelector(".artsy-card-list");
+  const statusEl = root.querySelector(".artsy-card-status");
+  const favoritesButton = root.querySelector('[data-action="favorites"]');
+  let catalog = {
+    cards: [],
+    folders: [],
+    template: {},
+    template_yaml: "",
+    directory: "",
+    configured_path: "",
+    config_file: "",
+  };
+  let favoritesOnly = false;
+
+  const selectedPath = () => (cardWidget ? String(cardWidget.value || "") : "");
+
+  const setSelectedPath = (path) => {
+    if (cardWidget) {
+      cardWidget.value = path;
+    }
+    node.setDirtyCanvas(true, true);
+    render();
+  };
+
+  const renderEmpty = () => {
+    listEl.innerHTML = "";
+    const empty = document.createElement("div");
+    empty.className = "artsy-empty";
+    empty.innerHTML = [
+      "No character cards found.",
+      "",
+      "Configure the cards folder in:",
+      `<code>${catalog.config_file || "config.yaml"}</code>`,
+      "",
+      "Set:",
+      "<code>paths.character_cards: /cards/characters</code>",
+      "",
+      `Current setting: <code>${catalog.configured_path || "/cards/characters"}</code>`,
+      `Resolved folder: <code>${catalog.directory || ""}</code>`,
+      "",
+      "Add .yaml/.yml cards to that folder (subfolders are allowed),",
+      "or click <b>New card</b> to create one. Use the template fields",
+      "from character_card.yaml: id, name, lora, trigger, traits, body,",
+      "clothing, accessories, extra, and locations.",
+    ].join("<br>");
+    listEl.appendChild(empty);
+  };
+
+  const render = () => {
+    const keyword = filterInput.value.trim().toLowerCase();
+    const cards = (catalog.cards || []).filter((card) => {
+      if (favoritesOnly && !card.favorite) {
+        return false;
+      }
+      return matchesFilter(card, keyword);
+    });
+    if (!(catalog.cards || []).length) {
+      renderEmpty();
+    } else if (!cards.length) {
+      listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
+    } else {
+      listEl.innerHTML = "";
+      for (const card of cards) {
+        const row = document.createElement("div");
+        row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
+        row.innerHTML = `
+          <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
+          <div class="meta">
+            <div class="name">${card.name || card.filename}</div>
+            <div class="path">${card.path}${card.error ? " — " + card.error : ""}</div>
+          </div>
+          <div class="path">${card.id || ""}</div>
+        `;
+        row.addEventListener("click", () => setSelectedPath(card.path));
+        row.querySelector(".star").addEventListener("click", async (event) => {
+          event.stopPropagation();
+          try {
+            await apiJson("/artsy_stages/character_cards/favorite", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
+            });
+            await refresh();
+          } catch (error) {
+            statusEl.textContent = error.message;
+          }
+        });
+        listEl.appendChild(row);
+      }
+    }
+    const current = (catalog.cards || []).find((card) => card.path === selectedPath());
+    statusEl.textContent = current
+      ? `Selected: ${current.name || current.filename} (${current.path})`
+      : selectedPath()
+        ? `Selected: ${selectedPath()}`
+        : "No card selected";
+  };
+
+  const refresh = async () => {
+    catalog = await apiJson("/artsy_stages/character_cards");
+    if (!selectedPath() && catalog.cards?.length) {
+      setSelectedPath(catalog.cards[0].path);
+      return;
+    }
+    render();
+  };
+
+  filterInput.addEventListener("input", render);
+  favoritesButton.addEventListener("click", () => {
+    favoritesOnly = !favoritesOnly;
+    favoritesButton.classList.toggle("primary", favoritesOnly);
+    render();
+  });
+  root.querySelector('[data-action="refresh"]').addEventListener("click", () => {
+    refresh().catch((error) => {
+      statusEl.textContent = error.message;
+    });
+  });
+  root.querySelector('[data-action="new"]').addEventListener("click", () => {
+    openEditor({
+      title: "New character card",
+      path: "",
+      folder: "",
+      filename: "new_character.yaml",
+      yamlText: catalog.template_yaml || "",
+      folders: catalog.folders || [],
+      overwrite: false,
+      onSaved: async (path) => {
+        await refresh();
+        setSelectedPath(path);
+      },
+    });
+  });
+  root.querySelector('[data-action="edit"]').addEventListener("click", async () => {
+    const path = selectedPath();
+    if (!path) {
+      statusEl.textContent = "Select a card to edit.";
+      return;
+    }
+    try {
+      const item = await apiJson(`/artsy_stages/character_cards/item?path=${encodeURIComponent(path)}`);
+      const parts = path.split("/");
+      const filename = parts.pop();
+      openEditor({
+        title: "Edit character card",
+        path,
+        folder: parts.join("/"),
+        filename,
+        yamlText: item.yaml || "",
+        folders: catalog.folders || [],
+        overwrite: true,
+        onSaved: async () => {
+          await refresh();
+        },
+      });
+    } catch (error) {
+      statusEl.textContent = error.message;
+    }
+  });
+
+  node.addDOMWidget("card_picker", "ARTSY_CARD_PICKER", root, {
+    serialize: false,
+    hideOnZoom: false,
+    getMinHeight: () => 320,
+  });
+
+  node.setSize([Math.max(node.size?.[0] || 0, 380), Math.max(node.size?.[1] || 0, 520)]);
+  refresh().catch((error) => {
+    statusEl.textContent = error.message;
+    renderEmpty();
+  });
+}
+
+function isCardNode(node) {
+  const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
+  return names.includes(NODE_CLASS) || names.includes("LoadCharacterCard");
+}
+
+app.registerExtension({
+  name: "ArtsyStages.CharacterCardPicker",
+  async nodeCreated(node) {
+    if (!isCardNode(node)) {
+      return;
+    }
+    attachPicker(node);
+  },
+  async loadedGraphNode(node) {
+    if (!isCardNode(node)) {
+      return;
+    }
+    attachPicker(node);
+  },
+});

@@ -54,11 +54,16 @@ def resolve_user_path(raw: str) -> Path:
     return (PACK_ROOT / relative).resolve()
 
 
-def get_character_cards_dir() -> Path:
-    """Return the configured character card directory, creating it if needed."""
+def get_character_cards_path_setting() -> str:
+    """Return the configured character cards path string."""
     config = load_config()
     paths = config.get("paths", {})
     raw = paths.get("character_cards", DEFAULT_CONFIG["paths"]["character_cards"])
-    directory = resolve_user_path(str(raw))
+    return str(raw)
+
+
+def get_character_cards_dir() -> Path:
+    """Return the configured character card directory, creating it if needed."""
+    directory = resolve_user_path(get_character_cards_path_setting())
     directory.mkdir(parents=True, exist_ok=True)
     return directory

@@ -1,14 +1,16 @@
-"""Character card loading and the Load Character Card node."""
+"""Character card loading, saving, listing, and the Load Character Card node."""
 
 from __future__ import annotations
 
 import copy
+import json
+import re
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from .config import get_character_cards_dir
+from .config import PACK_ROOT, get_character_cards_dir, get_character_cards_path_setting
 
 # Empty defaults matching character_card.yaml.
 CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
@@ -44,6 +46,8 @@ CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
 }
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
+FAVORITES_PATH = PACK_ROOT / "data" / "character_card_favorites.json"
+_SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
 
 
 def empty_character_card() -> dict[str, Any]:
@@ -51,32 +55,71 @@ def empty_character_card() -> dict[str, Any]:
     return copy.deepcopy(CHARACTER_CARD_TEMPLATE)
 
 
+def _posix_relative(path: Path, root: Path) -> str:
+    """Return a forward-slash path relative to the cards directory."""
+    return path.resolve().relative_to(root.resolve()).as_posix()
+
+
 def list_character_card_files() -> list[str]:
-    """Return YAML filenames from the configured character cards directory."""
-    directory = get_character_cards_dir()
+    """Return YAML card paths from the configured directory, including subfolders."""
+    directory = get_character_cards_dir().resolve()
     names = [
-        path.name
-        for path in directory.iterdir()
+        _posix_relative(path, directory)
+        for path in directory.rglob("*")
         if path.is_file() and path.suffix.lower() in CARD_EXTENSIONS
     ]
     names.sort(key=str.lower)
     return names
 
 
-def resolve_card_path(filename: str) -> Path:
-    """Resolve a card filename inside the configured character cards directory."""
-    raw = (filename or "").strip()
+def list_character_card_folders() -> list[str]:
+    """Return subfolder paths under the character cards directory."""
+    directory = get_character_cards_dir().resolve()
+    folders = [
+        _posix_relative(path, directory)
+        for path in directory.rglob("*")
+        if path.is_dir()
+    ]
+    folders.sort(key=str.lower)
+    return folders
+
+
+def resolve_card_path(relative_path: str, *, must_exist: bool = True) -> Path:
+    """Resolve a card path inside the configured character cards directory."""
+    raw = (relative_path or "").strip().replace("\\", "/")
     if not raw:
-        raise ValueError("Character card filename is empty.")
-    # Keep selection inside the cards folder; ignore any directory parts.
-    name = Path(raw).name
+        raise ValueError("Character card path is empty.")
     cards_dir = get_character_cards_dir().resolve()
-    card_path = (cards_dir / name).resolve()
+    card_path = (cards_dir / raw).resolve()
     if not card_path.is_relative_to(cards_dir):
         raise ValueError(f"Character card path escapes the cards directory: {raw}")
-    if not card_path.is_file():
+    if card_path.suffix.lower() not in CARD_EXTENSIONS:
+        raise ValueError("Character cards must use a .yaml or .yml extension.")
+    if must_exist and not card_path.is_file():
         raise FileNotFoundError(f"Character card not found: {card_path}")
     return card_path
+
+
+def sanitize_card_relative_path(folder: str, filename: str) -> str:
+    """Build a safe relative card path from a folder and filename."""
+    raw_name = Path((filename or "").strip()).name
+    if not raw_name:
+        raise ValueError("Character card filename is empty.")
+    stem = Path(raw_name).stem.strip()
+    suffix = Path(raw_name).suffix.lower() or ".yaml"
+    if suffix not in CARD_EXTENSIONS:
+        raise ValueError("Character cards must use a .yaml or .yml extension.")
+    safe_stem = _SAFE_SEGMENT.sub("_", stem).strip(" ._")
+    if not safe_stem:
+        raise ValueError("Character card filename is invalid.")
+    parts: list[str] = []
+    for segment in (folder or "").replace("\\", "/").split("/"):
+        cleaned = _SAFE_SEGMENT.sub("_", segment.strip()).strip(" ._")
+        if cleaned in {"", ".", ".."}:
+            continue
+        parts.append(cleaned)
+    parts.append(f"{safe_stem}{suffix}")
+    return "/".join(parts)
 
 
 def _apply_defaults(defaults: Any, loaded: Any) -> Any:
@@ -115,16 +158,169 @@ def _apply_defaults(defaults: Any, loaded: Any) -> Any:
     return copy.deepcopy(loaded)
 
 
-def load_character_card(filename: str | Path) -> dict[str, Any]:
-    """Load a character card YAML file and fill missing keys from the template."""
-    card_path = resolve_card_path(str(filename))
+def _read_yaml_mapping(card_path: Path) -> dict[str, Any]:
+    """Read a YAML mapping from disk, treating empty files as empty cards."""
     with card_path.open("r", encoding="utf-8") as handle:
         data = yaml.safe_load(handle)
     if data is None:
-        data = {}
+        return {}
     if not isinstance(data, dict):
         raise ValueError(f"Character card must be a YAML mapping: {card_path}")
-    return _apply_defaults(CHARACTER_CARD_TEMPLATE, data)
+    return data
+
+
+def load_character_card(filename: str | Path) -> dict[str, Any]:
+    """Load a character card YAML file and fill missing keys from the template."""
+    card_path = resolve_card_path(str(filename))
+    return _apply_defaults(CHARACTER_CARD_TEMPLATE, _read_yaml_mapping(card_path))
+
+
+def get_template_yaml() -> str:
+    """Return the character card template YAML text."""
+    template_path = PACK_ROOT / "character_card.yaml"
+    if template_path.is_file():
+        return template_path.read_text(encoding="utf-8")
+    return yaml.safe_dump(
+        empty_character_card(),
+        default_flow_style=False,
+        allow_unicode=True,
+        sort_keys=False,
+    )
+
+
+def read_character_card_text(relative_path: str) -> str:
+    """Return the raw YAML text of a character card."""
+    return resolve_card_path(relative_path).read_text(encoding="utf-8")
+
+
+def parse_character_card_yaml(yaml_text: str) -> dict[str, Any]:
+    """Parse YAML text and require a mapping."""
+    try:
+        data = yaml.safe_load(yaml_text) if (yaml_text or "").strip() else {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"Invalid YAML: {exc}") from exc
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        raise ValueError("Character card YAML must be a mapping.")
+    return data
+
+
+def save_character_card_yaml(
+    relative_path: str,
+    yaml_text: str,
+    *,
+    overwrite: bool = False,
+) -> str:
+    """Validate and write raw character card YAML, preserving the pasted text."""
+    parse_character_card_yaml(yaml_text)
+    card_path = resolve_card_path(relative_path, must_exist=False)
+    if card_path.exists() and not overwrite:
+        raise FileExistsError(f"Character card already exists: {relative_path}")
+    card_path.parent.mkdir(parents=True, exist_ok=True)
+    text = yaml_text if yaml_text.endswith("\n") else f"{yaml_text}\n"
+    card_path.write_text(text, encoding="utf-8")
+    return _posix_relative(card_path, get_character_cards_dir())
+
+
+def save_character_card(
+    relative_path: str,
+    card: dict[str, Any],
+    *,
+    overwrite: bool = False,
+) -> str:
+    """Write a character card YAML file and return its relative path."""
+    if not isinstance(card, dict):
+        raise ValueError("Character card data must be a mapping.")
+    card_path = resolve_card_path(relative_path, must_exist=False)
+    if card_path.exists() and not overwrite:
+        raise FileExistsError(f"Character card already exists: {relative_path}")
+    merged = _apply_defaults(CHARACTER_CARD_TEMPLATE, card)
+    card_path.parent.mkdir(parents=True, exist_ok=True)
+    with card_path.open("w", encoding="utf-8") as handle:
+        yaml.safe_dump(
+            merged,
+            handle,
+            default_flow_style=False,
+            allow_unicode=True,
+            sort_keys=False,
+        )
+    return _posix_relative(card_path, get_character_cards_dir())
+
+
+def load_favorite_paths() -> set[str]:
+    """Load favorite card paths from disk."""
+    if not FAVORITES_PATH.is_file():
+        return set()
+    try:
+        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    if not isinstance(data, list):
+        return set()
+    return {str(item).replace("\\", "/") for item in data if str(item).strip()}
+
+
+def save_favorite_paths(paths: set[str]) -> None:
+    """Persist favorite card paths."""
+    FAVORITES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ordered = sorted(paths, key=str.lower)
+    FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+
+
+def set_card_favorite(relative_path: str, favorite: bool) -> bool:
+    """Mark or unmark a card as favorite. Returns the stored favorite state."""
+    card_path = resolve_card_path(relative_path)
+    stored = _posix_relative(card_path, get_character_cards_dir())
+    favorites = load_favorite_paths()
+    if favorite:
+        favorites.add(stored)
+    else:
+        favorites.discard(stored)
+    save_favorite_paths(favorites)
+    return favorite
+
+
+def summarize_character_card(relative_path: str) -> dict[str, Any]:
+    """Return list metadata for one card, including invalid files."""
+    favorites = load_favorite_paths()
+    folder = str(Path(relative_path).parent.as_posix())
+    if folder == ".":
+        folder = ""
+    summary: dict[str, Any] = {
+        "path": relative_path,
+        "filename": Path(relative_path).name,
+        "folder": folder,
+        "id": "",
+        "name": Path(relative_path).stem,
+        "favorite": relative_path in favorites,
+        "error": "",
+    }
+    try:
+        card = load_character_card(relative_path)
+        summary["id"] = str(card.get("id") or "")
+        summary["name"] = str(card.get("name") or summary["name"])
+        summary["lora"] = str(card.get("lora") or "")
+        summary["trigger"] = str(card.get("trigger") or "")
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        summary["error"] = str(exc)
+    return summary
+
+
+def list_character_cards() -> dict[str, Any]:
+    """Return picker payload: cards, folders, and path configuration."""
+    cards = [summarize_character_card(path) for path in list_character_card_files()]
+    cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
+    return {
+        "configured_path": get_character_cards_path_setting(),
+        "directory": str(get_character_cards_dir()),
+        "config_file": str(PACK_ROOT / "config.yaml"),
+        "template_file": str(PACK_ROOT / "character_card.yaml"),
+        "cards": cards,
+        "folders": list_character_card_folders(),
+        "template": empty_character_card(),
+        "template_yaml": get_template_yaml(),
+    }
 
 
 class LoadCharacterCard:
@@ -132,12 +328,15 @@ class LoadCharacterCard:
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
-        files = list_character_card_files()
-        if not files:
-            files = [""]
         return {
             "required": {
-                "card": (files,),
+                "card": (
+                    "STRING",
+                    {
+                        "default": "",
+                        "multiline": False,
+                    },
+                ),
             },
         }
 
