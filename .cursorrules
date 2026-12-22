@@ -1,0 +1,38 @@
+# Project: ComfyUI-ArtsyStages
+
+You are helping build a modular ComfyUI custom node pack and a multi-stage high-quality character generation workflow.
+
+## Goals
+- Create clean, reusable custom nodes.
+- Support optional stages (initial render, polish, advanced upscale, face/eye detailers, final upscale + crop).
+- Manage per-stage settings.
+- Support optional review of each stage before proceeding to the next.
+- Embed settings as metadata in the final image.
+- Resolve output path and filename from settings.
+- Support character cards, wardrobe/clothing cards, and location cards (YAML).
+- Allow users to select cards and combine them with other settings to produce resolved configs for each stage.
+
+## Node Categories
+- **artsy_stages**: Domain-specific nodes related to cards, configuration, and stage/image resolving.
+  - Character / wardrobe / location card loading and resolving
+  - Stage-independent config (pose, expression, perspective)
+  - Technical config (checkpoints, style LoRAs, steps, CFG, resolution, upscale factor)
+  - Stage config resolving (combining above into per-stage configs)
+  - Image resolving (stage config → model, LoRAs, prompts, and settings for generation nodes)
+  - Config transport / bus helpers
+- **util**: Generic utility nodes (string replacement, path sanitization, simple dict helpers, etc.)
+
+## Preferences
+- Write clear Python code following ComfyUI custom node conventions, but avoid redundant empty lines within function bodies.
+- Prefer simple, maintainable solutions over clever ones.
+- Always update the example workflow in /workflows when adding new nodes that affect the pipeline.
+- Use type hints.
+- Keep nodes focused (single responsibility).
+- Use underscores in package/folder names (e.g. `artsy_stages`).
+
+## Structure
+- Custom nodes live under `nodes/`:
+  - `nodes/artsy_stages/` — domain-specific nodes
+  - `nodes/util/` — generic utilities
+- Workflows go in the `workflows/` folder.
+- Prefer starting with fewer files and splitting later once interfaces stabilize.

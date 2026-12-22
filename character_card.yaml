@@ -1,0 +1,32 @@
+id: ""
+name: ""
+lora: ""
+trigger: ""
+prefix: ""
+
+traits:
+  eyes: ""
+  hair: ""
+  skin: ""
+
+body:
+  description: ""
+  front: ""
+  rear: ""
+
+clothing:
+  upper_body: ""
+  lower_body: ""
+  footwear: ""
+  extra_front: ""
+  extra_rear: ""
+
+accessories: ""
+
+extra: ""
+extra_negative: ""
+
+locations:
+  default_lora: ""
+  list:
+    - ""
