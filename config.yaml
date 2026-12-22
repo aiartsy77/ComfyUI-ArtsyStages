@@ -1,0 +1,6 @@
+# ArtsyStages pack settings.
+# Paths may be absolute, or pack-relative (a leading slash is treated as pack-relative
+# unless that absolute path already exists on disk).
+
+paths:
+  character_cards: /cards/characters

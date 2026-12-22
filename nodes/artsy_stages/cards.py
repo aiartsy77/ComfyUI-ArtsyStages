@@ -8,8 +8,7 @@ from typing import Any
 
 import yaml
 
-# Pack root (contains character_card.yaml).
-PACK_ROOT = Path(__file__).resolve().parents[2]
+from .config import get_character_cards_dir
 
 # Empty defaults matching character_card.yaml.
 CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
@@ -44,25 +43,40 @@ CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
     },
 }
 
+CARD_EXTENSIONS = {".yaml", ".yml"}
+
 
 def empty_character_card() -> dict[str, Any]:
     """Return a deep copy of the empty character card template."""
     return copy.deepcopy(CHARACTER_CARD_TEMPLATE)
 
 
-def resolve_card_path(path: str) -> Path:
-    """Resolve a card path against cwd, then the pack root."""
-    raw = (path or "").strip()
+def list_character_card_files() -> list[str]:
+    """Return YAML filenames from the configured character cards directory."""
+    directory = get_character_cards_dir()
+    names = [
+        path.name
+        for path in directory.iterdir()
+        if path.is_file() and path.suffix.lower() in CARD_EXTENSIONS
+    ]
+    names.sort(key=str.lower)
+    return names
+
+
+def resolve_card_path(filename: str) -> Path:
+    """Resolve a card filename inside the configured character cards directory."""
+    raw = (filename or "").strip()
     if not raw:
-        raise ValueError("Character card path is empty.")
-    candidate = Path(raw).expanduser()
-    if candidate.is_file():
-        return candidate.resolve()
-    if not candidate.is_absolute():
-        pack_candidate = (PACK_ROOT / candidate).resolve()
-        if pack_candidate.is_file():
-            return pack_candidate
-    raise FileNotFoundError(f"Character card not found: {raw}")
+        raise ValueError("Character card filename is empty.")
+    # Keep selection inside the cards folder; ignore any directory parts.
+    name = Path(raw).name
+    cards_dir = get_character_cards_dir().resolve()
+    card_path = (cards_dir / name).resolve()
+    if not card_path.is_relative_to(cards_dir):
+        raise ValueError(f"Character card path escapes the cards directory: {raw}")
+    if not card_path.is_file():
+        raise FileNotFoundError(f"Character card not found: {card_path}")
+    return card_path
 
 
 def _apply_defaults(defaults: Any, loaded: Any) -> Any:
@@ -101,9 +115,9 @@ def _apply_defaults(defaults: Any, loaded: Any) -> Any:
     return copy.deepcopy(loaded)
 
 
-def load_character_card(path: str | Path) -> dict[str, Any]:
+def load_character_card(filename: str | Path) -> dict[str, Any]:
     """Load a character card YAML file and fill missing keys from the template."""
-    card_path = resolve_card_path(str(path))
+    card_path = resolve_card_path(str(filename))
     with card_path.open("r", encoding="utf-8") as handle:
         data = yaml.safe_load(handle)
     if data is None:
@@ -118,15 +132,12 @@ class LoadCharacterCard:
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
+        files = list_character_card_files()
+        if not files:
+            files = [""]
         return {
             "required": {
-                "path": (
-                    "STRING",
-                    {
-                        "default": "character_card.yaml",
-                        "multiline": False,
-                    },
-                ),
+                "card": (files,),
             },
         }
 
@@ -135,21 +146,21 @@ class LoadCharacterCard:
     FUNCTION = "load"
     CATEGORY = "ArtsyStages/Cards"
 
-    def load(self, path: str) -> tuple[dict[str, Any]]:
-        card = load_character_card(path)
-        return (card,)
+    def load(self, card: str) -> tuple[dict[str, Any]]:
+        loaded = load_character_card(card)
+        return (loaded,)
 
     @classmethod
-    def IS_CHANGED(cls, path: str) -> float:
+    def IS_CHANGED(cls, card: str) -> float:
         try:
-            return resolve_card_path(path).stat().st_mtime
+            return resolve_card_path(card).stat().st_mtime
         except (OSError, ValueError):
             return 0.0
 
     @classmethod
-    def VALIDATE_INPUTS(cls, path: str) -> bool | str:
+    def VALIDATE_INPUTS(cls, card: str) -> bool | str:
         try:
-            resolve_card_path(path)
+            resolve_card_path(card)
         except (OSError, ValueError) as exc:
             return str(exc)
         return True
