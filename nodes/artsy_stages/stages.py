@@ -308,7 +308,7 @@ class SelectCheckpoint:
             },
         }
 
-    RETURN_TYPES = ("STRING",)
+    RETURN_TYPES = ("*",)
     RETURN_NAMES = ("checkpoint",)
     FUNCTION = "select"
     CATEGORY = "ArtsyStages/Stages"
@@ -429,7 +429,7 @@ class ResolveStage:
             },
         }
 
-    RETURN_TYPES = ("STRING", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "FLOAT", "FLOAT")
+    RETURN_TYPES = ("*", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "FLOAT", "FLOAT")
     RETURN_NAMES = (
         "checkpoint",
         "substrate_card",
@@ -510,7 +510,7 @@ class EyeDetailSettings:
             },
         }
 
-    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STRING", "LORA_STACK", "STRING", "STRING")
+    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "*", "LORA_STACK", "STRING", "STRING")
     RETURN_NAMES = ("enabled", "steps", "denoise", "checkpoint", "loras", "prompt", "strength")
     FUNCTION = "build"
     CATEGORY = "ArtsyStages/Stages"

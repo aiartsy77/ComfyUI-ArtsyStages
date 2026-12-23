@@ -713,7 +713,7 @@
       "outputs": [
         {
           "name": "checkpoint",
-          "type": "STRING",
+          "type": "*",
           "slot_index": 0,
           "links": [
             12,
@@ -1136,7 +1136,7 @@
       "outputs": [
         {
           "name": "checkpoint",
-          "type": "STRING",
+          "type": "*",
           "slot_index": 0,
           "links": [
             25
@@ -1936,7 +1936,7 @@
       "outputs": [
         {
           "name": "checkpoint",
-          "type": "STRING",
+          "type": "*",
           "slot_index": 0,
           "links": [
             59
@@ -2721,7 +2721,7 @@
       "outputs": [
         {
           "name": "checkpoint",
-          "type": "STRING",
+          "type": "*",
           "slot_index": 0,
           "links": [
             93
@@ -4188,7 +4188,7 @@
       0,
       50,
       1,
-      "STRING"
+      "*"
     ],
     [
       13,
@@ -4284,7 +4284,7 @@
       0,
       53,
       0,
-      "STRING"
+      "*"
     ],
     [
       26,
@@ -4452,7 +4452,7 @@
       0,
       60,
       1,
-      "STRING"
+      "*"
     ],
     [
       47,
@@ -4548,7 +4548,7 @@
       0,
       63,
       0,
-      "STRING"
+      "*"
     ],
     [
       60,
@@ -4716,7 +4716,7 @@
       0,
       70,
       1,
-      "STRING"
+      "*"
     ],
     [
       81,
@@ -4812,7 +4812,7 @@
       0,
       73,
       0,
-      "STRING"
+      "*"
     ],
     [
       94,
@@ -5028,7 +5028,7 @@
       0,
       75,
       1,
-      "STRING"
+      "*"
     ],
     [
       121,
