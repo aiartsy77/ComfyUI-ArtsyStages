@@ -709,17 +709,11 @@
       ],
       "widgets_values": [
         "image",
-        true,
-        false,
-        false,
-        false
+        true
       ],
       "widgets_values_named": {
         "stage": "image",
-        "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false
+        "enabled": true
       }
     },
     {

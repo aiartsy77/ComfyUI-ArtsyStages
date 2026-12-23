@@ -1521,18 +1521,12 @@
       "widgets_values": [
         "image",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "image",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -2319,18 +2313,12 @@
       "widgets_values": [
         "upscale",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "upscale",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -3105,18 +3093,12 @@
       "widgets_values": [
         "face",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "face",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -3810,7 +3792,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },

@@ -1,8 +1,8 @@
 {
   "id": "368927b5-bc79-4809-b4f4-2cc024560345",
   "revision": 0,
-  "last_node_id": 111,
-  "last_link_id": 213,
+  "last_node_id": 112,
+  "last_link_id": 220,
   "nodes": [
     {
       "id": 1,
@@ -144,7 +144,9 @@
           "name": "openpose_path",
           "type": "STRING",
           "slot_index": 6,
-          "links": []
+          "links": [
+            214
+          ]
         },
         {
           "name": "combo",
@@ -717,18 +719,12 @@
       "widgets_values": [
         "image",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "image",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -882,7 +878,8 @@
           "type": "LATENT",
           "slot_index": 0,
           "links": [
-            40
+            40,
+            217
           ]
         }
       ],
@@ -946,12 +943,12 @@
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 38
+          "link": 219
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 39
+          "link": 220
         },
         {
           "name": "latent_image",
@@ -1650,7 +1647,8 @@
           "type": "VAE",
           "slot_index": 2,
           "links": [
-            43
+            43,
+            218
           ]
         }
       ],
@@ -2220,7 +2218,7 @@
       "type": "ArtsyStages_ResolveStage",
       "pos": [
         3480.0,
-        760
+        1080.0
       ],
       "size": [
         320,
@@ -2333,7 +2331,7 @@
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
         3880.0,
-        760
+        1080.0
       ],
       "size": [
         340,
@@ -2461,7 +2459,7 @@
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
         4260.0,
-        760
+        1080.0
       ],
       "size": [
         300,
@@ -2532,7 +2530,7 @@
       "type": "CheckpointLoaderSimple",
       "pos": [
         3480.0,
-        980
+        1300.0
       ],
       "size": [
         360,
@@ -2600,7 +2598,7 @@
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
         3880.0,
-        1060
+        1380.0
       ],
       "size": [
         320,
@@ -2687,18 +2685,12 @@
       "widgets_values": [
         "polish",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "polish",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -2708,7 +2700,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        940
+        1260.0
       ],
       "size": [
         380,
@@ -2767,7 +2759,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        1140
+        1460.0
       ],
       "size": [
         380,
@@ -2826,7 +2818,7 @@
       "type": "UltimateSDUpscaleNoUpscale",
       "pos": [
         4660.0,
-        760
+        1080.0
       ],
       "size": [
         320,
@@ -2957,7 +2949,7 @@
       "type": "ArtsyStages_ResolveStage",
       "pos": [
         3480.0,
-        1640
+        1960.0
       ],
       "size": [
         320,
@@ -3073,7 +3065,7 @@
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
         3880.0,
-        1640
+        1960.0
       ],
       "size": [
         340,
@@ -3202,7 +3194,7 @@
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
         4260.0,
-        1640
+        1960.0
       ],
       "size": [
         300,
@@ -3273,7 +3265,7 @@
       "type": "CheckpointLoaderSimple",
       "pos": [
         3480.0,
-        1860
+        2180.0
       ],
       "size": [
         360,
@@ -3341,7 +3333,7 @@
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
         3880.0,
-        1940
+        2260.0
       ],
       "size": [
         320,
@@ -3428,18 +3420,12 @@
       "widgets_values": [
         "upscale",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "upscale",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -3449,7 +3435,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        1820
+        2140.0
       ],
       "size": [
         380,
@@ -3508,7 +3494,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        2020
+        2340.0
       ],
       "size": [
         380,
@@ -3567,7 +3553,7 @@
       "type": "UpscaleModelLoader",
       "pos": [
         3480.0,
-        2060
+        2380.0
       ],
       "size": [
         320,
@@ -3610,7 +3596,7 @@
       "type": "UltimateSDUpscale",
       "pos": [
         4660.0,
-        1640
+        1960.0
       ],
       "size": [
         320,
@@ -3748,7 +3734,7 @@
       "type": "ArtsyStages_ResolveStage",
       "pos": [
         3480.0,
-        2520
+        2840.0
       ],
       "size": [
         320,
@@ -3861,7 +3847,7 @@
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
         3880.0,
-        2520
+        2840.0
       ],
       "size": [
         340,
@@ -3989,7 +3975,7 @@
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
         4260.0,
-        2520
+        2840.0
       ],
       "size": [
         300,
@@ -4060,7 +4046,7 @@
       "type": "CheckpointLoaderSimple",
       "pos": [
         3480.0,
-        2740
+        3060.0
       ],
       "size": [
         360,
@@ -4128,7 +4114,7 @@
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
         3880.0,
-        2820
+        3140.0
       ],
       "size": [
         320,
@@ -4215,18 +4201,12 @@
       "widgets_values": [
         "polish",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "polish",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -4236,7 +4216,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        2700
+        3020.0
       ],
       "size": [
         380,
@@ -4295,7 +4275,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        2900
+        3220.0
       ],
       "size": [
         380,
@@ -4354,7 +4334,7 @@
       "type": "UltimateSDUpscaleNoUpscale",
       "pos": [
         4660.0,
-        2520
+        2840.0
       ],
       "size": [
         320,
@@ -4485,7 +4465,7 @@
       "type": "ArtsyStages_ResolveStage",
       "pos": [
         3480.0,
-        3400
+        3720.0
       ],
       "size": [
         320,
@@ -4598,7 +4578,7 @@
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
         3880.0,
-        3400
+        3720.0
       ],
       "size": [
         340,
@@ -4726,7 +4706,7 @@
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
         4260.0,
-        3400
+        3720.0
       ],
       "size": [
         300,
@@ -4797,7 +4777,7 @@
       "type": "CheckpointLoaderSimple",
       "pos": [
         3480.0,
-        3620
+        3940.0
       ],
       "size": [
         360,
@@ -4865,7 +4845,7 @@
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
         3880.0,
-        3700
+        4020.0
       ],
       "size": [
         320,
@@ -4953,18 +4933,12 @@
       "widgets_values": [
         "face",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "face",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -4974,7 +4948,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        3580
+        3900.0
       ],
       "size": [
         380,
@@ -5033,7 +5007,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        3780
+        4100.0
       ],
       "size": [
         380,
@@ -5092,7 +5066,7 @@
       "type": "UltralyticsDetectorProvider",
       "pos": [
         3480.0,
-        3820
+        4140.0
       ],
       "size": [
         320,
@@ -5141,7 +5115,7 @@
       "type": "SAMLoader",
       "pos": [
         3480.0,
-        3940
+        4260.0
       ],
       "size": [
         320,
@@ -5186,7 +5160,7 @@
       "type": "FaceDetailer",
       "pos": [
         4660.0,
-        3400
+        3720.0
       ],
       "size": [
         340,
@@ -5402,7 +5376,7 @@
       "type": "CheckpointLoaderSimple",
       "pos": [
         3480.0,
-        4900.0
+        5220.0
       ],
       "size": [
         360,
@@ -5470,7 +5444,7 @@
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
         3880.0,
-        4980.0
+        5300.0
       ],
       "size": [
         320,
@@ -5558,18 +5532,12 @@
       "widgets_values": [
         "eye",
         true,
-        false,
-        false,
-        false,
         -1,
         -1
       ],
       "widgets_values_named": {
         "stage": "eye",
         "enabled": true,
-        "include_pose_on_face": false,
-        "include_clothing_on_face": false,
-        "include_location_on_face": false,
         "character_weight": -1,
         "clothing_weight": -1
       }
@@ -5579,7 +5547,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        4860.0
+        5180.0
       ],
       "size": [
         380,
@@ -5638,7 +5606,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         4260.0,
-        5060.0
+        5380.0
       ],
       "size": [
         380,
@@ -5697,7 +5665,7 @@
       "type": "UltralyticsDetectorProvider",
       "pos": [
         3480.0,
-        5100.0
+        5420.0
       ],
       "size": [
         320,
@@ -5746,7 +5714,7 @@
       "type": "SAMLoader",
       "pos": [
         3480.0,
-        5220.0
+        5540.0
       ],
       "size": [
         320,
@@ -5791,7 +5759,7 @@
       "type": "FaceDetailer",
       "pos": [
         4660.0,
-        4680.0
+        5000.0
       ],
       "size": [
         340,
@@ -6007,7 +5975,7 @@
       "type": "UpscaleModelLoader",
       "pos": [
         3480.0,
-        5980.0
+        6300.0
       ],
       "size": [
         320,
@@ -6050,7 +6018,7 @@
       "type": "ImageUpscaleWithModel",
       "pos": [
         3880.0,
-        5980.0
+        6300.0
       ],
       "size": [
         280,
@@ -6097,7 +6065,7 @@
       "type": "ImageScale",
       "pos": [
         4200.0,
-        5980.0
+        6300.0
       ],
       "size": [
         280,
@@ -6741,6 +6709,93 @@
       ],
       "outputs": [],
       "title": "Group Controller"
+    },
+    {
+      "id": 112,
+      "type": "ArtsyStages_ApplyOpenPoseControlNet",
+      "pos": [
+        4260.0,
+        620.0
+      ],
+      "size": [
+        400,
+        280
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_ApplyOpenPoseControlNet",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 38
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 39
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 217
+        },
+        {
+          "name": "openpose_path",
+          "type": "STRING",
+          "link": 214
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 218
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            219
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            220
+          ]
+        },
+        {
+          "name": "pose_image",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "OpenPose ControlNet",
+      "widgets_values": [
+        "SDXL\\IllustriousXL_openpose.safetensors",
+        0.8,
+        0.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "controlnet_name": "SDXL\\IllustriousXL_openpose.safetensors",
+        "strength": 0.8,
+        "start_percent": 0.0,
+        "end_percent": 1.0
+      }
     }
   ],
   "links": [
@@ -7044,16 +7099,16 @@
       38,
       12,
       0,
-      15,
-      3,
+      112,
+      0,
       "CONDITIONING"
     ],
     [
       39,
       13,
       0,
-      15,
-      4,
+      112,
+      1,
       "CONDITIONING"
     ],
     [
@@ -8447,6 +8502,46 @@
       58,
       7,
       "BOOLEAN"
+    ],
+    [
+      214,
+      2,
+      6,
+      112,
+      3,
+      "STRING"
+    ],
+    [
+      217,
+      14,
+      0,
+      112,
+      2,
+      "LATENT"
+    ],
+    [
+      218,
+      53,
+      2,
+      112,
+      4,
+      "VAE"
+    ],
+    [
+      219,
+      112,
+      0,
+      15,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      220,
+      112,
+      1,
+      15,
+      4,
+      "CONDITIONING"
     ]
   ],
   "groups": [
@@ -8493,7 +8588,7 @@
         3440.0,
         -144,
         1880,
-        785
+        1105.0
       ],
       "color": "#a13030",
       "flags": {}
@@ -8503,7 +8598,7 @@
       "title": "Base polish",
       "bounding": [
         3440.0,
-        700,
+        1020.0,
         1820,
         820
       ],
@@ -8515,7 +8610,7 @@
       "title": "Upscale",
       "bounding": [
         3440.0,
-        1580,
+        1900.0,
         1820,
         820
       ],
@@ -8527,7 +8622,7 @@
       "title": "Upscale polish",
       "bounding": [
         3440.0,
-        2460,
+        2780.0,
         1820,
         820
       ],
@@ -8539,7 +8634,7 @@
       "title": "Face detailer",
       "bounding": [
         3440.0,
-        3340,
+        3660.0,
         1820,
         1220
       ],
@@ -8551,7 +8646,7 @@
       "title": "Eye detailer",
       "bounding": [
         3440.0,
-        4620,
+        4940.0,
         1820,
         1100
       ],
@@ -8563,7 +8658,7 @@
       "title": "Final upscale",
       "bounding": [
         3440.0,
-        5900,
+        6220.0,
         1820,
         360
       ],

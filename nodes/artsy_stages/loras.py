@@ -180,28 +180,17 @@ def normalize_lora_stack(stack: dict[str, Any] | None) -> dict[str, Any]:
 def filter_lora_stack(
     stack: dict[str, Any] | None,
     stage: str = "image",
-    include_pose_on_face: bool = False,
-    include_clothing_on_face: bool = False,
-    include_location_on_face: bool = False,
 ) -> dict[str, Any]:
     """Keep the LoRAs that belong on the requested sampler stage."""
     normalized = normalize_lora_stack(stack)
     chosen = _as_text(stage) or "image"
     if chosen != "face":
         return normalized
-
-    allowed = set(FACE_SOURCES)
-    if include_pose_on_face:
-        allowed.add("pose")
-    if include_clothing_on_face:
-        allowed.add("clothing")
-    if include_location_on_face:
-        allowed.add("location")
     return {
         "entries": [
             entry
             for entry in normalized["entries"]
-            if _as_text(entry.get("source")) in allowed
+            if _as_text(entry.get("source")) in FACE_SOURCES
         ]
     }
 
@@ -305,9 +294,6 @@ class ApplyLoraStack:
                 "enabled": ("BOOLEAN", {"default": True}),
             },
             "optional": {
-                "include_pose_on_face": ("BOOLEAN", {"default": False}),
-                "include_clothing_on_face": ("BOOLEAN", {"default": False}),
-                "include_location_on_face": ("BOOLEAN", {"default": False}),
                 "character_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
                 "clothing_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
             },
@@ -325,21 +311,12 @@ class ApplyLoraStack:
         loras: dict[str, Any],
         stage: str = "image",
         enabled: bool = True,
-        include_pose_on_face: bool = False,
-        include_clothing_on_face: bool = False,
-        include_location_on_face: bool = False,
         character_weight: float = -1.0,
         clothing_weight: float = -1.0,
     ) -> tuple[Any, Any, str, str]:
         if not enabled:
             return (model, clip, "", "")
-        filtered = filter_lora_stack(
-            loras,
-            stage=stage,
-            include_pose_on_face=include_pose_on_face,
-            include_clothing_on_face=include_clothing_on_face,
-            include_location_on_face=include_location_on_face,
-        )
+        filtered = filter_lora_stack(loras, stage=stage)
         from .stages import scale_lora_weights
 
         weighted = scale_lora_weights(filtered, character_weight, clothing_weight)
