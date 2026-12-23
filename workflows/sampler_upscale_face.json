@@ -1,5 +1,5 @@
 {
-  "id": "5c75a9ff-65a8-4a4b-9f3c-c8aead45f796",
+  "id": "7f6bb9be-09c4-4c56-8446-5bc4b13d6e6e",
   "revision": 0,
   "last_node_id": 74,
   "last_link_id": 118,
@@ -8,8 +8,8 @@
       "id": 1,
       "type": "ArtsyStages_ComposeScene",
       "pos": [
-        -65,
-        86
+        -240,
+        70
       ],
       "size": [
         360,
@@ -26,47 +26,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "pose",
-          "name": "pose",
-          "type": "STRING",
-          "widget": {
-            "name": "pose"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "perspective",
-          "name": "perspective",
-          "type": "STRING",
-          "widget": {
-            "name": "perspective"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "expression",
-          "name": "expression",
-          "type": "STRING",
-          "widget": {
-            "name": "expression"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "extra",
-          "name": "extra",
-          "type": "STRING",
-          "widget": {
-            "name": "extra"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "selection",
           "name": "selection",
           "type": "SCENE_SELECTION",
           "slot_index": 0,
@@ -75,7 +37,6 @@
           ]
         },
         {
-          "localized_name": "combo",
           "name": "combo",
           "type": "STRING",
           "slot_index": 1,
@@ -101,8 +62,8 @@
       "id": 2,
       "type": "ArtsyStages_ResolveScene",
       "pos": [
-        335,
-        86
+        160,
+        70
       ],
       "size": [
         320,
@@ -121,7 +82,6 @@
       },
       "inputs": [
         {
-          "localized_name": "seed",
           "name": "seed",
           "type": "INT",
           "widget": {
@@ -130,26 +90,14 @@
           "link": 2
         },
         {
-          "localized_name": "selection",
           "name": "selection",
           "shape": 7,
           "type": "SCENE_SELECTION",
           "link": 1
-        },
-        {
-          "localized_name": "combo",
-          "name": "combo",
-          "shape": 7,
-          "type": "STRING",
-          "widget": {
-            "name": "combo"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "scene",
           "name": "scene",
           "type": "SCENE",
           "slot_index": 0,
@@ -161,56 +109,48 @@
           ]
         },
         {
-          "localized_name": "scene_prompt",
           "name": "scene_prompt",
           "type": "STRING",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "pose",
           "name": "pose",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "perspective",
           "name": "perspective",
           "type": "STRING",
           "slot_index": 3,
           "links": []
         },
         {
-          "localized_name": "expression",
           "name": "expression",
           "type": "STRING",
           "slot_index": 4,
           "links": []
         },
         {
-          "localized_name": "lora",
           "name": "lora",
           "type": "STRING",
           "slot_index": 5,
           "links": []
         },
         {
-          "localized_name": "openpose_path",
           "name": "openpose_path",
           "type": "STRING",
           "slot_index": 6,
           "links": []
         },
         {
-          "localized_name": "combo",
           "name": "combo",
           "type": "STRING",
           "slot_index": 7,
           "links": []
         },
         {
-          "localized_name": "zoom",
           "name": "zoom",
           "type": "INT",
           "slot_index": 8,
@@ -232,8 +172,8 @@
       "id": 3,
       "type": "ArtsyStages_LoadCharacterCard",
       "pos": [
-        -65,
-        452
+        -240,
+        436
       ],
       "size": [
         360,
@@ -250,20 +190,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "card",
-          "name": "card",
-          "type": "STRING",
-          "widget": {
-            "name": "card"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "CHARACTER_CARD",
           "slot_index": 0,
@@ -285,8 +214,8 @@
       "id": 4,
       "type": "ArtsyStages_SelectClothing",
       "pos": [
-        315,
-        402
+        140,
+        386
       ],
       "size": [
         360,
@@ -305,43 +234,6 @@
       },
       "inputs": [
         {
-          "localized_name": "card",
-          "name": "card",
-          "type": "STRING",
-          "widget": {
-            "name": "card"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_weight",
-          "name": "override_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "weight",
-          "name": "weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "color_override",
-          "name": "color_override",
-          "type": "STRING",
-          "widget": {
-            "name": "color_override"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "character_card",
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
@@ -350,7 +242,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "CHARACTER_CARD",
           "slot_index": 0,
@@ -362,7 +253,6 @@
           ]
         },
         {
-          "localized_name": "clothing",
           "name": "clothing",
           "type": "CLOTHING_CARD",
           "slot_index": 1,
@@ -388,8 +278,8 @@
       "id": 5,
       "type": "ArtsyStages_LoadSubstrateCard",
       "pos": [
-        -65,
-        640
+        -240,
+        624
       ],
       "size": [
         360,
@@ -406,20 +296,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "card",
-          "name": "card",
-          "type": "STRING",
-          "widget": {
-            "name": "card"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "SUBSTRATE_CARD",
           "slot_index": 0,
@@ -431,7 +310,6 @@
           ]
         },
         {
-          "localized_name": "substrate",
           "name": "substrate",
           "type": "STRING",
           "slot_index": 1,
@@ -451,8 +329,8 @@
       "id": 6,
       "type": "ArtsyStages_SelectStyleLoras",
       "pos": [
-        -65,
-        799
+        -240,
+        783
       ],
       "size": [
         360,
@@ -469,20 +347,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "selection",
-          "name": "selection",
-          "type": "STRING",
-          "widget": {
-            "name": "selection"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "selection",
           "name": "selection",
           "type": "STYLE_SELECTION",
           "slot_index": 0,
@@ -494,14 +361,12 @@
           ]
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "summary",
           "name": "summary",
           "type": "STRING",
           "slot_index": 2,
@@ -521,8 +386,8 @@
       "id": 8,
       "type": "ArtsyStages_LoadBasePromptCard",
       "pos": [
-        315,
-        684
+        140,
+        668
       ],
       "size": [
         360,
@@ -539,20 +404,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "card",
-          "name": "card",
-          "type": "STRING",
-          "widget": {
-            "name": "card"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "BASE_PROMPT_CARD",
           "slot_index": 0,
@@ -577,8 +431,8 @@
       "id": 22,
       "type": "ArtsyStages_LoadBasePromptCard",
       "pos": [
-        315,
-        836
+        140,
+        820
       ],
       "size": [
         360,
@@ -595,20 +449,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "card",
-          "name": "card",
-          "type": "STRING",
-          "widget": {
-            "name": "card"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "BASE_PROMPT_CARD",
           "slot_index": 0,
@@ -632,7 +475,7 @@
       "id": 7,
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
-        780,
+        669.1124088385119,
         70
       ],
       "size": [
@@ -652,62 +495,30 @@
       },
       "inputs": [
         {
-          "localized_name": "bonus",
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "extra",
-          "name": "extra",
-          "type": "STRING",
-          "widget": {
-            "name": "extra"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "negative",
-          "name": "negative",
-          "type": "STRING",
-          "widget": {
-            "name": "negative"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": 4
         },
         {
-          "localized_name": "character_card",
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
           "link": 5
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 6
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 7
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -716,7 +527,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 0,
@@ -728,21 +538,18 @@
           ]
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "lora_summary",
           "name": "lora_summary",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "slot_index": 3,
@@ -753,7 +560,6 @@
           ]
         },
         {
-          "localized_name": "preview",
           "name": "preview",
           "type": "STRING",
           "slot_index": 4,
@@ -776,7 +582,7 @@
       "id": 9,
       "type": "ArtsyStages_FillStagePrompts",
       "pos": [
-        1180,
+        1073.0000000000002,
         70
       ],
       "size": [
@@ -796,27 +602,23 @@
       },
       "inputs": [
         {
-          "localized_name": "image_card",
           "name": "image_card",
           "type": "BASE_PROMPT_CARD",
           "link": 8
         },
         {
-          "localized_name": "face_card",
           "name": "face_card",
           "shape": 7,
           "type": "BASE_PROMPT_CARD",
           "link": 9
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
           "link": 10
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
@@ -825,35 +627,30 @@
       ],
       "outputs": [
         {
-          "localized_name": "image_prompt",
           "name": "image_prompt",
           "type": "STRING",
           "slot_index": 0,
           "links": []
         },
         {
-          "localized_name": "face_prompt",
           "name": "face_prompt",
           "type": "STRING",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "image_missing",
           "name": "image_missing",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "face_missing",
           "name": "face_missing",
           "type": "STRING",
           "slot_index": 3,
           "links": []
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 4,
@@ -866,8 +663,8 @@
       "id": 41,
       "type": "ArtsyStages_SelectCheckpoint",
       "pos": [
-        1180,
-        280
+        1073.0000000000002,
+        310
       ],
       "size": [
         360,
@@ -884,20 +681,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "ckpt_name",
-          "name": "ckpt_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "ckpt_name"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "checkpoint",
           "name": "checkpoint",
           "type": "STRING",
           "slot_index": 0,
@@ -919,12 +705,12 @@
       "id": 40,
       "type": "ArtsyStages_Seed",
       "pos": [
-        1660,
-        50
+        1620,
+        70
       ],
       "size": [
         280,
-        90
+        66.95968799891995
       ],
       "flags": {},
       "order": 7,
@@ -937,20 +723,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "seed",
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "seed",
           "name": "seed",
           "type": "INT",
           "slot_index": 0,
@@ -964,19 +739,19 @@
       ],
       "widgets_values": [
         1,
-        "fixed"
+        "randomize"
       ],
       "widgets_values_named": {
         "seed": 1,
-        "control_after_generate": "fixed"
+        "control_after_generate": "randomize"
       }
     },
     {
       "id": 42,
       "type": "ArtsyStages_StageSettings",
       "pos": [
-        1660,
-        180
+        1620,
+        199.2138278789616
       ],
       "size": [
         400,
@@ -993,164 +768,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "enabled",
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "enabled"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "stage",
-          "name": "stage",
-          "type": "COMBO",
-          "widget": {
-            "name": "stage"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength",
-          "name": "strength",
-          "type": "COMBO",
-          "widget": {
-            "name": "strength"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_char_weight",
-          "name": "override_char_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_char_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "char_weight",
-          "name": "char_weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "char_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_clothing_weight",
-          "name": "override_clothing_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_clothing_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "clothing_weight",
-          "name": "clothing_weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "clothing_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_checkpoint",
-          "name": "override_checkpoint",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_checkpoint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "checkpoint",
-          "name": "checkpoint",
-          "type": "COMBO",
-          "widget": {
-            "name": "checkpoint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_substrate",
-          "name": "override_substrate",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_substrate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "substrate",
-          "name": "substrate",
-          "type": "STRING",
-          "widget": {
-            "name": "substrate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_style",
-          "name": "override_style",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_style"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "style_selection",
-          "name": "style_selection",
-          "type": "STRING",
-          "widget": {
-            "name": "style_selection"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_bonus",
-          "name": "override_bonus",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bonus",
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_extra",
-          "name": "override_extra",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_extra"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "extra",
-          "name": "extra",
-          "type": "STRING",
-          "widget": {
-            "name": "extra"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "enabled",
           "name": "enabled",
           "type": "BOOLEAN",
           "slot_index": 0,
@@ -1159,7 +779,6 @@
           ]
         },
         {
-          "localized_name": "steps",
           "name": "steps",
           "type": "INT",
           "slot_index": 1,
@@ -1168,7 +787,6 @@
           ]
         },
         {
-          "localized_name": "denoise",
           "name": "denoise",
           "type": "FLOAT",
           "slot_index": 2,
@@ -1177,7 +795,6 @@
           ]
         },
         {
-          "localized_name": "settings",
           "name": "settings",
           "type": "STAGE_SETTINGS",
           "slot_index": 3,
@@ -1200,7 +817,7 @@
         false,
         "",
         false,
-        "[]",
+        "[{\"id\":\"IndigoSFM\",\"weight\":0.8},{\"id\":\"Artist_Jankey18rnbadd\",\"weight\":0.6}]",
         false,
         "",
         false,
@@ -1221,7 +838,7 @@
         "override_substrate": false,
         "substrate": "",
         "override_style": false,
-        "style_selection": "[]",
+        "style_selection": "[{\"id\":\"IndigoSFM\",\"weight\":0.8},{\"id\":\"Artist_Jankey18rnbadd\",\"weight\":0.6}]",
         "override_bonus": false,
         "bonus": "",
         "override_extra": false,
@@ -1234,8 +851,8 @@
       "id": 43,
       "type": "ArtsyStages_StageSettings",
       "pos": [
-        2100,
-        180
+        2060,
+        199.32155069753207
       ],
       "size": [
         400,
@@ -1252,164 +869,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "enabled",
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "enabled"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "stage",
-          "name": "stage",
-          "type": "COMBO",
-          "widget": {
-            "name": "stage"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength",
-          "name": "strength",
-          "type": "COMBO",
-          "widget": {
-            "name": "strength"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_char_weight",
-          "name": "override_char_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_char_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "char_weight",
-          "name": "char_weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "char_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_clothing_weight",
-          "name": "override_clothing_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_clothing_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "clothing_weight",
-          "name": "clothing_weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "clothing_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_checkpoint",
-          "name": "override_checkpoint",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_checkpoint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "checkpoint",
-          "name": "checkpoint",
-          "type": "COMBO",
-          "widget": {
-            "name": "checkpoint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_substrate",
-          "name": "override_substrate",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_substrate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "substrate",
-          "name": "substrate",
-          "type": "STRING",
-          "widget": {
-            "name": "substrate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_style",
-          "name": "override_style",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_style"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "style_selection",
-          "name": "style_selection",
-          "type": "STRING",
-          "widget": {
-            "name": "style_selection"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_bonus",
-          "name": "override_bonus",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bonus",
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_extra",
-          "name": "override_extra",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_extra"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "extra",
-          "name": "extra",
-          "type": "STRING",
-          "widget": {
-            "name": "extra"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "enabled",
           "name": "enabled",
           "type": "BOOLEAN",
           "slot_index": 0,
@@ -1418,7 +880,6 @@
           ]
         },
         {
-          "localized_name": "steps",
           "name": "steps",
           "type": "INT",
           "slot_index": 1,
@@ -1427,7 +888,6 @@
           ]
         },
         {
-          "localized_name": "denoise",
           "name": "denoise",
           "type": "FLOAT",
           "slot_index": 2,
@@ -1436,7 +896,6 @@
           ]
         },
         {
-          "localized_name": "settings",
           "name": "settings",
           "type": "STAGE_SETTINGS",
           "slot_index": 3,
@@ -1493,8 +952,8 @@
       "id": 44,
       "type": "ArtsyStages_StageSettings",
       "pos": [
-        2540,
-        180
+        2500,
+        199.32155069753213
       ],
       "size": [
         400,
@@ -1511,164 +970,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "enabled",
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "enabled"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "stage",
-          "name": "stage",
-          "type": "COMBO",
-          "widget": {
-            "name": "stage"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength",
-          "name": "strength",
-          "type": "COMBO",
-          "widget": {
-            "name": "strength"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_char_weight",
-          "name": "override_char_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_char_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "char_weight",
-          "name": "char_weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "char_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_clothing_weight",
-          "name": "override_clothing_weight",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_clothing_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "clothing_weight",
-          "name": "clothing_weight",
-          "type": "FLOAT",
-          "widget": {
-            "name": "clothing_weight"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_checkpoint",
-          "name": "override_checkpoint",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_checkpoint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "checkpoint",
-          "name": "checkpoint",
-          "type": "COMBO",
-          "widget": {
-            "name": "checkpoint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_substrate",
-          "name": "override_substrate",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_substrate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "substrate",
-          "name": "substrate",
-          "type": "STRING",
-          "widget": {
-            "name": "substrate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_style",
-          "name": "override_style",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_style"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "style_selection",
-          "name": "style_selection",
-          "type": "STRING",
-          "widget": {
-            "name": "style_selection"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_bonus",
-          "name": "override_bonus",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bonus",
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "override_extra",
-          "name": "override_extra",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "override_extra"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "extra",
-          "name": "extra",
-          "type": "STRING",
-          "widget": {
-            "name": "extra"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "enabled",
           "name": "enabled",
           "type": "BOOLEAN",
           "slot_index": 0,
@@ -1677,7 +981,6 @@
           ]
         },
         {
-          "localized_name": "steps",
           "name": "steps",
           "type": "INT",
           "slot_index": 1,
@@ -1686,7 +989,6 @@
           ]
         },
         {
-          "localized_name": "denoise",
           "name": "denoise",
           "type": "FLOAT",
           "slot_index": 2,
@@ -1695,7 +997,6 @@
           ]
         },
         {
-          "localized_name": "settings",
           "name": "settings",
           "type": "STAGE_SETTINGS",
           "slot_index": 3,
@@ -1752,8 +1053,8 @@
       "id": 50,
       "type": "ArtsyStages_ResolveStage",
       "pos": [
-        3020,
-        50
+        3129.352046485129,
+        -33.098396951244325
       ],
       "size": [
         320,
@@ -1772,34 +1073,29 @@
       },
       "inputs": [
         {
-          "localized_name": "settings",
           "name": "settings",
           "type": "STAGE_SETTINGS",
           "link": 11
         },
         {
-          "localized_name": "base_checkpoint",
           "name": "base_checkpoint",
           "shape": 7,
           "type": "STRING",
           "link": 12
         },
         {
-          "localized_name": "base_substrate_card",
           "name": "base_substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 13
         },
         {
-          "localized_name": "base_style_selection",
           "name": "base_style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 14
         },
         {
-          "localized_name": "base_parts",
           "name": "base_parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -1808,7 +1104,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "checkpoint",
           "name": "checkpoint",
           "type": "STRING",
           "slot_index": 0,
@@ -1817,7 +1112,6 @@
           ]
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "type": "SUBSTRATE_CARD",
           "slot_index": 1,
@@ -1826,7 +1120,6 @@
           ]
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "type": "STYLE_SELECTION",
           "slot_index": 2,
@@ -1835,7 +1128,6 @@
           ]
         },
         {
-          "localized_name": "bonus",
           "name": "bonus",
           "type": "STRING",
           "slot_index": 3,
@@ -1844,7 +1136,6 @@
           ]
         },
         {
-          "localized_name": "extra",
           "name": "extra",
           "type": "STRING",
           "slot_index": 4,
@@ -1853,7 +1144,6 @@
           ]
         },
         {
-          "localized_name": "character_weight",
           "name": "character_weight",
           "type": "FLOAT",
           "slot_index": 5,
@@ -1862,7 +1152,6 @@
           ]
         },
         {
-          "localized_name": "clothing_weight",
           "name": "clothing_weight",
           "type": "FLOAT",
           "slot_index": 6,
@@ -1877,8 +1166,8 @@
       "id": 51,
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
-        3380,
-        50
+        3519.2256420161325,
+        -14
       ],
       "size": [
         340,
@@ -1897,7 +1186,6 @@
       },
       "inputs": [
         {
-          "localized_name": "bonus",
           "name": "bonus",
           "type": "STRING",
           "widget": {
@@ -1906,7 +1194,6 @@
           "link": 16
         },
         {
-          "localized_name": "extra",
           "name": "extra",
           "type": "STRING",
           "widget": {
@@ -1915,7 +1202,6 @@
           "link": 17
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "widget": {
@@ -1924,35 +1210,30 @@
           "link": 18
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": 19
         },
         {
-          "localized_name": "character_card",
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
           "link": 20
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 21
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 22
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -1961,7 +1242,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 0,
@@ -1970,7 +1250,6 @@
           ]
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "slot_index": 1,
@@ -1979,14 +1258,12 @@
           ]
         },
         {
-          "localized_name": "lora_summary",
           "name": "lora_summary",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "slot_index": 3,
@@ -1995,7 +1272,6 @@
           ]
         },
         {
-          "localized_name": "preview",
           "name": "preview",
           "type": "STRING",
           "slot_index": 4,
@@ -2018,8 +1294,8 @@
       "id": 52,
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
-        3760,
-        50
+        3906.099237547136,
+        -3.7845543628592324
       ],
       "size": [
         300,
@@ -2038,20 +1314,17 @@
       },
       "inputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "BASE_PROMPT_CARD",
           "link": 23
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": null
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -2060,7 +1333,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "slot_index": 0,
@@ -2069,21 +1341,18 @@
           ]
         },
         {
-          "localized_name": "template",
           "name": "template",
           "type": "STRING",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "missing",
           "name": "missing",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 3,
@@ -2096,8 +1365,8 @@
       "id": 53,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        3020,
-        280
+        3112.352046485129,
+        205.2138278789616
       ],
       "size": [
         360,
@@ -2118,7 +1387,6 @@
       },
       "inputs": [
         {
-          "localized_name": "ckpt_name",
           "name": "ckpt_name",
           "type": "COMBO",
           "widget": {
@@ -2129,7 +1397,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "MODEL",
           "name": "MODEL",
           "type": "MODEL",
           "slot_index": 0,
@@ -2138,7 +1405,6 @@
           ]
         },
         {
-          "localized_name": "CLIP",
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
@@ -2147,7 +1413,6 @@
           ]
         },
         {
-          "localized_name": "VAE",
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
@@ -2168,8 +1433,8 @@
       "id": 11,
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
-        3380,
-        360
+        3519.2256420161325,
+        333.78455436285924
       ],
       "size": [
         320,
@@ -2188,73 +1453,21 @@
       },
       "inputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 26
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 27
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "link": 28
         },
         {
-          "localized_name": "stage",
-          "name": "stage",
-          "type": "COMBO",
-          "widget": {
-            "name": "stage"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "enabled",
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "enabled"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_pose_on_face",
-          "name": "include_pose_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_pose_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_clothing_on_face",
-          "name": "include_clothing_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_clothing_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_location_on_face",
-          "name": "include_location_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_location_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "character_weight",
           "name": "character_weight",
           "shape": 7,
           "type": "FLOAT",
@@ -2264,7 +1477,6 @@
           "link": 29
         },
         {
-          "localized_name": "clothing_weight",
           "name": "clothing_weight",
           "shape": 7,
           "type": "FLOAT",
@@ -2276,7 +1488,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "slot_index": 0,
@@ -2285,7 +1496,6 @@
           ]
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "slot_index": 1,
@@ -2295,14 +1505,12 @@
           ]
         },
         {
-          "localized_name": "applied",
           "name": "applied",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "missing",
           "name": "missing",
           "type": "STRING",
           "slot_index": 3,
@@ -2333,8 +1541,8 @@
       "id": 12,
       "type": "CLIPTextEncode",
       "pos": [
-        3760,
-        220
+        3906.099237547136,
+        179
       ],
       "size": [
         380,
@@ -2357,7 +1565,6 @@
       },
       "inputs": [
         {
-          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "widget": {
@@ -2366,7 +1573,6 @@
           "link": 31
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 32
@@ -2374,7 +1580,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "CONDITIONING",
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
@@ -2395,8 +1600,8 @@
       "id": 13,
       "type": "CLIPTextEncode",
       "pos": [
-        3760,
-        410
+        3912.352046485131,
+        401.78455436285924
       ],
       "size": [
         380,
@@ -2419,7 +1624,6 @@
       },
       "inputs": [
         {
-          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "widget": {
@@ -2428,7 +1632,6 @@
           "link": 33
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 34
@@ -2436,7 +1639,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "CONDITIONING",
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
@@ -2457,8 +1659,8 @@
       "id": 14,
       "type": "EmptyLatentImage",
       "pos": [
-        3020,
-        430
+        3172.352046485129,
+        363.5260527091676
       ],
       "size": [
         280,
@@ -2477,38 +1679,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "width",
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "height",
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "batch_size",
-          "name": "batch_size",
-          "type": "INT",
-          "widget": {
-            "name": "batch_size"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "LATENT",
           "name": "LATENT",
           "type": "LATENT",
           "slot_index": 0,
@@ -2532,8 +1705,8 @@
       "id": 15,
       "type": "KSampler",
       "pos": [
-        4180,
-        220
+        4329.342179016132,
+        75.78455436285918
       ],
       "size": [
         320,
@@ -2554,13 +1727,11 @@
       },
       "inputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 35
         },
         {
-          "localized_name": "seed",
           "name": "seed",
           "type": "INT",
           "widget": {
@@ -2569,7 +1740,6 @@
           "link": 36
         },
         {
-          "localized_name": "steps",
           "name": "steps",
           "type": "INT",
           "widget": {
@@ -2578,52 +1748,21 @@
           "link": 37
         },
         {
-          "localized_name": "cfg",
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sampler_name",
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scheduler",
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
           "link": 38
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "CONDITIONING",
           "link": 39
         },
         {
-          "localized_name": "latent_image",
           "name": "latent_image",
           "type": "LATENT",
           "link": 40
         },
         {
-          "localized_name": "denoise",
           "name": "denoise",
           "type": "FLOAT",
           "widget": {
@@ -2634,7 +1773,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "LATENT",
           "name": "LATENT",
           "type": "LATENT",
           "slot_index": 0,
@@ -2666,8 +1804,8 @@
       "id": 16,
       "type": "VAEDecode",
       "pos": [
-        4540,
-        220
+        4692.585120485128,
+        75.78455436285918
       ],
       "size": [
         220,
@@ -2688,13 +1826,11 @@
       },
       "inputs": [
         {
-          "localized_name": "samples",
           "name": "samples",
           "type": "LATENT",
           "link": 42
         },
         {
-          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 43
@@ -2702,7 +1838,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "IMAGE",
           "name": "IMAGE",
           "type": "IMAGE",
           "slot_index": 0,
@@ -2716,8 +1851,8 @@
       "id": 60,
       "type": "ArtsyStages_ResolveStage",
       "pos": [
-        3020,
-        760
+        3112.3520464851294,
+        844.5022677096221
       ],
       "size": [
         320,
@@ -2736,34 +1871,29 @@
       },
       "inputs": [
         {
-          "localized_name": "settings",
           "name": "settings",
           "type": "STAGE_SETTINGS",
           "link": 45
         },
         {
-          "localized_name": "base_checkpoint",
           "name": "base_checkpoint",
           "shape": 7,
           "type": "STRING",
           "link": 46
         },
         {
-          "localized_name": "base_substrate_card",
           "name": "base_substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 47
         },
         {
-          "localized_name": "base_style_selection",
           "name": "base_style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 48
         },
         {
-          "localized_name": "base_parts",
           "name": "base_parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -2772,7 +1902,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "checkpoint",
           "name": "checkpoint",
           "type": "STRING",
           "slot_index": 0,
@@ -2781,7 +1910,6 @@
           ]
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "type": "SUBSTRATE_CARD",
           "slot_index": 1,
@@ -2790,7 +1918,6 @@
           ]
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "type": "STYLE_SELECTION",
           "slot_index": 2,
@@ -2799,7 +1926,6 @@
           ]
         },
         {
-          "localized_name": "bonus",
           "name": "bonus",
           "type": "STRING",
           "slot_index": 3,
@@ -2808,7 +1934,6 @@
           ]
         },
         {
-          "localized_name": "extra",
           "name": "extra",
           "type": "STRING",
           "slot_index": 4,
@@ -2817,7 +1942,6 @@
           ]
         },
         {
-          "localized_name": "character_weight",
           "name": "character_weight",
           "type": "FLOAT",
           "slot_index": 5,
@@ -2826,7 +1950,6 @@
           ]
         },
         {
-          "localized_name": "clothing_weight",
           "name": "clothing_weight",
           "type": "FLOAT",
           "slot_index": 6,
@@ -2841,8 +1964,8 @@
       "id": 61,
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
-        3380,
-        760
+        3517.983179534751,
+        844.5022677096221
       ],
       "size": [
         340,
@@ -2861,7 +1984,6 @@
       },
       "inputs": [
         {
-          "localized_name": "bonus",
           "name": "bonus",
           "type": "STRING",
           "widget": {
@@ -2870,7 +1992,6 @@
           "link": 50
         },
         {
-          "localized_name": "extra",
           "name": "extra",
           "type": "STRING",
           "widget": {
@@ -2879,7 +2000,6 @@
           "link": 51
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "widget": {
@@ -2888,35 +2008,30 @@
           "link": 52
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": 53
         },
         {
-          "localized_name": "character_card",
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
           "link": 54
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 55
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 56
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -2925,7 +2040,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 0,
@@ -2934,7 +2048,6 @@
           ]
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "slot_index": 1,
@@ -2943,14 +2056,12 @@
           ]
         },
         {
-          "localized_name": "lora_summary",
           "name": "lora_summary",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "slot_index": 3,
@@ -2959,7 +2070,6 @@
           ]
         },
         {
-          "localized_name": "preview",
           "name": "preview",
           "type": "STRING",
           "slot_index": 4,
@@ -2982,8 +2092,8 @@
       "id": 62,
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
-        3760,
-        760
+        3903.6143125843723,
+        844.5022677096221
       ],
       "size": [
         300,
@@ -3002,20 +2112,17 @@
       },
       "inputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "BASE_PROMPT_CARD",
           "link": 57
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": null
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -3024,7 +2131,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "slot_index": 0,
@@ -3033,21 +2139,18 @@
           ]
         },
         {
-          "localized_name": "template",
           "name": "template",
           "type": "STRING",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "missing",
           "name": "missing",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 3,
@@ -3060,8 +2163,8 @@
       "id": 63,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        3020,
-        980
+        3112.3520464851294,
+        1062.092223028836
       ],
       "size": [
         360,
@@ -3082,7 +2185,6 @@
       },
       "inputs": [
         {
-          "localized_name": "ckpt_name",
           "name": "ckpt_name",
           "type": "COMBO",
           "widget": {
@@ -3093,7 +2195,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "MODEL",
           "name": "MODEL",
           "type": "MODEL",
           "slot_index": 0,
@@ -3102,7 +2203,6 @@
           ]
         },
         {
-          "localized_name": "CLIP",
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
@@ -3111,7 +2211,6 @@
           ]
         },
         {
-          "localized_name": "VAE",
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
@@ -3132,8 +2231,8 @@
       "id": 23,
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
-        3380,
-        1080
+        3520.216785775901,
+        1173.116171255765
       ],
       "size": [
         320,
@@ -3152,73 +2251,21 @@
       },
       "inputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 60
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 61
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "link": 62
         },
         {
-          "localized_name": "stage",
-          "name": "stage",
-          "type": "COMBO",
-          "widget": {
-            "name": "stage"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "enabled",
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "enabled"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_pose_on_face",
-          "name": "include_pose_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_pose_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_clothing_on_face",
-          "name": "include_clothing_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_clothing_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_location_on_face",
-          "name": "include_location_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_location_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "character_weight",
           "name": "character_weight",
           "shape": 7,
           "type": "FLOAT",
@@ -3228,7 +2275,6 @@
           "link": 63
         },
         {
-          "localized_name": "clothing_weight",
           "name": "clothing_weight",
           "shape": 7,
           "type": "FLOAT",
@@ -3240,7 +2286,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "slot_index": 0,
@@ -3249,7 +2294,6 @@
           ]
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "slot_index": 1,
@@ -3259,14 +2303,12 @@
           ]
         },
         {
-          "localized_name": "applied",
           "name": "applied",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "missing",
           "name": "missing",
           "type": "STRING",
           "slot_index": 3,
@@ -3297,8 +2339,8 @@
       "id": 34,
       "type": "CLIPTextEncode",
       "pos": [
-        3760,
-        920
+        3903.6143125843723,
+        1011.6801712557648
       ],
       "size": [
         380,
@@ -3321,7 +2363,6 @@
       },
       "inputs": [
         {
-          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "widget": {
@@ -3330,7 +2371,6 @@
           "link": 65
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 66
@@ -3338,7 +2378,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "CONDITIONING",
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
@@ -3359,8 +2398,8 @@
       "id": 35,
       "type": "CLIPTextEncode",
       "pos": [
-        3760,
-        1110
+        3903.6143125843723,
+        1218.8580748019076
       ],
       "size": [
         380,
@@ -3383,7 +2422,6 @@
       },
       "inputs": [
         {
-          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "widget": {
@@ -3392,7 +2430,6 @@
           "link": 67
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 68
@@ -3400,7 +2437,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "CONDITIONING",
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
@@ -3421,8 +2457,8 @@
       "id": 27,
       "type": "UpscaleModelLoader",
       "pos": [
-        3020,
-        1140
+        3112.352046485129,
+        1218.8580748019076
       ],
       "size": [
         320,
@@ -3441,20 +2477,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "model_name",
-          "name": "model_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "model_name"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "UPSCALE_MODEL",
           "name": "UPSCALE_MODEL",
           "type": "UPSCALE_MODEL",
           "slot_index": 0,
@@ -3474,8 +2499,8 @@
       "id": 28,
       "type": "UltimateSDUpscale",
       "pos": [
-        4180,
-        760
+        4347.011839392844,
+        825.3263712557648
       ],
       "size": [
         320,
@@ -3496,46 +2521,31 @@
       },
       "inputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "link": 69
         },
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 70
         },
         {
-          "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
           "link": 71
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "CONDITIONING",
           "link": 72
         },
         {
-          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 73
         },
         {
-          "localized_name": "upscale_by",
-          "name": "upscale_by",
-          "type": "FLOAT",
-          "widget": {
-            "name": "upscale_by"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seed",
           "name": "seed",
           "type": "INT",
           "widget": {
@@ -3544,7 +2554,6 @@
           "link": 74
         },
         {
-          "localized_name": "steps",
           "name": "steps",
           "type": "INT",
           "widget": {
@@ -3553,34 +2562,6 @@
           "link": 75
         },
         {
-          "localized_name": "cfg",
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sampler_name",
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scheduler",
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "denoise",
           "name": "denoise",
           "type": "FLOAT",
           "widget": {
@@ -3589,132 +2570,13 @@
           "link": 76
         },
         {
-          "localized_name": "upscale_model",
           "name": "upscale_model",
           "type": "UPSCALE_MODEL",
           "link": 77
-        },
-        {
-          "localized_name": "mode_type",
-          "name": "mode_type",
-          "type": "COMBO",
-          "widget": {
-            "name": "mode_type"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "tile_width",
-          "name": "tile_width",
-          "type": "INT",
-          "widget": {
-            "name": "tile_width"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "tile_height",
-          "name": "tile_height",
-          "type": "INT",
-          "widget": {
-            "name": "tile_height"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "mask_blur",
-          "name": "mask_blur",
-          "type": "INT",
-          "widget": {
-            "name": "mask_blur"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "tile_padding",
-          "name": "tile_padding",
-          "type": "INT",
-          "widget": {
-            "name": "tile_padding"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seam_fix_mode",
-          "name": "seam_fix_mode",
-          "type": "COMBO",
-          "widget": {
-            "name": "seam_fix_mode"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seam_fix_denoise",
-          "name": "seam_fix_denoise",
-          "type": "FLOAT",
-          "widget": {
-            "name": "seam_fix_denoise"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seam_fix_width",
-          "name": "seam_fix_width",
-          "type": "INT",
-          "widget": {
-            "name": "seam_fix_width"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seam_fix_mask_blur",
-          "name": "seam_fix_mask_blur",
-          "type": "INT",
-          "widget": {
-            "name": "seam_fix_mask_blur"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seam_fix_padding",
-          "name": "seam_fix_padding",
-          "type": "INT",
-          "widget": {
-            "name": "seam_fix_padding"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "force_uniform_tiles",
-          "name": "force_uniform_tiles",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "force_uniform_tiles"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "tiled_decode",
-          "name": "tiled_decode",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "tiled_decode"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "batch_size",
-          "name": "batch_size",
-          "type": "INT",
-          "widget": {
-            "name": "batch_size"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "IMAGE",
           "name": "IMAGE",
           "type": "IMAGE",
           "slot_index": 0,
@@ -3774,8 +2636,8 @@
       "id": 70,
       "type": "ArtsyStages_ResolveStage",
       "pos": [
-        3020,
-        1520
+        3112.352046485129,
+        1656.9314245429443
       ],
       "size": [
         320,
@@ -3794,34 +2656,29 @@
       },
       "inputs": [
         {
-          "localized_name": "settings",
           "name": "settings",
           "type": "STAGE_SETTINGS",
           "link": 79
         },
         {
-          "localized_name": "base_checkpoint",
           "name": "base_checkpoint",
           "shape": 7,
           "type": "STRING",
           "link": 80
         },
         {
-          "localized_name": "base_substrate_card",
           "name": "base_substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 81
         },
         {
-          "localized_name": "base_style_selection",
           "name": "base_style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 82
         },
         {
-          "localized_name": "base_parts",
           "name": "base_parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -3830,7 +2687,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "checkpoint",
           "name": "checkpoint",
           "type": "STRING",
           "slot_index": 0,
@@ -3839,7 +2695,6 @@
           ]
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "type": "SUBSTRATE_CARD",
           "slot_index": 1,
@@ -3848,7 +2703,6 @@
           ]
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "type": "STYLE_SELECTION",
           "slot_index": 2,
@@ -3857,7 +2711,6 @@
           ]
         },
         {
-          "localized_name": "bonus",
           "name": "bonus",
           "type": "STRING",
           "slot_index": 3,
@@ -3866,7 +2719,6 @@
           ]
         },
         {
-          "localized_name": "extra",
           "name": "extra",
           "type": "STRING",
           "slot_index": 4,
@@ -3875,7 +2727,6 @@
           ]
         },
         {
-          "localized_name": "character_weight",
           "name": "character_weight",
           "type": "FLOAT",
           "slot_index": 5,
@@ -3884,7 +2735,6 @@
           ]
         },
         {
-          "localized_name": "clothing_weight",
           "name": "clothing_weight",
           "type": "FLOAT",
           "slot_index": 6,
@@ -3899,8 +2749,8 @@
       "id": 71,
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
-        3380,
-        1520
+        3537.983179534751,
+        1671.9314245429457
       ],
       "size": [
         340,
@@ -3919,7 +2769,6 @@
       },
       "inputs": [
         {
-          "localized_name": "bonus",
           "name": "bonus",
           "type": "STRING",
           "widget": {
@@ -3928,7 +2777,6 @@
           "link": 84
         },
         {
-          "localized_name": "extra",
           "name": "extra",
           "type": "STRING",
           "widget": {
@@ -3937,7 +2785,6 @@
           "link": 85
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "widget": {
@@ -3946,35 +2793,30 @@
           "link": 86
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": 87
         },
         {
-          "localized_name": "character_card",
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
           "link": 88
         },
         {
-          "localized_name": "substrate_card",
           "name": "substrate_card",
           "shape": 7,
           "type": "SUBSTRATE_CARD",
           "link": 89
         },
         {
-          "localized_name": "style_selection",
           "name": "style_selection",
           "shape": 7,
           "type": "STYLE_SELECTION",
           "link": 90
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -3983,7 +2825,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 0,
@@ -3992,7 +2833,6 @@
           ]
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "slot_index": 1,
@@ -4001,14 +2841,12 @@
           ]
         },
         {
-          "localized_name": "lora_summary",
           "name": "lora_summary",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "STRING",
           "slot_index": 3,
@@ -4017,7 +2855,6 @@
           ]
         },
         {
-          "localized_name": "preview",
           "name": "preview",
           "type": "STRING",
           "slot_index": 4,
@@ -4040,8 +2877,8 @@
       "id": 72,
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
-        3760,
-        1520
+        3943.6143125843723,
+        1665.8979967414323
       ],
       "size": [
         300,
@@ -4060,20 +2897,17 @@
       },
       "inputs": [
         {
-          "localized_name": "card",
           "name": "card",
           "type": "BASE_PROMPT_CARD",
           "link": 91
         },
         {
-          "localized_name": "scene",
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
           "link": null
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
@@ -4082,7 +2916,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "slot_index": 0,
@@ -4091,21 +2924,18 @@
           ]
         },
         {
-          "localized_name": "template",
           "name": "template",
           "type": "STRING",
           "slot_index": 1,
           "links": []
         },
         {
-          "localized_name": "missing",
           "name": "missing",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "parts",
           "name": "parts",
           "type": "PROMPT_PARTS",
           "slot_index": 3,
@@ -4118,8 +2948,8 @@
       "id": 73,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        3020,
-        1740
+        3112.3520464851294,
+        1901.9314245429448
       ],
       "size": [
         360,
@@ -4140,7 +2970,6 @@
       },
       "inputs": [
         {
-          "localized_name": "ckpt_name",
           "name": "ckpt_name",
           "type": "COMBO",
           "widget": {
@@ -4151,7 +2980,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "MODEL",
           "name": "MODEL",
           "type": "MODEL",
           "slot_index": 0,
@@ -4160,7 +2988,6 @@
           ]
         },
         {
-          "localized_name": "CLIP",
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
@@ -4169,7 +2996,6 @@
           ]
         },
         {
-          "localized_name": "VAE",
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
@@ -4190,8 +3016,8 @@
       "id": 24,
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
-        3380,
-        1840
+        3527.983179534751,
+        2027.9314245429457
       ],
       "size": [
         320,
@@ -4210,73 +3036,21 @@
       },
       "inputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 94
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 95
         },
         {
-          "localized_name": "loras",
           "name": "loras",
           "type": "LORA_STACK",
           "link": 96
         },
         {
-          "localized_name": "stage",
-          "name": "stage",
-          "type": "COMBO",
-          "widget": {
-            "name": "stage"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "enabled",
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "enabled"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_pose_on_face",
-          "name": "include_pose_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_pose_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_clothing_on_face",
-          "name": "include_clothing_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_clothing_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "include_location_on_face",
-          "name": "include_location_on_face",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "include_location_on_face"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "character_weight",
           "name": "character_weight",
           "shape": 7,
           "type": "FLOAT",
@@ -4286,7 +3060,6 @@
           "link": 97
         },
         {
-          "localized_name": "clothing_weight",
           "name": "clothing_weight",
           "shape": 7,
           "type": "FLOAT",
@@ -4298,7 +3071,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "slot_index": 0,
@@ -4307,7 +3079,6 @@
           ]
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "slot_index": 1,
@@ -4318,14 +3089,12 @@
           ]
         },
         {
-          "localized_name": "applied",
           "name": "applied",
           "type": "STRING",
           "slot_index": 2,
           "links": []
         },
         {
-          "localized_name": "missing",
           "name": "missing",
           "type": "STRING",
           "slot_index": 3,
@@ -4356,8 +3125,8 @@
       "id": 25,
       "type": "CLIPTextEncode",
       "pos": [
-        3760,
-        1680
+        3943.6143125843723,
+        1846.4147106421888
       ],
       "size": [
         380,
@@ -4380,7 +3149,6 @@
       },
       "inputs": [
         {
-          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "widget": {
@@ -4389,7 +3157,6 @@
           "link": 99
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 100
@@ -4397,7 +3164,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "CONDITIONING",
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
@@ -4418,8 +3184,8 @@
       "id": 26,
       "type": "CLIPTextEncode",
       "pos": [
-        3760,
-        1870
+        3943.6143125843723,
+        2066.931424542945
       ],
       "size": [
         380,
@@ -4442,7 +3208,6 @@
       },
       "inputs": [
         {
-          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "widget": {
@@ -4451,7 +3216,6 @@
           "link": 101
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 102
@@ -4459,7 +3223,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "CONDITIONING",
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
@@ -4480,8 +3243,8 @@
       "id": 30,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        3020,
-        1900
+        3112.3520464851294,
+        2066.931424542945
       ],
       "size": [
         320,
@@ -4500,20 +3263,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "model_name",
-          "name": "model_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "model_name"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "BBOX_DETECTOR",
           "name": "BBOX_DETECTOR",
           "type": "BBOX_DETECTOR",
           "slot_index": 0,
@@ -4522,7 +3274,6 @@
           ]
         },
         {
-          "localized_name": "SEGM_DETECTOR",
           "name": "SEGM_DETECTOR",
           "type": "SEGM_DETECTOR",
           "slot_index": 1,
@@ -4540,8 +3291,8 @@
       "id": 31,
       "type": "SAMLoader",
       "pos": [
-        3020,
-        2020
+        3112.3520464851294,
+        2213.931424542946
       ],
       "size": [
         320,
@@ -4560,29 +3311,9 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "localized_name": "model_name",
-          "name": "model_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "model_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "device_mode",
-          "name": "device_mode",
-          "type": "COMBO",
-          "widget": {
-            "name": "device_mode"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "SAM_MODEL",
           "name": "SAM_MODEL",
           "type": "SAM_MODEL",
           "slot_index": 0,
@@ -4604,8 +3335,8 @@
       "id": 32,
       "type": "FaceDetailer",
       "pos": [
-        4180,
-        1520
+        4421.69422550126,
+        1671.9314245429457
       ],
       "size": [
         340,
@@ -4626,58 +3357,26 @@
       },
       "inputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "link": 103
         },
         {
-          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 104
         },
         {
-          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 105
         },
         {
-          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 106
         },
         {
-          "localized_name": "guide_size",
-          "name": "guide_size",
-          "type": "FLOAT",
-          "widget": {
-            "name": "guide_size"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "guide_size_for",
-          "name": "guide_size_for",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "guide_size_for"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "max_size",
-          "name": "max_size",
-          "type": "FLOAT",
-          "widget": {
-            "name": "max_size"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seed",
           "name": "seed",
           "type": "INT",
           "widget": {
@@ -4686,7 +3385,6 @@
           "link": 107
         },
         {
-          "localized_name": "steps",
           "name": "steps",
           "type": "INT",
           "widget": {
@@ -4695,46 +3393,16 @@
           "link": 108
         },
         {
-          "localized_name": "cfg",
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sampler_name",
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scheduler",
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
           "link": 109
         },
         {
-          "localized_name": "negative",
           "name": "negative",
           "type": "CONDITIONING",
           "link": 110
         },
         {
-          "localized_name": "denoise",
           "name": "denoise",
           "type": "FLOAT",
           "widget": {
@@ -4743,218 +3411,37 @@
           "link": 111
         },
         {
-          "localized_name": "feather",
-          "name": "feather",
-          "type": "INT",
-          "widget": {
-            "name": "feather"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "noise_mask",
-          "name": "noise_mask",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "noise_mask"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "force_inpaint",
-          "name": "force_inpaint",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "force_inpaint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bbox_threshold",
-          "name": "bbox_threshold",
-          "type": "FLOAT",
-          "widget": {
-            "name": "bbox_threshold"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bbox_dilation",
-          "name": "bbox_dilation",
-          "type": "INT",
-          "widget": {
-            "name": "bbox_dilation"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bbox_crop_factor",
-          "name": "bbox_crop_factor",
-          "type": "FLOAT",
-          "widget": {
-            "name": "bbox_crop_factor"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_detection_hint",
-          "name": "sam_detection_hint",
-          "type": "COMBO",
-          "widget": {
-            "name": "sam_detection_hint"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_dilation",
-          "name": "sam_dilation",
-          "type": "INT",
-          "widget": {
-            "name": "sam_dilation"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_threshold",
-          "name": "sam_threshold",
-          "type": "FLOAT",
-          "widget": {
-            "name": "sam_threshold"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_bbox_expansion",
-          "name": "sam_bbox_expansion",
-          "type": "INT",
-          "widget": {
-            "name": "sam_bbox_expansion"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_mask_hint_threshold",
-          "name": "sam_mask_hint_threshold",
-          "type": "FLOAT",
-          "widget": {
-            "name": "sam_mask_hint_threshold"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_mask_hint_use_negative",
-          "name": "sam_mask_hint_use_negative",
-          "type": "COMBO",
-          "widget": {
-            "name": "sam_mask_hint_use_negative"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "drop_size",
-          "name": "drop_size",
-          "type": "INT",
-          "widget": {
-            "name": "drop_size"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "bbox_detector",
           "name": "bbox_detector",
           "type": "BBOX_DETECTOR",
           "link": 112
         },
         {
-          "localized_name": "wildcard",
-          "name": "wildcard",
-          "type": "STRING",
-          "widget": {
-            "name": "wildcard"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "cycle",
-          "name": "cycle",
-          "type": "INT",
-          "widget": {
-            "name": "cycle"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sam_model_opt",
           "name": "sam_model_opt",
           "shape": 7,
           "type": "SAM_MODEL",
           "link": 113
         },
         {
-          "localized_name": "segm_detector_opt",
           "name": "segm_detector_opt",
           "shape": 7,
           "type": "SEGM_DETECTOR",
           "link": null
         },
         {
-          "localized_name": "detailer_hook",
           "name": "detailer_hook",
           "shape": 7,
           "type": "DETAILER_HOOK",
           "link": null
         },
         {
-          "localized_name": "inpaint_model",
-          "name": "inpaint_model",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "inpaint_model"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "noise_mask_feather",
-          "name": "noise_mask_feather",
-          "shape": 7,
-          "type": "INT",
-          "widget": {
-            "name": "noise_mask_feather"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scheduler_func_opt",
           "name": "scheduler_func_opt",
           "shape": 7,
           "type": "SCHEDULER_FUNC",
-          "link": null
-        },
-        {
-          "localized_name": "tiled_encode",
-          "name": "tiled_encode",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "tiled_encode"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "tiled_decode",
-          "name": "tiled_decode",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "tiled_decode"
-          },
           "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "slot_index": 0,
@@ -4963,7 +3450,6 @@
           ]
         },
         {
-          "localized_name": "cropped_refined",
           "name": "cropped_refined",
           "shape": 6,
           "type": "IMAGE",
@@ -4971,7 +3457,6 @@
           "links": []
         },
         {
-          "localized_name": "cropped_enhanced_alpha",
           "name": "cropped_enhanced_alpha",
           "shape": 6,
           "type": "IMAGE",
@@ -4979,21 +3464,18 @@
           "links": []
         },
         {
-          "localized_name": "mask",
           "name": "mask",
           "type": "MASK",
           "slot_index": 3,
           "links": []
         },
         {
-          "localized_name": "detailer_pipe",
           "name": "detailer_pipe",
           "type": "DETAILER_PIPE",
           "slot_index": 4,
           "links": []
         },
         {
-          "localized_name": "cnet_images",
           "name": "cnet_images",
           "shape": 6,
           "type": "IMAGE",
@@ -5068,8 +3550,8 @@
       "id": 17,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        4900,
-        50
+        5086.981989330314,
+        115.21382787896167
       ],
       "size": [
         360,
@@ -5088,34 +3570,6 @@
       },
       "inputs": [
         {
-          "localized_name": "pause",
-          "name": "pause",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "pause"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "loaded_image",
-          "name": "loaded_image",
-          "type": "COMBO",
-          "widget": {
-            "name": "loaded_image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "skip_pause",
-          "name": "skip_pause",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "skip_pause"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "image",
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
@@ -5124,7 +3578,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "slot_index": 0,
@@ -5153,8 +3606,8 @@
       "id": 29,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        5300,
-        50
+        5486.981989330314,
+        115.21382787896162
       ],
       "size": [
         360,
@@ -5173,34 +3626,6 @@
       },
       "inputs": [
         {
-          "localized_name": "pause",
-          "name": "pause",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "pause"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "loaded_image",
-          "name": "loaded_image",
-          "type": "COMBO",
-          "widget": {
-            "name": "loaded_image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "skip_pause",
-          "name": "skip_pause",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "skip_pause"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "image",
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
@@ -5209,7 +3634,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "slot_index": 0,
@@ -5238,8 +3662,8 @@
       "id": 33,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        5700,
-        50
+        5886.981989330314,
+        115.21382787896162
       ],
       "size": [
         360,
@@ -5258,34 +3682,6 @@
       },
       "inputs": [
         {
-          "localized_name": "pause",
-          "name": "pause",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "pause"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "loaded_image",
-          "name": "loaded_image",
-          "type": "COMBO",
-          "widget": {
-            "name": "loaded_image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "skip_pause",
-          "name": "skip_pause",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "skip_pause"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "image",
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
@@ -5294,7 +3690,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "slot_index": 0,
@@ -5323,8 +3718,8 @@
       "id": 18,
       "type": "SaveImage",
       "pos": [
-        6100,
-        50
+        6286.981989330314,
+        115.21382787896165
       ],
       "size": [
         320,
@@ -5345,24 +3740,13 @@
       },
       "inputs": [
         {
-          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
           "link": 115
-        },
-        {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
           "slot_index": 0,
@@ -5380,8 +3764,8 @@
       "id": 74,
       "type": "Group Controller",
       "pos": [
-        1660,
-        980
+        1620,
+        1048.6710895080664
       ],
       "size": [
         420,
@@ -5413,11 +3797,20 @@
             "disableMode": "bypass",
             "invert": false
           }
-        ]
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "Sampler": true,
+            "Upscale": true,
+            "Face detailer": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
       },
       "inputs": [
         {
-          "name": "\u21a6 patch",
+          "name": "↦ patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -5462,7 +3855,7 @@
       3,
       0,
       4,
-      4,
+      0,
       "CHARACTER_CARD"
     ],
     [
@@ -5470,7 +3863,7 @@
       2,
       0,
       7,
-      3,
+      0,
       "SCENE"
     ],
     [
@@ -5478,7 +3871,7 @@
       4,
       0,
       7,
-      4,
+      1,
       "CHARACTER_CARD"
     ],
     [
@@ -5486,7 +3879,7 @@
       5,
       0,
       7,
-      5,
+      2,
       "SUBSTRATE_CARD"
     ],
     [
@@ -5494,7 +3887,7 @@
       6,
       0,
       7,
-      6,
+      3,
       "STYLE_SELECTION"
     ],
     [
@@ -5670,7 +4063,7 @@
       50,
       5,
       11,
-      8,
+      3,
       "FLOAT"
     ],
     [
@@ -5678,7 +4071,7 @@
       50,
       6,
       11,
-      9,
+      4,
       "FLOAT"
     ],
     [
@@ -5742,7 +4135,7 @@
       12,
       0,
       15,
-      6,
+      3,
       "CONDITIONING"
     ],
     [
@@ -5750,7 +4143,7 @@
       13,
       0,
       15,
-      7,
+      4,
       "CONDITIONING"
     ],
     [
@@ -5758,7 +4151,7 @@
       14,
       0,
       15,
-      8,
+      5,
       "LATENT"
     ],
     [
@@ -5766,7 +4159,7 @@
       42,
       2,
       15,
-      9,
+      6,
       "FLOAT"
     ],
     [
@@ -5790,7 +4183,7 @@
       16,
       0,
       17,
-      3,
+      0,
       "IMAGE"
     ],
     [
@@ -5942,7 +4335,7 @@
       60,
       5,
       23,
-      8,
+      3,
       "FLOAT"
     ],
     [
@@ -5950,7 +4343,7 @@
       60,
       6,
       23,
-      9,
+      4,
       "FLOAT"
     ],
     [
@@ -6030,7 +4423,7 @@
       40,
       0,
       28,
-      6,
+      5,
       "INT"
     ],
     [
@@ -6038,7 +4431,7 @@
       43,
       1,
       28,
-      7,
+      6,
       "INT"
     ],
     [
@@ -6046,7 +4439,7 @@
       43,
       2,
       28,
-      11,
+      7,
       "FLOAT"
     ],
     [
@@ -6054,7 +4447,7 @@
       27,
       0,
       28,
-      12,
+      8,
       "UPSCALE_MODEL"
     ],
     [
@@ -6062,7 +4455,7 @@
       28,
       0,
       29,
-      3,
+      0,
       "IMAGE"
     ],
     [
@@ -6214,7 +4607,7 @@
       70,
       5,
       24,
-      8,
+      3,
       "FLOAT"
     ],
     [
@@ -6222,7 +4615,7 @@
       70,
       6,
       24,
-      9,
+      4,
       "FLOAT"
     ],
     [
@@ -6294,7 +4687,7 @@
       40,
       0,
       32,
-      7,
+      4,
       "INT"
     ],
     [
@@ -6302,7 +4695,7 @@
       44,
       1,
       32,
-      8,
+      5,
       "INT"
     ],
     [
@@ -6310,7 +4703,7 @@
       25,
       0,
       32,
-      12,
+      6,
       "CONDITIONING"
     ],
     [
@@ -6318,7 +4711,7 @@
       26,
       0,
       32,
-      13,
+      7,
       "CONDITIONING"
     ],
     [
@@ -6326,7 +4719,7 @@
       44,
       2,
       32,
-      14,
+      8,
       "FLOAT"
     ],
     [
@@ -6334,7 +4727,7 @@
       30,
       0,
       32,
-      28,
+      9,
       "BBOX_DETECTOR"
     ],
     [
@@ -6342,7 +4735,7 @@
       31,
       0,
       32,
-      31,
+      10,
       "SAM_MODEL"
     ],
     [
@@ -6350,7 +4743,7 @@
       32,
       0,
       33,
-      3,
+      0,
       "IMAGE"
     ],
     [
@@ -6391,8 +4784,8 @@
       "id": 1,
       "title": "Card selection",
       "bounding": [
-        -85,
-        0,
+        -260,
+        -16,
         780,
         1000
       ],
@@ -6403,8 +4796,8 @@
       "id": 2,
       "title": "Prompt assembly",
       "bounding": [
-        757,
-        0,
+        650.0000000000001,
+        -16,
         800,
         520
       ],
@@ -6415,10 +4808,10 @@
       "id": 3,
       "title": "Stage controls",
       "bounding": [
-        1620,
-        0,
-        1360,
-        1480
+        1580,
+        -16,
+        1362.352046485129,
+        1656
       ],
       "color": "#5a4a8a",
       "flags": {}
@@ -6427,10 +4820,10 @@
       "id": 4,
       "title": "Sampler",
       "bounding": [
-        2980,
-        0,
-        1820,
-        680
+        3072.352046485129,
+        -144.21544563714076,
+        1877.8711368366703,
+        785.3964964538575
       ],
       "color": "#a13030",
       "flags": {}
@@ -6439,10 +4832,10 @@
       "id": 5,
       "title": "Upscale",
       "bounding": [
-        2980,
-        720,
-        1820,
-        720
+        3072.352046485129,
+        722.8580748019074,
+        1820.000000000001,
+        785.3964964538575
       ],
       "color": "#3f6f9e",
       "flags": {}
@@ -6451,10 +4844,10 @@
       "id": 6,
       "title": "Face detailer",
       "bounding": [
-        2980,
-        1480,
-        1820,
-        1080
+        3072.352046485129,
+        1551.9314245429457,
+        1820.000000000001,
+        1222.906095112371
       ],
       "color": "#8a6a2f",
       "flags": {}
@@ -6463,10 +4856,10 @@
       "id": 7,
       "title": "Review and save",
       "bounding": [
-        4860,
-        0,
-        1600,
-        780
+        5046.981989330314,
+        1.7763568394002505e-15,
+        1609.6217147168254,
+        907.2204175189813
       ],
       "color": "#6a4c93",
       "flags": {}
@@ -6475,15 +4868,26 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.28,
+      "scale": 0.5644739300537774,
       "offset": [
-        80,
-        40
+        -4440.076375478927,
+        328.0359925409649
       ]
     },
     "frontendVersion": "1.61.21",
     "ue_links": [],
-    "anomalous_hashes": {}
+    "anomalous_hashes": {},
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
   },
-  "version": 0.4
+  "version": 0.4,
+  "seed_widgets": {
+    "2": 0,
+    "15": 0,
+    "28": 1,
+    "32": 3,
+    "40": 0
+  }
 }
