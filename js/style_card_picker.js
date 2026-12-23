@@ -559,6 +559,9 @@ function attachCardPicker(node, cardType, options = {}) {
   const valueWidget = node.widgets?.find((widget) => widget.name === widgetName);
   hideWidget(valueWidget);
 
+  const allowNone = Boolean(options.allowNone);
+  const isNoneValue = (value) => allowNone && (!value || String(value).trim().toLowerCase() === "none");
+
   let catalog = { cards: [], folders: [], template: {}, template_yaml: "", directory: "", configured_path: "", config_file: "" };
   let pickerOpen = false;
   let focusedId = "";
@@ -584,11 +587,12 @@ function attachCardPicker(node, cardType, options = {}) {
       return;
     }
     const current = selectedCard();
+    const noneSelected = !multi && isNoneValue(selectedPath());
     updateChoiceButton(choiceButton, {
-      name: current?.name || current?.filename || selectedPath(),
-      detail: current ? current.path : selectedPath(),
-      emptyName: `No ${cardType} selected`,
-      emptyDetail: "Click to choose, filter, or manage cards",
+      name: noneSelected ? "None" : current?.name || current?.filename || selectedPath(),
+      detail: noneSelected ? "No substrate LoRAs" : current ? current.path : selectedPath(),
+      emptyName: allowNone ? "None" : `No ${cardType} selected`,
+      emptyDetail: allowNone ? "No substrate LoRAs" : "Click to choose, filter, or manage cards",
     });
   };
 
@@ -611,7 +615,7 @@ function attachCardPicker(node, cardType, options = {}) {
 
   const refreshCatalog = async (modal) => {
     catalog = await apiJson(`/artsy_stages/style_cards/${cardType}`);
-    if (!multi && !options.allowEmpty && !selectedPath() && catalog.cards?.length) {
+    if (!multi && !options.allowEmpty && !allowNone && !selectedPath() && catalog.cards?.length) {
       setSelectedPath(catalog.cards[0].path, modal);
       return catalog;
     }
@@ -665,8 +669,30 @@ function attachCardPicker(node, cardType, options = {}) {
       return selectedCard();
     };
 
+    const appendNoneRow = () => {
+      const row = document.createElement("div");
+      const selected = isNoneValue(selectedPath());
+      row.className = "artsy-card-row" + (selected ? " selected" : "");
+      row.innerHTML = `
+        <div></div>
+        <div class="meta">
+          <div class="name">None</div>
+          <div class="path">No substrate LoRAs</div>
+        </div>
+        <div class="path">none</div>
+      `;
+      row.addEventListener("click", () => {
+        focusedId = "";
+        setSelectedPath("None", modal);
+      });
+      listEl.appendChild(row);
+    };
+
     const renderEmpty = () => {
       listEl.innerHTML = "";
+      if (allowNone && !multi) {
+        appendNoneRow();
+      }
       const empty = document.createElement("div");
       empty.className = "artsy-empty";
       empty.innerHTML = [
@@ -692,12 +718,22 @@ function attachCardPicker(node, cardType, options = {}) {
       });
       const selectedIds = new Set(selectedItems().map((item) => item.id));
       const selectedWeights = new Map(selectedItems().map((item) => [item.id, item.weight]));
+      const showNone = allowNone && !multi && (!keyword || "none".includes(keyword) || "no substrate loras".includes(keyword));
       if (!(catalog.cards || []).length) {
         renderEmpty();
-      } else if (!cards.length) {
+      } else if (!cards.length && !showNone) {
         listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
       } else {
         listEl.innerHTML = "";
+        if (showNone) {
+          appendNoneRow();
+        }
+        if (!cards.length) {
+          const empty = document.createElement("div");
+          empty.className = "artsy-empty";
+          empty.textContent = "No cards match this filter.";
+          listEl.appendChild(empty);
+        }
         for (const card of cards) {
           const row = document.createElement("div");
           const selected = multi ? selectedIds.has(card.id) : card.path === selectedPath();
@@ -784,11 +820,13 @@ function attachCardPicker(node, cardType, options = {}) {
           : "No style LoRAs selected";
       } else {
         const current = selectedCard();
-        statusEl.textContent = current
-          ? `Selected: ${current.name || current.filename} (${current.path})`
-          : selectedPath()
-            ? `Selected: ${selectedPath()}`
-            : "No card selected";
+        statusEl.textContent = isNoneValue(selectedPath())
+          ? "Selected: None"
+          : current
+            ? `Selected: ${current.name || current.filename} (${current.path})`
+            : selectedPath()
+              ? `Selected: ${selectedPath()}`
+              : "No card selected";
       }
     };
 
@@ -908,7 +946,7 @@ function attachCardPicker(node, cardType, options = {}) {
         if (multi) {
           writeSelection(selectedItems().filter((item) => item.id !== current.id));
         } else {
-          setSelectedPath("", modal);
+          setSelectedPath(allowNone ? "None" : "", modal);
         }
         focusedId = "";
         await refreshCatalog(modal);
@@ -1059,16 +1097,43 @@ function attachStyleSelector(node, widgetName = "selection") {
   picker.refresh().then(() => renderSelected()).catch(() => renderSelected());
 }
 
-function attachStageSettingsPickers(node) {
-  if (node.__artsyStageSettingsPickers) {
+function moveWidgetAfter(node, widgetName, afterName) {
+  const widgets = node.widgets;
+  if (!widgets) {
     return;
   }
-  node.__artsyStageSettingsPickers = true;
-  attachCardPicker(node, "substrate", { widgetName: "substrate", allowEmpty: true });
-  attachStyleSelector(node, "style_selection");
-  const width = Math.max(node.size?.[0] || 0, 400);
-  const height = Math.max(node.size?.[1] || 0, 760);
-  node.setSize([width, height]);
+  const from = widgets.findIndex((widget) => widget.name === widgetName);
+  const after = widgets.findIndex((widget) => widget.name === afterName);
+  if (from < 0 || after < 0 || from === after + 1) {
+    return;
+  }
+  const [widget] = widgets.splice(from, 1);
+  const insertAt = widgets.findIndex((item) => item.name === afterName) + 1;
+  widgets.splice(insertAt, 0, widget);
+}
+
+function orderStageSettingsPickers(node) {
+  moveWidgetAfter(node, "substrate_picker", "substrate");
+  moveWidgetAfter(node, "style_selection_selector", "style_selection");
+  node.setDirtyCanvas(true, true);
+}
+
+function attachStageSettingsPickers(node) {
+  if (!node.__artsyStageSettingsPickers) {
+    node.__artsyStageSettingsPickers = true;
+    attachCardPicker(node, "substrate", { widgetName: "substrate", allowEmpty: true, allowNone: true });
+    attachStyleSelector(node, "style_selection");
+    const width = Math.max(node.size?.[0] || 0, 400);
+    const height = Math.max(node.size?.[1] || 0, 760);
+    node.setSize([width, height]);
+    const originalConfigure = node.onConfigure;
+    node.onConfigure = function (...args) {
+      const result = originalConfigure?.apply(this, args);
+      orderStageSettingsPickers(this);
+      return result;
+    };
+  }
+  orderStageSettingsPickers(node);
 }
 
 function resizeStyleNode(node, count) {
@@ -1088,7 +1153,7 @@ app.registerExtension({
   async nodeCreated(node) {
     const className = nodeClassName(node);
     if (className === SUBSTRATE_NODE) {
-      attachCardPicker(node, "substrate", { widgetName: "card" });
+      attachCardPicker(node, "substrate", { widgetName: "card", allowNone: true });
     }
     if (className === STYLE_NODE) {
       attachStyleSelector(node);
@@ -1100,7 +1165,7 @@ app.registerExtension({
   async loadedGraphNode(node) {
     const className = nodeClassName(node);
     if (className === SUBSTRATE_NODE) {
-      attachCardPicker(node, "substrate", { widgetName: "card" });
+      attachCardPicker(node, "substrate", { widgetName: "card", allowNone: true });
     }
     if (className === STYLE_NODE) {
       attachStyleSelector(node);

@@ -5,7 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from .loras import empty_lora_stack, format_lora_tag, normalize_lora_stack
-from .style_cards import load_style_card, resolve_style_card_path, resolve_style_selection
+from .style_cards import (
+    is_none_substrate_choice,
+    load_substrate_card_choice,
+    resolve_style_card_path,
+    resolve_style_selection,
+)
 
 STAGE_CHOICES = ("image", "polish", "upscale", "face")
 STRENGTH_CHOICES = ("light", "medium", "strong", "very_strong")
@@ -219,8 +224,8 @@ def resolve_stage_values(
     parts = base_parts if isinstance(base_parts, dict) else {}
     checkpoint = resolved["checkpoint"] if resolved["override_checkpoint"] and resolved["checkpoint"] else _as_text(base_checkpoint)
     substrate_card = base_substrate_card if isinstance(base_substrate_card, dict) else None
-    if resolved["override_substrate"] and resolved["substrate"]:
-        substrate_card = load_style_card("substrate", resolved["substrate"])
+    if resolved["override_substrate"]:
+        substrate_card = load_substrate_card_choice(resolved["substrate"])
     style_selection = base_style_selection if isinstance(base_style_selection, dict) else {"entries": []}
     if resolved["override_style"]:
         style_selection = resolve_style_selection(resolved["style_selection"])
@@ -372,7 +377,7 @@ class StageSettings:
         style_selection: str = "[]",
         **_kwargs: Any,
     ) -> bool | str:
-        if override_substrate:
+        if override_substrate and not is_none_substrate_choice(substrate):
             try:
                 resolve_style_card_path("substrate", substrate)
             except (OSError, ValueError) as exc:
@@ -485,8 +490,8 @@ class EyeDetailSettings:
             },
         }
 
-    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STRING", "LORA_STACK", "STRING")
-    RETURN_NAMES = ("enabled", "steps", "denoise", "checkpoint", "loras", "prompt")
+    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STRING", "LORA_STACK", "STRING", "STRING")
+    RETURN_NAMES = ("enabled", "steps", "denoise", "checkpoint", "loras", "prompt", "strength")
     FUNCTION = "build"
     CATEGORY = "ArtsyStages/Stages"
 
@@ -502,10 +507,13 @@ class EyeDetailSettings:
         prompt: str = DEFAULT_EYE_PROMPT,
         character_card: dict[str, Any] | None = None,
         parts: dict[str, Any] | None = None,
-    ) -> tuple[bool, int, float, str, dict[str, Any], str]:
+    ) -> tuple[bool, int, float, str, dict[str, Any], str, str]:
         from .prompts import fill_eye_prompt
 
-        steps, denoise = strength_values("eye", strength)
+        chosen_strength = _as_text(strength) or "medium"
+        if chosen_strength not in STRENGTH_CHOICES:
+            chosen_strength = "medium"
+        steps, denoise = strength_values("eye", chosen_strength)
         filled = fill_eye_prompt(prompt or DEFAULT_EYE_PROMPT, character_card=character_card, parts=parts)
         return (
             _as_bool(enabled, True),
@@ -514,6 +522,7 @@ class EyeDetailSettings:
             _as_text(checkpoint),
             build_eye_lora_stack(lora_1, weight_1, lora_2, weight_2),
             filled,
+            chosen_strength,
         )
 
 

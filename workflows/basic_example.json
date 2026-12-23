@@ -1307,13 +1307,11 @@
       "title": "Resolve Save Labels",
       "widgets_values": [
         1,
-        "Illustrious\\theIWondermix_v7.safetensors",
-        "medium"
+        "Illustrious\\theIWondermix_v7.safetensors"
       ],
       "widgets_values_named": {
         "seed": 1,
-        "checkpoint": "Illustrious\\theIWondermix_v7.safetensors",
-        "eye_strength": "medium"
+        "checkpoint": "Illustrious\\theIWondermix_v7.safetensors"
       }
     },
     {

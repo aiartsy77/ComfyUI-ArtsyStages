@@ -21,6 +21,7 @@ from .loras import (
 )
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
+NONE_SUBSTRATE_CHOICE = "None"
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
 _SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -125,6 +126,27 @@ def empty_style_card(card_type: str) -> dict[str, Any]:
     if card_type == "style":
         return copy.deepcopy(STYLE_TEMPLATE)
     raise ValueError(f"Unknown card type: {card_type}")
+
+
+def is_none_substrate_choice(value: Any) -> bool:
+    """Return True when a substrate picker value means no substrate LoRAs."""
+    text = _as_text(value)
+    return not text or text.casefold() == NONE_SUBSTRATE_CHOICE.casefold()
+
+
+def none_substrate_card() -> dict[str, Any]:
+    """Return a substrate card that applies no LoRAs."""
+    card = empty_style_card("substrate")
+    card["id"] = "none"
+    card["name"] = NONE_SUBSTRATE_CHOICE
+    return card
+
+
+def load_substrate_card_choice(value: str) -> dict[str, Any]:
+    """Load a substrate card, or return the empty None card."""
+    if is_none_substrate_choice(value):
+        return none_substrate_card()
+    return load_style_card("substrate", value)
 
 
 def parse_lora_identity(value: Any, default_weight: float = 1.0) -> tuple[str, float]:
@@ -777,7 +799,14 @@ class LoadSubstrateCard:
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "card": ("STRING", {"default": "", "multiline": False}),
+                "card": (
+                    "STRING",
+                    {
+                        "default": NONE_SUBSTRATE_CHOICE,
+                        "multiline": False,
+                        "tooltip": "Choose None to skip substrate LoRAs.",
+                    },
+                ),
             },
         }
 
@@ -787,11 +816,13 @@ class LoadSubstrateCard:
     CATEGORY = "ArtsyStages/Cards"
 
     def load(self, card: str) -> tuple[dict[str, Any], str]:
-        loaded = load_style_card("substrate", card)
+        loaded = load_substrate_card_choice(card)
         return (loaded, substrate_prompt_text(loaded))
 
     @classmethod
     def IS_CHANGED(cls, card: str) -> float:
+        if is_none_substrate_choice(card):
+            return 0.0
         try:
             return resolve_style_card_path("substrate", card).stat().st_mtime
         except (OSError, ValueError):
@@ -799,6 +830,8 @@ class LoadSubstrateCard:
 
     @classmethod
     def VALIDATE_INPUTS(cls, card: str) -> bool | str:
+        if is_none_substrate_choice(card):
+            return True
         try:
             resolve_style_card_path("substrate", card)
         except (OSError, ValueError) as exc:

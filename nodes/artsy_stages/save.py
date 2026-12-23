@@ -11,7 +11,7 @@ from typing import Any
 from .config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_choices
 from .loras import parse_lora_tags
 from .stages import STRENGTH_CHOICES, normalize_stage_settings
-from .style_cards import load_style_card, resolve_style_selection
+from .style_cards import is_none_substrate_choice, load_style_card, resolve_style_selection
 
 TOKEN_RE = re.compile(r"\{([a-z][a-z0-9_]*)\}")
 UNSAFE_SEGMENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
@@ -165,8 +165,11 @@ def stage_style_selection(
 
 def stage_substrate_id(settings: dict[str, Any], base_substrate: dict[str, Any] | None) -> str:
     """Return the substrate id used by one stage."""
-    if settings.get("override_substrate") and _as_text(settings.get("substrate")):
-        card = load_style_card("substrate", settings["substrate"])
+    if settings.get("override_substrate"):
+        choice = _as_text(settings.get("substrate"))
+        if is_none_substrate_choice(choice):
+            return "none"
+        card = load_style_card("substrate", choice)
         return card_id(card, "substrate")
     return card_id(base_substrate, "none")
 
@@ -533,7 +536,6 @@ class ResolveSaveLabels:
             "required": {
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF}),
                 "checkpoint": ("STRING", {"default": "", "multiline": False}),
-                "eye_strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
             },
             "optional": {
                 "character_card": ("CHARACTER_CARD",),
@@ -548,6 +550,7 @@ class ResolveSaveLabels:
                 "eye_enabled": ("BOOLEAN", {"forceInput": True}),
                 "eye_checkpoint": ("STRING", {"default": "", "forceInput": True}),
                 "final_enabled": ("BOOLEAN", {"forceInput": True}),
+                "eye_strength": ("STRING", {"default": "medium", "forceInput": True}),
             },
         }
 

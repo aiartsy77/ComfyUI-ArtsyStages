@@ -3969,13 +3969,11 @@
       "title": "Resolve Save Labels",
       "widgets_values": [
         0,
-        "",
-        "medium"
+        ""
       ],
       "widgets_values_named": {
         "seed": 0,
-        "checkpoint": "",
-        "eye_strength": "medium"
+        "checkpoint": ""
       }
     },
     {

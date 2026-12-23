@@ -2,7 +2,7 @@
   "id": "368927b5-bc79-4809-b4f4-2cc024560345",
   "revision": 0,
   "last_node_id": 114,
-  "last_link_id": 238,
+  "last_link_id": 239,
   "nodes": [
     {
       "id": 1,
@@ -2162,6 +2162,14 @@
           "slot_index": 5,
           "links": [
             178
+          ]
+        },
+        {
+          "name": "strength",
+          "type": "STRING",
+          "slot_index": 6,
+          "links": [
+            239
           ]
         }
       ],
@@ -6558,7 +6566,7 @@
       "id": 111,
       "type": "ArtsyStages_SaveImage",
       "pos": [
-        7060,
+        7080,
         800
       ],
       "size": [
@@ -6581,6 +6589,14 @@
           "name": "full_path",
           "type": "STRING",
           "link": 236
+        },
+        {
+          "name": "on_conflict",
+          "type": "COMBO",
+          "widget": {
+            "name": "on_conflict"
+          },
+          "link": null
         },
         {
           "name": "labels",
@@ -6833,8 +6849,8 @@
       "id": 113,
       "type": "ArtsyStages_ResolveSaveLabels",
       "pos": [
-        6660,
-        840
+        6680,
+        800
       ],
       "size": [
         360,
@@ -6934,6 +6950,12 @@
           "type": "BOOLEAN",
           "shape": 7,
           "link": 234
+        },
+        {
+          "name": "eye_strength",
+          "type": "STRING",
+          "shape": 7,
+          "link": 239
         }
       ],
       "outputs": [
@@ -6956,21 +6978,19 @@
       "title": "Resolve Save Labels",
       "widgets_values": [
         0,
-        "",
-        "medium"
+        ""
       ],
       "widgets_values_named": {
         "seed": 0,
-        "checkpoint": "",
-        "eye_strength": "medium"
+        "checkpoint": ""
       }
     },
     {
       "id": 114,
       "type": "ArtsyStages_ResolveSavePath",
       "pos": [
-        6660,
-        1380
+        6680,
+        1360
       ],
       "size": [
         360,
@@ -8904,7 +8924,7 @@
       113,
       0,
       111,
-      2,
+      3,
       "SAVE_LABELS"
     ],
     [
@@ -8912,8 +8932,16 @@
       2,
       0,
       111,
-      3,
+      4,
       "SCENE"
+    ],
+    [
+      239,
+      56,
+      6,
+      113,
+      14,
+      "STRING"
     ]
   ],
   "groups": [
@@ -9043,8 +9071,8 @@
       "bounding": [
         5440,
         0,
-        2100.0,
-        2080.0
+        2040.0,
+        1600.0
       ],
       "color": "#6a4c93",
       "flags": {}
