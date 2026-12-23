@@ -1,0 +1,349 @@
+"""Parse LoRA tags, build an ordered stack, and apply it to MODEL/CLIP."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any
+
+# Filename-only tags such as <lora:Yuna Moon:0.7> or <lora:name:0.8:0.6>.
+LORA_TAG_RE = re.compile(
+    r"<lora:([^:>]+)(?::([-+]?\d*\.?\d+))?(?::([-+]?\d*\.?\d+))?>",
+    re.IGNORECASE,
+)
+
+LORA_SOURCE_ORDER = (
+    "substrate",
+    "bonus",
+    "style",
+    "character",
+    "clothing",
+    "pose",
+    "location",
+    "extra",
+)
+
+FACE_SOURCES = {"substrate", "bonus", "style", "character", "extra"}
+STAGE_CHOICES = ("image", "upscale", "face")
+
+
+def _as_text(value: Any) -> str:
+    """Coerce a value to a stripped string."""
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
+def _as_weight(value: str | None, default: float = 1.0) -> float:
+    """Parse a LoRA weight, falling back when the token is missing or invalid."""
+    if value is None or str(value).strip() == "":
+        return default
+    try:
+        return float(value)
+    except ValueError:
+        return default
+
+
+def empty_lora_stack() -> dict[str, Any]:
+    """Return an empty LoRA stack."""
+    return {"entries": []}
+
+
+def format_lora_tag(name: str, model_weight: float, clip_weight: float) -> str:
+    """Rebuild a compact LoRA tag from parsed fields."""
+    if abs(model_weight - clip_weight) < 1e-9:
+        return f"<lora:{name}:{_format_weight(model_weight)}>"
+    return f"<lora:{name}:{_format_weight(model_weight)}:{_format_weight(clip_weight)}>"
+
+
+def _format_weight(weight: float) -> str:
+    """Format a weight without trailing zeros when it is a whole number."""
+    text = f"{weight:.4f}".rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def parse_lora_tags(text: str) -> list[dict[str, Any]]:
+    """Return parsed LoRA tags found in a string, in order."""
+    entries: list[dict[str, Any]] = []
+    for match in LORA_TAG_RE.finditer(text or ""):
+        name = match.group(1).strip()
+        if not name:
+            continue
+        model_weight = _as_weight(match.group(2), 1.0)
+        clip_weight = _as_weight(match.group(3), model_weight)
+        entries.append(
+            {
+                "name": name,
+                "model_weight": model_weight,
+                "clip_weight": clip_weight,
+                "tag": format_lora_tag(name, model_weight, clip_weight),
+            }
+        )
+    return entries
+
+
+def strip_lora_tags(text: str) -> str:
+    """Remove LoRA tags and collapse leftover spaces."""
+    stripped = LORA_TAG_RE.sub(" ", text or "")
+    stripped = re.sub(r"[ \t]{2,}", " ", stripped)
+    return stripped.strip(" ,")
+
+
+def split_lora_text(text: str) -> tuple[list[dict[str, Any]], str]:
+    """Split a mixed LoRA+prompt string into tags and remaining trigger text."""
+    return parse_lora_tags(text), strip_lora_tags(text)
+
+
+def make_lora_entry(
+    source: str,
+    name: str,
+    model_weight: float = 1.0,
+    clip_weight: float | None = None,
+    trigger: str = "",
+) -> dict[str, Any]:
+    """Build one stack entry."""
+    clip = model_weight if clip_weight is None else clip_weight
+    clean_name = _as_text(name)
+    return {
+        "source": _as_text(source) or "extra",
+        "name": clean_name,
+        "model_weight": float(model_weight),
+        "clip_weight": float(clip),
+        "tag": format_lora_tag(clean_name, float(model_weight), float(clip)),
+        "trigger": _as_text(trigger),
+    }
+
+
+def add_lora_text(
+    stack: dict[str, Any],
+    source: str,
+    text: str,
+    trigger: str = "",
+) -> str:
+    """Append every LoRA tag from text and return the leftover prompt words."""
+    tags, remainder = split_lora_text(text)
+    extra_trigger = _as_text(trigger)
+    leftover = ", ".join(part for part in (remainder, extra_trigger) if part)
+    entries = stack.setdefault("entries", [])
+    for index, tag in enumerate(tags):
+        entries.append(
+            make_lora_entry(
+                source,
+                tag["name"],
+                tag["model_weight"],
+                tag["clip_weight"],
+                leftover if index == 0 else "",
+            )
+        )
+    return leftover if tags else ", ".join(part for part in (strip_lora_tags(text), extra_trigger) if part)
+
+
+def merge_lora_stacks(*stacks: dict[str, Any] | None) -> dict[str, Any]:
+    """Concatenate stack entries, keeping source order stable."""
+    merged = empty_lora_stack()
+    collected: list[dict[str, Any]] = []
+    for stack in stacks:
+        if not isinstance(stack, dict):
+            continue
+        for entry in stack.get("entries") or []:
+            if isinstance(entry, dict) and _as_text(entry.get("name")):
+                collected.append(dict(entry))
+    order = {name: index for index, name in enumerate(LORA_SOURCE_ORDER)}
+    collected.sort(key=lambda item: order.get(_as_text(item.get("source")), len(order)))
+    merged["entries"] = collected
+    return merged
+
+
+def normalize_lora_stack(stack: dict[str, Any] | None) -> dict[str, Any]:
+    """Return a stack dict even when a node receives an empty optional input."""
+    if not isinstance(stack, dict):
+        return empty_lora_stack()
+    entries = []
+    for entry in stack.get("entries") or []:
+        if not isinstance(entry, dict):
+            continue
+        name = _as_text(entry.get("name"))
+        if not name:
+            continue
+        entries.append(
+            make_lora_entry(
+                _as_text(entry.get("source")) or "extra",
+                name,
+                float(entry.get("model_weight") or 1.0),
+                float(entry.get("clip_weight") if entry.get("clip_weight") is not None else entry.get("model_weight") or 1.0),
+                _as_text(entry.get("trigger")),
+            )
+        )
+    return {"entries": entries}
+
+
+def filter_lora_stack(
+    stack: dict[str, Any] | None,
+    stage: str = "image",
+    include_pose_on_face: bool = False,
+    include_clothing_on_face: bool = False,
+    include_location_on_face: bool = False,
+) -> dict[str, Any]:
+    """Keep the LoRAs that belong on the requested sampler stage."""
+    normalized = normalize_lora_stack(stack)
+    chosen = _as_text(stage) or "image"
+    if chosen != "face":
+        return normalized
+
+    allowed = set(FACE_SOURCES)
+    if include_pose_on_face:
+        allowed.add("pose")
+    if include_clothing_on_face:
+        allowed.add("clothing")
+    if include_location_on_face:
+        allowed.add("location")
+    return {
+        "entries": [
+            entry
+            for entry in normalized["entries"]
+            if _as_text(entry.get("source")) in allowed
+        ]
+    }
+
+
+def format_lora_stack(stack: dict[str, Any] | None) -> str:
+    """Return a readable one-line summary of a stack."""
+    entries = normalize_lora_stack(stack)["entries"]
+    if not entries:
+        return ""
+    parts = []
+    for entry in entries:
+        source = _as_text(entry.get("source")) or "extra"
+        name = _as_text(entry.get("name"))
+        weight = _format_weight(float(entry.get("model_weight") or 1.0))
+        parts.append(f"{source}:{name}@{weight}")
+    return "; ".join(parts)
+
+
+def resolve_lora_file(name: str) -> str | None:
+    """Find a LoRA file by relative path, filename, or stem."""
+    import folder_paths
+
+    raw = _as_text(name).replace("\\", "/")
+    if not raw:
+        return None
+
+    available = folder_paths.get_filename_list("loras")
+    candidates = [raw]
+    if not Path(raw).suffix:
+        candidates.extend([f"{raw}.safetensors", f"{raw}.ckpt", f"{raw}.pt"])
+
+    normalized_available = [(item, item.replace("\\", "/")) for item in available]
+    for candidate in candidates:
+        candidate_name = Path(candidate).name.lower()
+        for original, posix in normalized_available:
+            if posix.lower() == candidate.lower() or Path(posix).name.lower() == candidate_name:
+                return original
+
+    stem = Path(raw).stem.lower()
+    for original, posix in normalized_available:
+        if Path(posix).stem.lower() == stem:
+            return original
+
+    for original, posix in normalized_available:
+        filename = Path(posix).name.lower()
+        if filename.startswith(stem) or posix.lower().startswith(raw.lower()):
+            return original
+    return None
+
+
+def apply_lora_stack(model: Any, clip: Any, stack: dict[str, Any] | None) -> tuple[Any, Any, list[str], list[str]]:
+    """Apply each stack entry to MODEL/CLIP. Missing files are skipped."""
+    import comfy.sd
+    import comfy.utils
+    import folder_paths
+
+    applied: list[str] = []
+    missing: list[str] = []
+    model_lora = model
+    clip_lora = clip
+
+    for entry in normalize_lora_stack(stack)["entries"]:
+        name = _as_text(entry.get("name"))
+        resolved = resolve_lora_file(name)
+        if not resolved:
+            missing.append(name)
+            print(f"[ArtsyStages] LoRA not found, skipped: {name}")
+            continue
+        lora_path = folder_paths.get_full_path("loras", resolved)
+        if not lora_path:
+            missing.append(name)
+            print(f"[ArtsyStages] LoRA path missing, skipped: {name}")
+            continue
+        model_weight = float(entry.get("model_weight") or 1.0)
+        clip_weight = float(entry.get("clip_weight") if entry.get("clip_weight") is not None else model_weight)
+        print(f"[ArtsyStages] Applying LoRA {resolved} ({model_weight}/{clip_weight}) from {entry.get('source')}")
+        lora = comfy.utils.load_torch_file(lora_path, safe_load=True)
+        model_lora, clip_lora = comfy.sd.load_lora_for_models(
+            model_lora,
+            clip_lora,
+            lora,
+            model_weight,
+            clip_weight,
+        )
+        applied.append(f"{entry.get('source')}:{resolved}@{_format_weight(model_weight)}")
+
+    return model_lora, clip_lora, applied, missing
+
+
+class ApplyLoraStack:
+    """Apply an ArtsyStages LoRA stack to MODEL and CLIP."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "model": ("MODEL",),
+                "clip": ("CLIP",),
+                "loras": ("LORA_STACK",),
+                "stage": (list(STAGE_CHOICES), {"default": "image"}),
+                "enabled": ("BOOLEAN", {"default": True}),
+            },
+            "optional": {
+                "include_pose_on_face": ("BOOLEAN", {"default": False}),
+                "include_clothing_on_face": ("BOOLEAN", {"default": False}),
+                "include_location_on_face": ("BOOLEAN", {"default": False}),
+            },
+        }
+
+    RETURN_TYPES = ("MODEL", "CLIP", "STRING", "STRING")
+    RETURN_NAMES = ("model", "clip", "applied", "missing")
+    FUNCTION = "apply"
+    CATEGORY = "ArtsyStages/LoRAs"
+
+    def apply(
+        self,
+        model: Any,
+        clip: Any,
+        loras: dict[str, Any],
+        stage: str = "image",
+        enabled: bool = True,
+        include_pose_on_face: bool = False,
+        include_clothing_on_face: bool = False,
+        include_location_on_face: bool = False,
+    ) -> tuple[Any, Any, str, str]:
+        if not enabled:
+            return (model, clip, "", "")
+        filtered = filter_lora_stack(
+            loras,
+            stage=stage,
+            include_pose_on_face=include_pose_on_face,
+            include_clothing_on_face=include_clothing_on_face,
+            include_location_on_face=include_location_on_face,
+        )
+        model_lora, clip_lora, applied, missing = apply_lora_stack(model, clip, filtered)
+        return (model_lora, clip_lora, "; ".join(applied), ", ".join(missing))
+
+
+NODE_CLASS_MAPPINGS: dict[str, type] = {
+    "ArtsyStages_ApplyLoraStack": ApplyLoraStack,
+}
+
+NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
+    "ArtsyStages_ApplyLoraStack": "Apply LoRA Stack",
+}

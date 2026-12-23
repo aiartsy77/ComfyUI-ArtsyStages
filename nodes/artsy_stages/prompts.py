@@ -5,6 +5,14 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .loras import (
+    add_lora_text,
+    empty_lora_stack,
+    format_lora_stack,
+    merge_lora_stacks,
+    strip_lora_tags,
+)
+
 PROMPT_PART_KEYS = (
     "style_context",
     "substrate",
@@ -23,7 +31,7 @@ PROMPT_PART_KEYS = (
     "extra",
 )
 
-# Known <part> names only. <lora:...> is left untouched because it contains colons.
+# Known <part> names only. <lora:...> is left unmatched here because it contains colons.
 PLACEHOLDER_RE = re.compile(r"<([a-z][a-z0-9_]*)>")
 
 
@@ -32,6 +40,12 @@ def _as_text(value: Any) -> str:
     if value is None:
         return ""
     return str(value).strip()
+
+
+def _join_prompt(*parts: str) -> str:
+    """Join non-empty prompt fragments with comma separation."""
+    cleaned = [strip_lora_tags(part).strip().strip(",") for part in parts if part and strip_lora_tags(part).strip()]
+    return ", ".join(cleaned)
 
 
 def empty_prompt_parts() -> dict[str, str]:
@@ -45,10 +59,10 @@ def parts_from_scene(scene: dict[str, Any] | None) -> dict[str, str]:
     if not isinstance(scene, dict):
         return parts
     prompts = scene.get("prompts") if isinstance(scene.get("prompts"), dict) else {}
-    parts["pose"] = _as_text(prompts.get("pose"))
-    parts["perspective"] = _as_text(prompts.get("perspective"))
-    parts["expression"] = _as_text(prompts.get("expression"))
-    parts["extra"] = _as_text(prompts.get("extra"))
+    parts["pose"] = strip_lora_tags(_as_text(prompts.get("pose")))
+    parts["perspective"] = strip_lora_tags(_as_text(prompts.get("perspective")))
+    parts["expression"] = strip_lora_tags(_as_text(prompts.get("expression")))
+    parts["extra"] = strip_lora_tags(_as_text(prompts.get("extra")))
     return parts
 
 
@@ -59,7 +73,7 @@ def merge_prompt_parts(*sources: dict[str, Any] | None) -> dict[str, str]:
         if not isinstance(source, dict):
             continue
         for key in PROMPT_PART_KEYS:
-            value = _as_text(source.get(key))
+            value = strip_lora_tags(_as_text(source.get(key)))
             if value:
                 merged[key] = value
     return merged
@@ -104,13 +118,259 @@ def fill_base_prompt(template: str, parts: dict[str, str]) -> tuple[str, list[st
         key = match.group(1)
         if key not in PROMPT_PART_KEYS:
             return match.group(0)
-        value = _as_text(parts.get(key))
+        value = strip_lora_tags(_as_text(parts.get(key)))
         if not value and key not in missing:
             missing.append(key)
         return value
 
-    filled = PLACEHOLDER_RE.sub(replace, template or "")
+    filled = strip_lora_tags(PLACEHOLDER_RE.sub(replace, template or ""))
     return _cleanup_prompt(filled), missing
+
+
+def _nested_text(card: dict[str, Any], *keys: str) -> str:
+    """Read a nested string field from a card dictionary."""
+    current: Any = card
+    for key in keys:
+        if not isinstance(current, dict):
+            return ""
+        current = current.get(key)
+    return _as_text(current)
+
+
+def _scene_visibility(scene: dict[str, Any] | None) -> tuple[bool, bool]:
+    """Return front/rear visibility, defaulting to front when the scene is silent."""
+    if not isinstance(scene, dict):
+        return True, False
+    visible = scene.get("visible") if isinstance(scene.get("visible"), dict) else {}
+    front = bool(visible.get("front"))
+    rear = bool(visible.get("rear"))
+    if not front and not rear:
+        return True, False
+    return front, rear
+
+
+def _first_location(card: dict[str, Any]) -> str:
+    """Return the first non-empty location from a character card."""
+    locations = card.get("locations") if isinstance(card.get("locations"), dict) else {}
+    for item in locations.get("list") or []:
+        text = _as_text(item)
+        if text:
+            return text
+    return ""
+
+
+def parts_from_character(card: dict[str, Any] | None, scene: dict[str, Any] | None = None) -> dict[str, str]:
+    """Build text-only prompt parts from a character card and scene visibility."""
+    parts = empty_prompt_parts()
+    if not isinstance(card, dict):
+        return parts
+
+    front, rear = _scene_visibility(scene)
+    prefix = _as_text(card.get("prefix"))
+    trigger = _as_text(card.get("trigger"))
+    if prefix and trigger and prefix.lower() == trigger.lower():
+        parts["character"] = trigger
+    else:
+        parts["character"] = _join_prompt(prefix, trigger)
+    if not parts["character"]:
+        parts["character"] = _as_text(card.get("name")) or _as_text(card.get("id"))
+    parts["eyecolor"] = _nested_text(card, "traits", "eyes")
+    parts["hair"] = _nested_text(card, "traits", "hair")
+    parts["body"] = _join_prompt(
+        _nested_text(card, "traits", "skin"),
+        _nested_text(card, "body", "description"),
+        _nested_text(card, "body", "front") if front else "",
+        _nested_text(card, "body", "rear") if rear else "",
+    )
+    parts["clothing"] = _join_prompt(
+        _nested_text(card, "clothing", "upper_body"),
+        _nested_text(card, "clothing", "lower_body"),
+        _nested_text(card, "clothing", "extra_front") if front else "",
+        _nested_text(card, "clothing", "extra_rear") if rear else "",
+        _as_text(card.get("accessories")),
+    )
+    parts["footwear"] = _nested_text(card, "clothing", "footwear")
+    parts["location"] = _first_location(card)
+    parts["extra"] = _as_text(card.get("extra"))
+    return parts
+
+
+def _overlay_text_part(
+    parts: dict[str, str],
+    stack: dict[str, Any],
+    key: str,
+    text: str,
+    source: str,
+) -> None:
+    """Collect LoRAs from a mixed string and keep only the leftover words."""
+    leftover = add_lora_text(stack, source, text)
+    if leftover:
+        parts[key] = leftover
+
+
+def build_prompt_parts(
+    scene: dict[str, Any] | None = None,
+    character_card: dict[str, Any] | None = None,
+    parts: dict[str, Any] | None = None,
+    style_context: str = "",
+    substrate: str = "",
+    bonus: str = "",
+    clothing_lora: str = "",
+    location_lora: str = "",
+    location: str = "",
+    extra: str = "",
+    negative: str = "",
+) -> tuple[dict[str, str], dict[str, Any], str]:
+    """Assemble text-only prompt parts and an ordered LoRA stack."""
+    built = empty_prompt_parts()
+    stacks: list[dict[str, Any]] = []
+
+    scene_parts = parts_from_scene(scene)
+    built = merge_prompt_parts(built, scene_parts)
+    if isinstance(scene, dict) and _as_text(scene.get("lora")):
+        pose_stack = empty_lora_stack()
+        add_lora_text(pose_stack, "pose", _as_text(scene.get("lora")))
+        stacks.append(pose_stack)
+
+    character_parts = parts_from_character(character_card, scene)
+    built = merge_prompt_parts(built, character_parts)
+    if isinstance(character_card, dict):
+        character_stack = empty_lora_stack()
+        add_lora_text(
+            character_stack,
+            "character",
+            _as_text(character_card.get("lora")),
+            _as_text(character_card.get("trigger")),
+        )
+        stacks.append(character_stack)
+        default_location_lora = _nested_text(character_card, "locations", "default_lora")
+        if default_location_lora and not _as_text(location_lora):
+            location_stack = empty_lora_stack()
+            add_lora_text(location_stack, "location", default_location_lora)
+            stacks.append(location_stack)
+
+    overlay = empty_prompt_parts()
+    overlay_stack = empty_lora_stack()
+    if isinstance(parts, dict):
+        for key in PROMPT_PART_KEYS:
+            value = _as_text(parts.get(key))
+            if not value:
+                continue
+            source = {
+                "style_context": "style",
+                "substrate": "substrate",
+                "bonus": "bonus",
+                "character": "character",
+                "clothing_lora_tag": "clothing",
+                "clothing": "clothing",
+                "pose": "pose",
+                "location": "location",
+            }.get(key, "extra")
+            leftover = add_lora_text(overlay_stack, source, value)
+            if leftover:
+                overlay[key] = leftover
+    built = merge_prompt_parts(built, overlay)
+    stacks.append(overlay_stack)
+
+    extras = empty_prompt_parts()
+    extra_stack = empty_lora_stack()
+    _overlay_text_part(extras, extra_stack, "style_context", style_context, "style")
+    _overlay_text_part(extras, extra_stack, "substrate", substrate, "substrate")
+    _overlay_text_part(extras, extra_stack, "bonus", bonus, "bonus")
+    clothing_trigger = add_lora_text(extra_stack, "clothing", clothing_lora)
+    if clothing_trigger:
+        extras["clothing_lora_tag"] = clothing_trigger
+        extras["clothing"] = _join_prompt(clothing_trigger, built.get("clothing", ""))
+    if _as_text(location_lora):
+        location_trigger = add_lora_text(extra_stack, "location", location_lora)
+        if location_trigger:
+            extras["location"] = _join_prompt(location_trigger, location or built.get("location", ""))
+    if _as_text(location):
+        extras["location"] = _join_prompt(strip_lora_tags(location), extras.get("location", ""))
+    if _as_text(extra):
+        extras["extra"] = _join_prompt(built.get("extra", ""), extra)
+    built = merge_prompt_parts(built, extras)
+    stacks.append(extra_stack)
+
+    negative_text = _join_prompt(
+        _nested_text(character_card, "extra_negative") if isinstance(character_card, dict) else "",
+        negative,
+    )
+    return built, merge_lora_stacks(*stacks), negative_text
+
+
+def format_prompt_parts(parts: dict[str, str]) -> str:
+    """Return a readable preview of non-empty prompt parts."""
+    lines = [f"{key}: {parts[key]}" for key in PROMPT_PART_KEYS if _as_text(parts.get(key))]
+    return "\n".join(lines)
+
+
+def _card_prompt(card: dict[str, Any] | None, label: str) -> str:
+    """Read a base-prompt card template or raise a clear error."""
+    if not isinstance(card, dict):
+        raise ValueError(f"{label} base prompt card is missing.")
+    template = _as_text(card.get("prompt"))
+    if not template:
+        raise ValueError(f"{label} base prompt card has an empty prompt.")
+    return template
+
+
+class BuildPromptParts:
+    """Turn scene, character, and style strings into prompt parts and a LoRA stack."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "style_context": ("STRING", {"default": "", "multiline": True}),
+                "substrate": ("STRING", {"default": "", "multiline": True}),
+                "bonus": ("STRING", {"default": "", "multiline": True}),
+                "clothing_lora": ("STRING", {"default": "", "multiline": False}),
+                "location_lora": ("STRING", {"default": "", "multiline": False}),
+                "location": ("STRING", {"default": "", "multiline": False}),
+                "extra": ("STRING", {"default": "", "multiline": True}),
+                "negative": ("STRING", {"default": "", "multiline": True}),
+            },
+            "optional": {
+                "scene": ("SCENE",),
+                "character_card": ("CHARACTER_CARD",),
+                "parts": ("PROMPT_PARTS",),
+            },
+        }
+
+    RETURN_TYPES = ("PROMPT_PARTS", "LORA_STACK", "STRING", "STRING", "STRING")
+    RETURN_NAMES = ("parts", "loras", "lora_summary", "negative", "preview")
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/Prompts"
+
+    def build(
+        self,
+        style_context: str = "",
+        substrate: str = "",
+        bonus: str = "",
+        clothing_lora: str = "",
+        location_lora: str = "",
+        location: str = "",
+        extra: str = "",
+        negative: str = "",
+        scene: dict[str, Any] | None = None,
+        character_card: dict[str, Any] | None = None,
+        parts: dict[str, Any] | None = None,
+    ) -> tuple[dict[str, str], dict[str, Any], str, str, str]:
+        built, loras, negative_text = build_prompt_parts(
+            scene=scene,
+            character_card=character_card,
+            parts=parts,
+            style_context=style_context,
+            substrate=substrate,
+            bonus=bonus,
+            clothing_lora=clothing_lora,
+            location_lora=location_lora,
+            location=location,
+            extra=extra,
+            negative=negative,
+        )
+        return (built, loras, format_lora_stack(loras), negative_text, format_prompt_parts(built))
 
 
 class FillBasePrompt:
@@ -139,20 +399,63 @@ class FillBasePrompt:
         scene: dict[str, Any] | None = None,
         parts: dict[str, Any] | None = None,
     ) -> tuple[str, str, str, dict[str, str]]:
-        if not isinstance(card, dict):
-            raise ValueError("Base prompt card is missing.")
-        template = _as_text(card.get("prompt"))
-        if not template:
-            raise ValueError("Base prompt card has an empty prompt.")
+        template = _card_prompt(card, "Image")
         merged = merge_prompt_parts(parts_from_scene(scene), parts)
         prompt, missing = fill_base_prompt(template, merged)
         return (prompt, template, ", ".join(missing), merged)
 
 
+class FillStagePrompts:
+    """Fill the image and face base prompts from the same prompt parts."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "image_card": ("BASE_PROMPT_CARD",),
+            },
+            "optional": {
+                "face_card": ("BASE_PROMPT_CARD",),
+                "parts": ("PROMPT_PARTS",),
+                "scene": ("SCENE",),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING", "STRING", "STRING", "PROMPT_PARTS")
+    RETURN_NAMES = ("image_prompt", "face_prompt", "image_missing", "face_missing", "parts")
+    FUNCTION = "fill"
+    CATEGORY = "ArtsyStages/Prompts"
+
+    def fill(
+        self,
+        image_card: dict[str, Any],
+        face_card: dict[str, Any] | None = None,
+        parts: dict[str, Any] | None = None,
+        scene: dict[str, Any] | None = None,
+    ) -> tuple[str, str, str, str, dict[str, str]]:
+        merged = merge_prompt_parts(parts_from_scene(scene), parts)
+        image_prompt, image_missing = fill_base_prompt(_card_prompt(image_card, "Image"), merged)
+        face_prompt = ""
+        face_missing: list[str] = []
+        if isinstance(face_card, dict) and _as_text(face_card.get("prompt")):
+            face_prompt, face_missing = fill_base_prompt(_card_prompt(face_card, "Face"), merged)
+        return (
+            image_prompt,
+            face_prompt,
+            ", ".join(image_missing),
+            ", ".join(face_missing),
+            merged,
+        )
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
+    "ArtsyStages_BuildPromptParts": BuildPromptParts,
     "ArtsyStages_FillBasePrompt": FillBasePrompt,
+    "ArtsyStages_FillStagePrompts": FillStagePrompts,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
+    "ArtsyStages_BuildPromptParts": "Build Prompt Parts",
     "ArtsyStages_FillBasePrompt": "Fill Base Prompt",
+    "ArtsyStages_FillStagePrompts": "Fill Stage Prompts",
 }

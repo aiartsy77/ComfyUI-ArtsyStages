@@ -536,6 +536,7 @@ Build in this order so each step is usable:
 4. **Migrate old catalogs**, then correct inferred perspective visibility on important views.
 5. **Character/wardrobe `supports` / `obscures` / `traits` / `details`**, plus **Apply Conditional Details** and a preview.
 6. Wire `SCENE` into the later character prompt / stage pipeline.
+7. **Build Prompt Parts**, **Fill Stage Prompts**, and **Apply LoRA Stack**, plus `workflows/prompt_and_loras.json`.
 
 Example workflow in `/workflows` should be added when compose/resolve nodes land.
 
@@ -549,4 +550,6 @@ Out of scope for the first implementation pass: full character prompt assembly, 
 4. **Conditionals live as `details` on character and clothing cards**, evaluated against scene facts.
 5. **Phase 1–4 first** (cards, UI, compose/resolve, migration). Conditional details follow once character prompt resolving is in reach.
 6. **Nodes pass `SCENE_SELECTION` / `SCENE`.** The semicolon combo string is kept for metadata, preview, and replay.
-7. **Base prompt cards** use `<part>` placeholders such as `<character>` and `<expression>`. Only known part names are replaced, so `<lora:...>` stays intact. Face detailer cards use `kind: face` and a different template from full-image cards.
+7. **Base prompt cards** use `<part>` placeholders such as `<character>` and `<expression>`. Face detailer cards use `kind: face` and a different template from full-image cards.
+8. **LoRAs travel as a `LORA_STACK`**, not as tags inside the CLIP prompt. `Build Prompt Parts` collects character, pose, clothing, location, substrate, and bonus LoRAs, and writes text-only parts. `Apply LoRA Stack` loads that stack; the face stage keeps character and style LoRAs and skips pose, clothing, and location unless opted in.
+9. **CLIP prompts stay tag-free.** Fill nodes strip leftover `<lora:...>` tags. Clothing trigger words go into `<clothing>`; `<clothing_lora_tag>` remains a known placeholder for older templates.
