@@ -114,6 +114,17 @@ def _cleanup_prompt(text: str) -> str:
     return "\n".join(cleaned_lines).strip()
 
 
+def fill_eye_prompt(
+    template: str,
+    character_card: dict[str, Any] | None = None,
+    parts: dict[str, Any] | None = None,
+) -> str:
+    """Fill an eye-detailer prompt, using eye color from the character card or parts."""
+    merged = merge_prompt_parts(parts_from_character(character_card), parts)
+    prompt, _missing = fill_base_prompt(template, merged)
+    return prompt
+
+
 def fill_base_prompt(template: str, parts: dict[str, str]) -> tuple[str, list[str]]:
     """Replace known <part> placeholders and return the prompt plus empty used keys."""
     missing: list[str] = []

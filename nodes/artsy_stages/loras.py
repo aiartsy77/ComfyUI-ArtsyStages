@@ -24,7 +24,7 @@ LORA_SOURCE_ORDER = (
 )
 
 FACE_SOURCES = {"substrate", "bonus", "style", "character", "extra"}
-STAGE_CHOICES = ("image", "upscale", "face")
+STAGE_CHOICES = ("image", "polish", "upscale", "face", "eye")
 
 
 def _as_text(value: Any) -> str:

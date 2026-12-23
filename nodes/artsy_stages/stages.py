@@ -7,8 +7,18 @@ from typing import Any
 from .loras import empty_lora_stack, format_lora_tag, normalize_lora_stack
 from .style_cards import load_style_card, resolve_style_card_path, resolve_style_selection
 
-STAGE_CHOICES = ("image", "upscale", "face")
+STAGE_CHOICES = ("image", "polish", "upscale", "face")
 STRENGTH_CHOICES = ("light", "medium", "strong", "very_strong")
+DEFAULT_EYE_PROMPT = (
+    "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, "
+    "eye highlights, clear iris, round iris, round pupil, black pupils"
+)
+REFINE_PRESETS: dict[str, tuple[int, float]] = {
+    "light": (4, 0.10),
+    "medium": (8, 0.20),
+    "strong": (12, 0.30),
+    "very_strong": (20, 0.50),
+}
 
 # Image keeps denoise at 1.0 and scales steps. Refine stages use the polish table.
 STRENGTH_PRESETS: dict[str, dict[str, tuple[int, float]]] = {
@@ -18,18 +28,10 @@ STRENGTH_PRESETS: dict[str, dict[str, tuple[int, float]]] = {
         "strong": (32, 1.0),
         "very_strong": (40, 1.0),
     },
-    "upscale": {
-        "light": (4, 0.10),
-        "medium": (8, 0.20),
-        "strong": (12, 0.30),
-        "very_strong": (20, 0.50),
-    },
-    "face": {
-        "light": (4, 0.10),
-        "medium": (8, 0.20),
-        "strong": (12, 0.30),
-        "very_strong": (20, 0.50),
-    },
+    "polish": REFINE_PRESETS,
+    "upscale": REFINE_PRESETS,
+    "face": REFINE_PRESETS,
+    "eye": REFINE_PRESETS,
 }
 
 
@@ -72,6 +74,36 @@ def checkpoint_choices() -> list[str]:
     except Exception:
         pass
     return [""]
+
+
+def lora_choices() -> list[str]:
+    """Return installed LoRA filenames, with an empty first choice for optional slots."""
+    try:
+        import folder_paths
+
+        names = folder_paths.get_filename_list("loras")
+        if names:
+            return [""] + list(names)
+    except Exception:
+        pass
+    return [""]
+
+
+def build_eye_lora_stack(
+    lora_1: str = "",
+    weight_1: float = 1.0,
+    lora_2: str = "",
+    weight_2: float = 1.0,
+) -> dict[str, Any]:
+    """Build a LoRA stack from the optional eye-detailer LoRA slots."""
+    from .loras import empty_lora_stack, make_lora_entry
+
+    stack = empty_lora_stack()
+    for name, weight in ((lora_1, weight_1), (lora_2, weight_2)):
+        clean = _as_text(name)
+        if clean:
+            stack["entries"].append(make_lora_entry("extra", clean, _as_float(weight, 1.0)))
+    return stack
 
 
 def strength_values(stage: str, strength: str) -> tuple[int, float]:
@@ -409,11 +441,89 @@ class ResolveStage:
         )
 
 
+class StageToggle:
+    """On/off switch for a stage that needs no other settings."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "enabled": ("BOOLEAN", {"default": True}),
+            },
+        }
+
+    RETURN_TYPES = ("BOOLEAN",)
+    RETURN_NAMES = ("enabled",)
+    FUNCTION = "value"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def value(self, enabled: bool = True) -> tuple[bool]:
+        return (_as_bool(enabled, True),)
+
+
+class EyeDetailSettings:
+    """Compact eye-detailer settings: checkpoint, optional LoRAs, and an eye-color prompt."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        checkpoints = checkpoint_choices()
+        loras = lora_choices()
+        return {
+            "required": {
+                "enabled": ("BOOLEAN", {"default": True}),
+                "strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
+                "checkpoint": (checkpoints, {"default": checkpoints[0]}),
+                "lora_1": (loras, {"default": loras[0]}),
+                "weight_1": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_2": (loras, {"default": loras[0]}),
+                "weight_2": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "prompt": ("STRING", {"default": DEFAULT_EYE_PROMPT, "multiline": True}),
+            },
+            "optional": {
+                "character_card": ("CHARACTER_CARD",),
+                "parts": ("PROMPT_PARTS",),
+            },
+        }
+
+    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STRING", "LORA_STACK", "STRING")
+    RETURN_NAMES = ("enabled", "steps", "denoise", "checkpoint", "loras", "prompt")
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def build(
+        self,
+        enabled: bool = True,
+        strength: str = "medium",
+        checkpoint: str = "",
+        lora_1: str = "",
+        weight_1: float = 1.0,
+        lora_2: str = "",
+        weight_2: float = 1.0,
+        prompt: str = DEFAULT_EYE_PROMPT,
+        character_card: dict[str, Any] | None = None,
+        parts: dict[str, Any] | None = None,
+    ) -> tuple[bool, int, float, str, dict[str, Any], str]:
+        from .prompts import fill_eye_prompt
+
+        steps, denoise = strength_values("eye", strength)
+        filled = fill_eye_prompt(prompt or DEFAULT_EYE_PROMPT, character_card=character_card, parts=parts)
+        return (
+            _as_bool(enabled, True),
+            steps,
+            denoise,
+            _as_text(checkpoint),
+            build_eye_lora_stack(lora_1, weight_1, lora_2, weight_2),
+            filled,
+        )
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_Seed": Seed,
     "ArtsyStages_SelectCheckpoint": SelectCheckpoint,
     "ArtsyStages_StageSettings": StageSettings,
     "ArtsyStages_ResolveStage": ResolveStage,
+    "ArtsyStages_StageToggle": StageToggle,
+    "ArtsyStages_EyeDetailSettings": EyeDetailSettings,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
@@ -421,4 +531,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_SelectCheckpoint": "Select Checkpoint",
     "ArtsyStages_StageSettings": "Stage Settings",
     "ArtsyStages_ResolveStage": "Resolve Stage",
+    "ArtsyStages_StageToggle": "Stage Toggle",
+    "ArtsyStages_EyeDetailSettings": "Eye Detail Settings",
 }
