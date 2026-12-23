@@ -1014,6 +1014,7 @@ function attachStyleSelector(node, widgetName = "selection") {
   root.appendChild(selectedHost);
 
   const selectionWidget = node.widgets?.find((widget) => widget.name === widgetName);
+  hideWidget(selectionWidget);
 
   const writeItems = (items) => {
     if (selectionWidget) {
@@ -1112,9 +1113,25 @@ function moveWidgetAfter(node, widgetName, afterName) {
   widgets.splice(insertAt, 0, widget);
 }
 
+function moveWidgetToEnd(node, widgetName) {
+  const widgets = node.widgets;
+  if (!widgets) {
+    return;
+  }
+  const from = widgets.findIndex((widget) => widget.name === widgetName);
+  if (from < 0 || from === widgets.length - 1) {
+    return;
+  }
+  const [widget] = widgets.splice(from, 1);
+  widgets.push(widget);
+}
+
 function orderStageSettingsPickers(node) {
   moveWidgetAfter(node, "substrate_picker", "substrate");
   moveWidgetAfter(node, "style_selection_selector", "style_selection");
+  moveWidgetToEnd(node, "override_style");
+  moveWidgetToEnd(node, "style_selection");
+  moveWidgetToEnd(node, "style_selection_selector");
   node.setDirtyCanvas(true, true);
 }
 

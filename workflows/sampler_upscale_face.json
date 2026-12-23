@@ -56,7 +56,9 @@
         "expression": "NEUTRAL",
         "extra": "",
         "scene_compose": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 2,
@@ -167,7 +169,9 @@
         "seed": 1,
         "control_after_generate": "fixed",
         "combo": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 3,
@@ -178,7 +182,7 @@
       ],
       "size": [
         360,
-        90
+        160
       ],
       "flags": {},
       "order": 1,
@@ -204,12 +208,18 @@
       ],
       "widgets_values": [
         "chun_li_akilora.yaml",
-        ""
+        "",
+        false,
+        1
       ],
       "widgets_values_named": {
         "card": "chun_li_akilora.yaml",
-        "card_picker": ""
-      }
+        "card_picker": "",
+        "override_weight": false,
+        "weight": 1
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 4,
@@ -276,7 +286,9 @@
         "override_weight": false,
         "weight": 1,
         "color_override": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 5,
@@ -328,7 +340,9 @@
       "widgets_values_named": {
         "card": "3DMIX.yaml",
         "card_picker": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 6,
@@ -386,7 +400,9 @@
       "widgets_values_named": {
         "selection": "[{\"id\":\"IndigoSFM\",\"weight\":0.8}]",
         "selection_selector": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 8,
@@ -431,7 +447,9 @@
       "widgets_values_named": {
         "card": "FEMALE_IMAGE.yaml",
         "card_picker": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 22,
@@ -475,7 +493,9 @@
       "widgets_values_named": {
         "card": "FEMALE_FACE.yaml",
         "card_picker": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 7,
@@ -575,14 +595,14 @@
       "title": "Base Prompt Parts",
       "widgets_values": [
         "",
-        "",
         ""
       ],
       "widgets_values_named": {
-        "bonus": "",
         "extra": "",
         "negative": ""
-      }
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 9,
@@ -663,7 +683,9 @@
           "links": []
         }
       ],
-      "title": "Base Stage Prompts"
+      "title": "Base Stage Prompts",
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 41,
@@ -706,7 +728,9 @@
       ],
       "widgets_values_named": {
         "ckpt_name": "Illustrious\\theIWondermix_v7.safetensors"
-      }
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 40,
@@ -752,7 +776,9 @@
       "widgets_values_named": {
         "seed": 1,
         "control_after_generate": "randomize"
-      }
+      },
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 42,
@@ -825,12 +851,10 @@
         "Illustrious\\theIWondermix_v7.safetensors",
         false,
         "",
+        "pass through",
+        "",
         false,
         "[{\"id\":\"IndigoSFM\",\"weight\":0.8},{\"id\":\"Artist_Jankey18rnbadd\",\"weight\":0.6}]",
-        false,
-        "",
-        false,
-        "",
         "",
         ""
       ],
@@ -848,13 +872,13 @@
         "substrate": "",
         "override_style": false,
         "style_selection": "[{\"id\":\"IndigoSFM\",\"weight\":0.8},{\"id\":\"Artist_Jankey18rnbadd\",\"weight\":0.6}]",
-        "override_bonus": false,
-        "bonus": "",
-        "override_extra": false,
         "extra": "",
         "substrate_picker": "",
-        "style_selection_selector": ""
-      }
+        "style_selection_selector": "",
+        "extra_mode": "pass through"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 43,
@@ -927,12 +951,10 @@
         "Illustrious\\theIWondermix_v7.safetensors",
         false,
         "",
+        "pass through",
+        "",
         false,
         "[]",
-        false,
-        "",
-        false,
-        "",
         "",
         ""
       ],
@@ -950,13 +972,13 @@
         "substrate": "",
         "override_style": false,
         "style_selection": "[]",
-        "override_bonus": false,
-        "bonus": "",
-        "override_extra": false,
         "extra": "",
         "substrate_picker": "",
-        "style_selection_selector": ""
-      }
+        "style_selection_selector": "",
+        "extra_mode": "pass through"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 44,
@@ -1029,12 +1051,10 @@
         "Illustrious\\theIWondermix_v7.safetensors",
         false,
         "",
+        "pass through",
+        "",
         false,
         "[]",
-        false,
-        "",
-        false,
-        "",
         "",
         ""
       ],
@@ -1052,13 +1072,13 @@
         "substrate": "",
         "override_style": false,
         "style_selection": "[]",
-        "override_bonus": false,
-        "bonus": "",
-        "override_extra": false,
         "extra": "",
         "substrate_picker": "",
-        "style_selection_selector": ""
-      }
+        "style_selection_selector": "",
+        "extra_mode": "pass through"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 50,
@@ -1139,17 +1159,9 @@
           ]
         },
         {
-          "name": "bonus",
-          "type": "STRING",
-          "slot_index": 3,
-          "links": [
-            16
-          ]
-        },
-        {
           "name": "extra",
           "type": "STRING",
-          "slot_index": 4,
+          "slot_index": 3,
           "links": [
             17
           ]
@@ -1157,7 +1169,7 @@
         {
           "name": "character_weight",
           "type": "FLOAT",
-          "slot_index": 5,
+          "slot_index": 4,
           "links": [
             29
           ]
@@ -1165,13 +1177,15 @@
         {
           "name": "clothing_weight",
           "type": "FLOAT",
-          "slot_index": 6,
+          "slot_index": 5,
           "links": [
             30
           ]
         }
       ],
-      "title": "Resolve Sampler"
+      "title": "Resolve Sampler",
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 51,
@@ -1197,20 +1211,12 @@
       },
       "inputs": [
         {
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": 16
-        },
-        {
           "name": "extra",
           "type": "STRING",
           "widget": {
             "name": "extra"
           },
-          "link": 17
+          "link": null
         },
         {
           "name": "negative",
@@ -1249,6 +1255,12 @@
           "shape": 7,
           "type": "PROMPT_PARTS",
           "link": null
+        },
+        {
+          "name": "resolved_extra",
+          "type": "STRING",
+          "shape": 7,
+          "link": 17
         }
       ],
       "outputs": [
@@ -1292,14 +1304,14 @@
       "title": "Sampler Prompt Parts",
       "widgets_values": [
         "",
-        "",
         ""
       ],
       "widgets_values_named": {
-        "bonus": "",
         "extra": "",
         "negative": ""
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 52,
@@ -1370,7 +1382,9 @@
           "links": []
         }
       ],
-      "title": "Sampler Prompt"
+      "title": "Sampler Prompt",
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 53,
@@ -1438,7 +1452,9 @@
       ],
       "widgets_values_named": {
         "ckpt_name": "Illustrious\\theIWondermix_v7.safetensors"
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 11,
@@ -1540,7 +1556,9 @@
         "enabled": true,
         "character_weight": -1,
         "clothing_weight": -1
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 12,
@@ -1599,7 +1617,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 13,
@@ -1658,7 +1678,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 14,
@@ -1704,7 +1726,9 @@
         "width": 832,
         "height": 1216,
         "batch_size": 1
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 15,
@@ -1803,7 +1827,9 @@
         "sampler_name": "euler",
         "scheduler": "normal",
         "denoise": 1
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 16,
@@ -1850,7 +1876,9 @@
             44
           ]
         }
-      ]
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 60,
@@ -1931,17 +1959,9 @@
           ]
         },
         {
-          "name": "bonus",
-          "type": "STRING",
-          "slot_index": 3,
-          "links": [
-            50
-          ]
-        },
-        {
           "name": "extra",
           "type": "STRING",
-          "slot_index": 4,
+          "slot_index": 3,
           "links": [
             51
           ]
@@ -1949,7 +1969,7 @@
         {
           "name": "character_weight",
           "type": "FLOAT",
-          "slot_index": 5,
+          "slot_index": 4,
           "links": [
             63
           ]
@@ -1957,13 +1977,15 @@
         {
           "name": "clothing_weight",
           "type": "FLOAT",
-          "slot_index": 6,
+          "slot_index": 5,
           "links": [
             64
           ]
         }
       ],
-      "title": "Resolve Upscale"
+      "title": "Resolve Upscale",
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 61,
@@ -1989,20 +2011,12 @@
       },
       "inputs": [
         {
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": 50
-        },
-        {
           "name": "extra",
           "type": "STRING",
           "widget": {
             "name": "extra"
           },
-          "link": 51
+          "link": null
         },
         {
           "name": "negative",
@@ -2041,6 +2055,12 @@
           "shape": 7,
           "type": "PROMPT_PARTS",
           "link": null
+        },
+        {
+          "name": "resolved_extra",
+          "type": "STRING",
+          "shape": 7,
+          "link": 51
         }
       ],
       "outputs": [
@@ -2084,14 +2104,14 @@
       "title": "Upscale Prompt Parts",
       "widgets_values": [
         "",
-        "",
         ""
       ],
       "widgets_values_named": {
-        "bonus": "",
         "extra": "",
         "negative": ""
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 62,
@@ -2162,7 +2182,9 @@
           "links": []
         }
       ],
-      "title": "Upscale Prompt Fill"
+      "title": "Upscale Prompt Fill",
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 63,
@@ -2230,7 +2252,9 @@
       ],
       "widgets_values_named": {
         "ckpt_name": "Illustrious\\theIWondermix_v7.safetensors"
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 23,
@@ -2332,7 +2356,9 @@
         "enabled": true,
         "character_weight": -1,
         "clothing_weight": -1
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 34,
@@ -2391,7 +2417,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 35,
@@ -2450,7 +2478,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 27,
@@ -2492,7 +2522,9 @@
       ],
       "widgets_values_named": {
         "model_name": "4x_foolhardy_Remacri.pth"
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 28,
@@ -2629,7 +2661,9 @@
         "force_uniform_tiles": true,
         "tiled_decode": false,
         "batch_size": 1
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 70,
@@ -2710,17 +2744,9 @@
           ]
         },
         {
-          "name": "bonus",
-          "type": "STRING",
-          "slot_index": 3,
-          "links": [
-            84
-          ]
-        },
-        {
           "name": "extra",
           "type": "STRING",
-          "slot_index": 4,
+          "slot_index": 3,
           "links": [
             85
           ]
@@ -2728,7 +2754,7 @@
         {
           "name": "character_weight",
           "type": "FLOAT",
-          "slot_index": 5,
+          "slot_index": 4,
           "links": [
             97
           ]
@@ -2736,13 +2762,15 @@
         {
           "name": "clothing_weight",
           "type": "FLOAT",
-          "slot_index": 6,
+          "slot_index": 5,
           "links": [
             98
           ]
         }
       ],
-      "title": "Resolve Face"
+      "title": "Resolve Face",
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 71,
@@ -2768,20 +2796,12 @@
       },
       "inputs": [
         {
-          "name": "bonus",
-          "type": "STRING",
-          "widget": {
-            "name": "bonus"
-          },
-          "link": 84
-        },
-        {
           "name": "extra",
           "type": "STRING",
           "widget": {
             "name": "extra"
           },
-          "link": 85
+          "link": null
         },
         {
           "name": "negative",
@@ -2820,6 +2840,12 @@
           "shape": 7,
           "type": "PROMPT_PARTS",
           "link": null
+        },
+        {
+          "name": "resolved_extra",
+          "type": "STRING",
+          "shape": 7,
+          "link": 85
         }
       ],
       "outputs": [
@@ -2863,14 +2889,14 @@
       "title": "Face Prompt Parts",
       "widgets_values": [
         "",
-        "",
         ""
       ],
       "widgets_values_named": {
-        "bonus": "",
         "extra": "",
         "negative": ""
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 72,
@@ -2941,7 +2967,9 @@
           "links": []
         }
       ],
-      "title": "Face Prompt Fill"
+      "title": "Face Prompt Fill",
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 73,
@@ -3009,7 +3037,9 @@
       ],
       "widgets_values_named": {
         "ckpt_name": "Illustrious\\theIWondermix_v7.safetensors"
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 24,
@@ -3112,7 +3142,9 @@
         "enabled": true,
         "character_weight": -1,
         "clothing_weight": -1
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 25,
@@ -3171,7 +3203,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 26,
@@ -3230,7 +3264,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 30,
@@ -3278,7 +3314,9 @@
       ],
       "widgets_values_named": {
         "model_name": "bbox/face_yolov8m.pt"
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 31,
@@ -3322,7 +3360,9 @@
       "widgets_values_named": {
         "model_name": "sam_vit_b_01ec64.pth",
         "device_mode": "AUTO"
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 32,
@@ -3537,7 +3577,9 @@
         "noise_mask_feather": 20,
         "tiled_encode": false,
         "tiled_decode": false
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 17,
@@ -3593,7 +3635,9 @@
         "skip_pause": false,
         "upload": "image",
         "review_preview": ""
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 29,
@@ -3649,7 +3693,9 @@
         "skip_pause": false,
         "upload": "image",
         "review_preview": ""
-      }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
     },
     {
       "id": 33,
@@ -3705,7 +3751,9 @@
         "skip_pause": false,
         "upload": "image",
         "review_preview": ""
-      }
+      },
+      "color": "#432",
+      "bgcolor": "#653"
     },
     {
       "id": 18,
@@ -3768,7 +3816,9 @@
       ],
       "widgets_values_named": {
         "on_conflict": "increment"
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     },
     {
       "id": 74,
@@ -3820,7 +3870,7 @@
       },
       "inputs": [
         {
-          "name": "\u21a6 patch",
+          "name": "↦ patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -3840,7 +3890,9 @@
           "link": 118
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 75,
@@ -3974,7 +4026,9 @@
       "widgets_values_named": {
         "seed": 0,
         "checkpoint": ""
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     },
     {
       "id": 76,
@@ -4034,7 +4088,9 @@
         "root": "",
         "project": "",
         "group": ""
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     }
   ],
   "links": [
@@ -4159,19 +4215,11 @@
       "PROMPT_PARTS"
     ],
     [
-      16,
+      17,
       50,
       3,
       51,
-      0,
-      "STRING"
-    ],
-    [
-      17,
-      50,
-      4,
-      51,
-      1,
+      7,
       "STRING"
     ],
     [
@@ -4179,7 +4227,7 @@
       7,
       3,
       51,
-      2,
+      1,
       "STRING"
     ],
     [
@@ -4187,7 +4235,7 @@
       2,
       0,
       51,
-      3,
+      2,
       "SCENE"
     ],
     [
@@ -4195,7 +4243,7 @@
       4,
       0,
       51,
-      4,
+      3,
       "CHARACTER_CARD"
     ],
     [
@@ -4203,7 +4251,7 @@
       50,
       1,
       51,
-      5,
+      4,
       "SUBSTRATE_CARD"
     ],
     [
@@ -4211,7 +4259,7 @@
       50,
       2,
       51,
-      6,
+      5,
       "STYLE_SELECTION"
     ],
     [
@@ -4265,7 +4313,7 @@
     [
       29,
       50,
-      5,
+      4,
       11,
       3,
       "FLOAT"
@@ -4273,7 +4321,7 @@
     [
       30,
       50,
-      6,
+      5,
       11,
       4,
       "FLOAT"
@@ -4431,19 +4479,11 @@
       "PROMPT_PARTS"
     ],
     [
-      50,
+      51,
       60,
       3,
       61,
-      0,
-      "STRING"
-    ],
-    [
-      51,
-      60,
-      4,
-      61,
-      1,
+      7,
       "STRING"
     ],
     [
@@ -4451,7 +4491,7 @@
       7,
       3,
       61,
-      2,
+      1,
       "STRING"
     ],
     [
@@ -4459,7 +4499,7 @@
       2,
       0,
       61,
-      3,
+      2,
       "SCENE"
     ],
     [
@@ -4467,7 +4507,7 @@
       4,
       0,
       61,
-      4,
+      3,
       "CHARACTER_CARD"
     ],
     [
@@ -4475,7 +4515,7 @@
       60,
       1,
       61,
-      5,
+      4,
       "SUBSTRATE_CARD"
     ],
     [
@@ -4483,7 +4523,7 @@
       60,
       2,
       61,
-      6,
+      5,
       "STYLE_SELECTION"
     ],
     [
@@ -4537,7 +4577,7 @@
     [
       63,
       60,
-      5,
+      4,
       23,
       3,
       "FLOAT"
@@ -4545,7 +4585,7 @@
     [
       64,
       60,
-      6,
+      5,
       23,
       4,
       "FLOAT"
@@ -4703,19 +4743,11 @@
       "PROMPT_PARTS"
     ],
     [
-      84,
+      85,
       70,
       3,
       71,
-      0,
-      "STRING"
-    ],
-    [
-      85,
-      70,
-      4,
-      71,
-      1,
+      7,
       "STRING"
     ],
     [
@@ -4723,7 +4755,7 @@
       7,
       3,
       71,
-      2,
+      1,
       "STRING"
     ],
     [
@@ -4731,7 +4763,7 @@
       2,
       0,
       71,
-      3,
+      2,
       "SCENE"
     ],
     [
@@ -4739,7 +4771,7 @@
       4,
       0,
       71,
-      4,
+      3,
       "CHARACTER_CARD"
     ],
     [
@@ -4747,7 +4779,7 @@
       70,
       1,
       71,
-      5,
+      4,
       "SUBSTRATE_CARD"
     ],
     [
@@ -4755,7 +4787,7 @@
       70,
       2,
       71,
-      6,
+      5,
       "STYLE_SELECTION"
     ],
     [
@@ -4809,7 +4841,7 @@
     [
       97,
       70,
-      5,
+      4,
       24,
       3,
       "FLOAT"
@@ -4817,7 +4849,7 @@
     [
       98,
       70,
-      6,
+      5,
       24,
       4,
       "FLOAT"

@@ -35,6 +35,8 @@ async function apiJson(path, options) {
   return data;
 }
 
+const LORA_TAG_RE = /<lora:([^:>]+)(?::([-+]?\d*\.?\d+))?(?::([-+]?\d*\.?\d+))?>/i;
+
 function matchesFilter(card, keyword) {
   if (!keyword) {
     return true;
@@ -43,6 +45,38 @@ function matchesFilter(card, keyword) {
     .join(" ")
     .toLowerCase();
   return haystack.includes(keyword);
+}
+
+function formatWeight(weight) {
+  const text = Number(weight).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+  return text || "0";
+}
+
+function cardLoraWeight(card) {
+  const lora = String(card?.lora || "").trim();
+  if (!lora) {
+    return null;
+  }
+  const match = lora.match(LORA_TAG_RE);
+  if (!match) {
+    return 1;
+  }
+  if (match[2] == null || String(match[2]).trim() === "") {
+    return 1;
+  }
+  const parsed = Number(match[2]);
+  return Number.isFinite(parsed) ? parsed : 1;
+}
+
+function selectedWeightLabel(card, overrideWidget, weightWidget) {
+  if (Boolean(overrideWidget?.value)) {
+    return `weight ${formatWeight(weightWidget?.value ?? 1)} override`;
+  }
+  const weight = cardLoraWeight(card);
+  if (weight == null) {
+    return "no LoRA";
+  }
+  return `weight ${formatWeight(weight)}`;
 }
 
 function openEditor({ title, path, folder, filename, yamlText, folders, overwrite, onSaved }) {
@@ -137,6 +171,8 @@ function attachPicker(node) {
   loadStyles();
 
   const cardWidget = node.widgets?.find((widget) => widget.name === "card");
+  const overrideWidget = node.widgets?.find((widget) => widget.name === "override_weight");
+  const weightWidget = node.widgets?.find((widget) => widget.name === "weight");
   hideWidget(cardWidget);
 
   const root = document.createElement("div");
@@ -161,13 +197,28 @@ function attachPicker(node) {
 
   const renderChoice = () => {
     const current = selectedCard();
+    const path = current ? current.path : selectedPath();
+    const weightLabel = current ? selectedWeightLabel(current, overrideWidget, weightWidget) : "";
     updateChoiceButton(choiceButton, {
       name: current?.name || current?.filename || selectedPath(),
-      detail: current ? current.path : selectedPath(),
+      detail: path ? (weightLabel ? `${path} · ${weightLabel}` : path) : "",
       emptyName: "No character card selected",
       emptyDetail: "Click to choose, filter, or manage cards",
     });
   };
+
+  const watchWidget = (widget) => {
+    if (!widget) {
+      return;
+    }
+    const previous = widget.callback;
+    widget.callback = function (...args) {
+      previous?.apply(this, args);
+      renderChoice();
+    };
+  };
+  watchWidget(overrideWidget);
+  watchWidget(weightWidget);
 
   const setSelectedPath = (path, modal) => {
     if (cardWidget) {
@@ -295,10 +346,11 @@ function attachPicker(node) {
         }
       }
       const current = selectedCard();
+      const weightLabel = selectedWeightLabel(current, overrideWidget, weightWidget);
       statusEl.textContent = current
-        ? `Selected: ${current.name || current.filename} (${current.path})`
+        ? `Selected: ${current.name || current.filename} (${current.path}) · ${weightLabel}`
         : selectedPath()
-          ? `Selected: ${selectedPath()}`
+          ? `Selected: ${selectedPath()} · ${weightLabel}`
           : "No card selected";
     };
 
@@ -398,8 +450,15 @@ function attachPicker(node) {
     hideOnZoom: false,
     getMinHeight: () => 46,
   });
+  // Keep the card picker above the optional LoRA weight override.
+  const pickerIndex = node.widgets.findIndex((widget) => widget.name === "card_picker");
+  if (pickerIndex > 0) {
+    const [pickerWidget] = node.widgets.splice(pickerIndex, 1);
+    const cardIndex = node.widgets.findIndex((widget) => widget.name === "card");
+    node.widgets.splice(cardIndex + 1, 0, pickerWidget);
+  }
 
-  fitCompactNode(node, 320, 90, 520);
+  fitCompactNode(node, 320, 160, 520);
   renderChoice();
   refreshCatalog().catch((error) => {
     updateChoiceButton(choiceButton, {

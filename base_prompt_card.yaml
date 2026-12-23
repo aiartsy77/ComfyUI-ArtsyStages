@@ -4,7 +4,6 @@ kind: "image"
 prompt: |
   <style_context>
   <substrate>
-  <bonus>
   <character>
   <perspective>
   <eyecolor>

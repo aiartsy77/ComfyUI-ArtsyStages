@@ -56,7 +56,9 @@
         "expression": "NEUTRAL",
         "extra": "",
         "scene_compose": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 2,
@@ -158,7 +160,9 @@
         "seed": 1,
         "control_after_generate": "",
         "combo": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 3,
@@ -169,7 +173,7 @@
       ],
       "size": [
         360,
-        90
+        160
       ],
       "flags": {},
       "order": 1,
@@ -195,12 +199,18 @@
       ],
       "widgets_values": [
         "ff_tifa_mrbones.yaml",
-        ""
+        "",
+        false,
+        1
       ],
       "widgets_values_named": {
         "card": "ff_tifa_mrbones.yaml",
-        "card_picker": ""
-      }
+        "card_picker": "",
+        "override_weight": false,
+        "weight": 1
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 4,
@@ -264,7 +274,9 @@
         "override_weight": false,
         "weight": 1,
         "color_override": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 5,
@@ -313,7 +325,9 @@
       "widgets_values_named": {
         "card": "LITEY.yaml",
         "card_picker": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 6,
@@ -368,7 +382,9 @@
       "widgets_values_named": {
         "selection": "[{\"id\":\"IL_Murakami_Teruaki\",\"weight\":1}]",
         "style_selector": ""
-      }
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 7,
@@ -464,14 +480,14 @@
       ],
       "widgets_values": [
         "",
-        "",
         ""
       ],
       "widgets_values_named": {
-        "bonus": "",
         "extra": "",
         "negative": ""
-      }
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 8,
@@ -513,7 +529,9 @@
       "widgets_values_named": {
         "card": "FEMALE_IMAGE.yaml",
         "card_picker": ""
-      }
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 9,
@@ -583,7 +601,9 @@
           "slot_index": 3,
           "links": null
         }
-      ]
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 10,
@@ -641,7 +661,9 @@
       ],
       "widgets_values_named": {
         "ckpt_name": "Illustrious\\theIWondermix_v7.safetensors"
-      }
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
       "id": 11,
@@ -720,7 +742,9 @@
       "widgets_values_named": {
         "stage": "image",
         "enabled": true
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 12,
@@ -779,7 +803,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 13,
@@ -838,7 +864,9 @@
       ],
       "widgets_values_named": {
         "text": ""
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 14,
@@ -884,7 +912,9 @@
         "width": 832,
         "height": 1216,
         "batch_size": 1
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 15,
@@ -959,7 +989,9 @@
         "sampler_name": "euler",
         "scheduler": "normal",
         "denoise": 1
-      }
+      },
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 16,
@@ -1006,7 +1038,9 @@
             25
           ]
         }
-      ]
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
     },
     {
       "id": 17,
@@ -1062,7 +1096,9 @@
         "skip_pause": false,
         "upload": "image",
         "review_preview": ""
-      }
+      },
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 18,
@@ -1125,7 +1161,9 @@
       ],
       "widgets_values_named": {
         "on_conflict": "increment"
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     },
     {
       "id": 21,
@@ -1178,7 +1216,9 @@
         }
       ],
       "widgets_values": [],
-      "widgets_values_named": {}
+      "widgets_values_named": {},
+      "color": "#222",
+      "bgcolor": "#000"
     },
     {
       "id": 22,
@@ -1312,7 +1352,9 @@
       "widgets_values_named": {
         "seed": 1,
         "checkpoint": "Illustrious\\theIWondermix_v7.safetensors"
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     },
     {
       "id": 23,
@@ -1372,7 +1414,9 @@
         "root": "",
         "project": "",
         "group": ""
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     }
   ],
   "links": [

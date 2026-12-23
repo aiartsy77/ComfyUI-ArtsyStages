@@ -12,6 +12,7 @@ import yaml
 
 from .config import PACK_ROOT, get_character_cards_dir, get_character_cards_path_setting
 from .favorites import path_is_favorite, update_favorite_paths
+from .loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
 # Empty defaults matching character_card.yaml.
 CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
@@ -175,6 +176,38 @@ def load_character_card(filename: str | Path) -> dict[str, Any]:
     """Load a character card YAML file and fill missing keys from the template."""
     card_path = resolve_card_path(str(filename))
     return _apply_defaults(CHARACTER_CARD_TEMPLATE, _read_yaml_mapping(card_path))
+
+
+def apply_character_weight(lora: Any, weight: float, *, override_weight: bool = False) -> str:
+    """Rewrite character LoRA tags when override_weight is enabled."""
+    text = "" if lora is None else str(lora).strip()
+    if not text or not override_weight:
+        return text
+    value = float(weight)
+    tags = parse_lora_tags(text)
+    leftover = strip_lora_tags(text)
+    if tags:
+        rebuilt = " ".join(format_lora_tag(tag["name"], value, value) for tag in tags)
+        return f"{rebuilt} {leftover}".strip() if leftover else rebuilt
+    if leftover:
+        return format_lora_tag(leftover, value, value)
+    return text
+
+
+def apply_character_overrides(
+    character_card: dict[str, Any] | None,
+    *,
+    override_weight: bool = False,
+    weight: float = 1.0,
+) -> dict[str, Any]:
+    """Copy a character card and apply an optional LoRA weight override."""
+    card = copy.deepcopy(character_card) if isinstance(character_card, dict) else empty_character_card()
+    card["lora"] = apply_character_weight(
+        card.get("lora"),
+        weight,
+        override_weight=override_weight,
+    )
+    return card
 
 
 def get_template_yaml() -> str:
@@ -355,6 +388,23 @@ class LoadCharacterCard:
                         "multiline": False,
                     },
                 ),
+                "override_weight": (
+                    "BOOLEAN",
+                    {
+                        "default": False,
+                        "tooltip": "When enabled, replace the character card LoRA weight.",
+                    },
+                ),
+                "weight": (
+                    "FLOAT",
+                    {
+                        "default": 1.0,
+                        "min": 0.0,
+                        "max": 10.0,
+                        "step": 0.05,
+                        "tooltip": "Character LoRA weight used when override_weight is enabled.",
+                    },
+                ),
             },
         }
 
@@ -363,19 +413,39 @@ class LoadCharacterCard:
     FUNCTION = "load"
     CATEGORY = "ArtsyStages/Cards"
 
-    def load(self, card: str) -> tuple[dict[str, Any]]:
-        loaded = load_character_card(card)
+    def load(
+        self,
+        card: str,
+        override_weight: bool = False,
+        weight: float = 1.0,
+    ) -> tuple[dict[str, Any]]:
+        loaded = apply_character_overrides(
+            load_character_card(card),
+            override_weight=override_weight,
+            weight=weight,
+        )
         return (loaded,)
 
     @classmethod
-    def IS_CHANGED(cls, card: str) -> float:
+    def IS_CHANGED(
+        cls,
+        card: str,
+        override_weight: bool = False,
+        weight: float = 1.0,
+    ) -> str:
         try:
-            return resolve_card_path(card).stat().st_mtime
+            mtime = resolve_card_path(card).stat().st_mtime
         except (OSError, ValueError):
-            return 0.0
+            mtime = 0.0
+        return f"{mtime}:{bool(override_weight)}:{float(weight)}"
 
     @classmethod
-    def VALIDATE_INPUTS(cls, card: str) -> bool | str:
+    def VALIDATE_INPUTS(
+        cls,
+        card: str,
+        override_weight: bool = False,
+        weight: float = 1.0,
+    ) -> bool | str:
         try:
             resolve_card_path(card)
         except (OSError, ValueError) as exc:

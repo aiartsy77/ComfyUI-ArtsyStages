@@ -5,55 +5,133 @@
     {
       "id": 1,
       "type": "LoadImage",
-      "pos": [40, 80],
-      "size": [320, 320],
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        320,
+        320
+      ],
       "flags": {},
       "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [
-        { "name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0 },
-        { "name": "MASK", "type": "MASK", "links": null, "slot_index": 1 }
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
       ],
-      "properties": { "Node name for S&R": "LoadImage" },
-      "widgets_values": ["example.png", "image"]
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     },
     {
       "id": 2,
       "type": "ArtsyStages_ReviewImage",
-      "pos": [400, 80],
-      "size": [360, 500],
+      "pos": [
+        400,
+        80
+      ],
+      "size": [
+        360,
+        500
+      ],
       "flags": {},
       "order": 1,
       "mode": 0,
       "inputs": [
-        { "name": "image", "type": "IMAGE", "link": 1 }
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
       ],
       "outputs": [
-        { "name": "image", "type": "IMAGE", "links": [2], "slot_index": 0 }
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
       ],
-      "properties": { "Node name for S&R": "ArtsyStages_ReviewImage" },
-      "widgets_values": [true, "(from input)", false]
+      "properties": {
+        "Node name for S&R": "ArtsyStages_ReviewImage"
+      },
+      "widgets_values": [
+        true,
+        "(from input)",
+        false
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
     },
     {
       "id": 3,
       "type": "PreviewImage",
-      "pos": [780, 80],
-      "size": [320, 280],
+      "pos": [
+        780,
+        80
+      ],
+      "size": [
+        320,
+        280
+      ],
       "flags": {},
       "order": 2,
       "mode": 0,
       "inputs": [
-        { "name": "images", "type": "IMAGE", "link": 2 }
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
       ],
       "outputs": [],
-      "properties": { "Node name for S&R": "PreviewImage" },
-      "widgets_values": []
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#222",
+      "bgcolor": "#000"
     }
   ],
   "links": [
-    [1, 1, 0, 2, 0, "IMAGE"],
-    [2, 2, 0, 3, 0, "IMAGE"]
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ]
   ],
   "groups": [],
   "config": {},

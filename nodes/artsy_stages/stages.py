@@ -14,6 +14,7 @@ from .style_cards import (
 
 STAGE_CHOICES = ("image", "polish", "upscale", "face")
 STRENGTH_CHOICES = ("light", "medium", "strong", "very_strong")
+EXTRA_MODE_CHOICES = ("pass through", "override", "append")
 DEFAULT_EYE_PROMPT = (
     "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, "
     "eye highlights, clear iris, round iris, round pupil, black pupils"
@@ -111,6 +112,39 @@ def build_eye_lora_stack(
     return stack
 
 
+def _join_prompt(*parts: str) -> str:
+    """Join non-empty prompt fragments with comma separation."""
+    cleaned = [part.strip().strip(",") for part in parts if part and part.strip()]
+    return ", ".join(cleaned)
+
+
+def extra_mode_value(settings: dict[str, Any] | None) -> str:
+    """Return a normalized extra mode, migrating the old override_extra flag."""
+    raw = settings if isinstance(settings, dict) else {}
+    mode = _as_text(raw.get("extra_mode")).lower().replace("_", " ")
+    aliases = {
+        "pass through": "pass through",
+        "passthrough": "pass through",
+        "override": "override",
+        "append": "append",
+    }
+    if mode in aliases:
+        return aliases[mode]
+    if _as_bool(raw.get("override_extra")):
+        return "override"
+    return "pass through"
+
+
+def resolve_extra_text(mode: str, base_extra: str, stage_extra: str) -> str:
+    """Apply pass-through, override, or append to extra prompt text."""
+    chosen = extra_mode_value({"extra_mode": mode})
+    if chosen == "override":
+        return _as_text(stage_extra)
+    if chosen == "append":
+        return _join_prompt(base_extra, stage_extra)
+    return _as_text(base_extra)
+
+
 def strength_values(stage: str, strength: str) -> tuple[int, float]:
     """Map a stage and strength label to steps and denoise."""
     chosen_stage = _as_text(stage) or "image"
@@ -136,12 +170,10 @@ def empty_stage_settings(stage: str = "image") -> dict[str, Any]:
         "checkpoint": "",
         "override_substrate": False,
         "substrate": "",
+        "extra_mode": "pass through",
+        "extra": "",
         "override_style": False,
         "style_selection": "[]",
-        "override_bonus": False,
-        "bonus": "",
-        "override_extra": False,
-        "extra": "",
     }
 
 
@@ -171,12 +203,10 @@ def normalize_stage_settings(settings: dict[str, Any] | None) -> dict[str, Any]:
             "checkpoint": _as_text(raw.get("checkpoint")),
             "override_substrate": _as_bool(raw.get("override_substrate")),
             "substrate": _as_text(raw.get("substrate")),
+            "extra_mode": extra_mode_value(raw),
+            "extra": raw.get("extra") if isinstance(raw.get("extra"), str) else _as_text(raw.get("extra")),
             "override_style": _as_bool(raw.get("override_style")),
             "style_selection": _as_text(raw.get("style_selection")) or "[]",
-            "override_bonus": _as_bool(raw.get("override_bonus")),
-            "bonus": raw.get("bonus") if isinstance(raw.get("bonus"), str) else _as_text(raw.get("bonus")),
-            "override_extra": _as_bool(raw.get("override_extra")),
-            "extra": raw.get("extra") if isinstance(raw.get("extra"), str) else _as_text(raw.get("extra")),
         }
     )
     return normalized
@@ -229,15 +259,13 @@ def resolve_stage_values(
     style_selection = base_style_selection if isinstance(base_style_selection, dict) else {"entries": []}
     if resolved["override_style"]:
         style_selection = resolve_style_selection(resolved["style_selection"])
-    bonus = resolved["bonus"] if resolved["override_bonus"] else _as_text(parts.get("bonus"))
-    extra = resolved["extra"] if resolved["override_extra"] else _as_text(parts.get("extra"))
+    extra = resolve_extra_text(resolved["extra_mode"], _as_text(parts.get("extra")), resolved["extra"])
     character_weight = resolved["char_weight"] if resolved["override_char_weight"] else -1.0
     clothing_weight = resolved["clothing_weight"] if resolved["override_clothing_weight"] else -1.0
     return {
         "checkpoint": checkpoint,
         "substrate_card": substrate_card,
         "style_selection": style_selection,
-        "bonus": bonus,
         "extra": extra,
         "character_weight": character_weight,
         "clothing_weight": clothing_weight,
@@ -308,12 +336,10 @@ class StageSettings:
                 "checkpoint": (choices, {"default": choices[0]}),
                 "override_substrate": ("BOOLEAN", {"default": False}),
                 "substrate": ("STRING", {"default": "", "multiline": False}),
+                "extra_mode": (list(EXTRA_MODE_CHOICES), {"default": "pass through"}),
+                "extra": ("STRING", {"default": "", "multiline": True}),
                 "override_style": ("BOOLEAN", {"default": False}),
                 "style_selection": ("STRING", {"default": "[]", "multiline": False}),
-                "override_bonus": ("BOOLEAN", {"default": False}),
-                "bonus": ("STRING", {"default": "", "multiline": True}),
-                "override_extra": ("BOOLEAN", {"default": False}),
-                "extra": ("STRING", {"default": "", "multiline": True}),
             },
         }
 
@@ -335,12 +361,10 @@ class StageSettings:
         checkpoint: str = "",
         override_substrate: bool = False,
         substrate: str = "",
+        extra_mode: str = "pass through",
+        extra: str = "",
         override_style: bool = False,
         style_selection: str = "[]",
-        override_bonus: bool = False,
-        bonus: str = "",
-        override_extra: bool = False,
-        extra: str = "",
     ) -> tuple[bool, int, float, dict[str, Any]]:
         steps, denoise = strength_values(stage, strength)
         settings = normalize_stage_settings(
@@ -358,12 +382,10 @@ class StageSettings:
                 "checkpoint": checkpoint,
                 "override_substrate": override_substrate,
                 "substrate": substrate,
+                "extra_mode": extra_mode,
+                "extra": extra,
                 "override_style": override_style,
                 "style_selection": style_selection,
-                "override_bonus": override_bonus,
-                "bonus": bonus,
-                "override_extra": override_extra,
-                "extra": extra,
             }
         )
         return (settings["enabled"], settings["steps"], settings["denoise"], settings)
@@ -407,12 +429,11 @@ class ResolveStage:
             },
         }
 
-    RETURN_TYPES = ("STRING", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "STRING", "FLOAT", "FLOAT")
+    RETURN_TYPES = ("STRING", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "FLOAT", "FLOAT")
     RETURN_NAMES = (
         "checkpoint",
         "substrate_card",
         "style_selection",
-        "bonus",
         "extra",
         "character_weight",
         "clothing_weight",
@@ -427,7 +448,7 @@ class ResolveStage:
         base_substrate_card: dict[str, Any] | None = None,
         base_style_selection: dict[str, Any] | None = None,
         base_parts: dict[str, Any] | None = None,
-    ) -> tuple[str, dict[str, Any] | None, dict[str, Any], str, str, float, float]:
+    ) -> tuple[str, dict[str, Any] | None, dict[str, Any], str, float, float]:
         resolved = resolve_stage_values(
             settings,
             base_checkpoint=base_checkpoint,
@@ -439,7 +460,6 @@ class ResolveStage:
             resolved["checkpoint"],
             resolved["substrate_card"],
             resolved["style_selection"],
-            resolved["bonus"],
             resolved["extra"],
             float(resolved["character_weight"]),
             float(resolved["clothing_weight"]),

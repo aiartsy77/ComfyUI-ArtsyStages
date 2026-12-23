@@ -230,28 +230,15 @@ def add_clothing_lora(stack: dict[str, Any], text: str) -> str:
     return ""
 
 
-def _overlay_text_part(
-    parts: dict[str, str],
-    stack: dict[str, Any],
-    key: str,
-    text: str,
-    source: str,
-) -> None:
-    """Collect LoRAs from a mixed string and keep only the leftover words."""
-    leftover = add_lora_text(stack, source, text)
-    if leftover:
-        parts[key] = leftover
-
-
 def build_prompt_parts(
     scene: dict[str, Any] | None = None,
     character_card: dict[str, Any] | None = None,
     parts: dict[str, Any] | None = None,
-    bonus: str = "",
     extra: str = "",
     negative: str = "",
     substrate_card: dict[str, Any] | None = None,
     style_selection: dict[str, Any] | None = None,
+    resolved_extra: str | None = None,
 ) -> tuple[dict[str, str], dict[str, Any], str]:
     """Assemble text-only prompt parts and an ordered LoRA stack."""
     built = empty_prompt_parts()
@@ -266,6 +253,7 @@ def build_prompt_parts(
 
     character_parts = parts_from_character(character_card, scene)
     built = merge_prompt_parts(built, character_parts)
+    built["extra"] = _join_prompt(scene_parts.get("extra", ""), character_parts.get("extra", ""))
     card_clothing_lora = ""
     if isinstance(character_card, dict):
         character_stack = empty_lora_stack()
@@ -303,7 +291,10 @@ def build_prompt_parts(
             leftover = add_lora_text(overlay_stack, source, value)
             if leftover:
                 overlay[key] = leftover
+    overlay_extra = overlay.get("extra", "")
+    card_extra = built.get("extra", "")
     built = merge_prompt_parts(built, overlay)
+    built["extra"] = _join_prompt(card_extra, overlay_extra) if overlay_extra else card_extra
     stacks.append(overlay_stack)
 
     extras = empty_prompt_parts()
@@ -312,14 +303,21 @@ def build_prompt_parts(
     extras["substrate"] = apply_substrate_card(card_stack, substrate_card)
     extras["style_context"] = apply_style_selection(card_stack, style_selection)
     stacks.append(card_stack)
-    _overlay_text_part(extras, extra_stack, "bonus", bonus, "bonus")
     clothing_trigger = add_clothing_lora(extra_stack, card_clothing_lora)
     if clothing_trigger:
         extras["clothing_lora_tag"] = clothing_trigger
         extras["clothing"] = _join_prompt(clothing_trigger, built.get("clothing", ""))
+    assembled_extra = built.get("extra", "")
+    if resolved_extra is not None:
+        leftover = add_lora_text(extra_stack, "extra", resolved_extra)
+        assembled_extra = leftover
     if _as_text(extra):
-        extras["extra"] = _join_prompt(built.get("extra", ""), extra)
+        leftover = add_lora_text(extra_stack, "extra", extra)
+        assembled_extra = _join_prompt(assembled_extra, leftover)
+    extras["extra"] = assembled_extra
     built = merge_prompt_parts(built, extras)
+    if resolved_extra is not None or _as_text(extra):
+        built["extra"] = assembled_extra
     stacks.append(extra_stack)
 
     negative_text = _join_prompt(
@@ -354,7 +352,6 @@ class BuildPromptParts:
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "bonus": ("STRING", {"default": "", "multiline": True}),
                 "extra": ("STRING", {"default": "", "multiline": True}),
                 "negative": ("STRING", {"default": "", "multiline": True}),
             },
@@ -364,6 +361,7 @@ class BuildPromptParts:
                 "substrate_card": ("SUBSTRATE_CARD",),
                 "style_selection": ("STYLE_SELECTION",),
                 "parts": ("PROMPT_PARTS",),
+                "resolved_extra": ("STRING", {"forceInput": True}),
             },
         }
 
@@ -374,7 +372,6 @@ class BuildPromptParts:
 
     def build(
         self,
-        bonus: str = "",
         extra: str = "",
         negative: str = "",
         scene: dict[str, Any] | None = None,
@@ -382,16 +379,17 @@ class BuildPromptParts:
         parts: dict[str, Any] | None = None,
         substrate_card: dict[str, Any] | None = None,
         style_selection: dict[str, Any] | None = None,
+        resolved_extra: str | None = None,
     ) -> tuple[dict[str, str], dict[str, Any], str, str, str]:
         built, loras, negative_text = build_prompt_parts(
             scene=scene,
             character_card=character_card,
             parts=parts,
-            bonus=bonus,
             extra=extra,
             negative=negative,
             substrate_card=substrate_card,
             style_selection=style_selection,
+            resolved_extra=resolved_extra,
         )
         return (built, loras, format_lora_stack(loras), negative_text, format_prompt_parts(built))
 
