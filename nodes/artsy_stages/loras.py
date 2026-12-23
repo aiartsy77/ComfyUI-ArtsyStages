@@ -308,6 +308,8 @@ class ApplyLoraStack:
                 "include_pose_on_face": ("BOOLEAN", {"default": False}),
                 "include_clothing_on_face": ("BOOLEAN", {"default": False}),
                 "include_location_on_face": ("BOOLEAN", {"default": False}),
+                "character_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
+                "clothing_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
             },
         }
 
@@ -326,6 +328,8 @@ class ApplyLoraStack:
         include_pose_on_face: bool = False,
         include_clothing_on_face: bool = False,
         include_location_on_face: bool = False,
+        character_weight: float = -1.0,
+        clothing_weight: float = -1.0,
     ) -> tuple[Any, Any, str, str]:
         if not enabled:
             return (model, clip, "", "")
@@ -336,7 +340,10 @@ class ApplyLoraStack:
             include_clothing_on_face=include_clothing_on_face,
             include_location_on_face=include_location_on_face,
         )
-        model_lora, clip_lora, applied, missing = apply_lora_stack(model, clip, filtered)
+        from .stages import scale_lora_weights
+
+        weighted = scale_lora_weights(filtered, character_weight, clothing_weight)
+        model_lora, clip_lora, applied, missing = apply_lora_stack(model, clip, weighted)
         return (model_lora, clip_lora, "; ".join(applied), ", ".join(missing))
 
 

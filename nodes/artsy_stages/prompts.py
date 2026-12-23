@@ -236,12 +236,7 @@ def build_prompt_parts(
     scene: dict[str, Any] | None = None,
     character_card: dict[str, Any] | None = None,
     parts: dict[str, Any] | None = None,
-    style_context: str = "",
-    substrate: str = "",
     bonus: str = "",
-    clothing_lora: str = "",
-    location_lora: str = "",
-    location: str = "",
     extra: str = "",
     negative: str = "",
     substrate_card: dict[str, Any] | None = None,
@@ -272,7 +267,7 @@ def build_prompt_parts(
         stacks.append(character_stack)
         card_clothing_lora = _nested_text(character_card, "clothing", "lora")
         default_location_lora = _nested_text(character_card, "locations", "default_lora")
-        if default_location_lora and not _as_text(location_lora):
+        if default_location_lora:
             location_stack = empty_lora_stack()
             add_lora_text(location_stack, "location", default_location_lora)
             stacks.append(location_stack)
@@ -303,26 +298,14 @@ def build_prompt_parts(
     extras = empty_prompt_parts()
     extra_stack = empty_lora_stack()
     card_stack = empty_lora_stack()
-    substrate_from_card = apply_substrate_card(card_stack, substrate_card)
-    style_from_cards = apply_style_selection(card_stack, style_selection)
+    extras["substrate"] = apply_substrate_card(card_stack, substrate_card)
+    extras["style_context"] = apply_style_selection(card_stack, style_selection)
     stacks.append(card_stack)
-    _overlay_text_part(extras, extra_stack, "style_context", style_context, "style")
-    extras["style_context"] = _join_prompt(style_from_cards, extras.get("style_context", ""))
-    extra_substrate = add_lora_text(extra_stack, "substrate", substrate)
-    extras["substrate"] = _join_prompt(substrate_from_card, extra_substrate)
     _overlay_text_part(extras, extra_stack, "bonus", bonus, "bonus")
-    # Widget clothing_lora overrides the character/clothing-card default.
-    effective_clothing_lora = _as_text(clothing_lora) or card_clothing_lora
-    clothing_trigger = add_clothing_lora(extra_stack, effective_clothing_lora)
+    clothing_trigger = add_clothing_lora(extra_stack, card_clothing_lora)
     if clothing_trigger:
         extras["clothing_lora_tag"] = clothing_trigger
         extras["clothing"] = _join_prompt(clothing_trigger, built.get("clothing", ""))
-    if _as_text(location_lora):
-        location_trigger = add_lora_text(extra_stack, "location", location_lora)
-        if location_trigger:
-            extras["location"] = _join_prompt(location_trigger, location or built.get("location", ""))
-    if _as_text(location):
-        extras["location"] = _join_prompt(strip_lora_tags(location), extras.get("location", ""))
     if _as_text(extra):
         extras["extra"] = _join_prompt(built.get("extra", ""), extra)
     built = merge_prompt_parts(built, extras)
@@ -354,18 +337,13 @@ def _card_prompt(card: dict[str, Any] | None, label: str) -> str:
 
 
 class BuildPromptParts:
-    """Turn scene, character, and style strings into prompt parts and a LoRA stack."""
+    """Turn scene, cards, and optional extra text into prompt parts and a LoRA stack."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "style_context": ("STRING", {"default": "", "multiline": True}),
-                "substrate": ("STRING", {"default": "", "multiline": True}),
                 "bonus": ("STRING", {"default": "", "multiline": True}),
-                "clothing_lora": ("STRING", {"default": "", "multiline": False}),
-                "location_lora": ("STRING", {"default": "", "multiline": False}),
-                "location": ("STRING", {"default": "", "multiline": False}),
                 "extra": ("STRING", {"default": "", "multiline": True}),
                 "negative": ("STRING", {"default": "", "multiline": True}),
             },
@@ -385,12 +363,7 @@ class BuildPromptParts:
 
     def build(
         self,
-        style_context: str = "",
-        substrate: str = "",
         bonus: str = "",
-        clothing_lora: str = "",
-        location_lora: str = "",
-        location: str = "",
         extra: str = "",
         negative: str = "",
         scene: dict[str, Any] | None = None,
@@ -403,12 +376,7 @@ class BuildPromptParts:
             scene=scene,
             character_card=character_card,
             parts=parts,
-            style_context=style_context,
-            substrate=substrate,
             bonus=bonus,
-            clothing_lora=clothing_lora,
-            location_lora=location_lora,
-            location=location,
             extra=extra,
             negative=negative,
             substrate_card=substrate_card,

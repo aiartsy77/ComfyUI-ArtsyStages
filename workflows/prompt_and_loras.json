@@ -81,7 +81,7 @@
       "id": 4,
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [840, 40],
-      "size": [360, 420],
+      "size": [360, 320],
       "flags": {},
       "order": 4,
       "mode": 0,
@@ -99,7 +99,7 @@
         { "name": "preview", "type": "STRING", "links": null, "slot_index": 4 }
       ],
       "properties": { "Node name for S&R": "ArtsyStages_BuildPromptParts" },
-      "widgets_values": ["", "", "", "", "", "", "", ""]
+      "widgets_values": ["", "", ""]
     },
     {
       "id": 5,

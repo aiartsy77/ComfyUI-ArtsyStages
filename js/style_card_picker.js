@@ -18,6 +18,7 @@ const STYLE_IDS = {
 
 const SUBSTRATE_NODE = "ArtsyStages_LoadSubstrateCard";
 const STYLE_NODE = "ArtsyStages_SelectStyleLoras";
+const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 
 function loadStyles() {
   if (!document.getElementById(STYLE_IDS.base)) {
@@ -608,7 +609,7 @@ function attachCardPicker(node, cardType, options = {}) {
 
   const refreshCatalog = async (modal) => {
     catalog = await apiJson(`/artsy_stages/style_cards/${cardType}`);
-    if (!multi && !selectedPath() && catalog.cards?.length) {
+    if (!multi && !options.allowEmpty && !selectedPath() && catalog.cards?.length) {
       setSelectedPath(catalog.cards[0].path, modal);
       return catalog;
     }
@@ -941,7 +942,9 @@ function attachCardPicker(node, cardType, options = {}) {
       hideOnZoom: false,
       getMinHeight: () => 46,
     });
-    fitCompactNode(node, 320, 90, 200);
+    if (widgetName === "card") {
+      fitCompactNode(node, 320, 90, 200);
+    }
   }
 
   renderChoice();
@@ -956,7 +959,7 @@ function attachCardPicker(node, cardType, options = {}) {
   return picker;
 }
 
-function attachStyleSelector(node) {
+function attachStyleSelector(node, widgetName = "selection") {
   if (node.__artsyStyleSelector) {
     return;
   }
@@ -972,7 +975,7 @@ function attachStyleSelector(node) {
   root.appendChild(choiceButton);
   root.appendChild(selectedHost);
 
-  const selectionWidget = node.widgets?.find((widget) => widget.name === "selection");
+  const selectionWidget = node.widgets?.find((widget) => widget.name === widgetName);
 
   const writeItems = (items) => {
     if (selectionWidget) {
@@ -1037,21 +1040,35 @@ function attachStyleSelector(node) {
   };
 
   const picker = attachCardPicker(node, "style", {
-    widgetName: "selection",
+    widgetName,
     multi: true,
     root,
     choiceButton,
     onChange: () => renderSelected(),
   });
-  node.__artsyStylePicker_selection = picker;
+  node[`__artsyStylePicker_${widgetName}`] = picker;
 
-  node.addDOMWidget("style_selector", "ARTSY_STYLE_SELECTOR", root, {
+  node.addDOMWidget(`${widgetName}_selector`, "ARTSY_STYLE_SELECTOR", root, {
     serialize: false,
     hideOnZoom: false,
     getMinHeight: () => 56 + parseSelection(selectionWidget?.value).length * 42,
   });
-  fitCompactNode(node, 340, 120, 200);
+  if (widgetName === "selection") {
+    fitCompactNode(node, 340, 120, 200);
+  }
   picker.refresh().then(() => renderSelected()).catch(() => renderSelected());
+}
+
+function attachStageSettingsPickers(node) {
+  if (node.__artsyStageSettingsPickers) {
+    return;
+  }
+  node.__artsyStageSettingsPickers = true;
+  attachCardPicker(node, "substrate", { widgetName: "substrate", allowEmpty: true });
+  attachStyleSelector(node, "style_selection");
+  const width = Math.max(node.size?.[0] || 0, 400);
+  const height = Math.max(node.size?.[1] || 0, 760);
+  node.setSize([width, height]);
 }
 
 function resizeStyleNode(node, count) {
@@ -1076,6 +1093,9 @@ app.registerExtension({
     if (className === STYLE_NODE) {
       attachStyleSelector(node);
     }
+    if (className === STAGE_SETTINGS_NODE) {
+      attachStageSettingsPickers(node);
+    }
   },
   async loadedGraphNode(node) {
     const className = nodeClassName(node);
@@ -1084,6 +1104,9 @@ app.registerExtension({
     }
     if (className === STYLE_NODE) {
       attachStyleSelector(node);
+    }
+    if (className === STAGE_SETTINGS_NODE) {
+      attachStageSettingsPickers(node);
     }
   },
 });

@@ -39,31 +39,56 @@ function loadedImageName(node) {
   return value;
 }
 
+function nativePreviewWidget(node) {
+  return node.widgets?.find((widget) => widget.name === "$$canvas-image-preview") || null;
+}
+
 function suppressNativePreview(node) {
+  if (!node) {
+    return;
+  }
+  node.hideOutputImages = true;
   const widgets = node.widgets || [];
   let removedPreview = false;
   for (let index = widgets.length - 1; index >= 0; index -= 1) {
     if (widgets[index]?.name === "$$canvas-image-preview") {
+      widgets[index].onRemove?.();
       widgets.splice(index, 1);
       removedPreview = true;
     }
   }
   const hadImages = Boolean(node.imgs?.length);
-  node.imgs = [];
-  if (Array.isArray(node.images)) {
-    node.images = [];
+  if (hadImages) {
+    node.imgs = [];
+  }
+  if (!removedPreview && !hadImages) {
+    return;
   }
   const width = Math.max(node.size?.[0] || 0, 360);
-  let height = Math.max(node.size?.[1] || 0, 460);
-  if ((removedPreview || hadImages) && height > 520) {
-    height = 500;
-  }
+  const height = Math.max(node.size?.[1] || 0, 460);
   node.setSize([width, height]);
   node.setDirtyCanvas?.(true, true);
 }
 
-function suppressNativePreviewSoon(node) {
+function keepNativePreviewHidden(node) {
+  node.hideOutputImages = true;
+  if (node._artsyHideNativePreview) {
+    suppressNativePreview(node);
+    return;
+  }
+  node._artsyHideNativePreview = true;
+  const originalDraw = node.onDrawBackground;
+  node.onDrawBackground = function artsyHideNativePreviewDraw(...args) {
+    originalDraw?.apply(this, args);
+    if (nativePreviewWidget(this) || this.imgs?.length) {
+      suppressNativePreview(this);
+    }
+  };
   suppressNativePreview(node);
+}
+
+function suppressNativePreviewSoon(node) {
+  keepNativePreviewHidden(node);
   queueMicrotask(() => suppressNativePreview(node));
   requestAnimationFrame(() => suppressNativePreview(node));
   for (const delay of [50, 200, 500, 1000]) {
@@ -327,8 +352,8 @@ function attachReview(node) {
 
   const currentWidth = node.size?.[0] || 0;
   const currentHeight = node.size?.[1] || 0;
-  const nextHeight = currentHeight > 520 ? 500 : Math.max(currentHeight, 460);
-  node.setSize([Math.max(currentWidth, 360), nextHeight]);
+  node.setSize([Math.max(currentWidth, 360), Math.max(currentHeight, 460)]);
+  keepNativePreviewHidden(node);
   suppressNativePreviewSoon(node);
 
   node.onExecuted = function onReviewExecuted(message) {
@@ -387,7 +412,7 @@ app.registerExtension({
     refreshStatus(node);
     setTimeout(() => {
       const width = Math.max(node.size?.[0] || 0, 360);
-      const height = (node.size?.[1] || 0) > 520 ? 500 : Math.max(node.size?.[1] || 0, 460);
+      const height = Math.max(node.size?.[1] || 0, 460);
       node.setSize([width, height]);
       suppressNativePreviewSoon(node);
     }, 50);

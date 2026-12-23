@@ -1,0 +1,424 @@
+"""Seed, per-stage settings, and stage override resolving."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .loras import empty_lora_stack, format_lora_tag, normalize_lora_stack
+from .style_cards import load_style_card, resolve_style_card_path, resolve_style_selection
+
+STAGE_CHOICES = ("image", "upscale", "face")
+STRENGTH_CHOICES = ("light", "medium", "strong", "very_strong")
+
+# Image keeps denoise at 1.0 and scales steps. Refine stages use the polish table.
+STRENGTH_PRESETS: dict[str, dict[str, tuple[int, float]]] = {
+    "image": {
+        "light": (16, 1.0),
+        "medium": (24, 1.0),
+        "strong": (32, 1.0),
+        "very_strong": (40, 1.0),
+    },
+    "upscale": {
+        "light": (4, 0.10),
+        "medium": (8, 0.20),
+        "strong": (12, 0.30),
+        "very_strong": (20, 0.50),
+    },
+    "face": {
+        "light": (4, 0.10),
+        "medium": (8, 0.20),
+        "strong": (12, 0.30),
+        "very_strong": (20, 0.50),
+    },
+}
+
+
+def _as_text(value: Any) -> str:
+    """Coerce a value to a stripped string."""
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
+def _as_bool(value: Any, default: bool = False) -> bool:
+    """Coerce a widget value to bool."""
+    if isinstance(value, bool):
+        return value
+    if value in (None, ""):
+        return default
+    if isinstance(value, (int, float)):
+        return bool(value)
+    return str(value).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _as_float(value: Any, default: float = 0.0) -> float:
+    """Coerce a widget value to float."""
+    if isinstance(value, bool) or value is None or value == "":
+        return default
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def checkpoint_choices() -> list[str]:
+    """Return installed checkpoint filenames for COMBO widgets."""
+    try:
+        import folder_paths
+
+        names = folder_paths.get_filename_list("checkpoints")
+        if names:
+            return names
+    except Exception:
+        pass
+    return [""]
+
+
+def strength_values(stage: str, strength: str) -> tuple[int, float]:
+    """Map a stage and strength label to steps and denoise."""
+    chosen_stage = _as_text(stage) or "image"
+    chosen_strength = _as_text(strength) or "medium"
+    presets = STRENGTH_PRESETS.get(chosen_stage) or STRENGTH_PRESETS["image"]
+    return presets.get(chosen_strength) or presets["medium"]
+
+
+def empty_stage_settings(stage: str = "image") -> dict[str, Any]:
+    """Return default stage settings."""
+    steps, denoise = strength_values(stage, "medium")
+    return {
+        "stage": stage if stage in STAGE_CHOICES else "image",
+        "enabled": True,
+        "strength": "medium",
+        "steps": steps,
+        "denoise": denoise,
+        "override_char_weight": False,
+        "char_weight": 1.0,
+        "override_clothing_weight": False,
+        "clothing_weight": 1.0,
+        "override_checkpoint": False,
+        "checkpoint": "",
+        "override_substrate": False,
+        "substrate": "",
+        "override_style": False,
+        "style_selection": "[]",
+        "override_bonus": False,
+        "bonus": "",
+        "override_extra": False,
+        "extra": "",
+    }
+
+
+def normalize_stage_settings(settings: dict[str, Any] | None) -> dict[str, Any]:
+    """Fill missing stage-setting keys from defaults."""
+    raw = settings if isinstance(settings, dict) else {}
+    stage = _as_text(raw.get("stage")) or "image"
+    if stage not in STAGE_CHOICES:
+        stage = "image"
+    normalized = empty_stage_settings(stage)
+    strength = _as_text(raw.get("strength")) or "medium"
+    if strength not in STRENGTH_CHOICES:
+        strength = "medium"
+    steps, denoise = strength_values(stage, strength)
+    normalized.update(
+        {
+            "stage": stage,
+            "enabled": _as_bool(raw.get("enabled"), True),
+            "strength": strength,
+            "steps": int(raw.get("steps") or steps),
+            "denoise": _as_float(raw.get("denoise"), denoise),
+            "override_char_weight": _as_bool(raw.get("override_char_weight")),
+            "char_weight": _as_float(raw.get("char_weight"), 1.0),
+            "override_clothing_weight": _as_bool(raw.get("override_clothing_weight")),
+            "clothing_weight": _as_float(raw.get("clothing_weight"), 1.0),
+            "override_checkpoint": _as_bool(raw.get("override_checkpoint")),
+            "checkpoint": _as_text(raw.get("checkpoint")),
+            "override_substrate": _as_bool(raw.get("override_substrate")),
+            "substrate": _as_text(raw.get("substrate")),
+            "override_style": _as_bool(raw.get("override_style")),
+            "style_selection": _as_text(raw.get("style_selection")) or "[]",
+            "override_bonus": _as_bool(raw.get("override_bonus")),
+            "bonus": raw.get("bonus") if isinstance(raw.get("bonus"), str) else _as_text(raw.get("bonus")),
+            "override_extra": _as_bool(raw.get("override_extra")),
+            "extra": raw.get("extra") if isinstance(raw.get("extra"), str) else _as_text(raw.get("extra")),
+        }
+    )
+    return normalized
+
+
+def scale_lora_weights(
+    stack: dict[str, Any] | None,
+    character_weight: float = -1.0,
+    clothing_weight: float = -1.0,
+) -> dict[str, Any]:
+    """Override character and clothing LoRA weights when a value is zero or higher."""
+    normalized = normalize_lora_stack(stack if stack is not None else empty_lora_stack())
+    char = _as_float(character_weight, -1.0)
+    clothing = _as_float(clothing_weight, -1.0)
+    if char < 0 and clothing < 0:
+        return normalized
+    entries = []
+    for entry in normalized["entries"]:
+        item = dict(entry)
+        source = _as_text(item.get("source"))
+        if source == "character" and char >= 0:
+            item["model_weight"] = char
+            item["clip_weight"] = char
+        elif source == "clothing" and clothing >= 0:
+            item["model_weight"] = clothing
+            item["clip_weight"] = clothing
+        item["tag"] = format_lora_tag(
+            _as_text(item.get("name")),
+            float(item.get("model_weight") or 1.0),
+            float(item.get("clip_weight") if item.get("clip_weight") is not None else item.get("model_weight") or 1.0),
+        )
+        entries.append(item)
+    return {"entries": entries}
+
+
+def resolve_stage_values(
+    settings: dict[str, Any] | None,
+    base_checkpoint: str = "",
+    base_substrate_card: dict[str, Any] | None = None,
+    base_style_selection: dict[str, Any] | None = None,
+    base_parts: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Apply stage overrides onto the shared base configuration."""
+    resolved = normalize_stage_settings(settings)
+    parts = base_parts if isinstance(base_parts, dict) else {}
+    checkpoint = resolved["checkpoint"] if resolved["override_checkpoint"] and resolved["checkpoint"] else _as_text(base_checkpoint)
+    substrate_card = base_substrate_card if isinstance(base_substrate_card, dict) else None
+    if resolved["override_substrate"] and resolved["substrate"]:
+        substrate_card = load_style_card("substrate", resolved["substrate"])
+    style_selection = base_style_selection if isinstance(base_style_selection, dict) else {"entries": []}
+    if resolved["override_style"]:
+        style_selection = resolve_style_selection(resolved["style_selection"])
+    bonus = resolved["bonus"] if resolved["override_bonus"] else _as_text(parts.get("bonus"))
+    extra = resolved["extra"] if resolved["override_extra"] else _as_text(parts.get("extra"))
+    character_weight = resolved["char_weight"] if resolved["override_char_weight"] else -1.0
+    clothing_weight = resolved["clothing_weight"] if resolved["override_clothing_weight"] else -1.0
+    return {
+        "checkpoint": checkpoint,
+        "substrate_card": substrate_card,
+        "style_selection": style_selection,
+        "bonus": bonus,
+        "extra": extra,
+        "character_weight": character_weight,
+        "clothing_weight": clothing_weight,
+        "enabled": resolved["enabled"],
+        "steps": resolved["steps"],
+        "denoise": resolved["denoise"],
+        "settings": resolved,
+    }
+
+
+class Seed:
+    """Shared seed for samplers, upscalers, and detailers."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF, "control_after_generate": True}),
+            },
+        }
+
+    RETURN_TYPES = ("INT",)
+    RETURN_NAMES = ("seed",)
+    FUNCTION = "value"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def value(self, seed: int) -> tuple[int]:
+        return (int(seed),)
+
+
+class SelectCheckpoint:
+    """Choose the shared base checkpoint used when a stage does not override it."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        choices = checkpoint_choices()
+        return {
+            "required": {
+                "ckpt_name": (choices, {"default": choices[0]}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("checkpoint",)
+    FUNCTION = "select"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def select(self, ckpt_name: str) -> tuple[str]:
+        return (_as_text(ckpt_name),)
+
+
+class StageSettings:
+    """Per-stage enable, strength, and optional setting overrides."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        choices = checkpoint_choices()
+        return {
+            "required": {
+                "enabled": ("BOOLEAN", {"default": True}),
+                "stage": (list(STAGE_CHOICES), {"default": "image"}),
+                "strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
+                "override_char_weight": ("BOOLEAN", {"default": False}),
+                "char_weight": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "override_clothing_weight": ("BOOLEAN", {"default": False}),
+                "clothing_weight": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "override_checkpoint": ("BOOLEAN", {"default": False}),
+                "checkpoint": (choices, {"default": choices[0]}),
+                "override_substrate": ("BOOLEAN", {"default": False}),
+                "substrate": ("STRING", {"default": "", "multiline": False}),
+                "override_style": ("BOOLEAN", {"default": False}),
+                "style_selection": ("STRING", {"default": "[]", "multiline": False}),
+                "override_bonus": ("BOOLEAN", {"default": False}),
+                "bonus": ("STRING", {"default": "", "multiline": True}),
+                "override_extra": ("BOOLEAN", {"default": False}),
+                "extra": ("STRING", {"default": "", "multiline": True}),
+            },
+        }
+
+    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STAGE_SETTINGS")
+    RETURN_NAMES = ("enabled", "steps", "denoise", "settings")
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def build(
+        self,
+        enabled: bool = True,
+        stage: str = "image",
+        strength: str = "medium",
+        override_char_weight: bool = False,
+        char_weight: float = 1.0,
+        override_clothing_weight: bool = False,
+        clothing_weight: float = 1.0,
+        override_checkpoint: bool = False,
+        checkpoint: str = "",
+        override_substrate: bool = False,
+        substrate: str = "",
+        override_style: bool = False,
+        style_selection: str = "[]",
+        override_bonus: bool = False,
+        bonus: str = "",
+        override_extra: bool = False,
+        extra: str = "",
+    ) -> tuple[bool, int, float, dict[str, Any]]:
+        steps, denoise = strength_values(stage, strength)
+        settings = normalize_stage_settings(
+            {
+                "enabled": enabled,
+                "stage": stage,
+                "strength": strength,
+                "steps": steps,
+                "denoise": denoise,
+                "override_char_weight": override_char_weight,
+                "char_weight": char_weight,
+                "override_clothing_weight": override_clothing_weight,
+                "clothing_weight": clothing_weight,
+                "override_checkpoint": override_checkpoint,
+                "checkpoint": checkpoint,
+                "override_substrate": override_substrate,
+                "substrate": substrate,
+                "override_style": override_style,
+                "style_selection": style_selection,
+                "override_bonus": override_bonus,
+                "bonus": bonus,
+                "override_extra": override_extra,
+                "extra": extra,
+            }
+        )
+        return (settings["enabled"], settings["steps"], settings["denoise"], settings)
+
+    @classmethod
+    def VALIDATE_INPUTS(
+        cls,
+        override_substrate: bool = False,
+        substrate: str = "",
+        override_style: bool = False,
+        style_selection: str = "[]",
+        **_kwargs: Any,
+    ) -> bool | str:
+        if override_substrate:
+            try:
+                resolve_style_card_path("substrate", substrate)
+            except (OSError, ValueError) as exc:
+                return str(exc)
+        if override_style:
+            try:
+                resolve_style_selection(style_selection)
+            except (OSError, ValueError) as exc:
+                return str(exc)
+        return True
+
+
+class ResolveStage:
+    """Apply one stage's overrides onto the shared cards, prompt text, and checkpoint."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "settings": ("STAGE_SETTINGS",),
+            },
+            "optional": {
+                "base_checkpoint": ("STRING", {"forceInput": True}),
+                "base_substrate_card": ("SUBSTRATE_CARD",),
+                "base_style_selection": ("STYLE_SELECTION",),
+                "base_parts": ("PROMPT_PARTS",),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "STRING", "FLOAT", "FLOAT")
+    RETURN_NAMES = (
+        "checkpoint",
+        "substrate_card",
+        "style_selection",
+        "bonus",
+        "extra",
+        "character_weight",
+        "clothing_weight",
+    )
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def resolve(
+        self,
+        settings: dict[str, Any],
+        base_checkpoint: str = "",
+        base_substrate_card: dict[str, Any] | None = None,
+        base_style_selection: dict[str, Any] | None = None,
+        base_parts: dict[str, Any] | None = None,
+    ) -> tuple[str, dict[str, Any] | None, dict[str, Any], str, str, float, float]:
+        resolved = resolve_stage_values(
+            settings,
+            base_checkpoint=base_checkpoint,
+            base_substrate_card=base_substrate_card,
+            base_style_selection=base_style_selection,
+            base_parts=base_parts,
+        )
+        return (
+            resolved["checkpoint"],
+            resolved["substrate_card"],
+            resolved["style_selection"],
+            resolved["bonus"],
+            resolved["extra"],
+            float(resolved["character_weight"]),
+            float(resolved["clothing_weight"]),
+        )
+
+
+NODE_CLASS_MAPPINGS: dict[str, type] = {
+    "ArtsyStages_Seed": Seed,
+    "ArtsyStages_SelectCheckpoint": SelectCheckpoint,
+    "ArtsyStages_StageSettings": StageSettings,
+    "ArtsyStages_ResolveStage": ResolveStage,
+}
+
+NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
+    "ArtsyStages_Seed": "Seed",
+    "ArtsyStages_SelectCheckpoint": "Select Checkpoint",
+    "ArtsyStages_StageSettings": "Stage Settings",
+    "ArtsyStages_ResolveStage": "Resolve Stage",
+}
