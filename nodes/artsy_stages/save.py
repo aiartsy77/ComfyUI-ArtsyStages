@@ -1,0 +1,709 @@
+"""Resolve save labels and gallery paths, then write the final image."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from .config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_choices
+from .loras import parse_lora_tags
+from .stages import STRENGTH_CHOICES, normalize_stage_settings
+from .style_cards import load_style_card, resolve_style_selection
+
+TOKEN_RE = re.compile(r"\{([a-z][a-z0-9_]*)\}")
+UNSAFE_SEGMENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
+STRENGTH_ABBR = {
+    "light": "L",
+    "medium": "M",
+    "strong": "S",
+    "very_strong": "VS",
+}
+ALLOWED_TOKENS = {
+    "character",
+    "character_w",
+    "clothing",
+    "clothing_w",
+    "style",
+    "style_w",
+    "look",
+    "look_w",
+    "checkpoint",
+    "substrate",
+    "seed",
+    "project",
+    "group",
+    "recipe",
+    "mode",
+    "hash",
+}
+STAGE_INPUTS = (
+    ("image_settings", "image", "noimage", "i"),
+    ("polish_settings", "polish", "nopolish", "bp"),
+    ("upscale_settings", "upscale", "noupscale", "u"),
+    ("upscale_polish_settings", "upscale_polish", "noupscalepolish", "up"),
+    ("face_settings", "face", "noface", "f"),
+)
+
+
+def _as_text(value: Any) -> str:
+    """Coerce a value to a stripped string."""
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
+def _as_bool(value: Any, default: bool = False) -> bool:
+    """Coerce a widget value to bool."""
+    if isinstance(value, bool):
+        return value
+    if value in (None, ""):
+        return default
+    if isinstance(value, (int, float)):
+        return bool(value)
+    return str(value).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def format_weight(weight: float) -> str:
+    """Format a LoRA weight without trailing zeros."""
+    text = f"{float(weight):.4f}".rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def sanitize_segment(value: str, fallback: str = "item") -> str:
+    """Return a Windows-safe path segment."""
+    text = UNSAFE_SEGMENT.sub("_", _as_text(value)).replace(" ", "_")
+    text = re.sub(r"_+", "_", text).strip(" ._")
+    return text or fallback
+
+
+def first_lora_weight(text: str) -> float | None:
+    """Return the first LoRA weight in a tag string, if any."""
+    tags = parse_lora_tags(text or "")
+    if not tags:
+        if _as_text(text):
+            return 1.0
+        return None
+    return float(tags[0]["model_weight"])
+
+
+def first_lora_name(text: str) -> str:
+    """Return the first LoRA name in a tag or bare filename."""
+    tags = parse_lora_tags(text or "")
+    if tags:
+        return _as_text(tags[0]["name"])
+    raw = _as_text(text)
+    if not raw:
+        return ""
+    return Path(raw.replace("\\", "/")).stem
+
+
+def card_id(card: dict[str, Any] | None, fallback: str) -> str:
+    """Return a card id, then name, then fallback."""
+    if not isinstance(card, dict):
+        return fallback
+    return _as_text(card.get("id")) or _as_text(card.get("name")) or fallback
+
+
+def checkpoint_stem(name: str) -> str:
+    """Return a checkpoint filename stem."""
+    raw = _as_text(name).replace("\\", "/")
+    if not raw:
+        return "checkpoint"
+    return Path(raw).stem or "checkpoint"
+
+
+def style_entries(selection: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Return style selection entries."""
+    if not isinstance(selection, dict):
+        return []
+    entries = selection.get("entries")
+    return [item for item in entries if isinstance(item, dict)] if isinstance(entries, list) else []
+
+
+def format_style_label(selection: dict[str, Any] | None, *, with_weight: bool) -> str:
+    """Build a compact style label from selected style cards."""
+    entries = style_entries(selection)
+    if not entries:
+        return "vanilla"
+    parts: list[str] = []
+    for item in entries:
+        ident = sanitize_segment(_as_text(item.get("id")) or _as_text(item.get("name")), "style")
+        if with_weight:
+            ident = f"{ident}_{format_weight(float(item.get('weight') or 1.0))}"
+        parts.append(ident)
+    joined = "+".join(parts)
+    if len(parts) == 1 or len(joined) <= 40:
+        return joined
+    extra = len(parts) - 1
+    return f"{parts[0]}+{extra}"
+
+
+def with_weight(label: str, weight: float | None) -> str:
+    """Append a weight to a filename label when a LoRA weight is present."""
+    if weight is None:
+        return label
+    return f"{label}_{format_weight(weight)}"
+
+
+def mark_mixed(label: str, mixed: bool) -> str:
+    """Append the non-uniform stage marker when needed."""
+    return f"{label}~" if mixed else label
+
+
+def stage_style_selection(
+    settings: dict[str, Any],
+    base_selection: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Return the style selection used by one stage."""
+    if settings.get("override_style"):
+        return resolve_style_selection(settings.get("style_selection") or "[]")
+    return base_selection if isinstance(base_selection, dict) else {"entries": []}
+
+
+def stage_substrate_id(settings: dict[str, Any], base_substrate: dict[str, Any] | None) -> str:
+    """Return the substrate id used by one stage."""
+    if settings.get("override_substrate") and _as_text(settings.get("substrate")):
+        card = load_style_card("substrate", settings["substrate"])
+        return card_id(card, "substrate")
+    return card_id(base_substrate, "none")
+
+
+def stage_checkpoint(settings: dict[str, Any], base_checkpoint: str) -> str:
+    """Return the checkpoint used by one stage."""
+    if settings.get("override_checkpoint") and _as_text(settings.get("checkpoint")):
+        return checkpoint_stem(settings["checkpoint"])
+    return checkpoint_stem(base_checkpoint)
+
+
+def effective_weight(
+    settings: dict[str, Any] | None,
+    *,
+    override_key: str,
+    value_key: str,
+    base_weight: float | None,
+) -> float | None:
+    """Return a stage LoRA weight after applying an optional override."""
+    if base_weight is None:
+        if settings and settings.get(override_key):
+            return float(settings.get(value_key) or 0.0)
+        return None
+    if settings and settings.get(override_key):
+        return float(settings.get(value_key) or 0.0)
+    return base_weight
+
+
+def look_key(
+    checkpoint: str,
+    substrate: str,
+    style: str,
+) -> str:
+    """Join checkpoint, substrate, and style into a look label."""
+    return "_".join(
+        (
+            sanitize_segment(checkpoint, "checkpoint"),
+            sanitize_segment(substrate, "none"),
+            sanitize_segment(style, "vanilla"),
+        )
+    )
+
+
+def collect_connected_stages(
+    image_settings: dict[str, Any] | None,
+    polish_settings: dict[str, Any] | None,
+    upscale_settings: dict[str, Any] | None,
+    upscale_polish_settings: dict[str, Any] | None,
+    face_settings: dict[str, Any] | None,
+) -> list[tuple[str, str, str, dict[str, Any]]]:
+    """Return connected stage settings with recipe tokens."""
+    raw = {
+        "image_settings": image_settings,
+        "polish_settings": polish_settings,
+        "upscale_settings": upscale_settings,
+        "upscale_polish_settings": upscale_polish_settings,
+        "face_settings": face_settings,
+    }
+    connected: list[tuple[str, str, str, dict[str, Any]]] = []
+    for input_name, stage_name, skip_token, strength_token in STAGE_INPUTS:
+        settings = raw[input_name]
+        if isinstance(settings, dict):
+            connected.append((stage_name, skip_token, strength_token, normalize_stage_settings(settings)))
+    return connected
+
+
+def build_recipe(
+    stages: list[tuple[str, str, str, dict[str, Any]]],
+    *,
+    eye_enabled: bool | None,
+    eye_strength: str,
+    final_enabled: bool | None,
+) -> str:
+    """Return a compact recipe suffix for non-default stage choices."""
+    parts: list[str] = []
+    for _stage_name, skip_token, strength_token, settings in stages:
+        if not settings["enabled"]:
+            parts.append(skip_token)
+            continue
+        strength = settings["strength"] if settings["strength"] in STRENGTH_CHOICES else "medium"
+        if strength != "medium":
+            parts.append(f"{strength_token}{STRENGTH_ABBR.get(strength, strength[:2].upper())}")
+    if eye_enabled is False:
+        parts.append("noeye")
+    elif eye_enabled is True:
+        strength = _as_text(eye_strength) or "medium"
+        if strength != "medium":
+            parts.append(f"e{STRENGTH_ABBR.get(strength, strength[:2].upper())}")
+    if final_enabled is False:
+        parts.append("nofinal")
+    return f"_{'_'.join(parts)}" if parts else ""
+
+
+def labels_hash(payload: dict[str, Any]) -> str:
+    """Return a short deterministic hash for a label payload."""
+    encoded = json.dumps(payload, sort_keys=True, default=str).encode("utf-8")
+    return hashlib.sha1(encoded).hexdigest()[:6]
+
+
+def build_save_labels(
+    *,
+    seed: int = 0,
+    checkpoint: str = "",
+    character_card: dict[str, Any] | None = None,
+    clothing_card: dict[str, Any] | None = None,
+    substrate_card: dict[str, Any] | None = None,
+    style_selection: dict[str, Any] | None = None,
+    image_settings: dict[str, Any] | None = None,
+    polish_settings: dict[str, Any] | None = None,
+    upscale_settings: dict[str, Any] | None = None,
+    upscale_polish_settings: dict[str, Any] | None = None,
+    face_settings: dict[str, Any] | None = None,
+    eye_enabled: bool | None = None,
+    eye_strength: str = "medium",
+    eye_checkpoint: str = "",
+    final_enabled: bool | None = None,
+    project: str = "",
+    group: str = "",
+) -> dict[str, Any]:
+    """Build folder and filename tokens from cards and stage settings."""
+    character = sanitize_segment(card_id(character_card, "character"), "character")
+    clothing = sanitize_segment(card_id(clothing_card, "default"), "default")
+    character_lora = _as_text((character_card or {}).get("lora") if isinstance(character_card, dict) else "")
+    clothing_lora = ""
+    if isinstance(clothing_card, dict):
+        clothing_fields = clothing_card.get("clothing") if isinstance(clothing_card.get("clothing"), dict) else {}
+        clothing_lora = _as_text(clothing_fields.get("lora") or clothing_card.get("lora"))
+    character_weight = first_lora_weight(character_lora)
+    clothing_weight = first_lora_weight(clothing_lora)
+    character_lora_name = first_lora_name(character_lora)
+    stages = collect_connected_stages(
+        image_settings,
+        polish_settings,
+        upscale_settings,
+        upscale_polish_settings,
+        face_settings,
+    )
+    enabled_stages = [item for item in stages if item[3]["enabled"]]
+    look_stages = enabled_stages or (
+        [("image", "noimage", "i", normalize_stage_settings({"stage": "image"}))]
+    )
+    looks: list[tuple[str, str, str]] = []
+    looks_w: list[tuple[str, str, str]] = []
+    char_weights: list[float | None] = []
+    cloth_weights: list[float | None] = []
+    char_loras: list[str] = []
+    for _name, _skip, _abbr, settings in look_stages:
+        style = stage_style_selection(settings, style_selection)
+        substrate = stage_substrate_id(settings, substrate_card)
+        ckpt = stage_checkpoint(settings, checkpoint)
+        looks.append((ckpt, substrate, format_style_label(style, with_weight=False)))
+        looks_w.append((ckpt, substrate, format_style_label(style, with_weight=True)))
+        char_weights.append(
+            effective_weight(
+                settings,
+                override_key="override_char_weight",
+                value_key="char_weight",
+                base_weight=character_weight,
+            )
+        )
+        cloth_weights.append(
+            effective_weight(
+                settings,
+                override_key="override_clothing_weight",
+                value_key="clothing_weight",
+                base_weight=clothing_weight,
+            )
+        )
+        char_loras.append(character_lora_name)
+    if eye_enabled and _as_text(eye_checkpoint):
+        eye_ckpt = checkpoint_stem(eye_checkpoint)
+        if looks and eye_ckpt != looks[0][0]:
+            looks.append((eye_ckpt, looks[0][1], looks[0][2]))
+            looks_w.append((eye_ckpt, looks_w[0][1], looks_w[0][2]))
+    primary_look = looks[0]
+    primary_look_w = looks_w[0]
+    look_mixed = len(set(looks)) > 1
+    image_char_weight = char_weights[0] if char_weights else character_weight
+    image_cloth_weight = cloth_weights[0] if cloth_weights else clothing_weight
+    char_mixed = len({(name, weight) for name, weight in zip(char_loras, char_weights)}) > 1
+    cloth_mixed = len(set(cloth_weights)) > 1
+    style_label = format_style_label(style_selection, with_weight=False)
+    style_label_w = format_style_label(style_selection, with_weight=True)
+    if look_stages:
+        image_style = stage_style_selection(look_stages[0][3], style_selection)
+        style_label = format_style_label(image_style, with_weight=False)
+        style_label_w = format_style_label(image_style, with_weight=True)
+        if len({format_style_label(stage_style_selection(item[3], style_selection), with_weight=True) for item in look_stages}) > 1:
+            style_label = mark_mixed(style_label, True)
+            style_label_w = mark_mixed(style_label_w, True)
+    recipe = build_recipe(
+        stages,
+        eye_enabled=eye_enabled,
+        eye_strength=eye_strength,
+        final_enabled=final_enabled,
+    )
+    tokens = {
+        "character": mark_mixed(character, char_mixed),
+        "character_w": mark_mixed(with_weight(character, image_char_weight), char_mixed),
+        "clothing": mark_mixed(clothing, cloth_mixed),
+        "clothing_w": mark_mixed(with_weight(clothing, image_cloth_weight), cloth_mixed),
+        "style": style_label,
+        "style_w": style_label_w,
+        "checkpoint": sanitize_segment(primary_look[0], "checkpoint"),
+        "substrate": sanitize_segment(primary_look[1], "none"),
+        "look": mark_mixed(look_key(*primary_look), look_mixed),
+        "look_w": mark_mixed(look_key(*primary_look_w), look_mixed),
+        "seed": str(int(seed)),
+        "project": sanitize_segment(project, "") if _as_text(project) else "",
+        "group": sanitize_segment(group, "") if _as_text(group) else "",
+        "recipe": recipe,
+        "mode": "",
+        "hash": "",
+    }
+    hash_payload = {
+        "tokens": {key: value for key, value in tokens.items() if key != "hash"},
+        "character_lora": character_lora_name,
+        "looks": looks_w,
+        "char_weights": char_weights,
+        "cloth_weights": cloth_weights,
+        "recipe": recipe,
+        "seed": int(seed),
+    }
+    tokens["hash"] = labels_hash(hash_payload)
+    return {
+        "tokens": tokens,
+        "seed": int(seed),
+        "character_mixed": char_mixed,
+        "clothing_mixed": cloth_mixed,
+        "look_mixed": look_mixed,
+        "recipe": recipe,
+    }
+
+
+def render_template(template: str, tokens: dict[str, str]) -> str:
+    """Fill `{token}` placeholders and reject unknown names."""
+    unknown = [name for name in TOKEN_RE.findall(template or "") if name not in ALLOWED_TOKENS]
+    if unknown:
+        raise ValueError(f"Unknown save template token(s): {', '.join(unknown)}")
+
+    def replace(match: re.Match[str]) -> str:
+        return _as_text(tokens.get(match.group(1)))
+
+    return TOKEN_RE.sub(replace, template or "")
+
+
+def render_path_segments(template: str, tokens: dict[str, str]) -> list[str]:
+    """Render a path template and drop empty segments."""
+    rendered = render_template(template, tokens)
+    segments: list[str] = []
+    for raw in rendered.replace("\\", "/").split("/"):
+        cleaned = sanitize_segment(raw, "")
+        if cleaned:
+            segments.append(cleaned)
+    return segments
+
+
+def shorten_for_max_path(directory: Path, filename: str, max_path: int) -> tuple[Path, str]:
+    """Shorten the filename when the full path would exceed max_path."""
+    full = directory / filename
+    if max_path <= 0 or len(str(full)) <= max_path:
+        return directory, filename
+    stem = Path(filename).stem
+    suffix = Path(filename).suffix or ".png"
+    budget = max(16, max_path - len(str(directory)) - len(suffix) - 1)
+    shortened = sanitize_segment(stem[:budget], "image")
+    return directory, f"{shortened}{suffix}"
+
+
+def resolve_save_path(
+    labels: dict[str, Any],
+    *,
+    mode: str = "",
+    root: str = "",
+    project: str = "",
+    group: str = "",
+) -> tuple[str, str, str]:
+    """Resolve full path, directory, and filename from labels and config templates."""
+    save = get_save_config()
+    modes = save.get("modes") if isinstance(save.get("modes"), dict) else {}
+    chosen = _as_text(mode) or _as_text(save.get("default_mode")) or "collection"
+    if chosen not in modes:
+        raise ValueError(f"Unknown save mode: {chosen}")
+    spec = modes[chosen] if isinstance(modes[chosen], dict) else {}
+    tokens = dict(labels.get("tokens") or {})
+    if _as_text(project):
+        tokens["project"] = sanitize_segment(project, "")
+    if _as_text(group):
+        tokens["group"] = sanitize_segment(group, "")
+    tokens["mode"] = sanitize_segment(chosen, "collection")
+    if chosen == "project" and not tokens.get("project"):
+        raise ValueError("Project mode needs a project name.")
+    gallery_root = get_gallery_root(root)
+    directory = gallery_root / tokens["mode"]
+    for segment in render_path_segments(_as_text(spec.get("path")), tokens):
+        directory = directory / segment
+    filename = sanitize_segment(render_template(_as_text(spec.get("filename")), tokens), tokens.get("seed") or "image")
+    if not filename.lower().endswith(".png"):
+        filename = f"{filename}.png"
+    max_path = int(save.get("max_path") or 0)
+    directory, filename = shorten_for_max_path(directory, filename, max_path)
+    full_path = directory / filename
+    return (
+        str(full_path).replace("\\", "/"),
+        str(directory).replace("\\", "/"),
+        filename,
+    )
+
+
+def unique_path(path: Path, on_conflict: str) -> Path:
+    """Return a write path, incrementing the stem when keeping both files."""
+    if on_conflict != "increment" or not path.exists():
+        return path
+    stem = path.stem
+    suffix = path.suffix
+    index = 2
+    while True:
+        candidate = path.with_name(f"{stem}_{index}{suffix}")
+        if not candidate.exists():
+            return candidate
+        index += 1
+
+
+def scene_metadata(scene: dict[str, Any] | None) -> dict[str, str]:
+    """Extract pose, perspective, and expression metadata from a resolved scene."""
+    if not isinstance(scene, dict):
+        return {}
+    prompts = scene.get("prompts") if isinstance(scene.get("prompts"), dict) else {}
+    return {
+        "pose": _as_text(scene.get("pose_id") or scene.get("requested_pose_id")),
+        "perspective": _as_text(scene.get("perspective_id") or scene.get("requested_perspective_id")),
+        "expression": _as_text(scene.get("expression_id") or scene.get("requested_expression_id")),
+        "combo": _as_text(scene.get("resolved_combo") or scene.get("combo")),
+        "pose_prompt": _as_text(prompts.get("pose")),
+        "perspective_prompt": _as_text(prompts.get("perspective")),
+        "expression_prompt": _as_text(prompts.get("expression")),
+    }
+
+
+def write_png(image: Any, path: Path, metadata: dict[str, Any]) -> None:
+    """Write one IMAGE tensor frame to a PNG with text metadata."""
+    import numpy as np
+    from PIL import Image, PngImagePlugin
+
+    array = image.detach().cpu().numpy() if hasattr(image, "detach") else image
+    pixels = np.clip(255.0 * array, 0, 255).astype(np.uint8)
+    frame = Image.fromarray(pixels)
+    info = PngImagePlugin.PngInfo()
+    for key, value in metadata.items():
+        if value in (None, ""):
+            continue
+        text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+        info.add_text(str(key), text)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.save(path, pnginfo=info)
+
+
+class ResolveSaveLabels:
+    """Build filename and folder tokens from cards, stages, and seed."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF}),
+                "checkpoint": ("STRING", {"default": "", "multiline": False}),
+                "eye_strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
+            },
+            "optional": {
+                "character_card": ("CHARACTER_CARD",),
+                "clothing_card": ("CLOTHING_CARD",),
+                "substrate_card": ("SUBSTRATE_CARD",),
+                "style_selection": ("STYLE_SELECTION",),
+                "image_settings": ("STAGE_SETTINGS",),
+                "polish_settings": ("STAGE_SETTINGS",),
+                "upscale_settings": ("STAGE_SETTINGS",),
+                "upscale_polish_settings": ("STAGE_SETTINGS",),
+                "face_settings": ("STAGE_SETTINGS",),
+                "eye_enabled": ("BOOLEAN", {"forceInput": True}),
+                "eye_checkpoint": ("STRING", {"default": "", "forceInput": True}),
+                "final_enabled": ("BOOLEAN", {"forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("SAVE_LABELS", "STRING")
+    RETURN_NAMES = ("labels", "summary")
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Save"
+
+    def resolve(
+        self,
+        seed: int = 0,
+        checkpoint: str = "",
+        character_card: dict[str, Any] | None = None,
+        clothing_card: dict[str, Any] | None = None,
+        substrate_card: dict[str, Any] | None = None,
+        style_selection: dict[str, Any] | None = None,
+        image_settings: dict[str, Any] | None = None,
+        polish_settings: dict[str, Any] | None = None,
+        upscale_settings: dict[str, Any] | None = None,
+        upscale_polish_settings: dict[str, Any] | None = None,
+        face_settings: dict[str, Any] | None = None,
+        eye_enabled: bool | None = None,
+        eye_strength: str = "medium",
+        eye_checkpoint: str = "",
+        final_enabled: bool | None = None,
+    ) -> tuple[dict[str, Any], str]:
+        labels = build_save_labels(
+            seed=seed,
+            checkpoint=checkpoint,
+            character_card=character_card,
+            clothing_card=clothing_card,
+            substrate_card=substrate_card,
+            style_selection=style_selection,
+            image_settings=image_settings,
+            polish_settings=polish_settings,
+            upscale_settings=upscale_settings,
+            upscale_polish_settings=upscale_polish_settings,
+            face_settings=face_settings,
+            eye_enabled=None if eye_enabled is None else _as_bool(eye_enabled, True),
+            eye_strength=eye_strength,
+            eye_checkpoint=eye_checkpoint,
+            final_enabled=None if final_enabled is None else _as_bool(final_enabled, True),
+        )
+        tokens = labels["tokens"]
+        summary = " | ".join(
+            tokens[key]
+            for key in ("character_w", "look_w", "clothing_w", "seed")
+            if tokens.get(key)
+        )
+        if tokens.get("recipe"):
+            summary = f"{summary} {tokens['recipe']}"
+        return (labels, summary)
+
+
+class ResolveSavePath:
+    """Resolve gallery directory and filename from save labels and config templates."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        modes = save_mode_choices()
+        return {
+            "required": {
+                "labels": ("SAVE_LABELS",),
+                "mode": (modes, {"default": modes[0]}),
+                "root": ("STRING", {"default": "", "multiline": False}),
+                "project": ("STRING", {"default": "", "multiline": False}),
+                "group": ("STRING", {"default": "", "multiline": False}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING", "STRING")
+    RETURN_NAMES = ("full_path", "directory", "filename")
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Save"
+
+    def resolve(
+        self,
+        labels: dict[str, Any],
+        mode: str = "collection",
+        root: str = "",
+        project: str = "",
+        group: str = "",
+    ) -> tuple[str, str, str]:
+        return resolve_save_path(labels, mode=mode, root=root, project=project, group=group)
+
+    @classmethod
+    def IS_CHANGED(cls, labels: dict[str, Any] | None = None, **_kwargs: Any) -> str:
+        try:
+            mtime = CONFIG_PATH.stat().st_mtime
+        except OSError:
+            mtime = 0.0
+        token = ""
+        if isinstance(labels, dict):
+            token = str((labels.get("tokens") or {}).get("hash") or "")
+        return f"{mtime}|{token}"
+
+
+class SaveImage:
+    """Save the final image to a resolved gallery path with PNG metadata."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "images": ("IMAGE",),
+                "full_path": ("STRING", {"default": "", "forceInput": True}),
+                "on_conflict": (["increment", "overwrite"], {"default": "increment"}),
+            },
+            "optional": {
+                "labels": ("SAVE_LABELS",),
+                "scene": ("SCENE",),
+            },
+        }
+
+    RETURN_TYPES = ("IMAGE", "STRING")
+    RETURN_NAMES = ("images", "saved_path")
+    FUNCTION = "save"
+    OUTPUT_NODE = True
+    CATEGORY = "ArtsyStages/Save"
+
+    def save(
+        self,
+        images: Any,
+        full_path: str,
+        on_conflict: str = "increment",
+        labels: dict[str, Any] | None = None,
+        scene: dict[str, Any] | None = None,
+    ) -> tuple[Any, str]:
+        target = Path(_as_text(full_path))
+        if not target.name:
+            raise ValueError("Save path is empty.")
+        metadata: dict[str, Any] = {}
+        if isinstance(labels, dict):
+            metadata["artsy_labels"] = labels
+            tokens = labels.get("tokens") if isinstance(labels.get("tokens"), dict) else {}
+            for key in ("character", "look", "clothing", "seed", "recipe"):
+                metadata[key] = _as_text(tokens.get(key))
+        metadata.update(scene_metadata(scene))
+        saved: list[str] = []
+        frames = list(images)
+        for index, frame in enumerate(frames):
+            path = target if len(frames) == 1 else target.with_name(f"{target.stem}_{index}{target.suffix}")
+            path = unique_path(path, on_conflict)
+            write_png(frame, path, metadata)
+            saved.append(str(path).replace("\\", "/"))
+        return (images, saved[0] if saved else "")
+
+
+NODE_CLASS_MAPPINGS: dict[str, type] = {
+    "ArtsyStages_ResolveSaveLabels": ResolveSaveLabels,
+    "ArtsyStages_ResolveSavePath": ResolveSavePath,
+    "ArtsyStages_SaveImage": SaveImage,
+}
+
+NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
+    "ArtsyStages_ResolveSaveLabels": "Resolve Save Labels",
+    "ArtsyStages_ResolveSavePath": "Resolve Save Path",
+    "ArtsyStages_SaveImage": "Save Image",
+}

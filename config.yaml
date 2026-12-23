@@ -12,3 +12,29 @@ paths:
   substrate_cards: /cards/substrates
   style_cards: /cards/styles
   openpose: "D:/ai/ai-data/controlnet_poses"
+
+# Output naming. The workflow Resolve Save Path node can override gallery_root.
+# path/filename templates use {tokens}. Empty path segments are dropped.
+save:
+  gallery_root: "D:/ai_galleries3"
+  default_mode: collection
+  max_path: 240
+  modes:
+    collection:
+      path: "{character}/{look}/{clothing}"
+      filename: "{seed}{recipe}"
+    character:
+      path: "{character}"
+      filename: "{look_w}_{clothing_w}_{seed}{recipe}"
+    catalog:
+      path: "{look}"
+      filename: "{character_w}_{clothing_w}_{seed}{recipe}"
+    explore:
+      path: "{group}"
+      filename: "{character_w}_{look_w}_{clothing_w}_{seed}{recipe}"
+    wardrobe:
+      path: "{character}/{look}"
+      filename: "{clothing_w}_{seed}{recipe}"
+    project:
+      path: "{project}"
+      filename: "{character_w}_{look_w}_{clothing_w}_{seed}{recipe}"

@@ -11,6 +11,7 @@ from typing import Any
 import yaml
 
 from .config import PACK_ROOT, get_character_cards_dir, get_character_cards_path_setting
+from .favorites import path_is_favorite, update_favorite_paths
 
 # Empty defaults matching character_card.yaml.
 CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
@@ -273,13 +274,14 @@ def set_card_favorite(relative_path: str, favorite: bool) -> bool:
     """Mark or unmark a card as favorite. Returns the stored favorite state."""
     card_path = resolve_card_path(relative_path)
     stored = _posix_relative(card_path, get_character_cards_dir())
-    favorites = load_favorite_paths()
-    if favorite:
-        favorites.add(stored)
-    else:
-        favorites.discard(stored)
+    favorites = update_favorite_paths(
+        load_favorite_paths(),
+        stored=stored,
+        relative_path=relative_path,
+        favorite=favorite,
+    )
     save_favorite_paths(favorites)
-    return favorite
+    return path_is_favorite(stored, favorites)
 
 
 def delete_character_card(relative_path: str) -> str:
@@ -287,10 +289,13 @@ def delete_character_card(relative_path: str) -> str:
     card_path = resolve_card_path(relative_path)
     stored = _posix_relative(card_path, get_character_cards_dir())
     card_path.unlink()
-    favorites = load_favorite_paths()
-    if stored in favorites:
-        favorites.discard(stored)
-        save_favorite_paths(favorites)
+    favorites = update_favorite_paths(
+        load_favorite_paths(),
+        stored=stored,
+        relative_path=relative_path,
+        favorite=False,
+    )
+    save_favorite_paths(favorites)
     return stored
 
 
@@ -306,7 +311,7 @@ def summarize_character_card(relative_path: str) -> dict[str, Any]:
         "folder": folder,
         "id": "",
         "name": Path(relative_path).stem,
-        "favorite": relative_path in favorites,
+        "favorite": path_is_favorite(relative_path, favorites),
         "error": "",
     }
     try:

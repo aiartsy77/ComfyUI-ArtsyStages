@@ -16,6 +16,7 @@ from .config import (
     get_openpose_dir,
     get_path_setting,
 )
+from .favorites import path_is_favorite, update_favorite_paths
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
@@ -701,13 +702,14 @@ def set_scene_card_favorite(card_type: str, relative_path: str, favorite: bool) 
     """Mark or unmark a scene card as favorite. Returns the stored favorite state."""
     card_path = resolve_scene_card_path(card_type, relative_path)
     stored = _posix_relative(card_path, get_scene_cards_dir(card_type))
-    favorites = load_favorite_paths(card_type)
-    if favorite:
-        favorites.add(stored)
-    else:
-        favorites.discard(stored)
+    favorites = update_favorite_paths(
+        load_favorite_paths(card_type),
+        stored=stored,
+        relative_path=relative_path,
+        favorite=favorite,
+    )
     save_favorite_paths(card_type, favorites)
-    return favorite
+    return path_is_favorite(stored, favorites)
 
 
 def groups_using_scene_card(card_type: str, card_id: str) -> list[str]:
@@ -742,10 +744,13 @@ def delete_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
         pass
     used_by = groups_using_scene_card(card_type, card_id)
     card_path.unlink()
-    favorites = load_favorite_paths(card_type)
-    if stored in favorites:
-        favorites.discard(stored)
-        save_favorite_paths(card_type, favorites)
+    favorites = update_favorite_paths(
+        load_favorite_paths(card_type),
+        stored=stored,
+        relative_path=relative_path,
+        favorite=False,
+    )
+    save_favorite_paths(card_type, favorites)
     return {"path": stored, "id": card_id, "used_by": used_by}
 
 
@@ -764,7 +769,7 @@ def summarize_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
         "kind": "",
         "prompt": "",
         "tags": [],
-        "favorite": relative_path in favorites,
+        "favorite": path_is_favorite(relative_path, favorites),
         "error": "",
         "member_count": 0,
         "members": [],

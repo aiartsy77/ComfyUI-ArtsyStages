@@ -155,7 +155,7 @@
 
 .artsy-card-row {
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
   gap: 6px;
   align-items: center;
   width: 100%;
@@ -188,10 +188,18 @@
 }
 
 .artsy-card-row .star {
+  width: 28px;
+  height: 28px;
   padding: 0;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 28px;
+  color: #c8c8c8;
   background: transparent;
   border: 0;
+}
+
+.artsy-card-row .star.is-favorite {
+  color: #ffd45a;
 }
 
 .artsy-empty {

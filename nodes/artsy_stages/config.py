@@ -23,6 +23,37 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "style_cards": "/cards/styles",
         "openpose": "",
     },
+    "save": {
+        "gallery_root": "D:/ai_galleries3",
+        "default_mode": "collection",
+        "max_path": 240,
+        "modes": {
+            "collection": {
+                "path": "{character}/{look}/{clothing}",
+                "filename": "{seed}{recipe}",
+            },
+            "character": {
+                "path": "{character}",
+                "filename": "{look_w}_{clothing_w}_{seed}{recipe}",
+            },
+            "catalog": {
+                "path": "{look}",
+                "filename": "{character_w}_{clothing_w}_{seed}{recipe}",
+            },
+            "explore": {
+                "path": "{group}",
+                "filename": "{character_w}_{look_w}_{clothing_w}_{seed}{recipe}",
+            },
+            "wardrobe": {
+                "path": "{character}/{look}",
+                "filename": "{clothing_w}_{seed}{recipe}",
+            },
+            "project": {
+                "path": "{project}",
+                "filename": "{character_w}_{look_w}_{clothing_w}_{seed}{recipe}",
+            },
+        },
+    },
 }
 
 
@@ -96,3 +127,30 @@ def get_openpose_dir() -> Path | None:
         return None
     directory = resolve_user_path(raw)
     return directory
+
+
+def get_save_config() -> dict[str, Any]:
+    """Return merged save/gallery settings from config.yaml."""
+    config = load_config()
+    save = config.get("save", {})
+    return save if isinstance(save, dict) else copy.deepcopy(DEFAULT_CONFIG["save"])
+
+
+def save_mode_choices() -> list[str]:
+    """Return configured save-mode names, keeping collection first when present."""
+    modes = get_save_config().get("modes", {})
+    names = [str(name) for name in modes] if isinstance(modes, dict) else []
+    if not names:
+        names = list(DEFAULT_CONFIG["save"]["modes"])
+    default = str(get_save_config().get("default_mode") or "collection")
+    if default in names:
+        names = [default] + [name for name in names if name != default]
+    return names
+
+
+def get_gallery_root(override: str = "") -> Path:
+    """Return the workflow gallery root, or the configured default."""
+    raw = (override or "").strip() or str(get_save_config().get("gallery_root") or "")
+    if not raw:
+        raw = str(DEFAULT_CONFIG["save"]["gallery_root"])
+    return resolve_user_path(raw)

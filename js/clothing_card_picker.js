@@ -1,8 +1,10 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import {
+  bindFavoriteStar,
   confirmDelete,
   createChoiceButton,
+  favoriteStarHtml,
   fitCompactNode,
   hideWidget,
   openPickerDialog,
@@ -596,7 +598,7 @@ function attachPicker(node) {
           const row = document.createElement("div");
           row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
           row.innerHTML = `
-            <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
+            ${favoriteStarHtml(card.favorite)}
             <div class="meta">
               <div class="name">${card.name || card.filename}</div>
               <div class="path">${card.prompt || card.path}${card.error ? " — " + card.error : ""}</div>
@@ -609,18 +611,16 @@ function attachPicker(node) {
             setSelectedPath(card.path, modal);
             closeModal();
           });
-          row.querySelector(".star").addEventListener("click", async (event) => {
-            event.stopPropagation();
-            try {
-              await apiJson("/artsy_stages/clothing_cards/favorite", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
-              });
-              await refreshCatalog(modal);
-            } catch (error) {
+          bindFavoriteStar(row.querySelector(".star"), card, {
+            toggle: (_card, favorite) => apiJson("/artsy_stages/clothing_cards/favorite", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ path: card.path, favorite }),
+            }),
+            onChanged: () => modal.render(),
+            onError: (error) => {
               statusEl.textContent = error.message;
-            }
+            },
           });
           listEl.appendChild(row);
         }

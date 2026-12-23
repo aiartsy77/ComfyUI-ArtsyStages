@@ -1,8 +1,10 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import {
+  bindFavoriteStar,
   confirmDelete,
   createChoiceButton,
+  favoriteStarHtml,
   fitCompactNode,
   hideWidget,
   openPickerDialog,
@@ -652,7 +654,7 @@ function attachScenePicker(node, cardType, options = {}) {
             ? `${card.member_count || 0} members`
             : ((card.prompt || "").split("\n").find((line) => line.trim()) || card.path);
           row.innerHTML = `
-            <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
+            ${favoriteStarHtml(card.favorite)}
             ${thumbnailHtml(card, catalog.openpose_configured)}
             <div class="meta">
               <div class="name">${card.name || card.filename}</div>
@@ -666,18 +668,16 @@ function attachScenePicker(node, cardType, options = {}) {
             setSelected(card, modal);
             closeModal();
           });
-          row.querySelector(".star").addEventListener("click", async (event) => {
-            event.stopPropagation();
-            try {
-              await apiJson(`/artsy_stages/scene_cards/${cardType}/favorite`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
-              });
-              await refreshCatalog(modal);
-            } catch (error) {
+          bindFavoriteStar(row.querySelector(".star"), card, {
+            toggle: (_card, favorite) => apiJson(`/artsy_stages/scene_cards/${cardType}/favorite`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ path: card.path, favorite }),
+            }),
+            onChanged: () => modal.render(),
+            onError: (error) => {
               statusEl.textContent = error.message;
-            }
+            },
           });
           listEl.appendChild(row);
         }

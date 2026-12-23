@@ -1,5 +1,5 @@
 .artsy-clothing-picker .artsy-card-row {
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
 }
 
 .artsy-clothing-form textarea {

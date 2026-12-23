@@ -12,6 +12,7 @@ import yaml
 
 from .cards import empty_character_card
 from .config import PACK_ROOT, get_configured_dir, get_path_setting
+from .favorites import path_is_favorite, update_favorite_paths
 from .loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
@@ -446,13 +447,14 @@ def set_clothing_card_favorite(relative_path: str, favorite: bool) -> bool:
     """Mark or unmark a card as favorite. Returns the stored favorite state."""
     card_path = resolve_clothing_card_path(relative_path)
     stored = _posix_relative(card_path, get_clothing_cards_dir())
-    favorites = load_favorite_paths()
-    if favorite:
-        favorites.add(stored)
-    else:
-        favorites.discard(stored)
+    favorites = update_favorite_paths(
+        load_favorite_paths(),
+        stored=stored,
+        relative_path=relative_path,
+        favorite=favorite,
+    )
     save_favorite_paths(favorites)
-    return favorite
+    return path_is_favorite(stored, favorites)
 
 
 def delete_clothing_card(relative_path: str) -> str:
@@ -460,10 +462,13 @@ def delete_clothing_card(relative_path: str) -> str:
     card_path = resolve_clothing_card_path(relative_path)
     stored = _posix_relative(card_path, get_clothing_cards_dir())
     card_path.unlink()
-    favorites = load_favorite_paths()
-    if stored in favorites:
-        favorites.discard(stored)
-        save_favorite_paths(favorites)
+    favorites = update_favorite_paths(
+        load_favorite_paths(),
+        stored=stored,
+        relative_path=relative_path,
+        favorite=False,
+    )
+    save_favorite_paths(favorites)
     return stored
 
 
@@ -493,7 +498,7 @@ def summarize_clothing_card(relative_path: str) -> dict[str, Any]:
         "id": Path(relative_path).stem,
         "name": Path(relative_path).stem,
         "tags": [],
-        "favorite": relative_path in favorites,
+        "favorite": path_is_favorite(relative_path, favorites),
         "error": "",
         "lora": "",
         "prompt": "",

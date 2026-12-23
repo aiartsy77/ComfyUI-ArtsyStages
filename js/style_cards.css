@@ -63,7 +63,7 @@
 }
 
 .artsy-style-picker .artsy-card-row {
-  grid-template-columns: 22px 42px 22px 1fr 68px auto;
+  grid-template-columns: 28px 42px 22px 1fr 68px auto;
 }
 
 .artsy-lora-picker .artsy-card-row {

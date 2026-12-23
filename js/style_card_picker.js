@@ -1,8 +1,10 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import {
+  bindFavoriteStar,
   confirmDelete,
   createChoiceButton,
+  favoriteStarHtml,
   fitCompactNode,
   hideWidget,
   openPickerDialog,
@@ -712,7 +714,7 @@ function attachCardPicker(node, cardType, options = {}) {
               ? `<div class="thumb empty"></div>`
               : "";
           row.innerHTML = `
-            <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
+            ${favoriteStarHtml(card.favorite)}
             ${thumb}
             ${multi ? `<input type="checkbox" ${selected ? "checked" : ""} />` : ""}
             <div class="meta">
@@ -761,18 +763,16 @@ function attachCardPicker(node, cardType, options = {}) {
               applyWeight(Number(weightInput.value || 0), true);
             });
           }
-          row.querySelector(".star").addEventListener("click", async (event) => {
-            event.stopPropagation();
-            try {
-              await apiJson(`/artsy_stages/style_cards/${cardType}/favorite`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
-              });
-              await refreshCatalog(modal);
-            } catch (error) {
+          bindFavoriteStar(row.querySelector(".star"), card, {
+            toggle: (_card, favorite) => apiJson(`/artsy_stages/style_cards/${cardType}/favorite`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ path: card.path, favorite }),
+            }),
+            onChanged: () => modal.render(),
+            onError: (error) => {
               statusEl.textContent = error.message;
-            }
+            },
           });
           listEl.appendChild(row);
         }

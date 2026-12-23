@@ -104,6 +104,64 @@ export function updateChoiceButton(button, { name, detail, emptyName, emptyDetai
   button.classList.add("empty");
 }
 
+export function favoriteStarHtml(favorite) {
+  const on = Boolean(favorite);
+  return `<button type="button" class="star${on ? " is-favorite" : ""}" title="${on ? "Unfavorite" : "Favorite"}" aria-pressed="${on ? "true" : "false"}">${on ? "★" : "☆"}</button>`;
+}
+
+export function bindFavoriteStar(starButton, card, { toggle, onChanged, onError }) {
+  const paint = (favorite) => {
+    card.favorite = Boolean(favorite);
+    starButton.textContent = card.favorite ? "★" : "☆";
+    starButton.title = card.favorite ? "Unfavorite" : "Favorite";
+    starButton.setAttribute("aria-pressed", card.favorite ? "true" : "false");
+    starButton.classList.toggle("is-favorite", card.favorite);
+  };
+  starButton.addEventListener("click", async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const previous = Boolean(card.favorite);
+    const next = !previous;
+    paint(next);
+    onChanged?.(card);
+    if (card.__favoriteBusy) {
+      card.__favoriteQueued = next;
+      return;
+    }
+    card.__favoriteBusy = true;
+    let desired = next;
+    try {
+      while (true) {
+        card.__favoriteQueued = undefined;
+        const result = await toggle(card, desired);
+        const confirmed = typeof result?.favorite === "boolean" ? result.favorite : desired;
+        if (typeof card.__favoriteQueued === "boolean" && card.__favoriteQueued !== confirmed) {
+          desired = card.__favoriteQueued;
+          card.favorite = desired;
+          onChanged?.(card);
+          continue;
+        }
+        card.favorite = confirmed;
+        onChanged?.(card);
+        break;
+      }
+    } catch (error) {
+      card.favorite = previous;
+      card.__favoriteQueued = undefined;
+      onError?.(error);
+      onChanged?.(card);
+    } finally {
+      card.__favoriteBusy = false;
+    }
+  });
+  for (const eventName of ["mousedown", "dblclick"]) {
+    starButton.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+  }
+}
+
 export function openPickerDialog({ title, onClose }) {
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop artsy-picker-backdrop";

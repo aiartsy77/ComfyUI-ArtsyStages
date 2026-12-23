@@ -1,8 +1,8 @@
 {
   "id": "3f24edc5-bc82-4ec3-9cd7-b100a68807ef",
   "revision": 0,
-  "last_node_id": 21,
-  "last_link_id": 25,
+  "last_node_id": 23,
+  "last_link_id": 33,
   "nodes": [
     {
       "id": 1,
@@ -96,7 +96,8 @@
           "type": "SCENE",
           "slot_index": 0,
           "links": [
-            2
+            2,
+            33
           ]
         },
         {
@@ -237,14 +238,17 @@
           "type": "CHARACTER_CARD",
           "slot_index": 0,
           "links": [
-            4
+            4,
+            26
           ]
         },
         {
           "name": "clothing",
           "type": "CLOTHING_CARD",
           "slot_index": 1,
-          "links": null
+          "links": [
+            27
+          ]
         }
       ],
       "widgets_values": [
@@ -291,7 +295,8 @@
           "type": "SUBSTRATE_CARD",
           "slot_index": 0,
           "links": [
-            5
+            5,
+            28
           ]
         },
         {
@@ -339,7 +344,8 @@
           "type": "STYLE_SELECTION",
           "slot_index": 0,
           "links": [
-            6
+            6,
+            29
           ]
         },
         {
@@ -1060,47 +1066,65 @@
     },
     {
       "id": 18,
-      "type": "SaveImage",
+      "type": "ArtsyStages_SaveImage",
       "pos": [
-        309.8696738013832,
+        689.8696738013832,
         -625.0589860602623
       ],
       "size": [
-        320,
-        280
+        360,
+        220
       ],
       "flags": {},
-      "order": 17,
-      "mode": 4,
+      "order": 52,
+      "mode": 0,
       "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "SaveImage",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
+        "Node name for S&R": "ArtsyStages_SaveImage"
       },
       "inputs": [
         {
           "name": "images",
           "type": "IMAGE",
           "link": 23
+        },
+        {
+          "name": "full_path",
+          "type": "STRING",
+          "link": 31
+        },
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "shape": 7,
+          "link": 32
+        },
+        {
+          "name": "scene",
+          "type": "SCENE",
+          "shape": 7,
+          "link": 33
         }
       ],
       "outputs": [
         {
           "name": "images",
           "type": "IMAGE",
-          "links": null
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
         }
       ],
+      "title": "Save Image",
       "widgets_values": [
-        "ArtsyStages"
+        "increment"
       ],
       "widgets_values_named": {
-        "filename_prefix": "ArtsyStages"
+        "on_conflict": "increment"
       }
     },
     {
@@ -1155,6 +1179,202 @@
       ],
       "widgets_values": [],
       "widgets_values_named": {}
+    },
+    {
+      "id": 22,
+      "type": "ArtsyStages_ResolveSaveLabels",
+      "pos": [
+        289.8696738013832,
+        -585.0589860602623
+      ],
+      "size": [
+        360,
+        520
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_ResolveSaveLabels"
+      },
+      "inputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "checkpoint",
+          "type": "STRING",
+          "widget": {
+            "name": "checkpoint"
+          },
+          "link": null
+        },
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "shape": 7,
+          "link": 26
+        },
+        {
+          "name": "clothing_card",
+          "type": "CLOTHING_CARD",
+          "shape": 7,
+          "link": 27
+        },
+        {
+          "name": "substrate_card",
+          "type": "SUBSTRATE_CARD",
+          "shape": 7,
+          "link": 28
+        },
+        {
+          "name": "style_selection",
+          "type": "STYLE_SELECTION",
+          "shape": 7,
+          "link": 29
+        },
+        {
+          "name": "image_settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "polish_settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "upscale_settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "upscale_polish_settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "face_settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "eye_enabled",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "eye_checkpoint",
+          "type": "STRING",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "final_enabled",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "slot_index": 0,
+          "links": [
+            30,
+            32
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Resolve Save Labels",
+      "widgets_values": [
+        1,
+        "Illustrious\\theIWondermix_v7.safetensors",
+        "medium"
+      ],
+      "widgets_values_named": {
+        "seed": 1,
+        "checkpoint": "Illustrious\\theIWondermix_v7.safetensors",
+        "eye_strength": "medium"
+      }
+    },
+    {
+      "id": 23,
+      "type": "ArtsyStages_ResolveSavePath",
+      "pos": [
+        289.8696738013832,
+        -45.05898606026233
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_ResolveSavePath"
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "full_path",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            31
+          ]
+        },
+        {
+          "name": "directory",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Resolve Save Path",
+      "widgets_values": [
+        "collection",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "mode": "collection",
+        "root": "",
+        "project": "",
+        "group": ""
+      }
     }
   ],
   "links": [
@@ -1349,6 +1569,70 @@
       17,
       0,
       "IMAGE"
+    ],
+    [
+      26,
+      4,
+      0,
+      22,
+      2,
+      "CHARACTER_CARD"
+    ],
+    [
+      27,
+      4,
+      1,
+      22,
+      3,
+      "CLOTHING_CARD"
+    ],
+    [
+      28,
+      5,
+      0,
+      22,
+      4,
+      "SUBSTRATE_CARD"
+    ],
+    [
+      29,
+      6,
+      0,
+      22,
+      5,
+      "STYLE_SELECTION"
+    ],
+    [
+      30,
+      22,
+      0,
+      23,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      31,
+      23,
+      0,
+      18,
+      1,
+      "STRING"
+    ],
+    [
+      32,
+      22,
+      0,
+      18,
+      2,
+      "SAVE_LABELS"
+    ],
+    [
+      33,
+      2,
+      0,
+      18,
+      3,
+      "SCENE"
     ]
   ],
   "groups": [
@@ -1394,8 +1678,8 @@
       "bounding": [
         -131.3678363166797,
         -734.5858227081532,
-        788.0781115043915,
-        689.0536732957817
+        1208.0781115043915,
+        1209.0536732957817
       ],
       "color": "#8a6a2f",
       "flags": {}

@@ -1,5 +1,5 @@
 .artsy-scene-picker .artsy-card-row {
-  grid-template-columns: 22px 42px 1fr auto;
+  grid-template-columns: 28px 42px 1fr auto;
 }
 
 .artsy-scene-picker .thumb,
