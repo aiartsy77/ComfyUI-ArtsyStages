@@ -2,8 +2,10 @@
 
 from .nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 from .nodes.artsy_stages.api import register_routes
+from .nodes.artsy_stages.scene_api import register_scene_routes
 
 WEB_DIRECTORY = "./js"
 register_routes()
+register_scene_routes()
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

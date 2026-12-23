@@ -1,0 +1,21 @@
+id: ""
+name: ""
+kind: "prompt"
+prompt: ""
+lora: ""
+trigger: ""
+openpose: ""
+override_perspective: false
+zoom: 0
+visible:
+  front: false
+  rear: false
+framing:
+  face: false
+  torso: false
+  hips: false
+  thighs: false
+  legs: false
+  full_body: false
+tags: []
+notes: ""

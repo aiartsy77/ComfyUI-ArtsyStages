@@ -14,6 +14,10 @@ CONFIG_PATH = PACK_ROOT / "config.yaml"
 DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
         "character_cards": "/cards/characters",
+        "perspective_cards": "/cards/perspectives",
+        "expression_cards": "/cards/expressions",
+        "pose_cards": "/cards/poses",
+        "openpose": "",
     },
 }
 
@@ -54,16 +58,37 @@ def resolve_user_path(raw: str) -> Path:
     return (PACK_ROOT / relative).resolve()
 
 
-def get_character_cards_path_setting() -> str:
-    """Return the configured character cards path string."""
+def get_path_setting(key: str) -> str:
+    """Return a configured path string for the given paths key."""
     config = load_config()
     paths = config.get("paths", {})
-    raw = paths.get("character_cards", DEFAULT_CONFIG["paths"]["character_cards"])
+    default = DEFAULT_CONFIG["paths"].get(key, "")
+    raw = paths.get(key, default)
     return str(raw)
+
+
+def get_configured_dir(key: str, *, create: bool = True) -> Path:
+    """Return a configured directory, creating it if needed."""
+    directory = resolve_user_path(get_path_setting(key))
+    if create:
+        directory.mkdir(parents=True, exist_ok=True)
+    return directory
+
+
+def get_character_cards_path_setting() -> str:
+    """Return the configured character cards path string."""
+    return get_path_setting("character_cards")
 
 
 def get_character_cards_dir() -> Path:
     """Return the configured character card directory, creating it if needed."""
-    directory = resolve_user_path(get_character_cards_path_setting())
-    directory.mkdir(parents=True, exist_ok=True)
+    return get_configured_dir("character_cards")
+
+
+def get_openpose_dir() -> Path | None:
+    """Return the configured OpenPose image directory, or None if unset."""
+    raw = get_path_setting("openpose").strip()
+    if not raw:
+        return None
+    directory = resolve_user_path(raw)
     return directory

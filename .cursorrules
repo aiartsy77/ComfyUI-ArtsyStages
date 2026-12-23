@@ -21,6 +21,7 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
   - Image resolving (stage config → model, LoRAs, prompts, and settings for generation nodes)
   - Config transport / bus helpers
 - **util**: Generic utility nodes (string replacement, path sanitization, simple dict helpers, etc.)
+- Possible grouping of purpose specific nodes.
 
 ## Preferences
 - Write clear Python code following ComfyUI custom node conventions, but avoid redundant empty lines within function bodies.

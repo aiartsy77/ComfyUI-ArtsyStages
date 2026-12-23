@@ -4,3 +4,7 @@
 
 paths:
   character_cards: /cards/characters
+  perspective_cards: /cards/perspectives
+  expression_cards: /cards/expressions
+  pose_cards: /cards/poses
+  openpose: "D:/ai/ai-data/controlnet_poses"

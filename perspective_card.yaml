@@ -1,0 +1,18 @@
+id: ""
+name: ""
+kind: "view"
+prompt: ""
+zoom: 4
+facing: "front"
+visible:
+  front: true
+  rear: false
+framing:
+  face: false
+  torso: true
+  hips: true
+  thighs: false
+  legs: false
+  full_body: false
+tags: []
+notes: ""
