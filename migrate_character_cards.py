@@ -38,6 +38,7 @@ CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
         "footwear": "",
         "extra_front": "",
         "extra_rear": "",
+        "lora": "",
     },
     "accessories": "",
     "extra": "",
@@ -95,6 +96,7 @@ def migrate_card(old: dict[str, Any]) -> dict[str, Any]:
     card = copy.deepcopy(CHARACTER_CARD_TEMPLATE)
     traits = _mapping(old.get("traits"))
     clothing = _mapping(old.get("clothing"))
+    outfit_override = _mapping(old.get("outfit_override"))
     specs = _mapping(old.get("specs"))
     eyes, skin = split_eyes_and_skin(traits.get("eyes"))
     card["id"] = _as_text(old.get("id"))
@@ -111,7 +113,12 @@ def migrate_card(old: dict[str, Any]) -> dict[str, Any]:
     card["clothing"]["footwear"] = _as_text(clothing.get("footwear"))
     card["clothing"]["extra_front"] = _as_text(clothing.get("extra_front"))
     card["clothing"]["extra_rear"] = _as_text(clothing.get("extra_rear"))
-    card["extra"] = _as_text(old.get("extra"))
+    card["clothing"]["lora"] = _as_text(clothing.get("lora") or outfit_override.get("lora"))
+    extra = _as_text(old.get("extra"))
+    outfit_prompt = _as_text(outfit_override.get("prompt"))
+    if outfit_prompt and outfit_prompt.lower() not in extra.lower():
+        extra = ", ".join(part for part in (extra, outfit_prompt) if part)
+    card["extra"] = extra
     card["extra_negative"] = _as_text(old.get("extra_negative"))
     card["locations"] = migrate_locations(old.get("locations"))
     return card
@@ -156,6 +163,7 @@ def dump_card(card: dict[str, Any]) -> str:
             f"  footwear: {_yaml_scalar(card['clothing']['footwear'])}",
             f"  extra_front: {_yaml_scalar(card['clothing']['extra_front'])}",
             f"  extra_rear: {_yaml_scalar(card['clothing']['extra_rear'])}",
+            f"  lora: {_yaml_scalar(card['clothing']['lora'])}",
             "",
             f"accessories: {_yaml_scalar(card['accessories'])}",
             "",

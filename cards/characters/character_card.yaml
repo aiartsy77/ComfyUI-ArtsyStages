@@ -20,6 +20,7 @@ clothing:
   footwear: ""
   extra_front: ""
   extra_rear: ""
+  lora: ""
 
 accessories: ""
 

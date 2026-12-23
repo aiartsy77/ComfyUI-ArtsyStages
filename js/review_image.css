@@ -1,0 +1,86 @@
+.artsy-review-host {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 0 2px;
+}
+
+.artsy-review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--fg-color, #ddd);
+  font: 12px/1.35 sans-serif;
+}
+
+.artsy-review-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 180px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 6px;
+}
+
+.artsy-review-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.artsy-review-empty {
+  padding: 16px;
+  color: #9aa3ad;
+  text-align: center;
+}
+
+.artsy-review-status {
+  min-height: 16px;
+  color: #b7c0c8;
+}
+
+.artsy-review-status.is-waiting {
+  color: #e6c36a;
+  font-weight: 600;
+}
+
+.artsy-review-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.artsy-review-continue {
+  flex: 1;
+  min-height: 32px;
+  padding: 6px 10px;
+  color: #f4f7fa;
+  font: 600 12px/1.2 sans-serif;
+  cursor: pointer;
+  background: #2f5d3a;
+  border: 1px solid #3f7a4d;
+  border-radius: 6px;
+}
+
+.artsy-review-continue:hover {
+  background: #387046;
+}
+
+.artsy-review-continue:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.artsy-review-continue.is-waiting {
+  background: #8a5a12;
+  border-color: #c4892a;
+}
+
+.artsy-review-continue.is-waiting:hover {
+  background: #a06a16;
+}

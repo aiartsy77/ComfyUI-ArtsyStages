@@ -35,6 +35,7 @@ CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
         "footwear": "",
         "extra_front": "",
         "extra_rear": "",
+        "lora": "",
     },
     "accessories": "",
     "extra": "",

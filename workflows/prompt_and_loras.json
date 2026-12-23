@@ -1,6 +1,6 @@
 {
-  "last_node_id": 19,
-  "last_link_id": 28,
+  "last_node_id": 20,
+  "last_link_id": 29,
   "nodes": [
     {
       "id": 1,
@@ -54,10 +54,28 @@
       "mode": 0,
       "inputs": [],
       "outputs": [
-        { "name": "card", "type": "CHARACTER_CARD", "links": [3], "slot_index": 0 }
+        { "name": "card", "type": "CHARACTER_CARD", "links": [28], "slot_index": 0 }
       ],
       "properties": { "Node name for S&R": "ArtsyStages_LoadCharacterCard" },
       "widgets_values": ["chun_li_akilora.yaml"]
+    },
+    {
+      "id": 20,
+      "type": "ArtsyStages_SelectClothing",
+      "pos": [440, 360],
+      "size": [360, 220],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        { "name": "character_card", "type": "CHARACTER_CARD", "link": 28 }
+      ],
+      "outputs": [
+        { "name": "card", "type": "CHARACTER_CARD", "links": [29], "slot_index": 0 },
+        { "name": "clothing", "type": "CLOTHING_CARD", "links": null, "slot_index": 1 }
+      ],
+      "properties": { "Node name for S&R": "ArtsyStages_SelectClothing" },
+      "widgets_values": ["Satin_nightdress.yaml", false, 1.0, ""]
     },
     {
       "id": 4,
@@ -65,11 +83,11 @@
       "pos": [840, 40],
       "size": [360, 420],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "inputs": [
         { "name": "scene", "type": "SCENE", "link": 2 },
-        { "name": "character_card", "type": "CHARACTER_CARD", "link": 3 },
+        { "name": "character_card", "type": "CHARACTER_CARD", "link": 29 },
         { "name": "substrate_card", "type": "SUBSTRATE_CARD", "link": 26 },
         { "name": "style_selection", "type": "STYLE_SELECTION", "link": 27 }
       ],
@@ -89,7 +107,7 @@
       "pos": [840, 500],
       "size": [360, 90],
       "flags": {},
-      "order": 4,
+      "order": 5,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -325,10 +343,10 @@
     {
       "id": 18,
       "type": "ArtsyStages_LoadSubstrateCard",
-      "pos": [440, 360],
+      "pos": [440, 600],
       "size": [360, 90],
       "flags": {},
-      "order": 17,
+      "order": 18,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -341,10 +359,10 @@
     {
       "id": 19,
       "type": "ArtsyStages_SelectStyleLoras",
-      "pos": [440, 470],
+      "pos": [440, 710],
       "size": [360, 160],
       "flags": {},
-      "order": 18,
+      "order": 19,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -359,7 +377,8 @@
   "links": [
     [1, 1, 0, 2, 0, "SCENE_SELECTION"],
     [2, 2, 0, 4, 0, "SCENE"],
-    [3, 3, 0, 4, 1, "CHARACTER_CARD"],
+    [28, 3, 0, 20, 0, "CHARACTER_CARD"],
+    [29, 20, 0, 4, 1, "CHARACTER_CARD"],
     [4, 4, 0, 7, 2, "PROMPT_PARTS"],
     [5, 4, 1, 9, 2, "LORA_STACK"],
     [6, 4, 1, 10, 2, "LORA_STACK"],
@@ -388,7 +407,7 @@
   "groups": [
     {
       "title": "Scene and character",
-      "bounding": [20, 0, 800, 660],
+      "bounding": [20, 0, 800, 900],
       "color": "#3f789e",
       "font_size": 24
     },

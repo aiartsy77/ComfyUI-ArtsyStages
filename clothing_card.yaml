@@ -1,0 +1,13 @@
+id: ""
+name: ""
+clothing:
+  upper_body: ""
+  lower_body: ""
+  extra_front: ""
+  extra_rear: ""
+  footwear: ""
+  lora: ""
+extra: ""
+extra_negative: ""
+tags: []
+notes: ""

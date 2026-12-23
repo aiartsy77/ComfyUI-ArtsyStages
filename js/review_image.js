@@ -1,0 +1,398 @@
+/** Review Image node: preview, optional pause, continue, and file load. */
+
+import { app } from "../../scripts/app.js";
+import { api } from "../../scripts/api.js";
+import { hideWidget, stopNodeDrag } from "./picker_ui.js";
+
+const NODE_CLASS = "ArtsyStages_ReviewImage";
+const STYLE_ID = "artsy-stages-review-image-css";
+const attachedNodes = new Map();
+
+function loadStyles() {
+  if (document.getElementById(STYLE_ID)) {
+    return;
+  }
+  const link = document.createElement("link");
+  link.id = STYLE_ID;
+  link.rel = "stylesheet";
+  link.href = new URL("./review_image.css", import.meta.url).href;
+  document.head.appendChild(link);
+}
+
+function nodeClassName(node) {
+  return node?.comfyClass || node?.type || node?.constructor?.comfyClass || "";
+}
+
+function isReviewNode(node) {
+  return nodeClassName(node) === NODE_CLASS || nodeClassName(node) === "ReviewImage";
+}
+
+function widgetByName(node, name) {
+  return node.widgets?.find((widget) => widget.name === name);
+}
+
+function loadedImageName(node) {
+  const value = widgetByName(node, "loaded_image")?.value || "";
+  if (!value || value === "(from input)") {
+    return "";
+  }
+  return value;
+}
+
+function suppressNativePreview(node) {
+  const widgets = node.widgets || [];
+  let removedPreview = false;
+  for (let index = widgets.length - 1; index >= 0; index -= 1) {
+    if (widgets[index]?.name === "$$canvas-image-preview") {
+      widgets.splice(index, 1);
+      removedPreview = true;
+    }
+  }
+  const hadImages = Boolean(node.imgs?.length);
+  node.imgs = [];
+  if (Array.isArray(node.images)) {
+    node.images = [];
+  }
+  const width = Math.max(node.size?.[0] || 0, 360);
+  let height = Math.max(node.size?.[1] || 0, 460);
+  if ((removedPreview || hadImages) && height > 520) {
+    height = 500;
+  }
+  node.setSize([width, height]);
+  node.setDirtyCanvas?.(true, true);
+}
+
+function suppressNativePreviewSoon(node) {
+  suppressNativePreview(node);
+  queueMicrotask(() => suppressNativePreview(node));
+  requestAnimationFrame(() => suppressNativePreview(node));
+  for (const delay of [50, 200, 500, 1000]) {
+    setTimeout(() => suppressNativePreview(node), delay);
+  }
+}
+
+function viewUrl(image) {
+  if (!image?.filename) {
+    return "";
+  }
+  const params = new URLSearchParams({
+    filename: image.filename,
+    type: image.type || "temp",
+    subfolder: image.subfolder || "",
+    t: String(Date.now()),
+  });
+  return api.apiURL(`/view?${params.toString()}`);
+}
+
+function inputViewUrl(filename) {
+  if (!filename) {
+    return "";
+  }
+  const params = new URLSearchParams({
+    filename,
+    type: "input",
+    t: String(Date.now()),
+  });
+  return api.apiURL(`/view?${params.toString()}`);
+}
+
+async function apiJson(path, options) {
+  const response = await api.fetchApi(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || `Request failed (${response.status})`);
+  }
+  return data;
+}
+
+function graphLink(linkId) {
+  if (linkId == null || !app.graph) {
+    return null;
+  }
+  const links = app.graph.links;
+  if (!links) {
+    return null;
+  }
+  return links[linkId] || links.get?.(linkId) || null;
+}
+
+function setPreview(ui, url) {
+  const frame = ui.root.querySelector(".artsy-review-preview");
+  if (!url) {
+    frame.innerHTML = `<div class="artsy-review-empty">Queue the workflow or load an image file.</div>`;
+    return;
+  }
+  frame.innerHTML = "";
+  const image = document.createElement("img");
+  image.alt = "Review preview";
+  image.src = url;
+  frame.appendChild(image);
+}
+
+function setStatus(ui, text, waiting) {
+  ui.status.textContent = text;
+  ui.status.classList.toggle("is-waiting", Boolean(waiting));
+  ui.continueButton.classList.toggle("is-waiting", Boolean(waiting));
+  ui.continueButton.textContent = waiting ? "Continue" : "Continue from here";
+  ui.waiting = Boolean(waiting);
+}
+
+function applyReviewState(node, payload) {
+  const ui = node._artsyReview;
+  if (!ui) {
+    return;
+  }
+  const images = payload?.images || [];
+  if (images[0]) {
+    setPreview(ui, viewUrl(images[0]));
+  }
+  if (payload?.waiting) {
+    setStatus(ui, "Paused. Approve the image to continue.", true);
+    return;
+  }
+  if (images[0]) {
+    setStatus(ui, "Preview ready.", false);
+    return;
+  }
+  setStatus(ui, "Load a file or run the previous stage.", false);
+}
+
+async function refreshStatus(node) {
+  try {
+    const status = await apiJson(`/artsy_stages/review/status?node_id=${encodeURIComponent(node.id)}`);
+    applyReviewState(node, status);
+  } catch (_error) {
+    // Status is optional until the first run.
+  }
+}
+
+async function queueFromThisNode(node) {
+  const ui = node._artsyReview;
+  const loaded = loadedImageName(node);
+  const slot = (node.inputs || []).findIndex((input) => input.name === "image");
+  const input = slot >= 0 ? node.inputs[slot] : null;
+  const link = graphLink(input?.link);
+  let restore = null;
+  if (link) {
+    restore = {
+      originId: link.origin_id,
+      originSlot: link.origin_slot,
+      targetSlot: slot,
+    };
+  }
+
+  if (!loaded && !restore && !ui?.hasPreview) {
+    throw new Error("Load an image file or run the previous stage first.");
+  }
+
+  const skipWidget = widgetByName(node, "skip_pause");
+  const previousSkip = skipWidget ? skipWidget.value : false;
+  try {
+    if (skipWidget) {
+      skipWidget.value = true;
+    }
+    if (restore) {
+      node.disconnectInput(slot);
+    }
+    setStatus(ui, "Continuing from this image...", false);
+    await app.queuePrompt(0, 1);
+  } finally {
+    if (skipWidget) {
+      skipWidget.value = previousSkip;
+    }
+    if (restore) {
+      const origin = app.graph.getNodeById(restore.originId);
+      origin?.connect(restore.originSlot, node, restore.targetSlot);
+    }
+    node.setDirtyCanvas(true, true);
+  }
+}
+
+async function onContinue(node) {
+  const ui = node._artsyReview;
+  if (!ui || ui.busy) {
+    return;
+  }
+  ui.busy = true;
+  ui.continueButton.disabled = true;
+  const loaded = loadedImageName(node);
+  try {
+    const result = await apiJson("/artsy_stages/review/continue", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        node_id: String(node.id),
+        loaded_image: loaded,
+      }),
+    });
+    if (result.continued) {
+      applyReviewState(node, result.status || {});
+      setStatus(ui, "Approved. Continuing the workflow...", false);
+      return;
+    }
+    await queueFromThisNode(node);
+  } catch (error) {
+    setStatus(ui, error.message, ui.waiting);
+  } finally {
+    ui.busy = false;
+    ui.continueButton.disabled = false;
+  }
+}
+
+function attachReview(node) {
+  if (node._artsyReviewAttached) {
+    return;
+  }
+  node._artsyReviewAttached = true;
+  loadStyles();
+
+  hideWidget(widgetByName(node, "skip_pause"));
+
+  const loadedWidget = widgetByName(node, "loaded_image");
+  if (loadedWidget && (loadedWidget.value == null || loadedWidget.value === undefined || loadedWidget.value === "")) {
+    loadedWidget.value = "(from input)";
+  }
+
+  const root = document.createElement("div");
+  root.className = "artsy-review-host";
+  stopNodeDrag(root);
+  root.innerHTML = `
+    <div class="artsy-review">
+      <div class="artsy-review-preview">
+        <div class="artsy-review-empty">Queue the workflow or load an image file.</div>
+      </div>
+      <div class="artsy-review-status">Load a file or run the previous stage.</div>
+      <div class="artsy-review-actions">
+        <button type="button" class="artsy-review-continue">Continue from here</button>
+      </div>
+    </div>
+  `;
+
+  const ui = {
+    root,
+    status: root.querySelector(".artsy-review-status"),
+    continueButton: root.querySelector(".artsy-review-continue"),
+    waiting: false,
+    busy: false,
+    hasPreview: false,
+  };
+  node._artsyReview = ui;
+  attachedNodes.set(String(node.id), node);
+
+  const wrappedApply = (payload) => {
+    applyReviewState(node, payload);
+    ui.hasPreview = Boolean(payload?.images?.[0]) || Boolean(loadedImageName(node));
+  };
+
+  ui.continueButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onContinue(node);
+  });
+
+  if (loadedWidget) {
+    const previousCallback = loadedWidget.callback;
+    loadedWidget.callback = function onLoadedImageChanged(value) {
+      previousCallback?.apply(this, arguments);
+      const filename = loadedImageName(node);
+      if (filename) {
+        setPreview(ui, inputViewUrl(filename));
+        ui.hasPreview = true;
+        if (!ui.waiting) {
+          setStatus(ui, "Loaded image file. Continue to run later stages.", false);
+        }
+      } else if (!ui.waiting) {
+        setStatus(ui, "Using the connected image input.", false);
+      }
+      suppressNativePreviewSoon(node);
+    };
+    const initialFile = loadedImageName(node);
+    if (initialFile) {
+      setPreview(ui, inputViewUrl(initialFile));
+      ui.hasPreview = true;
+    }
+  }
+
+  node.addDOMWidget("review_preview", "ARTSY_REVIEW_IMAGE", root, {
+    serialize: false,
+    hideOnZoom: false,
+    getMinHeight: () => 290,
+  });
+
+  const previewIndex = node.widgets.findIndex((widget) => widget.name === "review_preview");
+  if (previewIndex >= 0 && previewIndex !== node.widgets.length - 1) {
+    const [previewWidget] = node.widgets.splice(previewIndex, 1);
+    node.widgets.push(previewWidget);
+  }
+
+  const currentWidth = node.size?.[0] || 0;
+  const currentHeight = node.size?.[1] || 0;
+  const nextHeight = currentHeight > 520 ? 500 : Math.max(currentHeight, 460);
+  node.setSize([Math.max(currentWidth, 360), nextHeight]);
+  suppressNativePreviewSoon(node);
+
+  node.onExecuted = function onReviewExecuted(message) {
+    const images = message?.images || [];
+    if (images[0]) {
+      wrappedApply({ images, waiting: false });
+    }
+    suppressNativePreviewSoon(node);
+  };
+
+  refreshStatus(node);
+}
+
+app.registerExtension({
+  name: "ArtsyStages.ReviewImage",
+  setup() {
+    api.addEventListener("executed", (event) => {
+      const nodeId = event.detail?.node ?? event.detail?.display_node;
+      const node = attachedNodes.get(String(nodeId))
+        || app.graph?.getNodeById?.(Number(nodeId))
+        || app.graph?.getNodeById?.(nodeId);
+      if (node && isReviewNode(node)) {
+        suppressNativePreviewSoon(node);
+      }
+    });
+    api.addEventListener("artsy_stages.review", (event) => {
+      const payload = event.detail || {};
+      const node = attachedNodes.get(String(payload.node_id))
+        || app.graph?.getNodeById?.(Number(payload.node_id))
+        || app.graph?.getNodeById?.(payload.node_id);
+      if (!node || !isReviewNode(node)) {
+        return;
+      }
+      if (!node._artsyReviewAttached) {
+        attachReview(node);
+      }
+      applyReviewState(node, payload);
+      if (node._artsyReview) {
+        node._artsyReview.hasPreview = Boolean(payload.images?.[0]);
+      }
+      suppressNativePreviewSoon(node);
+    });
+  },
+  async nodeCreated(node) {
+    if (!isReviewNode(node)) {
+      return;
+    }
+    attachReview(node);
+  },
+  async loadedGraphNode(node) {
+    if (!isReviewNode(node)) {
+      return;
+    }
+    attachReview(node);
+    attachedNodes.set(String(node.id), node);
+    refreshStatus(node);
+    setTimeout(() => {
+      const width = Math.max(node.size?.[0] || 0, 360);
+      const height = (node.size?.[1] || 0) > 520 ? 500 : Math.max(node.size?.[1] || 0, 460);
+      node.setSize([width, height]);
+      suppressNativePreviewSoon(node);
+    }, 50);
+  },
+  nodeRemoved(node) {
+    attachedNodes.delete(String(node?.id));
+  },
+});

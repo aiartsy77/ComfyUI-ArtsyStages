@@ -14,6 +14,7 @@ CONFIG_PATH = PACK_ROOT / "config.yaml"
 DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
         "character_cards": "/cards/characters",
+        "clothing_cards": "/cards/clothing",
         "perspective_cards": "/cards/perspectives",
         "expression_cards": "/cards/expressions",
         "pose_cards": "/cards/poses",

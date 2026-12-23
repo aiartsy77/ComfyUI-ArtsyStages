@@ -4,10 +4,14 @@ from .nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 from .nodes.artsy_stages.api import register_routes
 from .nodes.artsy_stages.scene_api import register_scene_routes
 from .nodes.artsy_stages.style_api import register_style_routes
+from .nodes.artsy_stages.clothing_api import register_clothing_routes
+from .nodes.artsy_stages.review_api import register_review_routes
 
 WEB_DIRECTORY = "./js"
 register_routes()
 register_scene_routes()
 register_style_routes()
+register_clothing_routes()
+register_review_routes()
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

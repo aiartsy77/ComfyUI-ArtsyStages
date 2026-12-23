@@ -5,11 +5,14 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .clothing_cards import resolve_color_markers
 from .loras import (
     add_lora_text,
     empty_lora_stack,
     format_lora_stack,
+    make_lora_entry,
     merge_lora_stacks,
+    parse_lora_tags,
     strip_lora_tags,
 )
 from .style_cards import apply_style_selection, apply_substrate_card
@@ -183,17 +186,37 @@ def parts_from_character(card: dict[str, Any] | None, scene: dict[str, Any] | No
         _nested_text(card, "body", "front") if front else "",
         _nested_text(card, "body", "rear") if rear else "",
     )
-    parts["clothing"] = _join_prompt(
-        _nested_text(card, "clothing", "upper_body"),
-        _nested_text(card, "clothing", "lower_body"),
-        _nested_text(card, "clothing", "extra_front") if front else "",
-        _nested_text(card, "clothing", "extra_rear") if rear else "",
-        _as_text(card.get("accessories")),
+    parts["clothing"] = resolve_color_markers(
+        _join_prompt(
+            _nested_text(card, "clothing", "upper_body"),
+            _nested_text(card, "clothing", "lower_body"),
+            _nested_text(card, "clothing", "extra_front") if front else "",
+            _nested_text(card, "clothing", "extra_rear") if rear else "",
+            _as_text(card.get("accessories")),
+        )
     )
-    parts["footwear"] = _nested_text(card, "clothing", "footwear")
+    parts["footwear"] = resolve_color_markers(_nested_text(card, "clothing", "footwear"))
     parts["location"] = _first_location(card)
-    parts["extra"] = _as_text(card.get("extra"))
+    parts["extra"] = resolve_color_markers(_as_text(card.get("extra")))
     return parts
+
+
+def add_clothing_lora(stack: dict[str, Any], text: str) -> str:
+    """Add a clothing LoRA from a tag, mixed prompt, or bare filename."""
+    raw = _as_text(text)
+    if not raw:
+        return ""
+    if parse_lora_tags(raw):
+        return add_lora_text(stack, "clothing", raw)
+    leftover = strip_lora_tags(raw)
+    if leftover.lower().startswith("<lora:"):
+        return ""
+    # Prompt-only widget text stays in the clothing part. A bare stem still loads.
+    if leftover and ("," in leftover or " " in leftover):
+        return leftover
+    if leftover:
+        stack.setdefault("entries", []).append(make_lora_entry("clothing", leftover, 1.0, 1.0, ""))
+    return ""
 
 
 def _overlay_text_part(
@@ -237,6 +260,7 @@ def build_prompt_parts(
 
     character_parts = parts_from_character(character_card, scene)
     built = merge_prompt_parts(built, character_parts)
+    card_clothing_lora = ""
     if isinstance(character_card, dict):
         character_stack = empty_lora_stack()
         add_lora_text(
@@ -246,6 +270,7 @@ def build_prompt_parts(
             _as_text(character_card.get("trigger")),
         )
         stacks.append(character_stack)
+        card_clothing_lora = _nested_text(character_card, "clothing", "lora")
         default_location_lora = _nested_text(character_card, "locations", "default_lora")
         if default_location_lora and not _as_text(location_lora):
             location_stack = empty_lora_stack()
@@ -286,7 +311,9 @@ def build_prompt_parts(
     extra_substrate = add_lora_text(extra_stack, "substrate", substrate)
     extras["substrate"] = _join_prompt(substrate_from_card, extra_substrate)
     _overlay_text_part(extras, extra_stack, "bonus", bonus, "bonus")
-    clothing_trigger = add_lora_text(extra_stack, "clothing", clothing_lora)
+    # Widget clothing_lora overrides the character/clothing-card default.
+    effective_clothing_lora = _as_text(clothing_lora) or card_clothing_lora
+    clothing_trigger = add_clothing_lora(extra_stack, effective_clothing_lora)
     if clothing_trigger:
         extras["clothing_lora_tag"] = clothing_trigger
         extras["clothing"] = _join_prompt(clothing_trigger, built.get("clothing", ""))
@@ -302,7 +329,9 @@ def build_prompt_parts(
     stacks.append(extra_stack)
 
     negative_text = _join_prompt(
-        _nested_text(character_card, "extra_negative") if isinstance(character_card, dict) else "",
+        resolve_color_markers(_nested_text(character_card, "extra_negative"))
+        if isinstance(character_card, dict)
+        else "",
         negative,
     )
     return built, merge_lora_stacks(*stacks), negative_text
