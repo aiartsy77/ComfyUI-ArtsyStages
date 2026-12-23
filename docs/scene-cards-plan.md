@@ -549,3 +549,4 @@ Out of scope for the first implementation pass: full character prompt assembly, 
 4. **Conditionals live as `details` on character and clothing cards**, evaluated against scene facts.
 5. **Phase 1–4 first** (cards, UI, compose/resolve, migration). Conditional details follow once character prompt resolving is in reach.
 6. **Nodes pass `SCENE_SELECTION` / `SCENE`.** The semicolon combo string is kept for metadata, preview, and replay.
+7. **Base prompt cards** use `<part>` placeholders such as `<character>` and `<expression>`. Only known part names are replaced, so `<lora:...>` stays intact. Face detailer cards use `kind: face` and a different template from full-image cards.

@@ -10,6 +10,7 @@ const LOAD_NODES = {
   ArtsyStages_LoadPerspectiveCard: "perspective",
   ArtsyStages_LoadExpressionCard: "expression",
   ArtsyStages_LoadPoseCard: "pose",
+  ArtsyStages_LoadBasePromptCard: "base_prompt",
 };
 
 const COMPOSE_NODE = "ArtsyStages_ComposeScene";
@@ -60,6 +61,9 @@ function hideWidget(widget) {
 }
 
 function cardTypeLabel(cardType) {
+  if (cardType === "base_prompt") {
+    return "Base prompt";
+  }
   return cardType.charAt(0).toUpperCase() + cardType.slice(1);
 }
 
@@ -150,6 +154,9 @@ function emptyCard(cardType, kind) {
   if (cardType === "expression") {
     return { id: "", name: "", kind: "prompt", prompt: "", tags: [], notes: "" };
   }
+  if (cardType === "base_prompt") {
+    return { id: "", name: "", kind: kind || "image", prompt: "", tags: [], notes: "" };
+  }
   return {
     id: "",
     name: "",
@@ -173,6 +180,9 @@ function kindsFor(cardType) {
   }
   if (cardType === "expression") {
     return ["prompt", "group"];
+  }
+  if (cardType === "base_prompt") {
+    return ["image", "face"];
   }
   return ["prompt", "lora", "openpose", "group"];
 }
@@ -244,7 +254,11 @@ function renderFormFields(cardType, card, catalog) {
       <div class="artsy-members">${memberChoices || "<div class='hint'>Create non-group cards first.</div>"}</div>
     `;
   } else {
-    extra = `<label>Prompt<textarea name="prompt" class="artsy-notes"></textarea></label>`;
+    const promptClass = cardType === "base_prompt" ? "artsy-base-prompt" : "artsy-notes";
+    extra = `<label>Prompt<textarea name="prompt" class="${promptClass}"></textarea></label>`;
+    if (cardType === "base_prompt") {
+      extra += `<div class="hint">Use placeholders such as &lt;character&gt;, &lt;expression&gt;, and &lt;pose&gt;. Face cards should use a shorter template than full-image cards. LoRA tags like &lt;lora:name:1&gt; are left unchanged.</div>`;
+    }
     if (cardType === "perspective") {
       extra += `
         <div class="artsy-form-grid">
@@ -544,7 +558,7 @@ function attachScenePicker(node, cardType, options = {}) {
       "Configure the cards folder in:",
       `<code>${catalog.config_file || "config.yaml"}</code>`,
       "",
-      `Set paths.${cardType}_cards, then add .yaml/.yml cards or click <b>New card</b>.`,
+      `Set paths.${cardType === "base_prompt" ? "base_prompt_cards" : cardType + "_cards"}, then add .yaml/.yml cards or click <b>New card</b>.`,
       `Current setting: <code>${catalog.configured_path || ""}</code>`,
       `Resolved folder: <code>${catalog.directory || ""}</code>`,
     ].join("<br>");
@@ -569,7 +583,9 @@ function attachScenePicker(node, cardType, options = {}) {
         const row = document.createElement("div");
         const selected = (selectBy === "id" ? card.id : card.path) === selectedValue();
         row.className = "artsy-card-row" + (selected ? " selected" : "");
-        const preview = card.kind === "group" ? `${card.member_count || 0} members` : card.prompt || card.path;
+        const preview = card.kind === "group"
+          ? `${card.member_count || 0} members`
+          : ((card.prompt || "").split("\n").find((line) => line.trim()) || card.path);
         row.innerHTML = `
           <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
           ${thumbnailHtml(card, catalog.openpose_configured)}
@@ -633,7 +649,7 @@ function attachScenePicker(node, cardType, options = {}) {
     const filename = `new_${cardType}.yaml`;
     openEditor({
       cardType,
-      title: `New ${cardType} card`,
+      title: `New ${cardTypeLabel(cardType).toLowerCase()} card`,
       path: "",
       folder: "",
       filename,
@@ -664,7 +680,7 @@ function attachScenePicker(node, cardType, options = {}) {
       const filename = parts.pop();
       openEditor({
         cardType,
-        title: `Edit ${cardType} card`,
+        title: `Edit ${cardTypeLabel(cardType).toLowerCase()} card`,
         path: current.path,
         folder: parts.join("/"),
         filename,

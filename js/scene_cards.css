@@ -157,6 +157,12 @@
   white-space: pre-wrap;
 }
 
+.artsy-editor textarea.artsy-base-prompt {
+  min-height: 240px;
+  font: 12px/1.45 Consolas, "Courier New", monospace;
+  white-space: pre;
+}
+
 .artsy-editor .artsy-form-pane[hidden],
 .artsy-editor .artsy-yaml-pane[hidden] {
   display: none;

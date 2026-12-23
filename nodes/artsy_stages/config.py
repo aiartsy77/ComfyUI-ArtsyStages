@@ -17,6 +17,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "perspective_cards": "/cards/perspectives",
         "expression_cards": "/cards/expressions",
         "pose_cards": "/cards/poses",
+        "base_prompt_cards": "/cards/base_prompts",
         "openpose": "",
     },
 }
