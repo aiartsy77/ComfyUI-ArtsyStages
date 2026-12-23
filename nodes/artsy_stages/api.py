@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .cards import (
+    delete_character_card,
     list_character_cards,
     load_character_card,
     read_character_card_text,
@@ -111,5 +112,22 @@ def register_routes() -> None:
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
         return web.json_response({"path": relative_path.replace("\\", "/"), "favorite": state})
+
+    @routes.post("/artsy_stages/character_cards/delete")
+    async def delete_character_card_item(request: Any) -> Any:
+        try:
+            payload = await request.json()
+        except Exception:
+            return _json_error(web, "Request body must be JSON.")
+        if not isinstance(payload, dict):
+            return _json_error(web, "Request body must be a JSON object.")
+        relative_path = str(payload.get("path") or "").strip()
+        try:
+            deleted = delete_character_card(relative_path)
+        except FileNotFoundError as exc:
+            return _json_error(web, str(exc), 404)
+        except (OSError, ValueError) as exc:
+            return _json_error(web, str(exc), 400)
+        return web.json_response({"path": deleted})
 
     _ROUTES_REGISTERED = True

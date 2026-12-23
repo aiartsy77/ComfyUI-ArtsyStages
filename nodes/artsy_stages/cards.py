@@ -281,6 +281,18 @@ def set_card_favorite(relative_path: str, favorite: bool) -> bool:
     return favorite
 
 
+def delete_character_card(relative_path: str) -> str:
+    """Delete a character card file and drop it from favorites."""
+    card_path = resolve_card_path(relative_path)
+    stored = _posix_relative(card_path, get_character_cards_dir())
+    card_path.unlink()
+    favorites = load_favorite_paths()
+    if stored in favorites:
+        favorites.discard(stored)
+        save_favorite_paths(favorites)
+    return stored
+
+
 def summarize_character_card(relative_path: str) -> dict[str, Any]:
     """Return list metadata for one card, including invalid files."""
     favorites = load_favorite_paths()

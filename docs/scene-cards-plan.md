@@ -473,7 +473,7 @@ Same as character cards:
 
 - Filter, favorites, refresh
 - Subfolders
-- New / edit selected
+- New / edit / delete selected, with a confirmation prompt before the file is removed
 - Empty state with path-configuration help
 - Inspect selected card without leaving the node
 

@@ -48,6 +48,47 @@ function stopNodeDrag(element) {
   }
 }
 
+function confirmDelete({ title, message }) {
+  return new Promise((resolve) => {
+    const backdrop = document.createElement("div");
+    backdrop.className = "artsy-modal-backdrop";
+    const dialog = document.createElement("div");
+    dialog.className = "artsy-editor artsy-confirm";
+    stopNodeDrag(dialog);
+    dialog.innerHTML = `
+      <h3>${title}</h3>
+      <div class="artsy-confirm-message"></div>
+      <div class="artsy-editor-actions">
+        <button type="button" class="danger" data-action="confirm">Delete</button>
+        <button type="button" data-action="cancel">Cancel</button>
+      </div>
+    `;
+    dialog.querySelector(".artsy-confirm-message").textContent = message;
+    const finish = (confirmed) => {
+      backdrop.remove();
+      resolve(confirmed);
+    };
+    dialog.querySelector('[data-action="confirm"]').addEventListener("click", () => finish(true));
+    dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => finish(false));
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) {
+        finish(false);
+      }
+    });
+    backdrop.appendChild(dialog);
+    document.body.appendChild(backdrop);
+  });
+}
+
+function groupsUsingCard(catalog, card) {
+  if (!card?.id) {
+    return [];
+  }
+  return (catalog.cards || [])
+    .filter((item) => item.kind === "group" && (item.members || []).includes(card.id))
+    .map((item) => item.name || item.id);
+}
+
 function hideWidget(widget) {
   if (!widget) {
     return;
@@ -521,6 +562,7 @@ function attachScenePicker(node, cardType, options = {}) {
     <div class="artsy-card-actions">
       <button type="button" class="primary" data-action="new">New card</button>
       <button type="button" data-action="edit">Edit selected</button>
+      <button type="button" class="danger" data-action="delete">Delete selected</button>
     </div>
     <div class="artsy-card-list"></div>
     <div class="artsy-card-status">No card selected</div>
@@ -692,6 +734,37 @@ function attachScenePicker(node, cardType, options = {}) {
           await refresh();
         },
       });
+    } catch (error) {
+      statusEl.textContent = error.message;
+    }
+  });
+  root.querySelector('[data-action="delete"]').addEventListener("click", async () => {
+    const current = selectedCard();
+    if (!current) {
+      statusEl.textContent = "Select a card to delete.";
+      return;
+    }
+    const usedBy = groupsUsingCard(catalog, current);
+    const label = `${current.name || current.filename} (${current.path})`;
+    let message = `This removes ${label} from disk. This cannot be undone.`;
+    if (usedBy.length) {
+      message += ` It is still listed in: ${usedBy.join(", ")}.`;
+    }
+    const confirmed = await confirmDelete({
+      title: `Delete ${cardTypeLabel(cardType).toLowerCase()} card?`,
+      message,
+    });
+    if (!confirmed) {
+      return;
+    }
+    try {
+      await apiJson(`/artsy_stages/scene_cards/${cardType}/delete`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: current.path }),
+      });
+      setSelected(null);
+      await refresh();
     } catch (error) {
       statusEl.textContent = error.message;
     }

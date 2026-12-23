@@ -69,6 +69,17 @@
   border-color: #3d78b0;
 }
 
+.artsy-card-picker button.danger,
+.artsy-editor button.danger {
+  background: #7a3030;
+  border-color: #a04444;
+}
+
+.artsy-card-picker button.danger:hover,
+.artsy-editor button.danger:hover {
+  background: #8f3a3a;
+}
+
 .artsy-card-list {
   flex: 1;
   min-height: 140px;
@@ -174,4 +185,12 @@
 
 .artsy-editor .error {
   color: #f0a0a0;
+}
+
+.artsy-confirm {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.artsy-confirm-message {
+  white-space: pre-wrap;
 }

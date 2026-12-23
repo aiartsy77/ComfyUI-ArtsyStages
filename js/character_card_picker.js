@@ -40,6 +40,38 @@ function stopNodeDrag(element) {
   }
 }
 
+function confirmDelete({ title, message }) {
+  return new Promise((resolve) => {
+    const backdrop = document.createElement("div");
+    backdrop.className = "artsy-modal-backdrop";
+    const dialog = document.createElement("div");
+    dialog.className = "artsy-editor artsy-confirm";
+    stopNodeDrag(dialog);
+    dialog.innerHTML = `
+      <h3>${title}</h3>
+      <div class="artsy-confirm-message"></div>
+      <div class="artsy-editor-actions">
+        <button type="button" class="danger" data-action="confirm">Delete</button>
+        <button type="button" data-action="cancel">Cancel</button>
+      </div>
+    `;
+    dialog.querySelector(".artsy-confirm-message").textContent = message;
+    const finish = (confirmed) => {
+      backdrop.remove();
+      resolve(confirmed);
+    };
+    dialog.querySelector('[data-action="confirm"]').addEventListener("click", () => finish(true));
+    dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => finish(false));
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) {
+        finish(false);
+      }
+    });
+    backdrop.appendChild(dialog);
+    document.body.appendChild(backdrop);
+  });
+}
+
 function openEditor({ title, path, folder, filename, yamlText, folders, overwrite, onSaved }) {
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop";
@@ -153,6 +185,7 @@ function attachPicker(node) {
     <div class="artsy-card-actions">
       <button type="button" class="primary" data-action="new">New card</button>
       <button type="button" data-action="edit">Edit selected</button>
+      <button type="button" class="danger" data-action="delete">Delete selected</button>
     </div>
     <div class="artsy-card-list"></div>
     <div class="artsy-card-status">No card selected</div>
@@ -314,6 +347,35 @@ function attachPicker(node) {
           await refresh();
         },
       });
+    } catch (error) {
+      statusEl.textContent = error.message;
+    }
+  });
+  root.querySelector('[data-action="delete"]').addEventListener("click", async () => {
+    const path = selectedPath();
+    if (!path) {
+      statusEl.textContent = "Select a card to delete.";
+      return;
+    }
+    const current = (catalog.cards || []).find((card) => card.path === path);
+    const label = current ? `${current.name || current.filename} (${path})` : path;
+    const confirmed = await confirmDelete({
+      title: "Delete character card?",
+      message: `This removes ${label} from disk. This cannot be undone.`,
+    });
+    if (!confirmed) {
+      return;
+    }
+    try {
+      await apiJson("/artsy_stages/character_cards/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path }),
+      });
+      if (cardWidget) {
+        cardWidget.value = "";
+      }
+      await refresh();
     } catch (error) {
       statusEl.textContent = error.message;
     }

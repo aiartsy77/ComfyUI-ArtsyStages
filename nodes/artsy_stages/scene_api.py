@@ -6,6 +6,7 @@ from typing import Any
 
 from .scene_cards import (
     CARD_TYPES,
+    delete_scene_card,
     dump_scene_card,
     list_scene_cards,
     load_scene_card,
@@ -158,6 +159,26 @@ def register_scene_routes() -> None:
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
         return web.json_response({"path": relative_path.replace("\\", "/"), "favorite": state})
+
+    @routes.post("/artsy_stages/scene_cards/{card_type}/delete")
+    async def delete_scene_card_item(request: Any) -> Any:
+        try:
+            card_type = _require_card_type(str(request.match_info.get("card_type", "")))
+            payload = await request.json()
+        except ValueError as exc:
+            return _json_error(web, str(exc), 400)
+        except Exception:
+            return _json_error(web, "Request body must be JSON.")
+        if not isinstance(payload, dict):
+            return _json_error(web, "Request body must be a JSON object.")
+        relative_path = str(payload.get("path") or "").strip()
+        try:
+            deleted = delete_scene_card(card_type, relative_path)
+        except FileNotFoundError as exc:
+            return _json_error(web, str(exc), 404)
+        except (OSError, ValueError) as exc:
+            return _json_error(web, str(exc), 400)
+        return web.json_response(deleted)
 
     @routes.get("/artsy_stages/openpose/image")
     async def get_openpose_image(request: Any) -> Any:

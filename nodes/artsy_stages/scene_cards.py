@@ -710,6 +710,45 @@ def set_scene_card_favorite(card_type: str, relative_path: str, favorite: bool) 
     return favorite
 
 
+def groups_using_scene_card(card_type: str, card_id: str) -> list[str]:
+    """Return group card ids that list the given member id."""
+    wanted = _as_text(card_id)
+    if not wanted:
+        return []
+    found: list[str] = []
+    for relative_path in list_scene_card_files(card_type):
+        try:
+            card = load_scene_card(card_type, relative_path)
+        except (OSError, ValueError, yaml.YAMLError):
+            continue
+        if card.get("kind") != "group":
+            continue
+        members = [_as_text(member) for member in card.get("members") or []]
+        if wanted in members:
+            found.append(_as_text(card.get("id")) or Path(relative_path).stem)
+    found.sort(key=str.lower)
+    return found
+
+
+def delete_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
+    """Delete a scene card file and drop it from favorites."""
+    card_path = resolve_scene_card_path(card_type, relative_path)
+    stored = _posix_relative(card_path, get_scene_cards_dir(card_type))
+    card_id = Path(stored).stem
+    try:
+        loaded = load_scene_card(card_type, stored)
+        card_id = _as_text(loaded.get("id")) or card_id
+    except (OSError, ValueError, yaml.YAMLError):
+        pass
+    used_by = groups_using_scene_card(card_type, card_id)
+    card_path.unlink()
+    favorites = load_favorite_paths(card_type)
+    if stored in favorites:
+        favorites.discard(stored)
+        save_favorite_paths(card_type, favorites)
+    return {"path": stored, "id": card_id, "used_by": used_by}
+
+
 def summarize_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
     """Return list metadata for one scene card, including invalid files."""
     favorites = load_favorite_paths(card_type)
@@ -728,6 +767,7 @@ def summarize_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
         "favorite": relative_path in favorites,
         "error": "",
         "member_count": 0,
+        "members": [],
         "override_perspective": False,
         "openpose": "",
         "lora": "",
@@ -743,7 +783,8 @@ def summarize_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
         summary["kind"] = str(card.get("kind") or "")
         summary["prompt"] = str(card.get("prompt") or "")
         summary["tags"] = list(card.get("tags") or [])
-        summary["member_count"] = len(card.get("members") or [])
+        summary["members"] = list(card.get("members") or [])
+        summary["member_count"] = len(summary["members"])
         summary["override_perspective"] = bool(card.get("override_perspective"))
         summary["openpose"] = str(card.get("openpose") or "")
         summary["lora"] = str(card.get("lora") or "")
