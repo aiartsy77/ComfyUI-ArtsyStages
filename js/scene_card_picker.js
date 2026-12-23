@@ -1,5 +1,14 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import {
+  confirmDelete,
+  createChoiceButton,
+  fitCompactNode,
+  hideWidget,
+  openPickerDialog,
+  stopNodeDrag,
+  updateChoiceButton,
+} from "./picker_ui.js";
 
 const STYLE_IDS = {
   base: "artsy-stages-character-card-css",
@@ -42,44 +51,6 @@ async function apiJson(path, options) {
   return data;
 }
 
-function stopNodeDrag(element) {
-  for (const eventName of ["pointerdown", "mousedown", "dblclick", "wheel", "keydown"]) {
-    element.addEventListener(eventName, (event) => event.stopPropagation());
-  }
-}
-
-function confirmDelete({ title, message }) {
-  return new Promise((resolve) => {
-    const backdrop = document.createElement("div");
-    backdrop.className = "artsy-modal-backdrop";
-    const dialog = document.createElement("div");
-    dialog.className = "artsy-editor artsy-confirm";
-    stopNodeDrag(dialog);
-    dialog.innerHTML = `
-      <h3>${title}</h3>
-      <div class="artsy-confirm-message"></div>
-      <div class="artsy-editor-actions">
-        <button type="button" class="danger" data-action="confirm">Delete</button>
-        <button type="button" data-action="cancel">Cancel</button>
-      </div>
-    `;
-    dialog.querySelector(".artsy-confirm-message").textContent = message;
-    const finish = (confirmed) => {
-      backdrop.remove();
-      resolve(confirmed);
-    };
-    dialog.querySelector('[data-action="confirm"]').addEventListener("click", () => finish(true));
-    dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => finish(false));
-    backdrop.addEventListener("click", (event) => {
-      if (event.target === backdrop) {
-        finish(false);
-      }
-    });
-    backdrop.appendChild(dialog);
-    document.body.appendChild(backdrop);
-  });
-}
-
 function groupsUsingCard(catalog, card) {
   if (!card?.id) {
     return [];
@@ -87,18 +58,6 @@ function groupsUsingCard(catalog, card) {
   return (catalog.cards || [])
     .filter((item) => item.kind === "group" && (item.members || []).includes(card.id))
     .map((item) => item.name || item.id);
-}
-
-function hideWidget(widget) {
-  if (!widget) {
-    return;
-  }
-  widget.hidden = true;
-  widget.computeSize = () => [0, -4];
-  widget.draw = () => {};
-  if (widget.element) {
-    widget.element.style.display = "none";
-  }
 }
 
 function cardTypeLabel(cardType) {
@@ -127,11 +86,6 @@ function matchesFilter(card, keyword) {
     .join(" ")
     .toLowerCase();
   return haystack.includes(keyword);
-}
-
-function framingSummary(card) {
-  const framing = card.framing || {};
-  return FRAMING_KEYS.filter((key) => framing[key]).join(", ");
 }
 
 function badgesFor(cardType, card) {
@@ -285,7 +239,6 @@ function renderFormFields(cardType, card, catalog) {
     const checked = card.framing?.[key] ? "checked" : "";
     return `<label class="inline"><input type="checkbox" name="framing_${key}" ${checked} /> ${key.replace("_", " ")}</label>`;
   }).join("");
-  const tags = (card.tags || []).join(", ");
   let extra = "";
   if (kind === "group") {
     extra = `
@@ -390,7 +343,7 @@ function fillForm(editor, cardType, card) {
 
 function openEditor({ cardType, title, path, folder, filename, card, yamlText, catalog, overwrite, onSaved }) {
   const backdrop = document.createElement("div");
-  backdrop.className = "artsy-modal-backdrop";
+  backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
   const editor = document.createElement("div");
   editor.className = "artsy-editor";
   stopNodeDrag(editor);
@@ -538,11 +491,18 @@ function openEditor({ cardType, title, path, folder, filename, card, yamlText, c
   document.body.appendChild(backdrop);
 }
 
+function choiceDetail(card, fallback) {
+  if (!card) {
+    return fallback || "";
+  }
+  return card.id || card.path || fallback || "";
+}
+
 function attachScenePicker(node, cardType, options = {}) {
   const widgetName = options.widgetName || "card";
   const selectBy = options.selectBy || "path";
-  const compact = Boolean(options.compact);
-  if (node[`__artsyScenePicker_${widgetName}`] && !options.reuseRoot) {
+  const headless = Boolean(options.headless);
+  if (node[`__artsyScenePicker_${widgetName}`]) {
     return node[`__artsyScenePicker_${widgetName}`];
   }
   loadStyles();
@@ -550,241 +510,302 @@ function attachScenePicker(node, cardType, options = {}) {
   const valueWidget = node.widgets?.find((widget) => widget.name === widgetName);
   hideWidget(valueWidget);
 
-  const root = options.root || document.createElement("div");
-  root.className = "artsy-card-picker artsy-scene-picker";
-  stopNodeDrag(root);
-  root.innerHTML = `
-    <div class="artsy-card-toolbar">
-      <input type="search" placeholder="Filter ${cardType} cards" />
-      <button type="button" data-action="favorites" title="Show favorites only">★</button>
-      <button type="button" data-action="refresh" title="Refresh">↻</button>
-    </div>
-    <div class="artsy-card-actions">
-      <button type="button" class="primary" data-action="new">New card</button>
-      <button type="button" data-action="edit">Edit selected</button>
-      <button type="button" class="danger" data-action="delete">Delete selected</button>
-    </div>
-    <div class="artsy-card-list"></div>
-    <div class="artsy-card-status">No card selected</div>
-  `;
-
-  const filterInput = root.querySelector('input[type="search"]');
-  const listEl = root.querySelector(".artsy-card-list");
-  const statusEl = root.querySelector(".artsy-card-status");
-  const favoritesButton = root.querySelector('[data-action="favorites"]');
   let catalog = { cards: [], folders: [], template: {}, template_yaml: "", directory: "", configured_path: "", config_file: "" };
-  let favoritesOnly = false;
+  let pickerOpen = false;
+  let choiceButton = options.choiceButton || null;
+
+  if (!headless && !choiceButton) {
+    const root = document.createElement("div");
+    root.className = "artsy-card-choice-host";
+    stopNodeDrag(root);
+    choiceButton = createChoiceButton();
+    root.appendChild(choiceButton);
+    node.addDOMWidget(`${widgetName}_picker`, "ARTSY_SCENE_CARD_PICKER", root, {
+      serialize: false,
+      hideOnZoom: false,
+      getMinHeight: () => 46,
+    });
+    fitCompactNode(node, 320, 90, 540);
+  }
 
   const selectedValue = () => (valueWidget ? String(valueWidget.value || "") : "");
   const selectedCard = () =>
     (catalog.cards || []).find((card) => (selectBy === "id" ? card.id : card.path) === selectedValue());
 
-  const setSelected = (card) => {
+  const renderChoice = () => {
+    if (!choiceButton) {
+      return;
+    }
+    const current = selectedCard();
+    updateChoiceButton(choiceButton, {
+      name: current?.name || current?.filename || selectedValue(),
+      detail: choiceDetail(current, selectedValue()),
+      emptyName: `No ${cardTypeLabel(cardType).toLowerCase()} selected`,
+      emptyDetail: "Click to choose, filter, or manage cards",
+    });
+    if (options.onChoiceRender) {
+      options.onChoiceRender(choiceButton, current || null);
+    }
+  };
+
+  const setSelected = (card, modal) => {
     if (valueWidget) {
       valueWidget.value = card ? (selectBy === "id" ? card.id : card.path) : "";
     }
     node.setDirtyCanvas(true, true);
-    render();
+    renderChoice();
+    if (modal) {
+      modal.render();
+    }
     if (options.onChange) {
       options.onChange(card || null, catalog);
     }
   };
 
-  const renderEmpty = () => {
-    listEl.innerHTML = "";
-    const empty = document.createElement("div");
-    empty.className = "artsy-empty";
-    empty.innerHTML = [
-      `No ${cardType} cards found.`,
-      "",
-      "Configure the cards folder in:",
-      `<code>${catalog.config_file || "config.yaml"}</code>`,
-      "",
-      `Set paths.${cardType === "base_prompt" ? "base_prompt_cards" : cardType + "_cards"}, then add .yaml/.yml cards or click <b>New card</b>.`,
-      `Current setting: <code>${catalog.configured_path || ""}</code>`,
-      `Resolved folder: <code>${catalog.directory || ""}</code>`,
-    ].join("<br>");
-    listEl.appendChild(empty);
-  };
-
-  const render = () => {
-    const keyword = filterInput.value.trim().toLowerCase();
-    const cards = (catalog.cards || []).filter((card) => {
-      if (favoritesOnly && !card.favorite) {
-        return false;
-      }
-      return matchesFilter(card, keyword);
-    });
-    if (!(catalog.cards || []).length) {
-      renderEmpty();
-    } else if (!cards.length) {
-      listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
-    } else {
-      listEl.innerHTML = "";
-      for (const card of cards) {
-        const row = document.createElement("div");
-        const selected = (selectBy === "id" ? card.id : card.path) === selectedValue();
-        row.className = "artsy-card-row" + (selected ? " selected" : "");
-        const preview = card.kind === "group"
-          ? `${card.member_count || 0} members`
-          : ((card.prompt || "").split("\n").find((line) => line.trim()) || card.path);
-        row.innerHTML = `
-          <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
-          ${thumbnailHtml(card, catalog.openpose_configured)}
-          <div class="meta">
-            <div class="name">${card.name || card.filename}</div>
-            <div class="path">${preview}${card.error ? " — " + card.error : ""}</div>
-            <div class="artsy-badge-row">${badgesFor(cardType, card)}</div>
-          </div>
-          <div class="path">${card.id || ""}</div>
-        `;
-        row.addEventListener("click", () => setSelected(card));
-        row.querySelector(".star").addEventListener("click", async (event) => {
-          event.stopPropagation();
-          try {
-            await apiJson(`/artsy_stages/scene_cards/${cardType}/favorite`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
-            });
-            await refresh();
-          } catch (error) {
-            statusEl.textContent = error.message;
-          }
-        });
-        listEl.appendChild(row);
-      }
-    }
-    const current = selectedCard();
-    statusEl.textContent = current
-      ? `Selected: ${current.name || current.filename} (${current.id || current.path})`
-      : selectedValue()
-        ? `Selected: ${selectedValue()}`
-        : "No card selected";
-  };
-
-  const refresh = async () => {
+  const refreshCatalog = async (modal) => {
     catalog = await apiJson(`/artsy_stages/scene_cards/${cardType}`);
     if (!selectedValue() && catalog.cards?.length) {
-      setSelected(catalog.cards[0]);
+      setSelected(catalog.cards[0], modal);
       return catalog;
     }
-    render();
+    renderChoice();
+    if (modal) {
+      modal.render();
+    }
     if (options.onChange) {
       options.onChange(selectedCard() || null, catalog);
     }
     return catalog;
   };
 
-  filterInput.addEventListener("input", render);
-  favoritesButton.addEventListener("click", () => {
-    favoritesOnly = !favoritesOnly;
-    favoritesButton.classList.toggle("primary", favoritesOnly);
-    render();
-  });
-  root.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-    refresh().catch((error) => {
-      statusEl.textContent = error.message;
-    });
-  });
-  root.querySelector('[data-action="new"]').addEventListener("click", () => {
-    const filename = `new_${cardType}.yaml`;
-    openEditor({
-      cardType,
-      title: `New ${cardTypeLabel(cardType).toLowerCase()} card`,
-      path: "",
-      folder: "",
-      filename,
-      card: catalog.template || emptyCard(cardType),
-      yamlText: catalog.template_yaml || "",
-      catalog,
-      overwrite: false,
-      onSaved: async (path) => {
-        await refresh();
-        const created = (catalog.cards || []).find((card) => card.path === path);
-        if (created) {
-          setSelected(created);
-        }
+  const openModal = () => {
+    if (pickerOpen) {
+      return;
+    }
+    pickerOpen = true;
+    const { picker, close: closeModal } = openPickerDialog({
+      title: `Select ${cardTypeLabel(cardType).toLowerCase()} card`,
+      onClose: () => {
+        pickerOpen = false;
       },
     });
-  });
-  root.querySelector('[data-action="edit"]').addEventListener("click", async () => {
-    const current = selectedCard();
-    if (!current) {
-      statusEl.textContent = "Select a card to edit.";
-      return;
-    }
-    try {
-      const item = await apiJson(
-        `/artsy_stages/scene_cards/${cardType}/item?path=${encodeURIComponent(current.path)}`,
-      );
-      const parts = current.path.split("/");
-      const filename = parts.pop();
+
+    picker.innerHTML = `
+      <div class="artsy-card-toolbar">
+        <input type="search" placeholder="Filter ${cardType} cards" />
+        <button type="button" data-action="favorites" title="Show favorites only">★</button>
+        <button type="button" data-action="refresh" title="Refresh">↻</button>
+      </div>
+      <div class="artsy-card-actions">
+        <button type="button" class="primary" data-action="new">New card</button>
+        <button type="button" data-action="edit">Edit selected</button>
+        <button type="button" class="danger" data-action="delete">Delete selected</button>
+      </div>
+      <div class="artsy-card-list"></div>
+      <div class="artsy-card-status">No card selected</div>
+    `;
+    picker.classList.add("artsy-scene-picker");
+
+    const filterInput = picker.querySelector('input[type="search"]');
+    const listEl = picker.querySelector(".artsy-card-list");
+    const statusEl = picker.querySelector(".artsy-card-status");
+    const favoritesButton = picker.querySelector('[data-action="favorites"]');
+    let favoritesOnly = false;
+    const modal = { render: () => render() };
+
+    const renderEmpty = () => {
+      listEl.innerHTML = "";
+      const empty = document.createElement("div");
+      empty.className = "artsy-empty";
+      empty.innerHTML = [
+        `No ${cardType} cards found.`,
+        "",
+        "Configure the cards folder in:",
+        `<code>${catalog.config_file || "config.yaml"}</code>`,
+        "",
+        `Set paths.${cardType === "base_prompt" ? "base_prompt_cards" : cardType + "_cards"}, then add .yaml/.yml cards or click <b>New card</b>.`,
+        `Current setting: <code>${catalog.configured_path || ""}</code>`,
+        `Resolved folder: <code>${catalog.directory || ""}</code>`,
+      ].join("<br>");
+      listEl.appendChild(empty);
+    };
+
+    const render = () => {
+      const keyword = filterInput.value.trim().toLowerCase();
+      const cards = (catalog.cards || []).filter((card) => {
+        if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        return matchesFilter(card, keyword);
+      });
+      if (!(catalog.cards || []).length) {
+        renderEmpty();
+      } else if (!cards.length) {
+        listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
+      } else {
+        listEl.innerHTML = "";
+        for (const card of cards) {
+          const row = document.createElement("div");
+          const selected = (selectBy === "id" ? card.id : card.path) === selectedValue();
+          row.className = "artsy-card-row" + (selected ? " selected" : "");
+          const preview = card.kind === "group"
+            ? `${card.member_count || 0} members`
+            : ((card.prompt || "").split("\n").find((line) => line.trim()) || card.path);
+          row.innerHTML = `
+            <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
+            ${thumbnailHtml(card, catalog.openpose_configured)}
+            <div class="meta">
+              <div class="name">${card.name || card.filename}</div>
+              <div class="path">${preview}${card.error ? " — " + card.error : ""}</div>
+              <div class="artsy-badge-row">${badgesFor(cardType, card)}</div>
+            </div>
+            <div class="path">${card.id || ""}</div>
+          `;
+          row.addEventListener("click", () => setSelected(card, modal));
+          row.addEventListener("dblclick", () => {
+            setSelected(card, modal);
+            closeModal();
+          });
+          row.querySelector(".star").addEventListener("click", async (event) => {
+            event.stopPropagation();
+            try {
+              await apiJson(`/artsy_stages/scene_cards/${cardType}/favorite`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
+              });
+              await refreshCatalog(modal);
+            } catch (error) {
+              statusEl.textContent = error.message;
+            }
+          });
+          listEl.appendChild(row);
+        }
+      }
+      const current = selectedCard();
+      statusEl.textContent = current
+        ? `Selected: ${current.name || current.filename} (${current.id || current.path})`
+        : selectedValue()
+          ? `Selected: ${selectedValue()}`
+          : "No card selected";
+    };
+
+    filterInput.addEventListener("input", render);
+    favoritesButton.addEventListener("click", () => {
+      favoritesOnly = !favoritesOnly;
+      favoritesButton.classList.toggle("primary", favoritesOnly);
+      render();
+    });
+    picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
+      refreshCatalog(modal).catch((error) => {
+        statusEl.textContent = error.message;
+      });
+    });
+    picker.querySelector('[data-action="new"]').addEventListener("click", () => {
+      const filename = `new_${cardType}.yaml`;
       openEditor({
         cardType,
-        title: `Edit ${cardTypeLabel(cardType).toLowerCase()} card`,
-        path: current.path,
-        folder: parts.join("/"),
+        title: `New ${cardTypeLabel(cardType).toLowerCase()} card`,
+        path: "",
+        folder: "",
         filename,
-        card: item.card || current,
-        yamlText: item.yaml || "",
+        card: catalog.template || emptyCard(cardType),
+        yamlText: catalog.template_yaml || "",
         catalog,
-        overwrite: true,
-        onSaved: async () => {
-          await refresh();
+        overwrite: false,
+        onSaved: async (path) => {
+          await refreshCatalog(modal);
+          const created = (catalog.cards || []).find((card) => card.path === path);
+          if (created) {
+            setSelected(created, modal);
+          }
         },
       });
-    } catch (error) {
-      statusEl.textContent = error.message;
-    }
-  });
-  root.querySelector('[data-action="delete"]').addEventListener("click", async () => {
-    const current = selectedCard();
-    if (!current) {
-      statusEl.textContent = "Select a card to delete.";
-      return;
-    }
-    const usedBy = groupsUsingCard(catalog, current);
-    const label = `${current.name || current.filename} (${current.path})`;
-    let message = `This removes ${label} from disk. This cannot be undone.`;
-    if (usedBy.length) {
-      message += ` It is still listed in: ${usedBy.join(", ")}.`;
-    }
-    const confirmed = await confirmDelete({
-      title: `Delete ${cardTypeLabel(cardType).toLowerCase()} card?`,
-      message,
     });
-    if (!confirmed) {
-      return;
-    }
-    try {
-      await apiJson(`/artsy_stages/scene_cards/${cardType}/delete`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: current.path }),
+    picker.querySelector('[data-action="edit"]').addEventListener("click", async () => {
+      const current = selectedCard();
+      if (!current) {
+        statusEl.textContent = "Select a card to edit.";
+        return;
+      }
+      try {
+        const item = await apiJson(
+          `/artsy_stages/scene_cards/${cardType}/item?path=${encodeURIComponent(current.path)}`,
+        );
+        const parts = current.path.split("/");
+        const filename = parts.pop();
+        openEditor({
+          cardType,
+          title: `Edit ${cardTypeLabel(cardType).toLowerCase()} card`,
+          path: current.path,
+          folder: parts.join("/"),
+          filename,
+          card: item.card || current,
+          yamlText: item.yaml || "",
+          catalog,
+          overwrite: true,
+          onSaved: async () => {
+            await refreshCatalog(modal);
+          },
+        });
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
+    });
+    picker.querySelector('[data-action="delete"]').addEventListener("click", async () => {
+      const current = selectedCard();
+      if (!current) {
+        statusEl.textContent = "Select a card to delete.";
+        return;
+      }
+      const usedBy = groupsUsingCard(catalog, current);
+      const label = `${current.name || current.filename} (${current.path})`;
+      let message = `This removes ${label} from disk. This cannot be undone.`;
+      if (usedBy.length) {
+        message += ` It is still listed in: ${usedBy.join(", ")}.`;
+      }
+      const confirmed = await confirmDelete({
+        title: `Delete ${cardTypeLabel(cardType).toLowerCase()} card?`,
+        message,
       });
-      setSelected(null);
-      await refresh();
-    } catch (error) {
-      statusEl.textContent = error.message;
-    }
-  });
-
-  const picker = { root, refresh, selectedCard, setSelected, getCatalog: () => catalog };
-  node[`__artsyScenePicker_${widgetName}`] = picker;
-
-  if (!options.root) {
-    node.addDOMWidget(`${widgetName}_picker`, "ARTSY_SCENE_CARD_PICKER", root, {
-      serialize: false,
-      hideOnZoom: false,
-      getMinHeight: () => (compact ? 280 : 340),
+      if (!confirmed) {
+        return;
+      }
+      try {
+        await apiJson(`/artsy_stages/scene_cards/${cardType}/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: current.path }),
+        });
+        setSelected(null, modal);
+        await refreshCatalog(modal);
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
     });
-    node.setSize([Math.max(node.size?.[0] || 0, 400), Math.max(node.size?.[1] || 0, compact ? 480 : 540)]);
+
+    refreshCatalog(modal).catch((error) => {
+      statusEl.textContent = error.message;
+      renderEmpty();
+    });
+    filterInput.focus();
+  };
+
+  if (choiceButton) {
+    choiceButton.addEventListener("click", openModal);
   }
 
-  refresh().catch((error) => {
-    statusEl.textContent = error.message;
-    renderEmpty();
+  const picker = { refresh: refreshCatalog, selectedCard, setSelected, getCatalog: () => catalog, openModal, renderChoice };
+  node[`__artsyScenePicker_${widgetName}`] = picker;
+
+  renderChoice();
+  refreshCatalog().catch((error) => {
+    if (choiceButton) {
+      updateChoiceButton(choiceButton, {
+        name: "Could not load cards",
+        detail: error.message,
+      });
+    }
   });
   return picker;
 }
@@ -804,24 +825,26 @@ function attachCompose(node) {
   stopNodeDrag(root);
   root.innerHTML = `
     <div class="artsy-compose-selected">
-      <div class="slot" data-slot="pose">Pose: none</div>
-      <div class="slot" data-slot="perspective">Perspective: none</div>
-      <div class="slot" data-slot="expression">Expression: none</div>
+      <button type="button" class="artsy-card-choice" data-slot="pose">
+        <span class="artsy-card-choice-text"><span class="name">Pose: none</span><span class="path">Click to choose</span></span>
+        <span class="artsy-card-choice-caret" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="artsy-card-choice" data-slot="perspective">
+        <span class="artsy-card-choice-text"><span class="name">Perspective: none</span><span class="path">Click to choose</span></span>
+        <span class="artsy-card-choice-caret" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="artsy-card-choice" data-slot="expression">
+        <span class="artsy-card-choice-text"><span class="name">Expression: none</span><span class="path">Click to choose</span></span>
+        <span class="artsy-card-choice-caret" aria-hidden="true">▾</span>
+      </button>
     </div>
     <div class="notice" data-role="override" hidden>This pose overrides perspective. The camera prompt will come from the pose, but the selected perspective stays in the combo.</div>
-    <div class="artsy-compose-tabs">
-      <button type="button" data-tab="pose" class="active">Pose</button>
-      <button type="button" data-tab="perspective">Perspective</button>
-      <button type="button" data-tab="expression">Expression</button>
-    </div>
-    <div data-role="picker"></div>
     <label>Extra prompt
       <input data-role="extra" placeholder="optional extra prompt" />
     </label>
     <div class="artsy-card-status" data-role="combo">Combo: —</div>
   `;
 
-  const pickerHost = root.querySelector('[data-role="picker"]');
   const extraInput = root.querySelector('[data-role="extra"]');
   const comboEl = root.querySelector('[data-role="combo"]');
   const overrideEl = root.querySelector('[data-role="override"]');
@@ -838,9 +861,12 @@ function attachCompose(node) {
       const slot = root.querySelector(`[data-slot="${cardType}"]`);
       const picker = node[`__artsyScenePicker_${cardType}`];
       const card = picker?.selectedCard();
-      slot.textContent = card
-        ? `${cardTypeLabel(cardType)}: ${card.name || card.id} (${card.id})`
-        : `${cardTypeLabel(cardType)}: ${widgetValue(cardType) || "none"}`;
+      updateChoiceButton(slot, {
+        name: card
+          ? `${cardTypeLabel(cardType)}: ${card.name || card.id}`
+          : `${cardTypeLabel(cardType)}: ${widgetValue(cardType) || "none"}`,
+        detail: card ? card.id : "Click to choose, filter, or manage cards",
+      });
       slot.classList.toggle(
         "dimmed",
         cardType === "perspective" && Boolean(node.__artsyScenePicker_pose?.selectedCard()?.override_perspective),
@@ -859,43 +885,24 @@ function attachCompose(node) {
 
   extraInput.addEventListener("input", updateSummary);
 
-  const pickers = {};
   for (const cardType of ["pose", "perspective", "expression"]) {
-    pickers[cardType] = attachScenePicker(node, cardType, {
+    const slot = root.querySelector(`[data-slot="${cardType}"]`);
+    attachScenePicker(node, cardType, {
       widgetName: cardType,
       selectBy: "id",
-      compact: true,
-      root: document.createElement("div"),
-      reuseRoot: true,
+      headless: true,
+      choiceButton: slot,
       onChange: updateSummary,
     });
-  }
-
-  const showPicker = (cardType) => {
-    for (const button of root.querySelectorAll(".artsy-compose-tabs button")) {
-      button.classList.toggle("active", button.dataset.tab === cardType);
-    }
-    pickerHost.innerHTML = "";
-    pickerHost.appendChild(pickers[cardType].root);
-    updateSummary();
-  };
-
-  for (const button of root.querySelectorAll(".artsy-compose-tabs button")) {
-    button.addEventListener("click", () => showPicker(button.dataset.tab));
   }
 
   node.addDOMWidget("scene_compose", "ARTSY_SCENE_COMPOSE", root, {
     serialize: false,
     hideOnZoom: false,
-    getMinHeight: () => 560,
+    getMinHeight: () => 210,
   });
-  node.setSize([Math.max(node.size?.[0] || 0, 430), Math.max(node.size?.[1] || 0, 720)]);
-  showPicker("pose");
-  requestAnimationFrame(() => {
-    if (!pickerHost.querySelector(".artsy-scene-picker")) {
-      showPicker("pose");
-    }
-  });
+  fitCompactNode(node, 360, 260, 720);
+  updateSummary();
 }
 
 function nodeClassName(node) {

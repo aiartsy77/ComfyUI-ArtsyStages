@@ -471,11 +471,12 @@ Character cards currently use a YAML textarea. Scene cards have kinds, booleans,
 ### Shared picker behavior
 Same as character cards:
 
+- Nodes show only the selected card. Click it to open a picker dialog.
 - Filter, favorites, refresh
 - Subfolders
 - New / edit / delete selected, with a confirmation prompt before the file is removed
 - Empty state with path-configuration help
-- Inspect selected card without leaving the node
+- Inspect, create, edit, and delete cards from the dialog
 
 Picker rows should show more than a name:
 
@@ -501,7 +502,7 @@ Save validates:
 - override poses fill in visibility, otherwise conditions will misfire
 
 ### Compose Scene UI
-Three stacked pickers on one node is heavy. Prefer one node with three tabs that reuse the same picker. Show the resulting combo string as a preview. The resolved facts preview is optional here because groups are not rolled until resolve.
+Show three compact selected-card slots for pose, perspective, and expression. Click a slot to open that type's picker dialog. Show the resulting combo string as a preview. The resolved facts preview is optional here because groups are not rolled until resolve.
 
 If the selected pose overrides perspective, dim the perspective picker and explain why it will be ignored for prompting, while still storing the selection.
 

@@ -1,0 +1,153 @@
+/** Shared compact card-choice UI and picker dialog helpers. */
+
+import { app } from "../../scripts/app.js";
+
+app.registerExtension({
+  name: "ArtsyStages.PickerUi",
+});
+
+export function stopNodeDrag(element) {
+  for (const eventName of ["pointerdown", "mousedown", "dblclick", "wheel", "keydown"]) {
+    element.addEventListener(eventName, (event) => event.stopPropagation());
+  }
+}
+
+export function confirmDelete({ title, message }) {
+  return new Promise((resolve) => {
+    const backdrop = document.createElement("div");
+    backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
+    const dialog = document.createElement("div");
+    dialog.className = "artsy-editor artsy-confirm";
+    stopNodeDrag(dialog);
+    dialog.innerHTML = `
+      <h3>${title}</h3>
+      <div class="artsy-confirm-message"></div>
+      <div class="artsy-editor-actions">
+        <button type="button" class="danger" data-action="confirm">Delete</button>
+        <button type="button" data-action="cancel">Cancel</button>
+      </div>
+    `;
+    dialog.querySelector(".artsy-confirm-message").textContent = message;
+    const finish = (confirmed) => {
+      backdrop.remove();
+      resolve(confirmed);
+    };
+    dialog.querySelector('[data-action="confirm"]').addEventListener("click", () => finish(true));
+    dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => finish(false));
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) {
+        finish(false);
+      }
+    });
+    backdrop.appendChild(dialog);
+    document.body.appendChild(backdrop);
+  });
+}
+
+export function hideWidget(widget) {
+  if (!widget) {
+    return;
+  }
+  widget.hidden = true;
+  widget.computeSize = () => [0, -4];
+  widget.draw = () => {};
+  if (widget.element) {
+    widget.element.style.display = "none";
+  }
+}
+
+export function fitCompactNode(node, width, height, oldMinHeight) {
+  const apply = () => {
+    const currentWidth = node.size?.[0] || 0;
+    const currentHeight = node.size?.[1] || 0;
+    if (!currentHeight || currentHeight >= oldMinHeight - 40) {
+      node.setSize([Math.max(currentWidth, width), height]);
+      return;
+    }
+    if (currentWidth < width || currentHeight < height) {
+      node.setSize([Math.max(currentWidth, width), Math.max(currentHeight, height)]);
+    }
+  };
+  // Graph restore can reapply the old embedded-picker size after nodeCreated.
+  apply();
+  queueMicrotask(apply);
+  requestAnimationFrame(apply);
+  setTimeout(apply, 50);
+  setTimeout(apply, 250);
+}
+
+export function createChoiceButton() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "artsy-card-choice";
+  button.innerHTML = `
+    <span class="artsy-card-choice-text">
+      <span class="name">No card selected</span>
+      <span class="path">Click to choose a card</span>
+    </span>
+    <span class="artsy-card-choice-caret" aria-hidden="true">▾</span>
+  `;
+  return button;
+}
+
+export function updateChoiceButton(button, { name, detail, emptyName, emptyDetail }) {
+  const nameEl = button.querySelector(".name");
+  const pathEl = button.querySelector(".path");
+  if (name) {
+    nameEl.textContent = name;
+    pathEl.textContent = detail || "";
+    button.classList.remove("empty");
+    return;
+  }
+  nameEl.textContent = emptyName || "No card selected";
+  pathEl.textContent = emptyDetail || "Click to choose a card";
+  button.classList.add("empty");
+}
+
+export function openPickerDialog({ title, onClose }) {
+  const backdrop = document.createElement("div");
+  backdrop.className = "artsy-modal-backdrop artsy-picker-backdrop";
+  const dialog = document.createElement("div");
+  dialog.className = "artsy-picker-dialog";
+  stopNodeDrag(dialog);
+  dialog.innerHTML = `
+    <div class="artsy-picker-header">
+      <h3></h3>
+      <button type="button" data-action="close" title="Close">×</button>
+    </div>
+    <div class="artsy-card-picker artsy-picker-body"></div>
+    <div class="artsy-picker-footer">
+      <button type="button" class="primary" data-action="done">Done</button>
+    </div>
+  `;
+  dialog.querySelector("h3").textContent = title;
+  const picker = dialog.querySelector(".artsy-picker-body");
+  let closed = false;
+  const close = () => {
+    if (closed) {
+      return;
+    }
+    closed = true;
+    backdrop.remove();
+    document.removeEventListener("keydown", onKeyDown);
+    if (onClose) {
+      onClose();
+    }
+  };
+  const onKeyDown = (event) => {
+    if (event.key === "Escape" && !document.querySelector(".artsy-editor-backdrop")) {
+      close();
+    }
+  };
+  dialog.querySelector('[data-action="close"]').addEventListener("click", close);
+  dialog.querySelector('[data-action="done"]').addEventListener("click", close);
+  backdrop.addEventListener("click", (event) => {
+    if (event.target === backdrop) {
+      close();
+    }
+  });
+  document.addEventListener("keydown", onKeyDown);
+  backdrop.appendChild(dialog);
+  document.body.appendChild(backdrop);
+  return { backdrop, dialog, picker, close };
+}

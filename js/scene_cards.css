@@ -41,65 +41,48 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  padding: 8px;
+  padding: 4px 0;
   color: var(--fg-color, #ddd);
   font: 12px/1.4 sans-serif;
-  background: var(--comfy-input-bg, #222);
-  border: 1px solid var(--border-color, #444);
-  border-radius: 6px;
-}
-
-.artsy-compose [data-role="picker"] {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.artsy-compose .artsy-scene-picker {
-  flex: 1 1 auto;
-  min-height: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-.artsy-compose .artsy-card-list {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
 }
 
 .artsy-compose * {
   box-sizing: border-box;
 }
 
-.artsy-compose-tabs,
-.artsy-editor-tabs,
-.artsy-compose-selected {
+.artsy-editor-tabs {
   display: flex;
   gap: 6px;
 }
 
-.artsy-compose-tabs button.active,
 .artsy-editor-tabs button.active {
   background: #2f5d8a;
   border-color: #3d78b0;
 }
 
 .artsy-compose-selected {
+  display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
-.artsy-compose-selected .slot {
-  padding: 6px 8px;
-  background: #1a1a1a;
-  border: 1px solid #444;
-  border-radius: 4px;
-}
-
-.artsy-compose-selected .slot.dimmed {
+.artsy-compose-selected .artsy-card-choice.dimmed {
   opacity: 0.65;
+}
+
+.artsy-compose label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.artsy-compose input {
+  width: 100%;
+  padding: 5px 7px;
+  color: inherit;
+  background: var(--comfy-menu-bg, #1a1a1a);
+  border: 1px solid var(--border-color, #444);
+  border-radius: 4px;
 }
 
 .artsy-compose .notice,

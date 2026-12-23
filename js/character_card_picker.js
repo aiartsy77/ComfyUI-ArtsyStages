@@ -1,5 +1,14 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import {
+  confirmDelete,
+  createChoiceButton,
+  fitCompactNode,
+  hideWidget,
+  openPickerDialog,
+  stopNodeDrag,
+  updateChoiceButton,
+} from "./picker_ui.js";
 
 const NODE_CLASS = "ArtsyStages_LoadCharacterCard";
 const STYLE_ID = "artsy-stages-character-card-css";
@@ -34,47 +43,9 @@ function matchesFilter(card, keyword) {
   return haystack.includes(keyword);
 }
 
-function stopNodeDrag(element) {
-  for (const eventName of ["pointerdown", "mousedown", "dblclick", "wheel", "keydown"]) {
-    element.addEventListener(eventName, (event) => event.stopPropagation());
-  }
-}
-
-function confirmDelete({ title, message }) {
-  return new Promise((resolve) => {
-    const backdrop = document.createElement("div");
-    backdrop.className = "artsy-modal-backdrop";
-    const dialog = document.createElement("div");
-    dialog.className = "artsy-editor artsy-confirm";
-    stopNodeDrag(dialog);
-    dialog.innerHTML = `
-      <h3>${title}</h3>
-      <div class="artsy-confirm-message"></div>
-      <div class="artsy-editor-actions">
-        <button type="button" class="danger" data-action="confirm">Delete</button>
-        <button type="button" data-action="cancel">Cancel</button>
-      </div>
-    `;
-    dialog.querySelector(".artsy-confirm-message").textContent = message;
-    const finish = (confirmed) => {
-      backdrop.remove();
-      resolve(confirmed);
-    };
-    dialog.querySelector('[data-action="confirm"]').addEventListener("click", () => finish(true));
-    dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => finish(false));
-    backdrop.addEventListener("click", (event) => {
-      if (event.target === backdrop) {
-        finish(false);
-      }
-    });
-    backdrop.appendChild(dialog);
-    document.body.appendChild(backdrop);
-  });
-}
-
 function openEditor({ title, path, folder, filename, yamlText, folders, overwrite, onSaved }) {
   const backdrop = document.createElement("div");
-  backdrop.className = "artsy-modal-backdrop";
+  backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
   const editor = document.createElement("div");
   editor.className = "artsy-editor";
   stopNodeDrag(editor);
@@ -164,37 +135,14 @@ function attachPicker(node) {
   loadStyles();
 
   const cardWidget = node.widgets?.find((widget) => widget.name === "card");
-  if (cardWidget) {
-    cardWidget.hidden = true;
-    cardWidget.computeSize = () => [0, -4];
-    cardWidget.draw = () => {};
-    if (cardWidget.element) {
-      cardWidget.element.style.display = "none";
-    }
-  }
+  hideWidget(cardWidget);
 
   const root = document.createElement("div");
-  root.className = "artsy-card-picker";
+  root.className = "artsy-card-choice-host";
   stopNodeDrag(root);
-  root.innerHTML = `
-    <div class="artsy-card-toolbar">
-      <input type="search" placeholder="Filter cards" />
-      <button type="button" data-action="favorites" title="Show favorites only">★</button>
-      <button type="button" data-action="refresh" title="Refresh">↻</button>
-    </div>
-    <div class="artsy-card-actions">
-      <button type="button" class="primary" data-action="new">New card</button>
-      <button type="button" data-action="edit">Edit selected</button>
-      <button type="button" class="danger" data-action="delete">Delete selected</button>
-    </div>
-    <div class="artsy-card-list"></div>
-    <div class="artsy-card-status">No card selected</div>
-  `;
+  const choiceButton = createChoiceButton();
+  root.appendChild(choiceButton);
 
-  const filterInput = root.querySelector('input[type="search"]');
-  const listEl = root.querySelector(".artsy-card-list");
-  const statusEl = root.querySelector(".artsy-card-status");
-  const favoritesButton = root.querySelector('[data-action="favorites"]');
   let catalog = {
     cards: [],
     folders: [],
@@ -204,193 +152,260 @@ function attachPicker(node) {
     configured_path: "",
     config_file: "",
   };
-  let favoritesOnly = false;
+  let pickerOpen = false;
 
   const selectedPath = () => (cardWidget ? String(cardWidget.value || "") : "");
+  const selectedCard = () => (catalog.cards || []).find((card) => card.path === selectedPath());
 
-  const setSelectedPath = (path) => {
+  const renderChoice = () => {
+    const current = selectedCard();
+    updateChoiceButton(choiceButton, {
+      name: current?.name || current?.filename || selectedPath(),
+      detail: current ? current.path : selectedPath(),
+      emptyName: "No character card selected",
+      emptyDetail: "Click to choose, filter, or manage cards",
+    });
+  };
+
+  const setSelectedPath = (path, modal) => {
     if (cardWidget) {
       cardWidget.value = path;
     }
     node.setDirtyCanvas(true, true);
-    render();
-  };
-
-  const renderEmpty = () => {
-    listEl.innerHTML = "";
-    const empty = document.createElement("div");
-    empty.className = "artsy-empty";
-    empty.innerHTML = [
-      "No character cards found.",
-      "",
-      "Configure the cards folder in:",
-      `<code>${catalog.config_file || "config.yaml"}</code>`,
-      "",
-      "Set:",
-      "<code>paths.character_cards: /cards/characters</code>",
-      "",
-      `Current setting: <code>${catalog.configured_path || "/cards/characters"}</code>`,
-      `Resolved folder: <code>${catalog.directory || ""}</code>`,
-      "",
-      "Add .yaml/.yml cards to that folder (subfolders are allowed),",
-      "or click <b>New card</b> to create one. Use the template fields",
-      "from character_card.yaml: id, name, lora, trigger, traits, body,",
-      "clothing, accessories, extra, and locations.",
-    ].join("<br>");
-    listEl.appendChild(empty);
-  };
-
-  const render = () => {
-    const keyword = filterInput.value.trim().toLowerCase();
-    const cards = (catalog.cards || []).filter((card) => {
-      if (favoritesOnly && !card.favorite) {
-        return false;
-      }
-      return matchesFilter(card, keyword);
-    });
-    if (!(catalog.cards || []).length) {
-      renderEmpty();
-    } else if (!cards.length) {
-      listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
-    } else {
-      listEl.innerHTML = "";
-      for (const card of cards) {
-        const row = document.createElement("div");
-        row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
-        row.innerHTML = `
-          <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
-          <div class="meta">
-            <div class="name">${card.name || card.filename}</div>
-            <div class="path">${card.path}${card.error ? " — " + card.error : ""}</div>
-          </div>
-          <div class="path">${card.id || ""}</div>
-        `;
-        row.addEventListener("click", () => setSelectedPath(card.path));
-        row.querySelector(".star").addEventListener("click", async (event) => {
-          event.stopPropagation();
-          try {
-            await apiJson("/artsy_stages/character_cards/favorite", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
-            });
-            await refresh();
-          } catch (error) {
-            statusEl.textContent = error.message;
-          }
-        });
-        listEl.appendChild(row);
-      }
+    renderChoice();
+    if (modal) {
+      modal.render();
     }
-    const current = (catalog.cards || []).find((card) => card.path === selectedPath());
-    statusEl.textContent = current
-      ? `Selected: ${current.name || current.filename} (${current.path})`
-      : selectedPath()
-        ? `Selected: ${selectedPath()}`
-        : "No card selected";
   };
 
-  const refresh = async () => {
+  const refreshCatalog = async (modal) => {
     catalog = await apiJson("/artsy_stages/character_cards");
     if (!selectedPath() && catalog.cards?.length) {
-      setSelectedPath(catalog.cards[0].path);
+      setSelectedPath(catalog.cards[0].path, modal);
       return;
     }
-    render();
+    renderChoice();
+    if (modal) {
+      modal.render();
+    }
   };
 
-  filterInput.addEventListener("input", render);
-  favoritesButton.addEventListener("click", () => {
-    favoritesOnly = !favoritesOnly;
-    favoritesButton.classList.toggle("primary", favoritesOnly);
-    render();
-  });
-  root.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-    refresh().catch((error) => {
-      statusEl.textContent = error.message;
-    });
-  });
-  root.querySelector('[data-action="new"]').addEventListener("click", () => {
-    openEditor({
-      title: "New character card",
-      path: "",
-      folder: "",
-      filename: "new_character.yaml",
-      yamlText: catalog.template_yaml || "",
-      folders: catalog.folders || [],
-      overwrite: false,
-      onSaved: async (path) => {
-        await refresh();
-        setSelectedPath(path);
+  const openModal = () => {
+    if (pickerOpen) {
+      return;
+    }
+    pickerOpen = true;
+    const { picker, close: closeModal } = openPickerDialog({
+      title: "Select character card",
+      onClose: () => {
+        pickerOpen = false;
       },
     });
-  });
-  root.querySelector('[data-action="edit"]').addEventListener("click", async () => {
-    const path = selectedPath();
-    if (!path) {
-      statusEl.textContent = "Select a card to edit.";
-      return;
-    }
-    try {
-      const item = await apiJson(`/artsy_stages/character_cards/item?path=${encodeURIComponent(path)}`);
-      const parts = path.split("/");
-      const filename = parts.pop();
+
+    picker.innerHTML = `
+      <div class="artsy-card-toolbar">
+        <input type="search" placeholder="Filter cards" />
+        <button type="button" data-action="favorites" title="Show favorites only">★</button>
+        <button type="button" data-action="refresh" title="Refresh">↻</button>
+      </div>
+      <div class="artsy-card-actions">
+        <button type="button" class="primary" data-action="new">New card</button>
+        <button type="button" data-action="edit">Edit selected</button>
+        <button type="button" class="danger" data-action="delete">Delete selected</button>
+      </div>
+      <div class="artsy-card-list"></div>
+      <div class="artsy-card-status">No card selected</div>
+    `;
+
+    const filterInput = picker.querySelector('input[type="search"]');
+    const listEl = picker.querySelector(".artsy-card-list");
+    const statusEl = picker.querySelector(".artsy-card-status");
+    const favoritesButton = picker.querySelector('[data-action="favorites"]');
+    let favoritesOnly = false;
+    const modal = { render: () => render() };
+
+    const renderEmpty = () => {
+      listEl.innerHTML = "";
+      const empty = document.createElement("div");
+      empty.className = "artsy-empty";
+      empty.innerHTML = [
+        "No character cards found.",
+        "",
+        "Configure the cards folder in:",
+        `<code>${catalog.config_file || "config.yaml"}</code>`,
+        "",
+        "Set:",
+        "<code>paths.character_cards: /cards/characters</code>",
+        "",
+        `Current setting: <code>${catalog.configured_path || "/cards/characters"}</code>`,
+        `Resolved folder: <code>${catalog.directory || ""}</code>`,
+        "",
+        "Add .yaml/.yml cards to that folder (subfolders are allowed),",
+        "or click <b>New card</b> to create one. Use the template fields",
+        "from character_card.yaml: id, name, lora, trigger, traits, body,",
+        "clothing, accessories, extra, and locations.",
+      ].join("<br>");
+      listEl.appendChild(empty);
+    };
+
+    const render = () => {
+      const keyword = filterInput.value.trim().toLowerCase();
+      const cards = (catalog.cards || []).filter((card) => {
+        if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        return matchesFilter(card, keyword);
+      });
+      if (!(catalog.cards || []).length) {
+        renderEmpty();
+      } else if (!cards.length) {
+        listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
+      } else {
+        listEl.innerHTML = "";
+        for (const card of cards) {
+          const row = document.createElement("div");
+          row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
+          row.innerHTML = `
+            <button type="button" class="star" title="Favorite">${card.favorite ? "★" : "☆"}</button>
+            <div class="meta">
+              <div class="name">${card.name || card.filename}</div>
+              <div class="path">${card.path}${card.error ? " — " + card.error : ""}</div>
+            </div>
+            <div class="path">${card.id || ""}</div>
+          `;
+          row.addEventListener("click", () => setSelectedPath(card.path, modal));
+          row.addEventListener("dblclick", () => {
+            setSelectedPath(card.path, modal);
+            closeModal();
+          });
+          row.querySelector(".star").addEventListener("click", async (event) => {
+            event.stopPropagation();
+            try {
+              await apiJson("/artsy_stages/character_cards/favorite", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ path: card.path, favorite: !card.favorite }),
+              });
+              await refreshCatalog(modal);
+            } catch (error) {
+              statusEl.textContent = error.message;
+            }
+          });
+          listEl.appendChild(row);
+        }
+      }
+      const current = selectedCard();
+      statusEl.textContent = current
+        ? `Selected: ${current.name || current.filename} (${current.path})`
+        : selectedPath()
+          ? `Selected: ${selectedPath()}`
+          : "No card selected";
+    };
+
+    filterInput.addEventListener("input", render);
+    favoritesButton.addEventListener("click", () => {
+      favoritesOnly = !favoritesOnly;
+      favoritesButton.classList.toggle("primary", favoritesOnly);
+      render();
+    });
+    picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
+      refreshCatalog(modal).catch((error) => {
+        statusEl.textContent = error.message;
+      });
+    });
+    picker.querySelector('[data-action="new"]').addEventListener("click", () => {
       openEditor({
-        title: "Edit character card",
-        path,
-        folder: parts.join("/"),
-        filename,
-        yamlText: item.yaml || "",
+        title: "New character card",
+        path: "",
+        folder: "",
+        filename: "new_character.yaml",
+        yamlText: catalog.template_yaml || "",
         folders: catalog.folders || [],
-        overwrite: true,
-        onSaved: async () => {
-          await refresh();
+        overwrite: false,
+        onSaved: async (path) => {
+          await refreshCatalog(modal);
+          setSelectedPath(path, modal);
         },
       });
-    } catch (error) {
-      statusEl.textContent = error.message;
-    }
-  });
-  root.querySelector('[data-action="delete"]').addEventListener("click", async () => {
-    const path = selectedPath();
-    if (!path) {
-      statusEl.textContent = "Select a card to delete.";
-      return;
-    }
-    const current = (catalog.cards || []).find((card) => card.path === path);
-    const label = current ? `${current.name || current.filename} (${path})` : path;
-    const confirmed = await confirmDelete({
-      title: "Delete character card?",
-      message: `This removes ${label} from disk. This cannot be undone.`,
     });
-    if (!confirmed) {
-      return;
-    }
-    try {
-      await apiJson("/artsy_stages/character_cards/delete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path }),
-      });
-      if (cardWidget) {
-        cardWidget.value = "";
+    picker.querySelector('[data-action="edit"]').addEventListener("click", async () => {
+      const path = selectedPath();
+      if (!path) {
+        statusEl.textContent = "Select a card to edit.";
+        return;
       }
-      await refresh();
-    } catch (error) {
+      try {
+        const item = await apiJson(`/artsy_stages/character_cards/item?path=${encodeURIComponent(path)}`);
+        const parts = path.split("/");
+        const filename = parts.pop();
+        openEditor({
+          title: "Edit character card",
+          path,
+          folder: parts.join("/"),
+          filename,
+          yamlText: item.yaml || "",
+          folders: catalog.folders || [],
+          overwrite: true,
+          onSaved: async () => {
+            await refreshCatalog(modal);
+          },
+        });
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
+    });
+    picker.querySelector('[data-action="delete"]').addEventListener("click", async () => {
+      const path = selectedPath();
+      if (!path) {
+        statusEl.textContent = "Select a card to delete.";
+        return;
+      }
+      const current = selectedCard();
+      const label = current ? `${current.name || current.filename} (${path})` : path;
+      const confirmed = await confirmDelete({
+        title: "Delete character card?",
+        message: `This removes ${label} from disk. This cannot be undone.`,
+      });
+      if (!confirmed) {
+        return;
+      }
+      try {
+        await apiJson("/artsy_stages/character_cards/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path }),
+        });
+        if (cardWidget) {
+          cardWidget.value = "";
+        }
+        await refreshCatalog(modal);
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
+    });
+
+    refreshCatalog(modal).catch((error) => {
       statusEl.textContent = error.message;
-    }
-  });
+      renderEmpty();
+    });
+    filterInput.focus();
+  };
+
+  choiceButton.addEventListener("click", openModal);
 
   node.addDOMWidget("card_picker", "ARTSY_CARD_PICKER", root, {
     serialize: false,
     hideOnZoom: false,
-    getMinHeight: () => 320,
+    getMinHeight: () => 46,
   });
 
-  node.setSize([Math.max(node.size?.[0] || 0, 380), Math.max(node.size?.[1] || 0, 520)]);
-  refresh().catch((error) => {
-    statusEl.textContent = error.message;
-    renderEmpty();
+  fitCompactNode(node, 320, 90, 520);
+  renderChoice();
+  refreshCatalog().catch((error) => {
+    updateChoiceButton(choiceButton, {
+      name: "Could not load cards",
+      detail: error.message,
+    });
   });
 }
 

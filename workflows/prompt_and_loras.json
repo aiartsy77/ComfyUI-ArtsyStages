@@ -6,7 +6,7 @@
       "id": 1,
       "type": "ArtsyStages_ComposeScene",
       "pos": [40, 40],
-      "size": [430, 720],
+      "size": [360, 260],
       "flags": {},
       "order": 0,
       "mode": 0,
@@ -21,7 +21,7 @@
     {
       "id": 2,
       "type": "ArtsyStages_ResolveScene",
-      "pos": [500, 40],
+      "pos": [440, 40],
       "size": [320, 180],
       "flags": {},
       "order": 1,
@@ -47,8 +47,8 @@
     {
       "id": 3,
       "type": "ArtsyStages_LoadCharacterCard",
-      "pos": [500, 260],
-      "size": [400, 540],
+      "pos": [440, 250],
+      "size": [360, 90],
       "flags": {},
       "order": 2,
       "mode": 0,
@@ -62,7 +62,7 @@
     {
       "id": 4,
       "type": "ArtsyStages_BuildPromptParts",
-      "pos": [940, 40],
+      "pos": [840, 40],
       "size": [360, 420],
       "flags": {},
       "order": 3,
@@ -84,8 +84,8 @@
     {
       "id": 5,
       "type": "ArtsyStages_LoadBasePromptCard",
-      "pos": [940, 500],
-      "size": [400, 540],
+      "pos": [840, 500],
+      "size": [360, 90],
       "flags": {},
       "order": 4,
       "mode": 0,
@@ -99,8 +99,8 @@
     {
       "id": 6,
       "type": "ArtsyStages_LoadBasePromptCard",
-      "pos": [940, 1080],
-      "size": [400, 540],
+      "pos": [840, 620],
+      "size": [360, 90],
       "flags": {},
       "order": 5,
       "mode": 0,
@@ -114,7 +114,7 @@
     {
       "id": 7,
       "type": "ArtsyStages_FillStagePrompts",
-      "pos": [1380, 40],
+      "pos": [1240, 40],
       "size": [300, 140],
       "flags": {},
       "order": 6,
@@ -137,7 +137,7 @@
     {
       "id": 8,
       "type": "CheckpointLoaderSimple",
-      "pos": [1380, 240],
+      "pos": [1240, 240],
       "size": [360, 100],
       "flags": {},
       "order": 7,
@@ -351,13 +351,13 @@
   "groups": [
     {
       "title": "Scene and character",
-      "bounding": [20, 0, 900, 820],
+      "bounding": [20, 0, 800, 380],
       "color": "#3f789e",
       "font_size": 24
     },
     {
       "title": "Prompt assembly",
-      "bounding": [920, 0, 820, 1640],
+      "bounding": [820, 0, 780, 760],
       "color": "#3f9e6d",
       "font_size": 24
     },
