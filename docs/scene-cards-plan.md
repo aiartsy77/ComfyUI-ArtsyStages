@@ -41,6 +41,8 @@ paths:
   perspective_cards: /cards/perspectives
   expression_cards: /cards/expressions
   pose_cards: /cards/poses
+  substrate_cards: /cards/substrates
+  style_cards: /cards/styles
   openpose: ""   # absolute or pack-relative folder of OpenPose images
 ```
 
