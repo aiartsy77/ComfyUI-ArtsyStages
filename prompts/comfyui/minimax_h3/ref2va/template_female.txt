@@ -1,0 +1,29 @@
+# MiniMax H3 Ref2VA reusable template — female
+# Mode: full reference. Use Ref2VA weights and the Reference to Video node.
+# This skeleton assumes Picture 1, optional Picture 2, and optional Audio 1.
+# Delete any unused Subject, Picture, Video, or Audio lines before generating.
+# If voice audio is present, it holds the exact lines for this one woman.
+# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# PASTE FROM HERE
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, {{CUSTOM: appearance: face, hair, clothing, body, accessories}}.
+<Picture 1> is {{CUSTOM: role of Picture 1: first frame, character sheet, identity still, or other anchor}}.
+<Subject 2> is {{CUSTOM: second subject if Picture 2 exists, such as a location; otherwise delete this line and the matching retention line}}.
+<Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that <Subject 1> speaks. {{CUSTOM: delete this Audio line if no voice file is wired}}.
+
+summary:
+[{{CUSTOM: task types joined by +, such as keyframe completion + audio reuse, or reference generation}}] {{CUSTOM: one short paragraph of the finished clip and how each reference is used}}.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, and body from the references are retained.
+<Picture 1> ({{CUSTOM: where Picture 1 applies}}): fully_preserved - {{CUSTOM: what must stay from Picture 1}}.
+<Subject 2> (appears in [Shot 1]): fully_preserved - {{CUSTOM: what must stay from the second subject, or delete this line}}.
+<Audio 1>: partially_copy - the spoken lines, timing, and voice of <Audio 1> are copied; ambience is generated around that speech. {{CUSTOM: delete this Audio line if no voice file is wired}}.
+
+detailed_description:
+The target video is {{CUSTOM: style, lighting, and palette in one or two sentences}}.
+[Shot 1] {{CUSTOM: opening composition}}. <Subject 1>, {{CUSTOM: appearance}}, is {{CUSTOM: pose and place}}. The camera {{CUSTOM: camera move or static shot}}. <Subject 1> (S1), a woman speaking in the voice copied from <Audio 1>, {{CUSTOM: delivery}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of Audio 1, or remove dialogue if no voice file}}</d> She then {{CUSTOM: closing action}}.
+
+overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound. Do not repeat dialogue.}}
+
+non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}

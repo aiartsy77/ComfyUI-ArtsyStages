@@ -1,0 +1,27 @@
+# MiniMax H3 Ref2VA — extend video + voice — male
+# Wire: ref_video_0 = source clip to extend (<Video 1>), converted to 24 fps.
+# Wire: ref_audio_0 = new voice with exact lines (<Audio 1>).
+# Leave ref_video_audio unwired so the new voice stays Audio 1.
+# The target clip continues after the last moment of Video 1. Match length to the continued take you want.
+# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# PASTE FROM HERE
+subject_definitions:
+<Subject 1> is the man seen in <Video 1>, {{CUSTOM: appearance from the source clip: face, hair, clothing, accessories, body}}.
+<Video 1> is the source video that the target video continues from. The continuation starts after the last frame of <Video 1>.
+<Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that this one man speaks in the continued action.
+
+summary:
+[video continuation + audio reuse] The target video continues from the end of <Video 1>. <Subject 1> remains the same man and speaks the exact lines from <Audio 1> in the continued beat. {{CUSTOM: one sentence of the new action after the source clip}}.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, accessories, and body from <Video 1> continue without redesign.
+<Video 1> (continuation source): fully_preserved - motion, camera, lighting, and scene state pick up from the end of <Video 1>.
+<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; continuing ambience is generated around that speech.
+
+detailed_description:
+The target video continues the {{CUSTOM: visual style of Video 1}} already established in <Video 1>, with the same {{CUSTOM: lighting and palette}}.
+[Shot 1] The shot continues from the ending state of <Video 1>. <Subject 1>, the man with {{CUSTOM: key appearance}}, is {{CUSTOM: pose, position, and expression at the last moment of Video 1}}. The location remains {{CUSTOM: place from the source clip}}. The camera {{CUSTOM: continue the source camera behavior, or name a new move that starts from the last framing}}. He {{CUSTOM: first continued action}}. <Subject 1> (S1), in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech, then closes. He then {{CUSTOM: follow-through that belongs after the source clip}}. Identity, wardrobe, and set dressing stay continuous with <Video 1>.
+
+overall_soundscape: {{CUSTOM: 1-4 sentences of ambience that continue the world of Video 1, plus any new action sounds. Do not repeat the spoken lines.}}
+
+non_diegetic_music: {{CUSTOM: audience-only score continuing or starting after the source, or N/A}}

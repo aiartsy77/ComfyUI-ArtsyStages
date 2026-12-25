@@ -1,0 +1,28 @@
+# MiniMax H3 Ref2VA — start frame + end frame + voice — male
+# Wire: ref_image_0 = start frame (<Picture 1>); ref_image_1 = end frame (<Picture 2>); ref_audio_0 = voice with exact lines (<Audio 1>).
+# One man speaks the exact lines while moving from Picture 1 to Picture 2.
+# Prefer one continuous shot. Set clip length long enough for the line and the pose change.
+# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# PASTE FROM HERE
+subject_definitions:
+<Subject 1> is the man shown in <Picture 1> and <Picture 2>, {{CUSTOM: appearance shared by both frames: face, hair, clothing, accessories, body}}.
+<Picture 1> is the first frame of [Shot 1], showing <Subject 1> {{CUSTOM: start pose, expression, and framing}}.
+<Picture 2> is the last frame of [Shot 1], showing <Subject 1> {{CUSTOM: end pose, expression, and framing}}.
+<Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that this one man speaks in the target video.
+
+summary:
+[keyframe completion + audio reuse] The target video begins on <Picture 1> and ends on <Picture 2>. <Subject 1> speaks the exact lines from <Audio 1> while moving from the start pose to the end pose.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, accessories, and body stay consistent from <Picture 1> to <Picture 2>.
+<Picture 1> ([Shot 1] first frame): fully_preserved - the opening frame matches <Picture 1>.
+<Picture 2> ([Shot 1] last frame): fully_preserved - the closing frame matches <Picture 2>.
+<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; ambience is generated around that speech.
+
+detailed_description:
+The target video is {{CUSTOM: visual style matching the two frames}} with {{CUSTOM: lighting and palette}}.
+[Shot 1] The shot begins from <Picture 1>. <Subject 1>, the man with {{CUSTOM: key appearance}}, holds the start pose, expression, and framing. The camera {{CUSTOM: camera path that can travel from Picture 1 framing to Picture 2 framing, or holds a static shot}}. He begins {{CUSTOM: first physical change toward the end frame: turn, stand, sit, reach, or walk}}. <Subject 1> (S1), in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech while his body continues {{CUSTOM: middle of the motion path}}. After the line, his lips close and he completes {{CUSTOM: last adjustments of hands, weight, gaze, and expression}}. The shot ends on <Picture 2>, matching that still's pose, spacing, lighting, and composition.
+
+overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and the physical sounds of the move from start frame to end frame. Do not repeat the spoken lines.}}
+
+non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}

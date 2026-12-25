@@ -1,0 +1,26 @@
+# MiniMax H3 Ref2VA — start frame + voice — female
+# Wire: ref_image_0 = starting frame (<Picture 1>); ref_audio_0 = voice with exact lines (<Audio 1>).
+# One on-screen woman. The voice file is her only speaking part.
+# Set clip length long enough for the spoken lines.
+# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# PASTE FROM HERE
+subject_definitions:
+<Subject 1> is the woman shown in <Picture 1>, {{CUSTOM: appearance from the start frame: age impression, face, hair, clothing, accessories, body}}.
+<Picture 1> is the first frame of [Shot 1], showing <Subject 1> {{CUSTOM: pose, expression, gaze, and framing in the start frame}}.
+<Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that this one woman speaks in the target video.
+
+summary:
+[keyframe completion + audio reuse] The target video begins on <Picture 1>. <Subject 1> stays in the scene established by that first frame and speaks the exact lines from <Audio 1>. {{CUSTOM: one sentence for what she does during or after the line}}.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - the woman's identity, face, hair, clothing, accessories, and body proportions from <Picture 1> are retained.
+<Picture 1> ([Shot 1] first frame): fully_preserved - the opening frame matches the pose, framing, lighting, and layout of <Picture 1>.
+<Audio 1>: partially_copy - the spoken lines, timing, and female voice of <Audio 1> are copied for <Subject 1>; ambience and action sounds are generated around that speech.
+
+detailed_description:
+The target video is {{CUSTOM: visual style matching Picture 1}} with {{CUSTOM: lighting, color, and atmosphere}}.
+[Shot 1] The shot begins from <Picture 1>. <Subject 1>, the woman with {{CUSTOM: repeat the key appearance}}, is {{CUSTOM: start pose and place in the frame}}. The background remains {{CUSTOM: location and props from Picture 1}}. The camera {{CUSTOM: camera move written as an action, or holds a static shot}}. <Subject 1> (S1) looks {{CUSTOM: gaze and expression while speaking}} and, in the female voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> Her mouth follows the copied speech, then closes. After the line she {{CUSTOM: small follow-through: breath, gesture, glance, or hold}}. The shot ends with her still clearly the same woman from <Picture 1>.
+
+overall_soundscape: {{CUSTOM: 1-4 sentences of room tone, weather, cloth, footsteps, or other non-verbal sound that fit the start frame. Do not repeat the spoken lines.}}
+
+non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}

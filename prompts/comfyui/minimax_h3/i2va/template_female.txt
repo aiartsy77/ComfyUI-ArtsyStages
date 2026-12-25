@@ -1,0 +1,12 @@
+# MiniMax H3 I2VA reusable template — female
+# Mode: first frame to audio-video. Wire the still to first_frame. Use FL2VA weights.
+# Picture 1 is that first frame. Keep identity, clothing, and layout from the still.
+# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body, including the alignment line.
+# PASTE FROM HERE
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style matching Picture 1}}, the woman shown in <Picture 1> remains {{CUSTOM: starting pose, expression, and position visible in Picture 1}}, preserving her appearance, clothing, and the surrounding layout. She is {{CUSTOM: short appearance from the still: hair, clothing, notable features}}. The scene is {{CUSTOM: location and props visible in Picture 1}}. The camera {{CUSTOM: camera move, or holds a static shot}} as she {{CUSTOM: first action that develops forward from the still}}. The woman (S1), with {{CUSTOM: female voice traits}}, {{CUSTOM: speaking action and delivery}} <d>[{{CUSTOM: language}}] {{CUSTOM: spoken line, or remove this dialogue sentence if she does not speak}}</d> She then {{CUSTOM: continuing action and closing beat}}.
+
+overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound that fit Picture 1. Do not repeat the dialogue.}}
+
+non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}

@@ -1,0 +1,28 @@
+# MiniMax H3 Ref2VA — character sheet + location picture — female
+# Wire: ref_image_0 = character sheet (<Picture 1>); ref_image_1 = location picture (<Picture 2>).
+# No voice file. If she should speak, use character_sheet_location_voice_female.txt instead.
+# Picture 1 is a sheet of one woman, not a crowd. Name the panels you actually have.
+# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# PASTE FROM HERE
+subject_definitions:
+<Subject 1> is the woman whose identity, face, hair, clothing, accessories, and body come from the character sheet <Picture 1>, {{CUSTOM: short appearance taken from the sheet}}.
+<Picture 1> is a character sheet of that one woman, with panels {{CUSTOM: list the panels, for example front full-body, side, back, and face close-up}}.
+<Subject 2> is the location shown in <Picture 2>, {{CUSTOM: architecture, props, weather, time of day, and layout}}.
+<Picture 2> is a location picture of <Subject 2> and is the environment reference for the shot, not a second character.
+
+summary:
+[reference generation] The target video shows <Subject 1>, the woman from the character sheet <Picture 1>, acting inside <Subject 2> from the location picture <Picture 2>. {{CUSTOM: one sentence of the action}}. Only this one woman appears.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - face, hair, clothing, accessories, body proportions, and identity from <Picture 1> are retained.
+<Picture 1> (character sheet for <Subject 1>): fully_preserved - the shot uses the woman from the named panels and does not treat extra sheet figures as additional people.
+<Subject 2> (appears in [Shot 1]): fully_preserved - the place, props, lighting, and layout from <Picture 2> are retained.
+<Picture 2> (location reference): fully_preserved - the environment matches <Picture 2>.
+
+detailed_description:
+The target video is {{CUSTOM: visual style matching the sheet and location}} with {{CUSTOM: lighting taken from Picture 2, plus any extra light notes}}.
+[Shot 1] {{CUSTOM: opening shot size}} frames <Subject 2>, the location from <Picture 2>, with {{CUSTOM: which part of the location is visible}}. <Subject 1> enters or is already present as the single woman from <Picture 1>, using the {{CUSTOM: which sheet panel to follow for this angle, such as front full-body view}}. She is {{CUSTOM: clothing and hair as seen on that panel}} and {{CUSTOM: starting pose in the location}}. There is only one woman in the scene. The camera {{CUSTOM: camera move or static shot}}. She then {{CUSTOM: action in the location: walk, turn, sit, look, handle a prop}}. Her face stays the face from the sheet, and the background stays the place from <Picture 2>. The shot ends with {{CUSTOM: closing pose and framing}}.
+
+overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound that belong to the location picture.}}
+
+non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
