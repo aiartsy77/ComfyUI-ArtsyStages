@@ -18,12 +18,12 @@ retention_analysis:
 <Picture 1> (character sheet for <Subject 1>): fully_preserved - the shot uses the man from the named panels and does not treat extra sheet figures as additional people.
 <Subject 2> (appears in [Shot 1]): fully_preserved - the place, props, lighting, and layout from <Picture 2> are retained.
 <Picture 2> (location reference): fully_preserved - the environment matches <Picture 2>.
-<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; location ambience is generated around that speech.
+<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
 The target video is {{CUSTOM: visual style matching the sheet and location}} with {{CUSTOM: lighting taken from Picture 2}}.
 [Shot 1] {{CUSTOM: opening shot size}} frames <Subject 2> from <Picture 2>. <Subject 1> is the single man from <Picture 1>, using the {{CUSTOM: sheet panel for this angle}}. He is {{CUSTOM: clothing, hair, and starting pose in the location}}. There is only one man in the scene. The camera {{CUSTOM: camera move or static shot, preferably keeping his face readable while he speaks}}. He {{CUSTOM: action leading into the line}}. <Subject 1> (S1), in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech, then closes. After the line he {{CUSTOM: follow-through action}}. The background remains <Subject 2> from <Picture 2>.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of location ambience and action sound. Do not repeat the spoken lines.}}
+overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

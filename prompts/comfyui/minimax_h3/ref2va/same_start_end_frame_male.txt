@@ -23,4 +23,4 @@ The target video is {{CUSTOM: visual style matching the still}} with {{CUSTOM: l
 
 overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and the physical sounds of the leave-and-return action.}}
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

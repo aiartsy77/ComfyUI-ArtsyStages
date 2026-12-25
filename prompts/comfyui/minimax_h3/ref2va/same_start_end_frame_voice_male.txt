@@ -17,12 +17,12 @@ retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, accessories, and body from the still are retained.
 <Picture 1> ([Shot 1] first frame): fully_preserved - the opening frame matches <Picture 1>.
 <Picture 2> ([Shot 1] last frame): fully_preserved - the closing frame matches <Picture 2>, including the original mouth and expression.
-<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; ambience is generated around that speech.
+<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
 The target video is {{CUSTOM: visual style matching the still}} with {{CUSTOM: lighting and palette}}.
 [Shot 1] The shot begins from <Picture 1>. <Subject 1>, the man with {{CUSTOM: key appearance}}, holds the opening pose and framing. The camera {{CUSTOM: small camera move that can return to the original framing, or holds a static shot}}. <Subject 1> (S1) {{CUSTOM: speaking action: slight lean, eye contact, or hand motion that can reverse}} and, in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech. When the line ends, his lips close or return to the mouth shape in the still. He then {{CUSTOM: reverse any speaking gesture}} and settles into the exact pose, gaze, lighting, and composition of <Picture 2>.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound around the copied speech. Do not repeat the spoken lines.}}
+overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

@@ -9,4 +9,4 @@ integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style matching Pict
 
 overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound that fit Picture 1. Do not repeat the dialogue.}}
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

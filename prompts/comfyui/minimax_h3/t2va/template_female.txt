@@ -6,4 +6,4 @@ integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style, such as live
 
 overall_soundscape: {{CUSTOM: 1-4 sentences of ambience, footsteps, cloth, weather, and other non-verbal sound. Do not repeat the dialogue.}}
 
-non_diegetic_music: {{CUSTOM: audience-only score with instruments, tempo, and dynamics, or N/A}}
+non_diegetic_music: N/A

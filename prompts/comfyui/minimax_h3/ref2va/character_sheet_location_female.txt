@@ -25,4 +25,4 @@ The target video is {{CUSTOM: visual style matching the sheet and location}} wit
 
 overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound that belong to the location picture.}}
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

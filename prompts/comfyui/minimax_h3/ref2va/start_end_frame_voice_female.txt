@@ -17,12 +17,12 @@ retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, accessories, and body stay consistent from <Picture 1> to <Picture 2>.
 <Picture 1> ([Shot 1] first frame): fully_preserved - the opening frame matches <Picture 1>.
 <Picture 2> ([Shot 1] last frame): fully_preserved - the closing frame matches <Picture 2>.
-<Audio 1>: partially_copy - the spoken lines, timing, and female voice of <Audio 1> are copied for <Subject 1>; ambience is generated around that speech.
+<Audio 1>: partially_copy - the spoken lines, timing, and female voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
 The target video is {{CUSTOM: visual style matching the two frames}} with {{CUSTOM: lighting and palette}}.
 [Shot 1] The shot begins from <Picture 1>. <Subject 1>, the woman with {{CUSTOM: key appearance}}, holds the start pose, expression, and framing. The camera {{CUSTOM: camera path that can travel from Picture 1 framing to Picture 2 framing, or holds a static shot}}. She begins {{CUSTOM: first physical change toward the end frame: turn, stand, sit, reach, or walk}}. <Subject 1> (S1), in the female voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> Her mouth follows the copied speech while her body continues {{CUSTOM: middle of the motion path}}. After the line, her lips close and she completes {{CUSTOM: last adjustments of hands, weight, gaze, and expression}}. The shot ends on <Picture 2>, matching that still's pose, spacing, lighting, and composition.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and the physical sounds of the move from start frame to end frame. Do not repeat the spoken lines.}}
+overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

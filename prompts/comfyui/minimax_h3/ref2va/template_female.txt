@@ -18,12 +18,12 @@ retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, and body from the references are retained.
 <Picture 1> ({{CUSTOM: where Picture 1 applies}}): fully_preserved - {{CUSTOM: what must stay from Picture 1}}.
 <Subject 2> (appears in [Shot 1]): fully_preserved - {{CUSTOM: what must stay from the second subject, or delete this line}}.
-<Audio 1>: partially_copy - the spoken lines, timing, and voice of <Audio 1> are copied; ambience is generated around that speech. {{CUSTOM: delete this Audio line if no voice file is wired}}.
+<Audio 1>: partially_copy - the spoken lines, timing, and voice of <Audio 1> are copied; no ambience or action sounds are added. {{CUSTOM: delete this Audio line if no voice file is wired}}.
 
 detailed_description:
 The target video is {{CUSTOM: style, lighting, and palette in one or two sentences}}.
 [Shot 1] {{CUSTOM: opening composition}}. <Subject 1>, {{CUSTOM: appearance}}, is {{CUSTOM: pose and place}}. The camera {{CUSTOM: camera move or static shot}}. <Subject 1> (S1), a woman speaking in the voice copied from <Audio 1>, {{CUSTOM: delivery}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of Audio 1, or remove dialogue if no voice file}}</d> She then {{CUSTOM: closing action}}.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound. Do not repeat dialogue.}}
+overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 
-non_diegetic_music: {{CUSTOM: audience-only score, or N/A}}
+non_diegetic_music: N/A

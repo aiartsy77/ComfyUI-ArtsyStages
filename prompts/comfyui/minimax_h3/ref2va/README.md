@@ -13,8 +13,10 @@ Give a character-sheet image its own `<Picture N>`, describe the panels, and poi
 
 ## Audio markers used here
 
-- `partially_copy` — exact spoken lines from the voice file are reused; other sounds may be added
+- `partially_copy` — exact spoken lines from the voice file are reused; the default soundscape adds no ambience
 - `fully_copy` — the file becomes the complete final audio track
+
+Voice templates already fill `overall_soundscape` with spoken dialogue only, and every Ref2VA file already ends with `non_diegetic_music: N/A`.
 
 ## Situation wiring
 

@@ -29,13 +29,15 @@ Leave no `{{CUSTOM:` text in the final prompt.
 - `[Shot 1]` has no timestamp. Later shots use `[Shot N] At MM:SS.mmm`.
 - Camera moves are written as actions: type, then optional `with small amplitude` / `with large amplitude` and `at slow speed` / `at fast speed`.
 - Speakers use stable IDs `(S1)`, `(S2)`. Dialogue stays inside `<d>[Language] ...</d>`.
-- `overall_soundscape` is ambience and physical sound. `non_diegetic_music` is audience-only score, or `N/A`.
+- Every template already sets `non_diegetic_music: N/A`. Leave that line unless a later shot needs score.
+- Voice templates already set `overall_soundscape` to spoken dialogue only, with no ambience or action noise. Change that line only when a shot needs room tone or effects.
+- Templates without voice still have a `{{CUSTOM: ...}}` soundscape slot.
 - H3 local sampling uses `cfg` 1. Write what should appear. Ban lists add unwanted ideas.
 - Clip length snaps to the `17k+5` frame grid at 24 fps. A 5 second request is 124 frames, about 5.17 seconds. Put that real duration in FL2VA and L2VA alignment lines.
 
 ## Voice audio in this book
 
-When a template mentions voice audio, `<Audio 1>` holds the exact spoken lines for one character. Transcribe those lines into the `<d>` slot. The templates mark that audio `partially_copy` so the spoken performance is reused and ambience can still be generated around it. Switch the marker to `fully_copy` only when the voice file should become the entire final soundtrack.
+When a template mentions voice audio, `<Audio 1>` holds the exact spoken lines for one character. Transcribe those lines into the `<d>` slot. The templates mark that audio `partially_copy` so the spoken performance is reused, and the default soundscape keeps the clip to those spoken lines only. Switch the marker to `fully_copy` only when the voice file should become the entire final soundtrack.
 
 ## Ref2VA reference order
 

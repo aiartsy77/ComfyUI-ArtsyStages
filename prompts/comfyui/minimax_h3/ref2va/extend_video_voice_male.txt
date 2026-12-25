@@ -16,12 +16,12 @@ summary:
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - identity, face, hair, clothing, accessories, and body from <Video 1> continue without redesign.
 <Video 1> (continuation source): fully_preserved - motion, camera, lighting, and scene state pick up from the end of <Video 1>.
-<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; continuing ambience is generated around that speech.
+<Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
 The target video continues the {{CUSTOM: visual style of Video 1}} already established in <Video 1>, with the same {{CUSTOM: lighting and palette}}.
 [Shot 1] The shot continues from the ending state of <Video 1>. <Subject 1>, the man with {{CUSTOM: key appearance}}, is {{CUSTOM: pose, position, and expression at the last moment of Video 1}}. The location remains {{CUSTOM: place from the source clip}}. The camera {{CUSTOM: continue the source camera behavior, or name a new move that starts from the last framing}}. He {{CUSTOM: first continued action}}. <Subject 1> (S1), in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech, then closes. He then {{CUSTOM: follow-through that belongs after the source clip}}. Identity, wardrobe, and set dressing stay continuous with <Video 1>.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience that continue the world of Video 1, plus any new action sounds. Do not repeat the spoken lines.}}
+overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 
-non_diegetic_music: {{CUSTOM: audience-only score continuing or starting after the source, or N/A}}
+non_diegetic_music: N/A
