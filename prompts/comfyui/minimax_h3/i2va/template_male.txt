@@ -1,12 +1,25 @@
 # MiniMax H3 I2VA reusable template — male
 # Mode: first frame to audio-video. Wire the still to first_frame. Use FL2VA weights.
 # Picture 1 is that first frame. Keep identity, clothing, and layout from the still.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body, including the alignment line.
+# Paste only the prompt body, including the alignment line. Replace every {{placeholder}}.
+# Placeholders:
+# - style: visual style matching Picture 1
+# - start_pose: starting pose, expression, and position visible in Picture 1
+# - appearance: short appearance from the still, including hair, clothing, and notable features
+# - location: location and props visible in Picture 1
+# - camera: camera move, or holds a static shot
+# - opening_action: first action that develops forward from the still
+# - voice: male voice traits
+# - speech_action: speaking action and delivery
+# - language: language tag, such as English
+# - dialogue: spoken line. If he does not speak, remove the dialogue sentence.
+# - closing_action: continuing action and closing beat
+# - soundscape: 1-4 sentences of ambience and action sound that fit Picture 1. Do not repeat the dialogue.
 # PASTE FROM HERE
 For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
 
-integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style matching Picture 1}}, the man shown in <Picture 1> remains {{CUSTOM: starting pose, expression, and position visible in Picture 1}}, preserving his appearance, clothing, and the surrounding layout. He is {{CUSTOM: short appearance from the still: hair, clothing, notable features}}. The scene is {{CUSTOM: location and props visible in Picture 1}}. The camera {{CUSTOM: camera move, or holds a static shot}} as he {{CUSTOM: first action that develops forward from the still}}. The man (S1), with {{CUSTOM: male voice traits}}, {{CUSTOM: speaking action and delivery}} <d>[{{CUSTOM: language}}] {{CUSTOM: spoken line, or remove this dialogue sentence if he does not speak}}</d> He then {{CUSTOM: continuing action and closing beat}}.
+integrated_multimodal_description: [Shot 1] {{style}}, the man shown in <Picture 1> remains {{start_pose}}, preserving his appearance, clothing, and the surrounding layout. He is {{appearance}}. The scene is {{location}}. The camera {{camera}} as he {{opening_action}}. The man (S1), with {{voice}}, {{speech_action}} <d>[{{language}}] {{dialogue}}</d> He then {{closing_action}}.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound that fit Picture 1. Do not repeat the dialogue.}}
+overall_soundscape: {{soundscape}}
 
 non_diegetic_music: N/A

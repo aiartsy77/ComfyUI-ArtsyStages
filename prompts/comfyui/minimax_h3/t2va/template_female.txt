@@ -1,9 +1,23 @@
 # MiniMax H3 T2VA reusable template — female
 # Mode: Text to audio-video. Wire no images. Use FL2VA weights.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# Paste only the prompt body. Replace every {{placeholder}}.
+# Placeholders:
+# - style: visual style, such as live-action cinematic or 2D-animated
+# - shot: opening shot size and camera angle
+# - appearance: age impression, face, hair, clothing, and distinguishing features
+# - start_pose: starting pose, action, and position in the scene
+# - location: place, time of day, weather, and key props
+# - lighting: light direction, color, and contrast
+# - camera: camera move written as an action, or holds a static shot
+# - voice: female voice pitch, timbre, pace, accent, and whether she is on-screen
+# - speech_action: speaking action and delivery
+# - language: language tag, such as English
+# - dialogue: spoken line. If she does not speak, remove the dialogue sentence.
+# - closing_action: follow-through action, expression change, and how the shot ends
+# - soundscape: 1-4 sentences of ambience, footsteps, cloth, weather, and other non-verbal sound. Do not repeat the dialogue.
 # PASTE FROM HERE
-integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style, such as live-action cinematic or 2D-animated}}, {{CUSTOM: opening shot size and camera angle}}. A woman, {{CUSTOM: age impression, face, hair, clothing, and distinguishing features}}, is {{CUSTOM: starting pose, action, and position in the scene}}. The location is {{CUSTOM: place, time of day, weather, and key props}}. Lighting is {{CUSTOM: light direction, color, and contrast}}. The camera {{CUSTOM: camera move written as an action, or holds a static shot}}. The woman (S1), with {{CUSTOM: female voice: pitch, timbre, pace, accent, on-screen}}, {{CUSTOM: speaking action and delivery}} <d>[{{CUSTOM: language}}] {{CUSTOM: spoken line, or remove this dialogue sentence if she does not speak}}</d> She then {{CUSTOM: follow-through action, expression change, and how the shot ends}}.
+integrated_multimodal_description: [Shot 1] {{style}}, {{shot}}. A woman, {{appearance}}, is {{start_pose}}. The location is {{location}}. Lighting is {{lighting}}. The camera {{camera}}. The woman (S1), with {{voice}}, {{speech_action}} <d>[{{language}}] {{dialogue}}</d> She then {{closing_action}}.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience, footsteps, cloth, weather, and other non-verbal sound. Do not repeat the dialogue.}}
+overall_soundscape: {{soundscape}}
 
 non_diegetic_music: N/A

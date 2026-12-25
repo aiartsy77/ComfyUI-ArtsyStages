@@ -2,11 +2,22 @@
 # Wire the same still twice: ref_image_0 = first frame (<Picture 1>); ref_image_1 = last frame (<Picture 2>).
 # Wire ref_audio_0 = voice with exact lines (<Audio 1>). One man speaks those lines.
 # The mouth must finish the line and return to the closed or matching mouth shape of the still.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# Paste only the prompt body. Replace every {{placeholder}}.
+# Placeholders:
+# - appearance: age impression, face, hair, clothing, accessories, and body
+# - start_pose: pose, expression, mouth shape, and framing in the still
+# - style: visual style matching the still
+# - lighting: lighting and palette
+# - camera: small camera move that can return to the original framing, or holds a static shot
+# - speech_action: speaking action such as a slight lean, eye contact, or hand motion that can reverse
+# - speech_delivery: pace and emotion matching the recording
+# - language: language tag, such as English
+# - dialogue: exact transcript of every line in Audio 1
+# - return_action: reverse any speaking gesture
 # PASTE FROM HERE
 subject_definitions:
-<Subject 1> is the man shown in <Picture 1> and <Picture 2>, {{CUSTOM: appearance: age impression, face, hair, clothing, accessories, body}}.
-<Picture 1> is the first frame of [Shot 1], showing <Subject 1> {{CUSTOM: pose, expression, mouth shape, and framing}}.
+<Subject 1> is the man shown in <Picture 1> and <Picture 2>, {{appearance}}.
+<Picture 1> is the first frame of [Shot 1], showing <Subject 1> {{start_pose}}.
 <Picture 2> is the last frame of [Shot 1] and is the same still as <Picture 1>.
 <Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that this one man speaks in the target video.
 
@@ -20,8 +31,8 @@ retention_analysis:
 <Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
-The target video is {{CUSTOM: visual style matching the still}} with {{CUSTOM: lighting and palette}}.
-[Shot 1] The shot begins from <Picture 1>. <Subject 1>, the man with {{CUSTOM: key appearance}}, holds the opening pose and framing. The camera {{CUSTOM: small camera move that can return to the original framing, or holds a static shot}}. <Subject 1> (S1) {{CUSTOM: speaking action: slight lean, eye contact, or hand motion that can reverse}} and, in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech. When the line ends, his lips close or return to the mouth shape in the still. He then {{CUSTOM: reverse any speaking gesture}} and settles into the exact pose, gaze, lighting, and composition of <Picture 2>.
+The target video is {{style}} with {{lighting}}.
+[Shot 1] The shot begins from <Picture 1>. <Subject 1>, the man with {{appearance}}, holds the opening pose and framing. The camera {{camera}}. <Subject 1> (S1) {{speech_action}} and, in the male voice copied from <Audio 1>, says with {{speech_delivery}} <d>[{{language}}] {{dialogue}}</d> His mouth follows the copied speech. When the line ends, his lips close or return to the mouth shape in the still. He then {{return_action}} and settles into the exact pose, gaze, lighting, and composition of <Picture 2>.
 
 overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 

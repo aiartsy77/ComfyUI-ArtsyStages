@@ -21,7 +21,8 @@ prompts/
 - Prompt files are plain text meant to be pasted into the model prompt box.
 - Lines that start with `#` are usage notes. Leave them out of the paste.
 - Copy from the line `PASTE FROM HERE` down to the end of the file.
-- Replace every `{{CUSTOM: ...}}` marker before generating. Those markers are the only spots that need a new description for each shot.
+- Prompt bodies use `{{placeholder}}` tokens such as `{{appearance}}` and `{{dialogue}}`. A later fill function can replace each token by name.
+- Each template header lists the placeholders used in that file and what value belongs in each one.
 - MiniMax H3 templates already set `non_diegetic_music: N/A`. Voice templates also default `overall_soundscape` to spoken lines only.
 - Male and female variants differ in speaker description, pronouns, and default voice identity. Keep the gender of the on-screen character and the voice sample aligned.
 

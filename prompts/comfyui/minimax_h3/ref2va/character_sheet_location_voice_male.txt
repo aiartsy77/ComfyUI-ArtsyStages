@@ -1,17 +1,33 @@
 # MiniMax H3 Ref2VA — character sheet + location picture + voice — male
 # Wire: ref_image_0 = character sheet (<Picture 1>); ref_image_1 = location picture (<Picture 2>); ref_audio_0 = voice with exact lines (<Audio 1>).
 # One man from the sheet speaks the exact lines in the location.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# Paste only the prompt body. Replace every {{placeholder}}.
+# Placeholders:
+# - appearance: short appearance taken from the sheet
+# - sheet_panels: list of panels, for example front full-body, side, back, and face close-up
+# - location: architecture, props, weather, time of day, and layout
+# - summary_action: one sentence of the action around the line
+# - style: visual style matching the sheet and location
+# - lighting: lighting taken from Picture 2
+# - shot: opening shot size
+# - sheet_panel: sheet panel for this angle
+# - start_pose: clothing, hair, and starting pose in the location
+# - camera: camera move or static shot, preferably keeping his face readable while he speaks
+# - opening_action: action leading into the line
+# - speech_delivery: pace and emotion matching the recording
+# - language: language tag, such as English
+# - dialogue: exact transcript of every line in Audio 1
+# - closing_action: follow-through action after the line
 # PASTE FROM HERE
 subject_definitions:
-<Subject 1> is the man whose identity, face, hair, clothing, accessories, and body come from the character sheet <Picture 1>, {{CUSTOM: short appearance taken from the sheet}}.
-<Picture 1> is a character sheet of that one man, with panels {{CUSTOM: list the panels, for example front full-body, side, back, and face close-up}}.
-<Subject 2> is the location shown in <Picture 2>, {{CUSTOM: architecture, props, weather, time of day, and layout}}.
+<Subject 1> is the man whose identity, face, hair, clothing, accessories, and body come from the character sheet <Picture 1>, {{appearance}}.
+<Picture 1> is a character sheet of that one man, with panels {{sheet_panels}}.
+<Subject 2> is the location shown in <Picture 2>, {{location}}.
 <Picture 2> is a location picture of <Subject 2> and is the environment reference for the shot, not a second character.
 <Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that this one man speaks in the target video.
 
 summary:
-[reference generation + audio reuse] The target video shows <Subject 1> from <Picture 1> inside <Subject 2> from <Picture 2>. He speaks the exact lines from <Audio 1>. {{CUSTOM: one sentence of the action around the line}}. Only this one man appears.
+[reference generation + audio reuse] The target video shows <Subject 1> from <Picture 1> inside <Subject 2> from <Picture 2>. He speaks the exact lines from <Audio 1>. {{summary_action}} Only this one man appears.
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - face, hair, clothing, accessories, body proportions, and identity from <Picture 1> are retained.
@@ -21,8 +37,8 @@ retention_analysis:
 <Audio 1>: partially_copy - the spoken lines, timing, and male voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
-The target video is {{CUSTOM: visual style matching the sheet and location}} with {{CUSTOM: lighting taken from Picture 2}}.
-[Shot 1] {{CUSTOM: opening shot size}} frames <Subject 2> from <Picture 2>. <Subject 1> is the single man from <Picture 1>, using the {{CUSTOM: sheet panel for this angle}}. He is {{CUSTOM: clothing, hair, and starting pose in the location}}. There is only one man in the scene. The camera {{CUSTOM: camera move or static shot, preferably keeping his face readable while he speaks}}. He {{CUSTOM: action leading into the line}}. <Subject 1> (S1), in the male voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> His mouth follows the copied speech, then closes. After the line he {{CUSTOM: follow-through action}}. The background remains <Subject 2> from <Picture 2>.
+The target video is {{style}} with {{lighting}}.
+[Shot 1] {{shot}} frames <Subject 2> from <Picture 2>. <Subject 1> is the single man from <Picture 1>, using the {{sheet_panel}}. He is {{start_pose}}. There is only one man in the scene. The camera {{camera}}. He {{opening_action}}. <Subject 1> (S1), in the male voice copied from <Audio 1>, says with {{speech_delivery}} <d>[{{language}}] {{dialogue}}</d> His mouth follows the copied speech, then closes. After the line he {{closing_action}}. The background remains <Subject 2> from <Picture 2>.
 
 overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 

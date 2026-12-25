@@ -2,12 +2,25 @@
 # Wire: ref_image_0 = start frame (<Picture 1>); ref_image_1 = end frame (<Picture 2>); ref_audio_0 = voice with exact lines (<Audio 1>).
 # One woman speaks the exact lines while moving from Picture 1 to Picture 2.
 # Prefer one continuous shot. Set clip length long enough for the line and the pose change.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body.
+# Paste only the prompt body. Replace every {{placeholder}}.
+# Placeholders:
+# - appearance: face, hair, clothing, accessories, and body shared by both frames
+# - start_pose: start pose, expression, and framing
+# - end_pose: end pose, expression, and framing
+# - style: visual style matching the two frames
+# - lighting: lighting and palette
+# - camera: camera path that can travel from Picture 1 framing to Picture 2 framing, or holds a static shot
+# - opening_action: first physical change toward the end frame, such as turn, stand, sit, reach, or walk
+# - speech_delivery: pace and emotion matching the recording
+# - language: language tag, such as English
+# - dialogue: exact transcript of every line in Audio 1
+# - mid_action: middle of the motion path
+# - closing_action: last adjustments of hands, weight, gaze, and expression
 # PASTE FROM HERE
 subject_definitions:
-<Subject 1> is the woman shown in <Picture 1> and <Picture 2>, {{CUSTOM: appearance shared by both frames: face, hair, clothing, accessories, body}}.
-<Picture 1> is the first frame of [Shot 1], showing <Subject 1> {{CUSTOM: start pose, expression, and framing}}.
-<Picture 2> is the last frame of [Shot 1], showing <Subject 1> {{CUSTOM: end pose, expression, and framing}}.
+<Subject 1> is the woman shown in <Picture 1> and <Picture 2>, {{appearance}}.
+<Picture 1> is the first frame of [Shot 1], showing <Subject 1> {{start_pose}}.
+<Picture 2> is the last frame of [Shot 1], showing <Subject 1> {{end_pose}}.
 <Audio 1> is the spoken-line and voice reference for <Subject 1> (S1). It contains the exact lines that this one woman speaks in the target video.
 
 summary:
@@ -20,8 +33,8 @@ retention_analysis:
 <Audio 1>: partially_copy - the spoken lines, timing, and female voice of <Audio 1> are copied for <Subject 1>; no ambience or action sounds are added.
 
 detailed_description:
-The target video is {{CUSTOM: visual style matching the two frames}} with {{CUSTOM: lighting and palette}}.
-[Shot 1] The shot begins from <Picture 1>. <Subject 1>, the woman with {{CUSTOM: key appearance}}, holds the start pose, expression, and framing. The camera {{CUSTOM: camera path that can travel from Picture 1 framing to Picture 2 framing, or holds a static shot}}. She begins {{CUSTOM: first physical change toward the end frame: turn, stand, sit, reach, or walk}}. <Subject 1> (S1), in the female voice copied from <Audio 1>, says with {{CUSTOM: pace and emotion matching the recording}} <d>[{{CUSTOM: language}}] {{CUSTOM: exact transcript of every line in Audio 1}}</d> Her mouth follows the copied speech while her body continues {{CUSTOM: middle of the motion path}}. After the line, her lips close and she completes {{CUSTOM: last adjustments of hands, weight, gaze, and expression}}. The shot ends on <Picture 2>, matching that still's pose, spacing, lighting, and composition.
+The target video is {{style}} with {{lighting}}.
+[Shot 1] The shot begins from <Picture 1>. <Subject 1>, the woman with {{appearance}}, holds the start pose, expression, and framing. The camera {{camera}}. She begins {{opening_action}}. <Subject 1> (S1), in the female voice copied from <Audio 1>, says with {{speech_delivery}} <d>[{{language}}] {{dialogue}}</d> Her mouth follows the copied speech while her body continues {{mid_action}}. After the line, her lips close and she completes {{closing_action}}. The shot ends on <Picture 2>, matching that still's pose, spacing, lighting, and composition.
 
 overall_soundscape: The only sound is the spoken dialogue. No ambient sound, room tone, weather, footsteps, cloth movement, or other action noise is present.
 

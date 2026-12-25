@@ -1,13 +1,24 @@
 # MiniMax H3 FL2VA reusable template — female
 # Mode: first and last frame. Wire start still to first_frame and end still to last_frame.
 # Picture 1 is the start. Picture 2 is the end. Prefer one continuous shot.
-# Set DURATION to the real clip length in seconds with two decimals, for example 5.17 for 124 frames.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body, including the alignment line.
+# Paste only the prompt body, including the alignment line. Replace every {{placeholder}}.
+# Placeholders:
+# - duration: real clip length in seconds with two decimals, for example 5.17 for 124 frames
+# - style: visual style matching the stills
+# - appearance: appearance from Picture 1
+# - camera: camera move that can travel from Picture 1 to Picture 2, or holds a static shot
+# - motion_path: continuous motion path covering body, hands, expression, and props
+# - mid_action: intermediate action as the differences narrow
+# - voice: female voice traits
+# - speech_action: speaking action if she talks during the path. If she does not speak, remove the dialogue sentence.
+# - language: language tag, such as English
+# - dialogue: spoken line
+# - soundscape: 1-4 sentences of ambience and the physical sounds of the motion between the two frames
 # PASTE FROM HERE
-How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the {{CUSTOM: duration as S.SS}}-second mark of the target video.
+How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the {{duration}}-second mark of the target video.
 
-integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style matching the stills}}, a woman begins in the pose, framing, and location established by Picture 1. She is {{CUSTOM: appearance from Picture 1}}. The camera {{CUSTOM: camera move that can travel from Picture 1 to Picture 2, or holds a static shot}} while she {{CUSTOM: continuous motion path: body, hands, expression, and props}}. The differences narrow as she {{CUSTOM: intermediate action}}. The woman (S1), with {{CUSTOM: female voice traits}}, {{CUSTOM: speaking action if she talks during the path, otherwise remove this dialogue sentence}} <d>[{{CUSTOM: language}}] {{CUSTOM: spoken line}}</d> By the end of the shot she settles into the pose, spacing, lighting, and composition established by Picture 2.
+integrated_multimodal_description: [Shot 1] {{style}}, a woman begins in the pose, framing, and location established by Picture 1. She is {{appearance}}. The camera {{camera}} while she {{motion_path}}. The differences narrow as she {{mid_action}}. The woman (S1), with {{voice}}, {{speech_action}} <d>[{{language}}] {{dialogue}}</d> By the end of the shot she settles into the pose, spacing, lighting, and composition established by Picture 2.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and the physical sounds of the motion between the two frames.}}
+overall_soundscape: {{soundscape}}
 
 non_diegetic_music: N/A

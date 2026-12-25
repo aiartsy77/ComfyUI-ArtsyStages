@@ -1,13 +1,24 @@
 # MiniMax H3 L2VA reusable template — female
 # Mode: last frame to audio-video. Wire the still to last_frame and leave first_frame empty.
 # Picture 1 is the ending frame. Invent a plausible earlier state, then land on the still.
-# Set DURATION to the real clip length in seconds with two decimals, for example 5.17 for 124 frames.
-# Replace every {{CUSTOM: ...}} marker. Paste only the prompt body, including the alignment line.
+# Paste only the prompt body, including the alignment line. Replace every {{placeholder}}.
+# Placeholders:
+# - duration: real clip length in seconds with two decimals, for example 5.17 for 124 frames
+# - style: visual style matching Picture 1
+# - earlier_state: plausible earlier state that can reach Picture 1, including pose, props, and framing
+# - appearance: appearance of the woman who will match Picture 1
+# - camera: camera move that can arrive at the Picture 1 framing, or holds a static shot
+# - action_path: action path toward the last frame
+# - voice: female voice traits
+# - speech_action: speaking action if she talks. If she does not speak, remove the dialogue sentence.
+# - language: language tag, such as English
+# - dialogue: spoken line
+# - soundscape: 1-4 sentences of ambience and action sound leading into the last frame
 # PASTE FROM HERE
-How the reference pictures align with the target video — <Picture 1> (from [Shot 1]) aligns with the {{CUSTOM: duration as S.SS}}-second mark of the target video.
+How the reference pictures align with the target video — <Picture 1> (from [Shot 1]) aligns with the {{duration}}-second mark of the target video.
 
-integrated_multimodal_description: [Shot 1] {{CUSTOM: visual style matching Picture 1}}, the shot opens on {{CUSTOM: plausible earlier state that can reach Picture 1: pose, props, and framing}}. The woman who will match <Picture 1> is {{CUSTOM: appearance}}. The camera {{CUSTOM: camera move that can arrive at the Picture 1 framing, or holds a static shot}} as she {{CUSTOM: action path toward the last frame}}. The woman (S1), with {{CUSTOM: female voice traits}}, {{CUSTOM: speaking action if she talks, otherwise remove this dialogue sentence}} <d>[{{CUSTOM: language}}] {{CUSTOM: spoken line}}</d> Toward the end, her pose, expression, props, lighting, and composition converge on <Picture 1>.
+integrated_multimodal_description: [Shot 1] {{style}}, the shot opens on {{earlier_state}}. The woman who will match <Picture 1> is {{appearance}}. The camera {{camera}} as she {{action_path}}. The woman (S1), with {{voice}}, {{speech_action}} <d>[{{language}}] {{dialogue}}</d> Toward the end, her pose, expression, props, lighting, and composition converge on <Picture 1>.
 
-overall_soundscape: {{CUSTOM: 1-4 sentences of ambience and action sound leading into the last frame.}}
+overall_soundscape: {{soundscape}}
 
 non_diegetic_music: N/A

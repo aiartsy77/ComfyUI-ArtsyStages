@@ -17,12 +17,12 @@ T2VA, I2VA, FL2VA, and L2VA share the FL2VA weights and the Image to Video node.
 ## How to use a template
 
 1. Open the file for the mode, situation, and gender.
-2. Read the `#` notes for wiring and duration.
+2. Read the `#` notes for wiring, duration, and placeholder meanings.
 3. Copy from `PASTE FROM HERE` to the end of the file.
-4. Replace every `{{CUSTOM: ...}}` marker.
+4. Replace every `{{placeholder}}` token.
 5. Paste the result into the H3 prompt field.
 
-Leave no `{{CUSTOM:` text in the final prompt.
+Leave no `{{...}}` token in the final prompt. Placeholder names are lowercase snake_case, so a fill function can match `\{\{([a-z][a-z0-9_]*)\}\}`.
 
 ## Shared rules
 
@@ -31,7 +31,7 @@ Leave no `{{CUSTOM:` text in the final prompt.
 - Speakers use stable IDs `(S1)`, `(S2)`. Dialogue stays inside `<d>[Language] ...</d>`.
 - Every template already sets `non_diegetic_music: N/A`. Leave that line unless a later shot needs score.
 - Voice templates already set `overall_soundscape` to spoken dialogue only, with no ambience or action noise. Change that line only when a shot needs room tone or effects.
-- Templates without voice still have a `{{CUSTOM: ...}}` soundscape slot.
+- Templates without voice still have a `{{soundscape}}` slot.
 - H3 local sampling uses `cfg` 1. Write what should appear. Ban lists add unwanted ideas.
 - Clip length snaps to the `17k+5` frame grid at 24 fps. A 5 second request is 124 frames, about 5.17 seconds. Put that real duration in FL2VA and L2VA alignment lines.
 
@@ -49,6 +49,17 @@ On `MiniMaxH3ReferenceToVideo`:
 - Standalone `ref_audio` clips follow those soundtracks
 
 If a continuation clip should not donate its old soundtrack, leave `ref_video_audio` empty so the new voice file stays `<Audio 1>`.
+
+## Shared placeholder names
+
+These names are reused across templates when the meaning is the same:
+
+- `appearance`, `style`, `lighting`, `camera`, `location`
+- `start_pose`, `end_pose`, `shot`
+- `language`, `dialogue`, `voice`, `speech_action`, `speech_delivery`
+- `opening_action`, `closing_action`, `soundscape`, `duration`
+
+Each file header lists the exact set for that template.
 
 ## Files
 
