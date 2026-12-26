@@ -93,3 +93,31 @@
 .artsy-review-continue.is-waiting:hover {
   background: #a06a16;
 }
+
+.artsy-review-stop {
+  display: none;
+  min-width: 88px;
+  min-height: 32px;
+  padding: 6px 10px;
+  color: #f4f7fa;
+  font: 600 12px/1.2 sans-serif;
+  cursor: pointer;
+  background: #6b3030;
+  border: 1px solid #8d4545;
+  border-radius: 6px;
+}
+
+.artsy-review-stop:hover {
+  background: #7d3838;
+}
+
+.artsy-review-stop:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.artsy-review.is-waiting .artsy-review-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

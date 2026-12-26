@@ -3686,18 +3686,18 @@
       ],
       "title": "Review Sampler",
       "widgets_values": [
-        false,
+        "pass",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": false,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "pass"
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -3744,18 +3744,18 @@
       ],
       "title": "Review Upscale",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -3802,18 +3802,18 @@
       ],
       "title": "Review Face Detailer",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -3933,7 +3933,7 @@
       },
       "inputs": [
         {
-          "name": "\u21a6 patch",
+          "name": "↦ patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },

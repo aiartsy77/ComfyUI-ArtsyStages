@@ -78,7 +78,7 @@
         "Node name for S&R": "ArtsyStages_ReviewImage"
       },
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false
       ],

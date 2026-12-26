@@ -1,4 +1,4 @@
-"""Preview an image, optionally pause for approval, and pass it downstream."""
+"""Preview an image, optionally pause or stop for approval, and pass it downstream."""
 
 from __future__ import annotations
 
@@ -13,6 +13,10 @@ _SAFE_NODE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 _HELD_PREFIX = "artsy_review_held_"
 _PREVIEW_PREFIX = "artsy_review_"
 FROM_INPUT = "(from input)"
+REVIEW_MODES = ("pass", "pause", "stop")
+DEFAULT_REVIEW_MODE = "stop"
+ACTION_CONTINUE = "continue"
+ACTION_STOP = "stop"
 
 
 @dataclass
@@ -24,6 +28,7 @@ class PauseState:
     image: Any
     preview: dict[str, str]
     replacement: str = ""
+    action: str = ""
 
 
 @dataclass
@@ -53,6 +58,20 @@ def _loaded_image_name(value: Any) -> str:
     return name
 
 
+def normalize_review_mode(value: Any) -> str:
+    """Map widget values, including the old pause boolean, onto pass/pause/stop."""
+    if isinstance(value, bool):
+        return "pause" if value else "pass"
+    text = _as_text(value).lower()
+    if text in REVIEW_MODES:
+        return text
+    if text in {"true", "1", "yes", "on"}:
+        return "pause"
+    if text in {"false", "0", "no", "off"}:
+        return "pass"
+    return DEFAULT_REVIEW_MODE
+
+
 def _node_key(node_id: Any) -> str:
     """Normalize a ComfyUI node id for maps and filenames."""
     return _as_text(node_id) or "node"
@@ -69,7 +88,6 @@ def list_input_images() -> list[str]:
         import folder_paths
     except ImportError:
         return [FROM_INPUT]
-
     input_dir = folder_paths.get_input_directory()
     try:
         names = [
@@ -96,7 +114,6 @@ def load_image_tensor(name: str) -> Any:
         raise ValueError("No image file selected.")
     if not folder_paths.exists_annotated_filepath(image_name):
         raise ValueError(f"Invalid image file: {image_name}")
-
     image_path = folder_paths.get_annotated_filepath(image_name)
     with Image.open(image_path) as raw:
         image = ImageOps.exif_transpose(raw).convert("RGB")
@@ -146,6 +163,7 @@ def save_review_preview(image: Any, node_id: Any) -> dict[str, str]:
         "images": [preview],
         "waiting": False,
         "paused": False,
+        "stopped": False,
     }
     return preview
 
@@ -193,13 +211,20 @@ def resolve_review_image(
     raise ValueError("Connect an image or load an image file into Review Image.")
 
 
-def _notify_frontend(node_id: Any, preview: dict[str, str], waiting: bool, paused: bool) -> None:
+def _notify_frontend(
+    node_id: Any,
+    preview: dict[str, str],
+    waiting: bool,
+    paused: bool,
+    stopped: bool = False,
+) -> None:
     """Push preview state to the ComfyUI frontend."""
     payload = {
         "node_id": _node_key(node_id),
         "images": [preview],
         "waiting": waiting,
         "paused": paused,
+        "stopped": stopped,
     }
     STORE.previews[_node_key(node_id)] = payload
     try:
@@ -220,7 +245,70 @@ def review_status(node_id: Any) -> dict[str, Any]:
     preview["waiting"] = key in STORE.pauses
     preview.setdefault("images", [])
     preview.setdefault("paused", False)
+    preview.setdefault("stopped", False)
     return preview
+
+
+def _blocked_review_result(preview: dict[str, str]) -> dict[str, Any]:
+    """Keep the preview, but stop later nodes in this job."""
+    from comfy_execution.graph_utils import ExecutionBlocker
+
+    return {"ui": {"images": [preview]}, "result": ExecutionBlocker(None)}
+
+
+def _prompt_executor() -> Any | None:
+    """Return the live PromptExecutor when ComfyUI has installed it."""
+    try:
+        from server import PromptServer
+    except ImportError:
+        return None
+    server = getattr(PromptServer, "instance", None)
+    queue = getattr(server, "prompt_queue", None)
+    interrupt = getattr(queue, "interrupt_prompt", None)
+    return getattr(interrupt, "__self__", None)
+
+
+def _current_prompt_run() -> Any | None:
+    """Return the PromptRun for the node that is executing now."""
+    try:
+        from comfy_execution.utils import current_prompt_id
+    except ImportError:
+        return None
+    prompt_id = current_prompt_id.get()
+    if not prompt_id:
+        return None
+    executor = _prompt_executor()
+    runs = getattr(executor, "runs", None)
+    if not runs:
+        return None
+    for run in list(runs):
+        if getattr(run, "prompt_id", None) == prompt_id:
+            return run
+    return None
+
+
+def raise_if_review_interrupted() -> None:
+    """Abort a paused review when this prompt is cancelled.
+
+    While a review wait is blocked, ComfyUI releases the execution turn and
+    records cancel on the prompt run instead of the process-wide interrupt flag.
+    """
+    try:
+        import comfy.model_management
+    except ImportError:
+        return
+    run = _current_prompt_run()
+    if run is not None:
+        if getattr(run, "interrupted", False):
+            raise comfy.model_management.InterruptProcessingException()
+        return
+    comfy.model_management.throw_exception_if_processing_interrupted()
+
+
+def _wake_pause(state: PauseState, action: str) -> None:
+    """Record the review action and wake the waiting node."""
+    state.action = action
+    state.loop.call_soon_threadsafe(state.event.set)
 
 
 def continue_review(node_id: Any, loaded_image: str = "") -> bool:
@@ -234,40 +322,50 @@ def continue_review(node_id: Any, loaded_image: str = "") -> bool:
         state.image = load_image_tensor(replacement)
         state.preview = save_review_preview(state.image, key)
         state.replacement = replacement
-    state.loop.call_soon_threadsafe(state.event.set)
+    _wake_pause(state, ACTION_CONTINUE)
     return True
 
 
-async def wait_for_approval(node_id: Any, image: Any, preview: dict[str, str]) -> Any:
-    """Block this node until Continue is clicked or execution is interrupted."""
-    import comfy.model_management
+def stop_review(node_id: Any) -> bool:
+    """End a paused review and finish the current job at this node."""
+    key = _node_key(node_id)
+    state = STORE.pauses.get(key)
+    if state is None:
+        return False
+    _wake_pause(state, ACTION_STOP)
+    return True
 
+
+async def wait_for_approval(node_id: Any, image: Any, preview: dict[str, str]) -> tuple[Any, str]:
+    """Block this node until Continue, Stop, or execution interrupt."""
     key = _node_key(node_id)
     loop = asyncio.get_running_loop()
     state = PauseState(event=asyncio.Event(), loop=loop, image=image, preview=preview)
     STORE.pauses[key] = state
-    _notify_frontend(key, preview, waiting=True, paused=True)
+    _notify_frontend(key, preview, waiting=True, paused=True, stopped=False)
     try:
         while not state.event.is_set():
-            comfy.model_management.throw_exception_if_processing_interrupted()
+            raise_if_review_interrupted()
             await asyncio.sleep(0.05)
-        return state.image
+        action = state.action or ACTION_CONTINUE
+        return state.image, action
     finally:
         STORE.pauses.pop(key, None)
         current = STORE.previews.get(key) or {}
         current["waiting"] = False
         STORE.previews[key] = current
-        _notify_frontend(key, state.preview, waiting=False, paused=True)
+        stopped = state.action == ACTION_STOP
+        _notify_frontend(key, state.preview, waiting=False, paused=True, stopped=stopped)
 
 
 class ReviewImage:
-    """Preview an image, optionally pause for approval, and pass it on."""
+    """Preview an image, optionally pause or stop for approval, and pass it on."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "pause": ("BOOLEAN", {"default": True, "label_on": "pause", "label_off": "pass"}),
+                "mode": (list(REVIEW_MODES), {"default": DEFAULT_REVIEW_MODE}),
                 "loaded_image": (list_input_images(), {"image_upload": True, "default": FROM_INPUT}),
                 "skip_pause": ("BOOLEAN", {"default": False}),
             },
@@ -285,19 +383,21 @@ class ReviewImage:
     OUTPUT_NODE = True
     CATEGORY = "ArtsyStages/Stages"
     DESCRIPTION = (
-        "Preview an image, optionally pause for approval, and continue the workflow "
-        "from this point. A file can be loaded to start later stages without re-running earlier ones."
+        "Preview an image and choose pass, pause, or stop. Pass continues immediately. "
+        "Pause keeps this job open until Continue or Stop. Stop ends the job after the "
+        "preview so later stages can be started with Continue from here."
     )
 
     async def review(
         self,
-        pause: bool = True,
+        mode: Any = DEFAULT_REVIEW_MODE,
         loaded_image: str = "",
         skip_pause: bool = False,
         image: Any = None,
         unique_id: Any = None,
     ) -> dict[str, Any]:
         node_id = _node_key(unique_id)
+        review_mode = normalize_review_mode(mode)
         resolved = resolve_review_image(
             node_id,
             image=image,
@@ -305,24 +405,37 @@ class ReviewImage:
             prefer_held=bool(skip_pause),
         )
         preview = save_review_preview(resolved, node_id)
-        should_pause = bool(pause) and not bool(skip_pause)
-        _notify_frontend(node_id, preview, waiting=should_pause, paused=bool(pause))
-        if should_pause:
-            resolved = await wait_for_approval(node_id, resolved, preview)
+        hold_job = review_mode == "pause" and not bool(skip_pause)
+        stop_job = review_mode == "stop" and not bool(skip_pause)
+        _notify_frontend(
+            node_id,
+            preview,
+            waiting=hold_job,
+            paused=review_mode != "pass",
+            stopped=stop_job,
+        )
+        if hold_job:
+            resolved, action = await wait_for_approval(node_id, resolved, preview)
             preview = save_review_preview(resolved, node_id)
-            _notify_frontend(node_id, preview, waiting=False, paused=True)
+            if action == ACTION_STOP:
+                _notify_frontend(node_id, preview, waiting=False, paused=True, stopped=True)
+                return _blocked_review_result(preview)
+            _notify_frontend(node_id, preview, waiting=False, paused=True, stopped=False)
+        if stop_job:
+            return _blocked_review_result(preview)
         return {"ui": {"images": [preview]}, "result": (resolved,)}
 
     @classmethod
     def IS_CHANGED(
         cls,
-        pause: bool = True,
+        mode: Any = DEFAULT_REVIEW_MODE,
         loaded_image: str = "",
         skip_pause: bool = False,
         image: Any = None,
         unique_id: Any = None,
     ) -> float | str:
-        if pause or skip_pause:
+        review_mode = normalize_review_mode(mode)
+        if review_mode != "pass" or skip_pause:
             return float("nan")
         loaded_name = _loaded_image_name(loaded_image)
         if not loaded_name:
@@ -341,7 +454,11 @@ class ReviewImage:
             return loaded_name
 
     @classmethod
-    def VALIDATE_INPUTS(cls, loaded_image: str = "", **_kwargs: Any) -> bool | str:
+    def VALIDATE_INPUTS(cls, loaded_image: str = "", mode: Any = DEFAULT_REVIEW_MODE, **_kwargs: Any) -> bool | str:
+        review_mode = _as_text(mode).lower()
+        if review_mode and review_mode not in REVIEW_MODES and not isinstance(mode, bool):
+            if review_mode not in {"true", "false", "1", "0", "yes", "no", "on", "off"}:
+                return f"Invalid review mode: {mode}"
         loaded_name = _loaded_image_name(loaded_image)
         if not loaded_name:
             return True

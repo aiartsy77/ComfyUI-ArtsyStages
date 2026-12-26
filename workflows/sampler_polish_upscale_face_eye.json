@@ -6230,18 +6230,18 @@
       ],
       "title": "Review Sampler",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -6288,18 +6288,18 @@
       ],
       "title": "Review Base Polish",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#332922",
       "bgcolor": "#593930"
@@ -6346,18 +6346,18 @@
       ],
       "title": "Review Upscale",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -6404,18 +6404,18 @@
       ],
       "title": "Review Upscale Polish",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#332922",
       "bgcolor": "#593930"
@@ -6462,18 +6462,18 @@
       ],
       "title": "Review Face Detailer",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -6520,18 +6520,18 @@
       ],
       "title": "Review Eye Detailer",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#233",
       "bgcolor": "#355"
@@ -6578,18 +6578,18 @@
       ],
       "title": "Review Final Upscale",
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -6747,7 +6747,7 @@
       },
       "inputs": [
         {
-          "name": "\u21a6 patch",
+          "name": "↦ patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -7180,7 +7180,7 @@
       },
       "inputs": [
         {
-          "name": "\u21a6 patch",
+          "name": "↦ patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },

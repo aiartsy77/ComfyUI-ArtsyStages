@@ -1,4 +1,4 @@
-/** Review Image node: preview, optional pause, continue, and file load. */
+/** Review Image node: preview, pass/pause/stop, continue, and file load. */
 
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
@@ -6,6 +6,7 @@ import { hideWidget, stopNodeDrag } from "./picker_ui.js";
 
 const NODE_CLASS = "ArtsyStages_ReviewImage";
 const STYLE_ID = "artsy-stages-review-image-css";
+const REVIEW_MODES = ["pass", "pause", "stop"];
 const attachedNodes = new Map();
 
 function loadStyles() {
@@ -29,6 +30,41 @@ function isReviewNode(node) {
 
 function widgetByName(node, name) {
   return node.widgets?.find((widget) => widget.name === name);
+}
+
+function normalizeMode(value) {
+  if (value === true || value === "true" || value === 1 || value === "1") {
+    return "pause";
+  }
+  if (value === false || value === "false" || value === 0 || value === "0") {
+    return "pass";
+  }
+  const text = String(value ?? "").trim().toLowerCase();
+  if (REVIEW_MODES.includes(text)) {
+    return text;
+  }
+  return "stop";
+}
+
+function migrateModeWidget(node, info) {
+  const widget = widgetByName(node, "mode") || widgetByName(node, "pause");
+  if (!widget) {
+    return;
+  }
+  const named = info?.widgets_values_named || node.widgets_values_named;
+  if (named && named.mode == null && Object.prototype.hasOwnProperty.call(named, "pause")) {
+    widget.value = normalizeMode(named.pause);
+    return;
+  }
+  widget.value = normalizeMode(widget.value);
+}
+
+function migrateAllReviewModes() {
+  for (const node of app.graph?._nodes || []) {
+    if (isReviewNode(node)) {
+      migrateModeWidget(node);
+    }
+  }
 }
 
 function loadedImageName(node) {
@@ -154,12 +190,20 @@ function setPreview(ui, url) {
   frame.appendChild(image);
 }
 
-function setStatus(ui, text, waiting) {
+function setBusy(ui, busy) {
+  ui.busy = Boolean(busy);
+  ui.continueButton.disabled = ui.busy;
+  ui.stopButton.disabled = ui.busy;
+}
+
+function setStatus(ui, text, waiting, stopped = false) {
   ui.status.textContent = text;
   ui.status.classList.toggle("is-waiting", Boolean(waiting));
+  ui.root.querySelector(".artsy-review")?.classList.toggle("is-waiting", Boolean(waiting));
   ui.continueButton.classList.toggle("is-waiting", Boolean(waiting));
   ui.continueButton.textContent = waiting ? "Continue" : "Continue from here";
   ui.waiting = Boolean(waiting);
+  ui.stopped = Boolean(stopped) && !waiting;
 }
 
 function applyReviewState(node, payload) {
@@ -172,14 +216,18 @@ function applyReviewState(node, payload) {
     setPreview(ui, viewUrl(images[0]));
   }
   if (payload?.waiting) {
-    setStatus(ui, "Paused. Approve the image to continue.", true);
+    setStatus(ui, "Paused. Continue this job, or Stop to end it.", true, false);
+    return;
+  }
+  if (payload?.stopped && images[0]) {
+    setStatus(ui, "Stopped after this preview. Continue from here to run later stages.", false, true);
     return;
   }
   if (images[0]) {
-    setStatus(ui, "Preview ready.", false);
+    setStatus(ui, "Preview ready.", false, false);
     return;
   }
-  setStatus(ui, "Load a file or run the previous stage.", false);
+  setStatus(ui, "Load a file or run the previous stage.", false, false);
 }
 
 async function refreshStatus(node) {
@@ -219,7 +267,7 @@ async function queueFromThisNode(node) {
     if (restore) {
       node.disconnectInput(slot);
     }
-    setStatus(ui, "Continuing from this image...", false);
+    setStatus(ui, "Continuing from this image...", false, false);
     await app.queuePrompt(0, 1);
   } finally {
     if (skipWidget) {
@@ -238,8 +286,7 @@ async function onContinue(node) {
   if (!ui || ui.busy) {
     return;
   }
-  ui.busy = true;
-  ui.continueButton.disabled = true;
+  setBusy(ui, true);
   const loaded = loadedImageName(node);
   try {
     const result = await apiJson("/artsy_stages/review/continue", {
@@ -252,24 +299,52 @@ async function onContinue(node) {
     });
     if (result.continued) {
       applyReviewState(node, result.status || {});
-      setStatus(ui, "Approved. Continuing the workflow...", false);
+      setStatus(ui, "Approved. Continuing the workflow...", false, false);
       return;
     }
     await queueFromThisNode(node);
   } catch (error) {
-    setStatus(ui, error.message, ui.waiting);
+    setStatus(ui, error.message, ui.waiting, ui.stopped);
   } finally {
-    ui.busy = false;
-    ui.continueButton.disabled = false;
+    setBusy(ui, false);
+  }
+}
+
+async function onStop(node) {
+  const ui = node._artsyReview;
+  if (!ui || ui.busy || !ui.waiting) {
+    return;
+  }
+  setBusy(ui, true);
+  try {
+    const result = await apiJson("/artsy_stages/review/stop", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        node_id: String(node.id),
+      }),
+    });
+    if (result.stopped) {
+      applyReviewState(node, { ...(result.status || {}), waiting: false, stopped: true });
+      setStatus(ui, "Stopped. Ending this job after the preview...", false, true);
+      return;
+    }
+    setStatus(ui, "This review is no longer waiting.", false, ui.stopped);
+  } catch (error) {
+    setStatus(ui, error.message, ui.waiting, ui.stopped);
+  } finally {
+    setBusy(ui, false);
   }
 }
 
 function attachReview(node) {
   if (node._artsyReviewAttached) {
+    migrateModeWidget(node);
     return;
   }
   node._artsyReviewAttached = true;
   loadStyles();
+  migrateModeWidget(node);
 
   hideWidget(widgetByName(node, "skip_pause"));
 
@@ -289,6 +364,7 @@ function attachReview(node) {
       <div class="artsy-review-status">Load a file or run the previous stage.</div>
       <div class="artsy-review-actions">
         <button type="button" class="artsy-review-continue">Continue from here</button>
+        <button type="button" class="artsy-review-stop">Stop</button>
       </div>
     </div>
   `;
@@ -297,7 +373,9 @@ function attachReview(node) {
     root,
     status: root.querySelector(".artsy-review-status"),
     continueButton: root.querySelector(".artsy-review-continue"),
+    stopButton: root.querySelector(".artsy-review-stop"),
     waiting: false,
+    stopped: false,
     busy: false,
     hasPreview: false,
   };
@@ -314,6 +392,11 @@ function attachReview(node) {
     event.stopPropagation();
     onContinue(node);
   });
+  ui.stopButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onStop(node);
+  });
 
   if (loadedWidget) {
     const previousCallback = loadedWidget.callback;
@@ -324,10 +407,10 @@ function attachReview(node) {
         setPreview(ui, inputViewUrl(filename));
         ui.hasPreview = true;
         if (!ui.waiting) {
-          setStatus(ui, "Loaded image file. Continue to run later stages.", false);
+          setStatus(ui, "Loaded image file. Continue to run later stages.", false, false);
         }
       } else if (!ui.waiting) {
-        setStatus(ui, "Using the connected image input.", false);
+        setStatus(ui, "Using the connected image input.", false, false);
       }
       suppressNativePreviewSoon(node);
     };
@@ -356,11 +439,22 @@ function attachReview(node) {
   keepNativePreviewHidden(node);
   suppressNativePreviewSoon(node);
 
+  const previousConfigure = node.onConfigure;
+  node.onConfigure = function onReviewConfigure(info, ...args) {
+    previousConfigure?.apply(this, [info, ...args]);
+    migrateModeWidget(this, info);
+  };
+
   node.onExecuted = function onReviewExecuted(message) {
     const images = message?.images || [];
     if (images[0]) {
-      wrappedApply({ images, waiting: false });
+      wrappedApply({
+        images,
+        waiting: false,
+        stopped: Boolean(node._artsyReview?.stopped),
+      });
     }
+    refreshStatus(node);
     suppressNativePreviewSoon(node);
   };
 
@@ -370,6 +464,11 @@ function attachReview(node) {
 app.registerExtension({
   name: "ArtsyStages.ReviewImage",
   setup() {
+    const originalQueuePrompt = app.queuePrompt.bind(app);
+    app.queuePrompt = async function artsyReviewQueuePrompt(...args) {
+      migrateAllReviewModes();
+      return originalQueuePrompt(...args);
+    };
     api.addEventListener("executed", (event) => {
       const nodeId = event.detail?.node ?? event.detail?.display_node;
       const node = attachedNodes.get(String(nodeId))
@@ -408,6 +507,7 @@ app.registerExtension({
       return;
     }
     attachReview(node);
+    migrateModeWidget(node);
     attachedNodes.set(String(node.id), node);
     refreshStatus(node);
     setTimeout(() => {

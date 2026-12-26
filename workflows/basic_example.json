@@ -1147,18 +1147,18 @@
         }
       ],
       "widgets_values": [
-        true,
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "pause": true,
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
-        "review_preview": ""
+        "review_preview": "",
+        "mode": "stop"
       },
       "color": "#323",
       "bgcolor": "#535"
