@@ -21,6 +21,48 @@
   font: 12px/1.35 sans-serif;
 }
 
+.artsy-review-modes {
+  display: flex;
+  gap: 6px;
+}
+
+.artsy-review-mode {
+  flex: 1;
+  min-height: 28px;
+  padding: 5px 8px;
+  color: #d7dee5;
+  font: 600 12px/1.2 sans-serif;
+  cursor: pointer;
+  background: #2a3138;
+  border: 1px solid #44505a;
+  border-radius: 6px;
+}
+
+.artsy-review-mode:hover {
+  background: #343d46;
+}
+
+.artsy-review-mode.is-active {
+  color: #f4f7fa;
+  background: #3d5a78;
+  border-color: #5b86b3;
+}
+
+.artsy-review-mode[data-mode="pass"].is-active {
+  background: #2f5d3a;
+  border-color: #3f7a4d;
+}
+
+.artsy-review-mode[data-mode="pause"].is-active {
+  background: #8a5a12;
+  border-color: #c4892a;
+}
+
+.artsy-review-mode[data-mode="stop"].is-active {
+  background: #6b3030;
+  border-color: #8d4545;
+}
+
 .artsy-review-preview {
   display: flex;
   flex: 1;
@@ -120,4 +162,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.artsy-review-resolution {
+  min-height: 12px;
+  color: #9aa3ad;
+  font: 10px/1.2 sans-serif;
+  text-align: center;
 }

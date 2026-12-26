@@ -46,8 +46,16 @@ function normalizeMode(value) {
   return "stop";
 }
 
+function modeWidget(node) {
+  return widgetByName(node, "mode") || widgetByName(node, "pause");
+}
+
+function currentMode(node) {
+  return normalizeMode(modeWidget(node)?.value);
+}
+
 function migrateModeWidget(node, info) {
-  const widget = widgetByName(node, "mode") || widgetByName(node, "pause");
+  const widget = modeWidget(node);
   if (!widget) {
     return;
   }
@@ -59,10 +67,35 @@ function migrateModeWidget(node, info) {
   widget.value = normalizeMode(widget.value);
 }
 
+function syncModeButtons(node) {
+  const ui = node._artsyReview;
+  if (!ui?.modeButtons) {
+    return;
+  }
+  const mode = currentMode(node);
+  for (const button of ui.modeButtons) {
+    const active = button.dataset.mode === mode;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+}
+
+function setNodeMode(node, mode) {
+  const widget = modeWidget(node);
+  const next = normalizeMode(mode);
+  if (widget) {
+    widget.value = next;
+    widget.callback?.(next);
+  }
+  syncModeButtons(node);
+  node.setDirtyCanvas?.(true, true);
+}
+
 function migrateAllReviewModes() {
   for (const node of app.graph?._nodes || []) {
     if (isReviewNode(node)) {
       migrateModeWidget(node);
+      syncModeButtons(node);
     }
   }
 }
@@ -101,7 +134,7 @@ function suppressNativePreview(node) {
     return;
   }
   const width = Math.max(node.size?.[0] || 0, 360);
-  const height = Math.max(node.size?.[1] || 0, 460);
+  const height = Math.max(node.size?.[1] || 0, 490);
   node.setSize([width, height]);
   node.setDirtyCanvas?.(true, true);
 }
@@ -177,17 +210,39 @@ function graphLink(linkId) {
   return links[linkId] || links.get?.(linkId) || null;
 }
 
+function setResolution(ui, width, height) {
+  if (!ui?.resolution) {
+    return;
+  }
+  if (!width || !height) {
+    ui.resolution.textContent = "";
+    ui.resolution.hidden = true;
+    return;
+  }
+  ui.resolution.hidden = false;
+  ui.resolution.textContent = `${width} × ${height}`;
+}
+
 function setPreview(ui, url) {
   const frame = ui.root.querySelector(".artsy-review-preview");
   if (!url) {
     frame.innerHTML = `<div class="artsy-review-empty">Queue the workflow or load an image file.</div>`;
+    setResolution(ui, 0, 0);
     return;
   }
   frame.innerHTML = "";
   const image = document.createElement("img");
   image.alt = "Review preview";
+  const updateResolution = () => {
+    setResolution(ui, image.naturalWidth, image.naturalHeight);
+  };
+  image.addEventListener("load", updateResolution);
+  image.addEventListener("error", () => setResolution(ui, 0, 0));
   image.src = url;
   frame.appendChild(image);
+  if (image.complete) {
+    updateResolution();
+  }
 }
 
 function setBusy(ui, busy) {
@@ -340,6 +395,8 @@ async function onStop(node) {
 function attachReview(node) {
   if (node._artsyReviewAttached) {
     migrateModeWidget(node);
+    hideWidget(modeWidget(node));
+    syncModeButtons(node);
     return;
   }
   node._artsyReviewAttached = true;
@@ -347,6 +404,7 @@ function attachReview(node) {
   migrateModeWidget(node);
 
   hideWidget(widgetByName(node, "skip_pause"));
+  hideWidget(modeWidget(node));
 
   const loadedWidget = widgetByName(node, "loaded_image");
   if (loadedWidget && (loadedWidget.value == null || loadedWidget.value === undefined || loadedWidget.value === "")) {
@@ -358,6 +416,11 @@ function attachReview(node) {
   stopNodeDrag(root);
   root.innerHTML = `
     <div class="artsy-review">
+      <div class="artsy-review-modes" role="group" aria-label="Review mode">
+        <button type="button" class="artsy-review-mode" data-mode="pass">Pass</button>
+        <button type="button" class="artsy-review-mode" data-mode="pause">Pause</button>
+        <button type="button" class="artsy-review-mode" data-mode="stop">Stop</button>
+      </div>
       <div class="artsy-review-preview">
         <div class="artsy-review-empty">Queue the workflow or load an image file.</div>
       </div>
@@ -366,12 +429,15 @@ function attachReview(node) {
         <button type="button" class="artsy-review-continue">Continue from here</button>
         <button type="button" class="artsy-review-stop">Stop</button>
       </div>
+      <div class="artsy-review-resolution" hidden></div>
     </div>
   `;
 
   const ui = {
     root,
     status: root.querySelector(".artsy-review-status"),
+    resolution: root.querySelector(".artsy-review-resolution"),
+    modeButtons: [...root.querySelectorAll(".artsy-review-mode")],
     continueButton: root.querySelector(".artsy-review-continue"),
     stopButton: root.querySelector(".artsy-review-stop"),
     waiting: false,
@@ -387,6 +453,13 @@ function attachReview(node) {
     ui.hasPreview = Boolean(payload?.images?.[0]) || Boolean(loadedImageName(node));
   };
 
+  for (const button of ui.modeButtons) {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setNodeMode(node, button.dataset.mode);
+    });
+  }
   ui.continueButton.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -424,7 +497,7 @@ function attachReview(node) {
   node.addDOMWidget("review_preview", "ARTSY_REVIEW_IMAGE", root, {
     serialize: false,
     hideOnZoom: false,
-    getMinHeight: () => 290,
+    getMinHeight: () => 318,
   });
 
   const previewIndex = node.widgets.findIndex((widget) => widget.name === "review_preview");
@@ -435,14 +508,18 @@ function attachReview(node) {
 
   const currentWidth = node.size?.[0] || 0;
   const currentHeight = node.size?.[1] || 0;
-  node.setSize([Math.max(currentWidth, 360), Math.max(currentHeight, 460)]);
+  node.setSize([Math.max(currentWidth, 360), Math.max(currentHeight, 490)]);
   keepNativePreviewHidden(node);
   suppressNativePreviewSoon(node);
+  syncModeButtons(node);
 
   const previousConfigure = node.onConfigure;
   node.onConfigure = function onReviewConfigure(info, ...args) {
     previousConfigure?.apply(this, [info, ...args]);
     migrateModeWidget(this, info);
+    hideWidget(modeWidget(this));
+    hideWidget(widgetByName(this, "skip_pause"));
+    syncModeButtons(this);
   };
 
   node.onExecuted = function onReviewExecuted(message) {
@@ -512,8 +589,10 @@ app.registerExtension({
     refreshStatus(node);
     setTimeout(() => {
       const width = Math.max(node.size?.[0] || 0, 360);
-      const height = Math.max(node.size?.[1] || 0, 460);
+      const height = Math.max(node.size?.[1] || 0, 490);
       node.setSize([width, height]);
+      hideWidget(modeWidget(node));
+      syncModeButtons(node);
       suppressNativePreviewSoon(node);
     }, 50);
   },
