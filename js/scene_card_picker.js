@@ -189,7 +189,7 @@ function kindsFor(cardType) {
     return ["prompt"];
   }
   if (cardType === "base_prompt") {
-    return ["image", "face"];
+    return ["image", "face", "negative", "eye"];
   }
   return ["prompt", "lora", "openpose", "group"];
 }
@@ -263,7 +263,9 @@ function renderFormFields(cardType, card, catalog) {
     const promptClass = cardType === "base_prompt" ? "artsy-base-prompt" : "artsy-notes";
     extra = `<label>Prompt<textarea name="prompt" class="${promptClass}"></textarea></label>`;
     if (cardType === "base_prompt") {
-      extra += `<div class="hint">Use placeholders such as &lt;character&gt;, &lt;expression&gt;, and &lt;pose&gt;. Face cards should use a shorter template than full-image cards. LoRA tags belong on cards and style strings, not in the CLIP prompt.</div>`;
+      extra += kind === "negative" || kind === "eye"
+        ? `<div class="hint">Use &lt;extra_neg&gt; where character and clothing extra negatives should be inserted. Eye cards should stay shorter than full-image negative cards.</div>`
+        : `<div class="hint">Use placeholders such as &lt;character&gt;, &lt;expression&gt;, and &lt;pose&gt;. Face cards should use a shorter template than full-image cards. LoRA tags belong on cards and style strings, not in the CLIP prompt.</div>`;
     }
     if (cardType === "perspective") {
       extra += `

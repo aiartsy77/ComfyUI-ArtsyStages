@@ -133,7 +133,7 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "path_key": "base_prompt_cards",
         "template_file": "base_prompt_card.yaml",
         "default_kind": "image",
-        "kinds": {"image", "face"},
+        "kinds": {"image", "face", "negative", "eye"},
         "label": "base prompt",
         "output_type": "BASE_PROMPT_CARD",
         "node_class": "ArtsyStages_LoadBasePromptCard",

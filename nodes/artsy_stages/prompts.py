@@ -38,6 +38,9 @@ PROMPT_PART_KEYS = (
 
 # Known <part> names only. <lora:...> is left unmatched here because it contains colons.
 PLACEHOLDER_RE = re.compile(r"<([a-z][a-z0-9_]*)>")
+EXTRA_NEG_RE = re.compile(r"<extra_neg>")
+SMOOTH_NEGATIVE_EMBEDDING = "embedding:Smooth_Negative-neg"
+LAZYNEG_EMBEDDING = "embedding:lazyneg"
 
 
 def _as_text(value: Any) -> str:
@@ -332,12 +335,9 @@ def build_prompt_parts(
         built["extra"] = assembled_extra
     stacks.append(extra_stack)
 
-    negative_text = _join_prompt(
-        resolve_color_markers(_nested_text(character_card, "extra_negative"))
-        if isinstance(character_card, dict)
-        else "",
-        negative,
-    )
+    card_negative = extra_negative_from_card(character_card)
+    incoming_negative = strip_lora_tags(_as_text(negative))
+    negative_text = incoming_negative or card_negative
     return built, merge_lora_stacks(*stacks), negative_text
 
 
@@ -345,6 +345,40 @@ def format_prompt_parts(parts: dict[str, str]) -> str:
     """Return a readable preview of non-empty prompt parts."""
     lines = [f"{key}: {parts[key]}" for key in PROMPT_PART_KEYS if _as_text(parts.get(key))]
     return "\n".join(lines)
+
+
+def extra_negative_from_card(character_card: dict[str, Any] | None) -> str:
+    """Return color-resolved extra negative text from a character card."""
+    if not isinstance(character_card, dict):
+        return ""
+    return resolve_color_markers(_nested_text(character_card, "extra_negative"))
+
+
+def fill_negative_prompt(
+    template: str,
+    extra_neg: str = "",
+    use_smooth_negative: bool = False,
+    use_lazyneg: bool = False,
+) -> str:
+    """Fill a negative template, optionally prepending embeddings."""
+    extra = _as_text(extra_neg)
+    raw = template or ""
+    if EXTRA_NEG_RE.search(raw):
+        filled = EXTRA_NEG_RE.sub(extra, raw)
+    elif extra:
+        filled = _join_prompt(raw, extra)
+    else:
+        filled = raw
+    filled = _cleanup_prompt(strip_lora_tags(filled))
+    prefixes: list[str] = []
+    if use_smooth_negative:
+        prefixes.append(SMOOTH_NEGATIVE_EMBEDDING)
+    if use_lazyneg:
+        prefixes.append(LAZYNEG_EMBEDDING)
+    if prefixes:
+        prefix = ", ".join(prefixes)
+        return f"{prefix}\n{filled}" if filled else prefix
+    return filled
 
 
 def _card_prompt(card: dict[str, Any] | None, label: str) -> str:
@@ -504,10 +538,49 @@ class Extra:
         return (extra if isinstance(extra, str) else str(extra or ""),)
 
 
+class FillNegativePrompt:
+    """Fill a negative base-prompt card with card extra negatives and optional embeddings."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "card": ("BASE_PROMPT_CARD",),
+                "use_smooth_negative": ("BOOLEAN", {"default": False}),
+                "use_lazyneg": ("BOOLEAN", {"default": False}),
+            },
+            "optional": {
+                "character_card": ("CHARACTER_CARD",),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("negative", "template")
+    FUNCTION = "fill"
+    CATEGORY = "ArtsyStages/Prompts"
+
+    def fill(
+        self,
+        card: dict[str, Any],
+        use_smooth_negative: bool = False,
+        use_lazyneg: bool = False,
+        character_card: dict[str, Any] | None = None,
+    ) -> tuple[str, str]:
+        template = _card_prompt(card, "Negative")
+        negative = fill_negative_prompt(
+            template,
+            extra_negative_from_card(character_card),
+            use_smooth_negative=bool(use_smooth_negative),
+            use_lazyneg=bool(use_lazyneg),
+        )
+        return (negative, template)
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_BuildPromptParts": BuildPromptParts,
     "ArtsyStages_FillBasePrompt": FillBasePrompt,
     "ArtsyStages_FillStagePrompts": FillStagePrompts,
+    "ArtsyStages_FillNegativePrompt": FillNegativePrompt,
     "ArtsyStages_Extra": Extra,
 }
 
@@ -515,5 +588,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_BuildPromptParts": "Build Prompt Parts",
     "ArtsyStages_FillBasePrompt": "Fill Base Prompt",
     "ArtsyStages_FillStagePrompts": "Fill Stage Prompts",
+    "ArtsyStages_FillNegativePrompt": "Fill Negative Prompt",
     "ArtsyStages_Extra": "Extra",
 }

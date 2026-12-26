@@ -1,8 +1,8 @@
 {
   "id": "ea5affd9-3947-4948-a667-c3fb5a0ea29c",
   "revision": 0,
-  "last_node_id": 295,
-  "last_link_id": 331,
+  "last_node_id": 301,
+  "last_link_id": 336,
   "nodes": [
     {
       "id": 1,
@@ -554,9 +554,7 @@
           "name": "negative",
           "type": "STRING",
           "slot_index": 3,
-          "links": [
-            143
-          ]
+          "links": []
         },
         {
           "name": "preview",
@@ -5721,6 +5719,14 @@
       },
       "inputs": [
         {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 336
+        },
+        {
           "name": "clip",
           "type": "CLIP",
           "link": 86
@@ -5738,10 +5744,10 @@
       ],
       "title": "Eye Negative",
       "widgets_values": [
-        "dull eyes, lifeless eyes, empty eyes, blurry eyes, asymmetrical eyes, weird pupils, deformed pupils"
+        ""
       ],
       "widgets_values_named": {
-        "text": "dull eyes, lifeless eyes, empty eyes, blurry eyes, asymmetrical eyes, weird pupils, deformed pupils"
+        "text": ""
       },
       "color": "#233",
       "bgcolor": "#355"
@@ -15300,6 +15306,312 @@
       },
       "color": "#332922",
       "bgcolor": "#593930"
+    },
+    {
+      "id": 296,
+      "type": "ArtsyStages_LoadBasePromptCard",
+      "pos": [
+        2735.147,
+        -960.0
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_LoadBasePromptCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "slot_index": 0,
+          "links": [
+            332
+          ]
+        }
+      ],
+      "title": "Negative Base Prompt",
+      "widgets_values": [
+        "NEGATIVE.yaml",
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "NEGATIVE.yaml",
+        "card_picker": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 297,
+      "type": "ArtsyStages_LoadBasePromptCard",
+      "pos": [
+        2735.147,
+        -860.0
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_LoadBasePromptCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "slot_index": 0,
+          "links": [
+            334
+          ]
+        }
+      ],
+      "title": "Eye Negative Prompt",
+      "widgets_values": [
+        "EYE_NEGATIVE.yaml",
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "EYE_NEGATIVE.yaml",
+        "card_picker": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 298,
+      "type": "GetNode",
+      "pos": [
+        3501.283,
+        -360.0
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CHARACTER_CARD",
+          "type": "CHARACTER_CARD",
+          "links": [
+            333
+          ]
+        }
+      ],
+      "title": "Get_character_card",
+      "widgets_values": [
+        "character_card"
+      ],
+      "widgets_values_named": {
+        "Constant": "character_card"
+      }
+    },
+    {
+      "id": 299,
+      "type": "ArtsyStages_FillNegativePrompt",
+      "pos": [
+        3754.4,
+        -360.0
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_FillNegativePrompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "link": 332
+        },
+        {
+          "name": "character_card",
+          "shape": 7,
+          "type": "CHARACTER_CARD",
+          "link": 333
+        }
+      ],
+      "outputs": [
+        {
+          "name": "negative",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            143
+          ]
+        },
+        {
+          "name": "template",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Fill Negative",
+      "widgets_values": [
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "use_smooth_negative": false,
+        "use_lazyneg": false
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 300,
+      "type": "GetNode",
+      "pos": [
+        4870.0,
+        5280.0
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CHARACTER_CARD",
+          "type": "CHARACTER_CARD",
+          "links": [
+            335
+          ]
+        }
+      ],
+      "title": "Get_character_card",
+      "widgets_values": [
+        "character_card"
+      ],
+      "widgets_values_named": {
+        "Constant": "character_card"
+      }
+    },
+    {
+      "id": 301,
+      "type": "ArtsyStages_FillNegativePrompt",
+      "pos": [
+        5270.0,
+        5160.0
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_FillNegativePrompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "link": 334
+        },
+        {
+          "name": "character_card",
+          "shape": 7,
+          "type": "CHARACTER_CARD",
+          "link": 335
+        }
+      ],
+      "outputs": [
+        {
+          "name": "negative",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            336
+          ]
+        },
+        {
+          "name": "template",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Fill Eye Negative",
+      "widgets_values": [
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "use_smooth_negative": false,
+        "use_lazyneg": false
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     }
   ],
   "links": [
@@ -16113,8 +16425,8 @@
     ],
     [
       143,
-      7,
-      3,
+      299,
+      0,
       125,
       0,
       "STRING"
@@ -17756,7 +18068,7 @@
       95,
       1,
       97,
-      0,
+      1,
       "CLIP"
     ],
     [
@@ -17910,6 +18222,46 @@
       106,
       0,
       "IMAGE"
+    ],
+    [
+      332,
+      296,
+      0,
+      299,
+      0,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      333,
+      298,
+      0,
+      299,
+      1,
+      "CHARACTER_CARD"
+    ],
+    [
+      334,
+      297,
+      0,
+      301,
+      0,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      335,
+      300,
+      0,
+      301,
+      1,
+      "CHARACTER_CARD"
+    ],
+    [
+      336,
+      301,
+      0,
+      97,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -17932,7 +18284,7 @@
         3485.283340454102,
         -766,
         1300,
-        520
+        570
       ],
       "color": "#3f9e6d",
       "flags": {}

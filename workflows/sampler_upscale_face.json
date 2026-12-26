@@ -1,8 +1,8 @@
 {
   "id": "7f6bb9be-09c4-4c56-8446-5bc4b13d6e6e",
   "revision": 0,
-  "last_node_id": 86,
-  "last_link_id": 151,
+  "last_node_id": 88,
+  "last_link_id": 153,
   "nodes": [
     {
       "id": 1,
@@ -652,11 +652,7 @@
           "name": "negative",
           "type": "STRING",
           "slot_index": 3,
-          "links": [
-            18,
-            52,
-            86
-          ]
+          "links": []
         },
         {
           "name": "preview",
@@ -4208,7 +4204,8 @@
             20,
             54,
             88,
-            121
+            121,
+            153
           ]
         },
         {
@@ -4680,6 +4677,118 @@
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
+    },
+    {
+      "id": 87,
+      "type": "ArtsyStages_LoadBasePromptCard",
+      "pos": [
+        150.0,
+        1406.0
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_LoadBasePromptCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "slot_index": 0,
+          "links": [
+            152
+          ]
+        }
+      ],
+      "title": "Negative Base Prompt",
+      "widgets_values": [
+        "NEGATIVE.yaml",
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "NEGATIVE.yaml",
+        "card_picker": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 88,
+      "type": "ArtsyStages_FillNegativePrompt",
+      "pos": [
+        669.11,
+        330.0
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_FillNegativePrompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "link": 152
+        },
+        {
+          "name": "character_card",
+          "shape": 7,
+          "type": "CHARACTER_CARD",
+          "link": 153
+        }
+      ],
+      "outputs": [
+        {
+          "name": "negative",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            18,
+            52,
+            86
+          ]
+        },
+        {
+          "name": "template",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Fill Negative",
+      "widgets_values": [
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "use_smooth_negative": false,
+        "use_lazyneg": false
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     }
   ],
   "links": [
@@ -4813,8 +4922,8 @@
     ],
     [
       18,
-      7,
-      3,
+      88,
+      0,
       51,
       1,
       "STRING"
@@ -5077,8 +5186,8 @@
     ],
     [
       52,
-      7,
-      3,
+      88,
+      0,
       61,
       1,
       "STRING"
@@ -5341,8 +5450,8 @@
     ],
     [
       86,
-      7,
-      3,
+      88,
+      0,
       71,
       1,
       "STRING"
@@ -5866,6 +5975,22 @@
       7,
       6,
       "STRING"
+    ],
+    [
+      152,
+      87,
+      0,
+      88,
+      0,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      153,
+      78,
+      0,
+      88,
+      1,
+      "CHARACTER_CARD"
     ]
   ],
   "groups": [
@@ -5876,7 +6001,7 @@
         -260.0,
         -16.0,
         790.0,
-        1430.0
+        1532.0
       ],
       "color": "#3f789e",
       "flags": {}
