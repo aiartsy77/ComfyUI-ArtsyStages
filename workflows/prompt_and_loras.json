@@ -1,6 +1,6 @@
 {
-  "last_node_id": 20,
-  "last_link_id": 29,
+  "last_node_id": 21,
+  "last_link_id": 30,
   "nodes": [
     {
       "id": 1,
@@ -162,7 +162,7 @@
           "name": "card",
           "type": "CHARACTER_CARD",
           "links": [
-            28
+            30
           ],
           "slot_index": 0
         }
@@ -174,6 +174,53 @@
         "chun_li_akilora.yaml",
         false,
         1
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 21,
+      "type": "ArtsyStages_OverrideCharacterTraits",
+      "pos": [
+        440,
+        890
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_OverrideCharacterTraits"
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "widgets_values": [
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        false,
+        "passthrough"
       ],
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -1071,7 +1118,7 @@
     ],
     [
       28,
-      3,
+      21,
       0,
       20,
       0,
@@ -1276,6 +1323,14 @@
       4,
       3,
       "STYLE_SELECTION"
+    ],
+    [
+      30,
+      3,
+      0,
+      21,
+      0,
+      "CHARACTER_CARD"
     ]
   ],
   "groups": [
@@ -1285,7 +1340,7 @@
         20,
         0,
         800,
-        900
+        1260
       ],
       "color": "#3f789e",
       "font_size": 24

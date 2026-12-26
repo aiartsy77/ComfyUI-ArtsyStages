@@ -1,8 +1,8 @@
 {
   "id": "3f24edc5-bc82-4ec3-9cd7-b100a68807ef",
   "revision": 0,
-  "last_node_id": 23,
-  "last_link_id": 33,
+  "last_node_id": 24,
+  "last_link_id": 34,
   "nodes": [
     {
       "id": 1,
@@ -193,7 +193,7 @@
           "type": "CHARACTER_CARD",
           "slot_index": 0,
           "links": [
-            3
+            34
           ]
         }
       ],
@@ -211,6 +211,69 @@
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
+    },
+    {
+      "id": 24,
+      "type": "ArtsyStages_OverrideCharacterTraits",
+      "pos": [
+        278.6341118015144,
+        624
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_OverrideCharacterTraits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "link": 34,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        false,
+        "passthrough"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159",
+      "widgets_values_named": {
+        "eyes": "passthrough",
+        "skin": "passthrough",
+        "hair_color": "passthrough",
+        "hair_length": "passthrough",
+        "hair_style": "passthrough",
+        "bangs": "passthrough",
+        "beautifully_styled_hair": false,
+        "breast_size": "passthrough"
+      }
     },
     {
       "id": 4,
@@ -1502,7 +1565,7 @@
     ],
     [
       3,
-      3,
+      24,
       0,
       4,
       0,
@@ -1675,6 +1738,14 @@
       18,
       3,
       "SCENE"
+    ],
+    [
+      34,
+      3,
+      0,
+      24,
+      0,
+      "CHARACTER_CARD"
     ]
   ],
   "groups": [
@@ -1685,7 +1756,7 @@
         -141.36588819848555,
         -30.000000000000014,
         798.0761633861973,
-        970.7388710434682
+        1010.0
       ],
       "color": "#3f789e",
       "flags": {}

@@ -1,8 +1,8 @@
 {
   "id": "7f6bb9be-09c4-4c56-8446-5bc4b13d6e6e",
   "revision": 0,
-  "last_node_id": 76,
-  "last_link_id": 131,
+  "last_node_id": 77,
+  "last_link_id": 132,
   "nodes": [
     {
       "id": 1,
@@ -202,7 +202,7 @@
           "type": "CHARACTER_CARD",
           "slot_index": 0,
           "links": [
-            3
+            132
           ]
         }
       ],
@@ -220,6 +220,69 @@
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
+    },
+    {
+      "id": 77,
+      "type": "ArtsyStages_OverrideCharacterTraits",
+      "pos": [
+        140,
+        626
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_OverrideCharacterTraits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "link": 132,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        false,
+        "passthrough"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159",
+      "widgets_values_named": {
+        "eyes": "passthrough",
+        "skin": "passthrough",
+        "hair_color": "passthrough",
+        "hair_length": "passthrough",
+        "hair_style": "passthrough",
+        "bangs": "passthrough",
+        "beautifully_styled_hair": false,
+        "breast_size": "passthrough"
+      }
     },
     {
       "id": 4,
@@ -3870,7 +3933,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -4112,7 +4175,7 @@
     ],
     [
       3,
-      3,
+      77,
       0,
       4,
       0,
@@ -5117,6 +5180,14 @@
       18,
       3,
       "SCENE"
+    ],
+    [
+      132,
+      3,
+      0,
+      77,
+      0,
+      "CHARACTER_CARD"
     ]
   ],
   "groups": [
@@ -5127,7 +5198,7 @@
         -260,
         -16,
         780,
-        1000
+        1006
       ],
       "color": "#3f789e",
       "flags": {}

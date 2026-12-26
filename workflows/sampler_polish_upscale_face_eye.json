@@ -1,8 +1,8 @@
 {
   "id": "948e99d5-910c-4636-a9b0-6770a4446c81",
   "revision": 0,
-  "last_node_id": 277,
-  "last_link_id": 295,
+  "last_node_id": 278,
+  "last_link_id": 296,
   "nodes": [
     {
       "id": 1,
@@ -200,7 +200,7 @@
           "type": "CHARACTER_CARD",
           "slot_index": 0,
           "links": [
-            111
+            296
           ]
         }
       ],
@@ -218,6 +218,69 @@
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
+    },
+    {
+      "id": 278,
+      "type": "ArtsyStages_OverrideCharacterTraits",
+      "pos": [
+        2114.8821668818964,
+        -616
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 126,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_OverrideCharacterTraits",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "link": 296,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            111
+          ]
+        }
+      ],
+      "widgets_values": [
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        false,
+        "passthrough"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159",
+      "widgets_values_named": {
+        "eyes": "passthrough",
+        "skin": "passthrough",
+        "hair_color": "passthrough",
+        "hair_length": "passthrough",
+        "hair_style": "passthrough",
+        "bangs": "passthrough",
+        "beautifully_styled_hair": false,
+        "breast_size": "passthrough"
+      }
     },
     {
       "id": 4,
@@ -6684,7 +6747,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -7117,7 +7180,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -16073,7 +16136,7 @@
     ],
     [
       111,
-      3,
+      278,
       0,
       4,
       0,
@@ -16726,6 +16789,14 @@
       112,
       4,
       "VAE"
+    ],
+    [
+      296,
+      3,
+      0,
+      278,
+      0,
+      "CHARACTER_CARD"
     ]
   ],
   "groups": [
