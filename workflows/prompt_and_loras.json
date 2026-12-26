@@ -1,13 +1,13 @@
 {
-  "last_node_id": 22,
-  "last_link_id": 31,
+  "last_node_id": 24,
+  "last_link_id": 33,
   "nodes": [
     {
       "id": 1,
       "type": "ArtsyStages_ComposeScene",
       "pos": [
-        40,
-        40
+        40.0,
+        40.0
       ],
       "size": [
         360,
@@ -49,8 +49,8 @@
       "id": 2,
       "type": "ArtsyStages_ResolveScene",
       "pos": [
-        440,
-        40
+        430.0,
+        40.0
       ],
       "size": [
         320,
@@ -146,8 +146,8 @@
       "id": 3,
       "type": "ArtsyStages_LoadCharacterCard",
       "pos": [
-        440,
-        250
+        430.0,
+        236.0
       ],
       "size": [
         360,
@@ -182,8 +182,8 @@
       "id": 21,
       "type": "ArtsyStages_OverrideCharacterTraits",
       "pos": [
-        440,
-        890
+        430.0,
+        1226.0
       ],
       "size": [
         360,
@@ -229,8 +229,8 @@
       "id": 20,
       "type": "ArtsyStages_SelectClothing",
       "pos": [
-        440,
-        360
+        430.0,
+        412.0
       ],
       "size": [
         360,
@@ -308,6 +308,20 @@
           "name": "style_selection",
           "type": "STYLE_SELECTION",
           "link": 27
+        },
+        {
+          "name": "style_prompt_card",
+          "type": "STYLE_PROMPT_CARD",
+          "link": 32,
+          "shape": 7
+        },
+        {
+          "name": "extra",
+          "type": "STRING",
+          "widget": {
+            "name": "extra"
+          },
+          "link": 33
         }
       ],
       "outputs": [
@@ -1016,8 +1030,8 @@
       "id": 18,
       "type": "ArtsyStages_LoadSubstrateCard",
       "pos": [
-        440,
-        600
+        430.0,
+        944.0
       ],
       "size": [
         360,
@@ -1056,8 +1070,8 @@
       "id": 19,
       "type": "ArtsyStages_SelectStyleLoras",
       "pos": [
-        440,
-        710
+        430.0,
+        1050.0
       ],
       "size": [
         360,
@@ -1102,8 +1116,8 @@
       "id": 22,
       "type": "ArtsyStages_SelectLocation",
       "pos": [
-        440,
-        600
+        430.0,
+        648.0
       ],
       "size": [
         360,
@@ -1164,6 +1178,95 @@
         "control_after_generate": "fixed",
         "index": 0,
         "location": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 23,
+      "type": "ArtsyStages_LoadStylePromptCard",
+      "pos": [
+        40.0,
+        316.0
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_LoadStylePromptCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "STYLE_PROMPT_CARD",
+          "slot_index": 0,
+          "links": [
+            32
+          ]
+        }
+      ],
+      "title": "Style Prompt",
+      "widgets_values": [
+        "toon.yaml",
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "toon.yaml",
+        "card_picker": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 24,
+      "type": "ArtsyStages_Extra",
+      "pos": [
+        40.0,
+        420.0
+      ],
+      "size": [
+        360,
+        210
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_Extra",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "extra",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            33
+          ]
+        }
+      ],
+      "title": "Extra",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "extra": "",
+        "extra_ui": ""
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -1409,16 +1512,32 @@
       22,
       0,
       "CHARACTER_CARD"
+    ],
+    [
+      32,
+      23,
+      0,
+      4,
+      4,
+      "STYLE_PROMPT_CARD"
+    ],
+    [
+      33,
+      24,
+      0,
+      4,
+      5,
+      "STRING"
     ]
   ],
   "groups": [
     {
       "title": "Scene and character",
       "bounding": [
-        20,
-        0,
-        800,
-        1260
+        20.0,
+        0.0,
+        790.0,
+        1590.0
       ],
       "color": "#3f789e",
       "font_size": 24

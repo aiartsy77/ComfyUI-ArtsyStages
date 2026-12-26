@@ -5,6 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from .loras import empty_lora_stack, format_lora_tag, normalize_lora_stack
+from .scene_cards import (
+    empty_style_prompt_card,
+    load_style_prompt_card_choice,
+    resolve_scene_card_path,
+)
 from .style_cards import (
     is_none_substrate_choice,
     load_substrate_card_choice,
@@ -174,6 +179,8 @@ def empty_stage_settings(stage: str = "image") -> dict[str, Any]:
         "extra": "",
         "override_style": False,
         "style_selection": "[]",
+        "override_style_prompt": False,
+        "style_prompt": "",
     }
 
 
@@ -207,6 +214,8 @@ def normalize_stage_settings(settings: dict[str, Any] | None) -> dict[str, Any]:
             "extra": raw.get("extra") if isinstance(raw.get("extra"), str) else _as_text(raw.get("extra")),
             "override_style": _as_bool(raw.get("override_style")),
             "style_selection": _as_text(raw.get("style_selection")) or "[]",
+            "override_style_prompt": _as_bool(raw.get("override_style_prompt")),
+            "style_prompt": _as_text(raw.get("style_prompt")),
         }
     )
     return normalized
@@ -247,6 +256,7 @@ def resolve_stage_values(
     base_checkpoint: str = "",
     base_substrate_card: dict[str, Any] | None = None,
     base_style_selection: dict[str, Any] | None = None,
+    base_style_prompt_card: dict[str, Any] | None = None,
     base_parts: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Apply stage overrides onto the shared base configuration."""
@@ -259,6 +269,11 @@ def resolve_stage_values(
     style_selection = base_style_selection if isinstance(base_style_selection, dict) else {"entries": []}
     if resolved["override_style"]:
         style_selection = resolve_style_selection(resolved["style_selection"])
+    style_prompt_card = (
+        base_style_prompt_card if isinstance(base_style_prompt_card, dict) else empty_style_prompt_card()
+    )
+    if resolved["override_style_prompt"]:
+        style_prompt_card = load_style_prompt_card_choice(resolved["style_prompt"])
     extra = resolve_extra_text(resolved["extra_mode"], _as_text(parts.get("extra")), resolved["extra"])
     character_weight = resolved["char_weight"] if resolved["override_char_weight"] else -1.0
     clothing_weight = resolved["clothing_weight"] if resolved["override_clothing_weight"] else -1.0
@@ -266,6 +281,7 @@ def resolve_stage_values(
         "checkpoint": checkpoint,
         "substrate_card": substrate_card,
         "style_selection": style_selection,
+        "style_prompt_card": style_prompt_card,
         "extra": extra,
         "character_weight": character_weight,
         "clothing_weight": clothing_weight,
@@ -318,7 +334,7 @@ class SelectCheckpoint:
 
 
 class StageSettings:
-    """Per-stage overrides for weights, checkpoint, substrate, extra prompt, and style."""
+    """Per-stage overrides for weights, checkpoint, substrate, extra prompt, style LoRAs, and style prompt."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -338,6 +354,8 @@ class StageSettings:
                 "extra": ("STRING", {"default": "", "multiline": True}),
                 "override_style": ("BOOLEAN", {"default": False}),
                 "style_selection": ("STRING", {"default": "[]", "multiline": False}),
+                "override_style_prompt": ("BOOLEAN", {"default": False}),
+                "style_prompt": ("STRING", {"default": "", "multiline": False}),
             },
         }
 
@@ -361,6 +379,8 @@ class StageSettings:
         extra: str = "",
         override_style: bool = False,
         style_selection: str = "[]",
+        override_style_prompt: bool = False,
+        style_prompt: str = "",
     ) -> tuple[dict[str, Any]]:
         settings = normalize_stage_settings(
             {
@@ -377,6 +397,8 @@ class StageSettings:
                 "extra": extra,
                 "override_style": override_style,
                 "style_selection": style_selection,
+                "override_style_prompt": override_style_prompt,
+                "style_prompt": style_prompt,
             }
         )
         return (settings,)
@@ -388,6 +410,8 @@ class StageSettings:
         substrate: str = "",
         override_style: bool = False,
         style_selection: str = "[]",
+        override_style_prompt: bool = False,
+        style_prompt: str = "",
         **_kwargs: Any,
     ) -> bool | str:
         if override_substrate and not is_none_substrate_choice(substrate):
@@ -398,6 +422,11 @@ class StageSettings:
         if override_style:
             try:
                 resolve_style_selection(style_selection)
+            except (OSError, ValueError) as exc:
+                return str(exc)
+        if override_style_prompt and _as_text(style_prompt):
+            try:
+                resolve_scene_card_path("style_prompt", style_prompt)
             except (OSError, ValueError) as exc:
                 return str(exc)
         return True
@@ -417,10 +446,11 @@ class ResolveStage:
                 "base_substrate_card": ("SUBSTRATE_CARD",),
                 "base_style_selection": ("STYLE_SELECTION",),
                 "base_parts": ("PROMPT_PARTS",),
+                "base_style_prompt_card": ("STYLE_PROMPT_CARD",),
             },
         }
 
-    RETURN_TYPES = ("*", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "FLOAT", "FLOAT")
+    RETURN_TYPES = ("*", "SUBSTRATE_CARD", "STYLE_SELECTION", "STRING", "FLOAT", "FLOAT", "STYLE_PROMPT_CARD")
     RETURN_NAMES = (
         "checkpoint",
         "substrate_card",
@@ -428,6 +458,7 @@ class ResolveStage:
         "extra",
         "character_weight",
         "clothing_weight",
+        "style_prompt_card",
     )
     FUNCTION = "resolve"
     CATEGORY = "ArtsyStages/Stages"
@@ -439,12 +470,14 @@ class ResolveStage:
         base_substrate_card: dict[str, Any] | None = None,
         base_style_selection: dict[str, Any] | None = None,
         base_parts: dict[str, Any] | None = None,
-    ) -> tuple[str, dict[str, Any] | None, dict[str, Any], str, float, float]:
+        base_style_prompt_card: dict[str, Any] | None = None,
+    ) -> tuple[str, dict[str, Any] | None, dict[str, Any], str, float, float, dict[str, Any]]:
         resolved = resolve_stage_values(
             settings,
             base_checkpoint=base_checkpoint,
             base_substrate_card=base_substrate_card,
             base_style_selection=base_style_selection,
+            base_style_prompt_card=base_style_prompt_card,
             base_parts=base_parts,
         )
         return (
@@ -454,6 +487,7 @@ class ResolveStage:
             resolved["extra"],
             float(resolved["character_weight"]),
             float(resolved["clothing_weight"]),
+            resolved["style_prompt_card"],
         )
 
 
@@ -467,22 +501,44 @@ class StageControl:
                 "enabled": ("BOOLEAN", {"default": True}),
                 "strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
             },
-            "optional": {
-                "settings": ("STAGE_SETTINGS",),
-            },
         }
 
-    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STAGE_SETTINGS")
-    RETURN_NAMES = ("enabled", "steps", "denoise", "settings")
+    RETURN_TYPES = ("BOOLEAN", "STRING")
+    RETURN_NAMES = ("enabled", "strength")
     FUNCTION = "build"
     CATEGORY = "ArtsyStages/Stages"
 
-    def build(
+    def build(self, enabled: bool = True, strength: str = "medium") -> tuple[bool, str]:
+        chosen_strength = _as_text(strength) or "medium"
+        if chosen_strength not in STRENGTH_CHOICES:
+            chosen_strength = "medium"
+        return (_as_bool(enabled, True), chosen_strength)
+
+
+class ApplyStageStrength:
+    """Translate a stage strength label into steps, denoise, and stamped settings."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "settings": ("STAGE_SETTINGS",),
+                "enabled": ("BOOLEAN", {"forceInput": True}),
+                "strength": ("STRING", {"forceInput": True, "default": "medium"}),
+            },
+        }
+
+    RETURN_TYPES = ("STAGE_SETTINGS", "INT", "FLOAT")
+    RETURN_NAMES = ("settings", "steps", "denoise")
+    FUNCTION = "apply"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def apply(
         self,
+        settings: dict[str, Any],
         enabled: bool = True,
         strength: str = "medium",
-        settings: dict[str, Any] | None = None,
-    ) -> tuple[bool, int, float, dict[str, Any]]:
+    ) -> tuple[dict[str, Any], int, float]:
         resolved = normalize_stage_settings(settings)
         chosen_strength = _as_text(strength) or "medium"
         if chosen_strength not in STRENGTH_CHOICES:
@@ -492,7 +548,7 @@ class StageControl:
         resolved["strength"] = chosen_strength
         resolved["steps"] = steps
         resolved["denoise"] = denoise
-        return (resolved["enabled"], steps, denoise, resolved)
+        return (resolved, steps, denoise)
 
 
 class StageToggle:
@@ -580,6 +636,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_SelectCheckpoint": SelectCheckpoint,
     "ArtsyStages_StageSettings": StageSettings,
     "ArtsyStages_StageControl": StageControl,
+    "ArtsyStages_ApplyStageStrength": ApplyStageStrength,
     "ArtsyStages_ResolveStage": ResolveStage,
     "ArtsyStages_StageToggle": StageToggle,
     "ArtsyStages_EyeDetailSettings": EyeDetailSettings,
@@ -590,6 +647,7 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_SelectCheckpoint": "Select Checkpoint",
     "ArtsyStages_StageSettings": "Stage Settings",
     "ArtsyStages_StageControl": "Stage Control",
+    "ArtsyStages_ApplyStageStrength": "Apply Stage Strength",
     "ArtsyStages_ResolveStage": "Resolve Stage",
     "ArtsyStages_StageToggle": "Stage Toggle",
     "ArtsyStages_EyeDetailSettings": "Eye Detail Settings",

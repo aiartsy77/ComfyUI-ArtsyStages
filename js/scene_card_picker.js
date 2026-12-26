@@ -24,9 +24,11 @@ const LOAD_NODES = {
   ArtsyStages_LoadExpressionCard: "expression",
   ArtsyStages_LoadPoseCard: "pose",
   ArtsyStages_LoadBasePromptCard: "base_prompt",
+  ArtsyStages_LoadStylePromptCard: "style_prompt",
 };
 
 const COMPOSE_NODE = "ArtsyStages_ComposeScene";
+const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 const FRAMING_KEYS = ["face", "torso", "hips", "thighs", "legs", "full_body"];
 
 function loadStyles() {
@@ -67,6 +69,9 @@ function groupsUsingCard(catalog, card) {
 function cardTypeLabel(cardType) {
   if (cardType === "base_prompt") {
     return "Base prompt";
+  }
+  if (cardType === "style_prompt") {
+    return "Style prompt";
   }
   return cardType.charAt(0).toUpperCase() + cardType.slice(1);
 }
@@ -150,7 +155,7 @@ function emptyCard(cardType, kind) {
       notes: "",
     };
   }
-  if (cardType === "expression") {
+  if (cardType === "expression" || cardType === "style_prompt") {
     return { id: "", name: "", kind: "prompt", prompt: "", tags: [], notes: "" };
   }
   if (cardType === "base_prompt") {
@@ -179,6 +184,9 @@ function kindsFor(cardType) {
   }
   if (cardType === "expression") {
     return ["prompt", "group"];
+  }
+  if (cardType === "style_prompt") {
+    return ["prompt"];
   }
   if (cardType === "base_prompt") {
     return ["image", "face"];
@@ -506,6 +514,7 @@ function attachScenePicker(node, cardType, options = {}) {
   const widgetName = options.widgetName || "card";
   const selectBy = options.selectBy || "path";
   const headless = Boolean(options.headless);
+  const allowEmpty = Boolean(options.allowEmpty);
   if (node[`__artsyScenePicker_${widgetName}`]) {
     return node[`__artsyScenePicker_${widgetName}`];
   }
@@ -529,7 +538,9 @@ function attachScenePicker(node, cardType, options = {}) {
       hideOnZoom: false,
       getMinHeight: () => 46,
     });
-    fitCompactNode(node, 320, 90, 540);
+    if (options.fit !== false) {
+      fitCompactNode(node, 320, 90, 540);
+    }
   }
 
   const selectedValue = () => (valueWidget ? String(valueWidget.value || "") : "");
@@ -544,8 +555,8 @@ function attachScenePicker(node, cardType, options = {}) {
     updateChoiceButton(choiceButton, {
       name: current?.name || current?.filename || selectedValue(),
       detail: choiceDetail(current, selectedValue()),
-      emptyName: `No ${cardTypeLabel(cardType).toLowerCase()} selected`,
-      emptyDetail: "Click to choose, filter, or manage cards",
+      emptyName: allowEmpty ? "None" : `No ${cardTypeLabel(cardType).toLowerCase()} selected`,
+      emptyDetail: allowEmpty ? "No style prompt phrase" : "Click to choose, filter, or manage cards",
     });
     if (options.onChoiceRender) {
       options.onChoiceRender(choiceButton, current || null);
@@ -568,7 +579,7 @@ function attachScenePicker(node, cardType, options = {}) {
 
   const refreshCatalog = async (modal) => {
     catalog = await apiJson(`/artsy_stages/scene_cards/${cardType}`);
-    if (!selectedValue() && catalog.cards?.length) {
+    if (!allowEmpty && !selectedValue() && catalog.cards?.length) {
       setSelected(catalog.cards[0], modal);
       return catalog;
     }
@@ -648,7 +659,7 @@ function attachScenePicker(node, cardType, options = {}) {
         "Configure the cards folder in:",
         `<code>${catalog.config_file || "config.yaml"}</code>`,
         "",
-        `Set paths.${cardType === "base_prompt" ? "base_prompt_cards" : cardType + "_cards"}, then add .yaml/.yml cards or click <b>New card</b>.`,
+        `Set paths.${cardType === "base_prompt" ? "base_prompt_cards" : cardType === "style_prompt" ? "style_prompt_cards" : cardType + "_cards"}, then add .yaml/.yml cards or click <b>New card</b>.`,
         `Current setting: <code>${catalog.configured_path || ""}</code>`,
         `Resolved folder: <code>${catalog.directory || ""}</code>`,
       ].join("<br>");
@@ -666,12 +677,43 @@ function attachScenePicker(node, cardType, options = {}) {
         }
         return matchesFilter(card, keyword);
       });
+      const showNone = allowEmpty && (!keyword || "none".includes(keyword) || "no style prompt".includes(keyword));
       if (!(catalog.cards || []).length) {
         renderEmpty();
-      } else if (!cards.length) {
+        if (showNone) {
+          const noneRow = document.createElement("div");
+          noneRow.className = "artsy-card-row" + (!selectedValue() ? " selected" : "");
+          noneRow.innerHTML = `
+            <div></div>
+            <div></div>
+            <div class="meta">
+              <div class="name">None</div>
+              <div class="path">No style prompt phrase</div>
+            </div>
+            <div class="path">none</div>
+          `;
+          noneRow.addEventListener("click", () => setSelected(null, modal));
+          listEl.prepend(noneRow);
+        }
+      } else if (!cards.length && !showNone) {
         listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
       } else {
         listEl.innerHTML = "";
+        if (showNone) {
+          const noneRow = document.createElement("div");
+          noneRow.className = "artsy-card-row" + (!selectedValue() ? " selected" : "");
+          noneRow.innerHTML = `
+            <div></div>
+            <div></div>
+            <div class="meta">
+              <div class="name">None</div>
+              <div class="path">No style prompt phrase</div>
+            </div>
+            <div class="path">none</div>
+          `;
+          noneRow.addEventListener("click", () => setSelected(null, modal));
+          listEl.appendChild(noneRow);
+        }
         for (const card of cards) {
           const row = document.createElement("div");
           const selected = (selectBy === "id" ? card.id : card.path) === selectedValue();
@@ -938,6 +980,43 @@ function nodeClassName(node) {
   return node?.comfyClass || node?.type || node?.constructor?.comfyClass || "";
 }
 
+function moveWidgetAfter(node, widgetName, afterName) {
+  const widgets = node.widgets;
+  if (!widgets) {
+    return;
+  }
+  const from = widgets.findIndex((widget) => widget.name === widgetName);
+  const after = widgets.findIndex((widget) => widget.name === afterName);
+  if (from < 0 || after < 0 || from === after + 1) {
+    return;
+  }
+  const [widget] = widgets.splice(from, 1);
+  const insertAt = widgets.findIndex((item) => item.name === afterName) + 1;
+  widgets.splice(insertAt, 0, widget);
+}
+
+function attachStageSettingsStylePrompt(node) {
+  attachScenePicker(node, "style_prompt", {
+    widgetName: "style_prompt",
+    selectBy: "path",
+    allowEmpty: true,
+    fit: false,
+  });
+  moveWidgetAfter(node, "style_prompt_picker", "style_prompt");
+  const width = Math.max(node.size?.[0] || 0, 400);
+  const height = Math.max(node.size?.[1] || 0, 780);
+  node.setSize([width, height]);
+  if (!node.__artsyStageStylePromptUi) {
+    node.__artsyStageStylePromptUi = true;
+    const originalConfigure = node.onConfigure;
+    node.onConfigure = function (...args) {
+      const result = originalConfigure?.apply(this, args);
+      moveWidgetAfter(this, "style_prompt_picker", "style_prompt");
+      return result;
+    };
+  }
+}
+
 app.registerExtension({
   name: "ArtsyStages.SceneCardPicker",
   async nodeCreated(node) {
@@ -948,6 +1027,9 @@ app.registerExtension({
     if (className === COMPOSE_NODE) {
       attachCompose(node);
     }
+    if (className === STAGE_SETTINGS_NODE) {
+      attachStageSettingsStylePrompt(node);
+    }
   },
   async loadedGraphNode(node) {
     const className = nodeClassName(node);
@@ -956,6 +1038,9 @@ app.registerExtension({
     }
     if (className === COMPOSE_NODE) {
       attachCompose(node);
+    }
+    if (className === STAGE_SETTINGS_NODE) {
+      attachStageSettingsStylePrompt(node);
     }
   },
 });

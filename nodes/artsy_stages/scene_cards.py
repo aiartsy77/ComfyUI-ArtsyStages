@@ -140,6 +140,28 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "display_name": "Load Base Prompt Card",
         "favorites_file": "base_prompt_card_favorites.json",
     },
+    "style_prompt": {
+        "path_key": "style_prompt_cards",
+        "template_file": "style_prompt_card.yaml",
+        "default_kind": "prompt",
+        "kinds": {"prompt"},
+        "label": "style prompt",
+        "output_type": "STYLE_PROMPT_CARD",
+        "node_class": "ArtsyStages_LoadStylePromptCard",
+        "display_name": "Load Style Prompt Card",
+        "favorites_file": "style_prompt_card_favorites.json",
+    },
+    "extra": {
+        "path_key": "extra_cards",
+        "template_file": "extra_card.yaml",
+        "default_kind": "prompt",
+        "kinds": {"prompt"},
+        "label": "extra",
+        "output_type": "EXTRA_CARD",
+        "node_class": "ArtsyStages_LoadExtraCard",
+        "display_name": "Load Extra Card",
+        "favorites_file": "extra_card_favorites.json",
+    },
 }
 
 FACING_VALUES = {"front", "rear", "side", "three_quarter"}
@@ -231,7 +253,7 @@ def empty_scene_card(card_type: str, kind: str | None = None) -> dict[str, Any]:
         return copy.deepcopy(GROUP_TEMPLATE)
     if card_type == "perspective":
         return copy.deepcopy(PERSPECTIVE_VIEW_TEMPLATE)
-    if card_type == "expression":
+    if card_type in {"expression", "style_prompt", "extra"}:
         return copy.deepcopy(EXPRESSION_PROMPT_TEMPLATE)
     if card_type == "base_prompt":
         card = copy.deepcopy(BASE_PROMPT_TEMPLATE)
@@ -403,7 +425,7 @@ def normalize_scene_card(card_type: str, loaded: dict[str, Any], *, fallback_id:
         card["visible"] = _normalize_visible(source.get("visible"), PERSPECTIVE_VIEW_TEMPLATE["visible"])
         card["framing"] = _normalize_framing(source.get("framing"), PERSPECTIVE_VIEW_TEMPLATE["framing"])
         return card
-    if card_type == "expression":
+    if card_type in {"expression", "style_prompt", "extra"}:
         return card
     card["lora"] = _as_text(source.get("lora"))
     card["trigger"] = _as_text(source.get("trigger"))
@@ -464,6 +486,11 @@ def dump_scene_card(card_type: str, card: dict[str, Any]) -> str:
         lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
         return "\n".join(lines) + "\n"
     if card_type == "base_prompt":
+        lines.append(f"prompt: {_yaml_block(normalized['prompt'])}")
+        lines.extend(_yaml_list("tags", normalized.get("tags") or []))
+        lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
+        return "\n".join(lines) + "\n"
+    if card_type == "extra":
         lines.append(f"prompt: {_yaml_block(normalized['prompt'])}")
         lines.extend(_yaml_list("tags", normalized.get("tags") or []))
         lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
@@ -609,7 +636,7 @@ def validate_scene_card(
             if member.get("kind") == "group":
                 raise ValueError(f"Nested groups are not allowed: {member_id}")
         return normalized
-    if card_type not in {"pose"} and not normalized.get("prompt"):
+    if card_type not in {"pose", "style_prompt"} and not normalized.get("prompt"):
         raise ValueError("Prompt is empty.")
     if card_type == "pose":
         if normalized["kind"] == "lora" and not normalized["lora"]:
@@ -903,16 +930,44 @@ def _make_load_node(card_type: str) -> type:
     return LoadSceneCard
 
 
+def empty_style_prompt_card() -> dict[str, Any]:
+    """Return an empty style prompt card."""
+    return empty_scene_card("style_prompt")
+
+
+def style_prompt_card_text(card: dict[str, Any] | None) -> str:
+    """Return the prompt phrase stored on a style prompt card."""
+    if not isinstance(card, dict):
+        return ""
+    return _as_text(card.get("prompt"))
+
+
+def load_style_prompt_card_choice(value: str) -> dict[str, Any]:
+    """Load a style prompt card, or return an empty card when no path is set."""
+    if not _as_text(value):
+        return empty_style_prompt_card()
+    return load_scene_card("style_prompt", value)
+
+
+def extra_card_text(card: dict[str, Any] | None) -> str:
+    """Return the extra snippet stored on an extra card."""
+    if not isinstance(card, dict):
+        return ""
+    return _as_text(card.get("prompt"))
+
+
 LoadPerspectiveCard = _make_load_node("perspective")
 LoadExpressionCard = _make_load_node("expression")
 LoadPoseCard = _make_load_node("pose")
 LoadBasePromptCard = _make_load_node("base_prompt")
+LoadStylePromptCard = _make_load_node("style_prompt")
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadPerspectiveCard": LoadPerspectiveCard,
     "ArtsyStages_LoadExpressionCard": LoadExpressionCard,
     "ArtsyStages_LoadPoseCard": LoadPoseCard,
     "ArtsyStages_LoadBasePromptCard": LoadBasePromptCard,
+    "ArtsyStages_LoadStylePromptCard": LoadStylePromptCard,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
@@ -920,4 +975,5 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadExpressionCard": "Load Expression Card",
     "ArtsyStages_LoadPoseCard": "Load Pose Card",
     "ArtsyStages_LoadBasePromptCard": "Load Base Prompt Card",
+    "ArtsyStages_LoadStylePromptCard": "Load Style Prompt Card",
 }

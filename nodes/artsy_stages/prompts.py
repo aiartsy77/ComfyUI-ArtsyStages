@@ -15,6 +15,7 @@ from .loras import (
     parse_lora_tags,
     strip_lora_tags,
 )
+from .scene_cards import style_prompt_card_text
 from .style_cards import apply_style_selection, apply_substrate_card
 
 PROMPT_PART_KEYS = (
@@ -241,6 +242,7 @@ def build_prompt_parts(
     negative: str = "",
     substrate_card: dict[str, Any] | None = None,
     style_selection: dict[str, Any] | None = None,
+    style_prompt_card: dict[str, Any] | None = None,
     resolved_extra: str | None = None,
 ) -> tuple[dict[str, str], dict[str, Any], str]:
     """Assemble text-only prompt parts and an ordered LoRA stack."""
@@ -308,7 +310,10 @@ def build_prompt_parts(
     extra_stack = empty_lora_stack()
     card_stack = empty_lora_stack()
     extras["substrate"] = apply_substrate_card(card_stack, substrate_card)
-    extras["style_context"] = apply_style_selection(card_stack, style_selection)
+    extras["style_context"] = _join_prompt(
+        style_prompt_card_text(style_prompt_card),
+        apply_style_selection(card_stack, style_selection),
+    )
     stacks.append(card_stack)
     clothing_trigger = add_clothing_lora(extra_stack, card_clothing_lora)
     if clothing_trigger:
@@ -369,6 +374,7 @@ class BuildPromptParts:
                 "style_selection": ("STYLE_SELECTION",),
                 "parts": ("PROMPT_PARTS",),
                 "resolved_extra": ("STRING", {"forceInput": True}),
+                "style_prompt_card": ("STYLE_PROMPT_CARD",),
             },
         }
 
@@ -387,6 +393,7 @@ class BuildPromptParts:
         substrate_card: dict[str, Any] | None = None,
         style_selection: dict[str, Any] | None = None,
         resolved_extra: str | None = None,
+        style_prompt_card: dict[str, Any] | None = None,
     ) -> tuple[dict[str, str], dict[str, Any], str, str, str]:
         built, loras, negative_text = build_prompt_parts(
             scene=scene,
@@ -396,6 +403,7 @@ class BuildPromptParts:
             negative=negative,
             substrate_card=substrate_card,
             style_selection=style_selection,
+            style_prompt_card=style_prompt_card,
             resolved_extra=resolved_extra,
         )
         return (built, loras, format_lora_stack(loras), negative_text, format_prompt_parts(built))
@@ -476,14 +484,36 @@ class FillStagePrompts:
         )
 
 
+class Extra:
+    """Hold the base extra prompt, including optional LoRA tags and free prompt text."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "extra": ("STRING", {"default": "", "multiline": True}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("extra",)
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/Prompts"
+
+    def build(self, extra: str = "") -> tuple[str]:
+        return (extra if isinstance(extra, str) else str(extra or ""),)
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_BuildPromptParts": BuildPromptParts,
     "ArtsyStages_FillBasePrompt": FillBasePrompt,
     "ArtsyStages_FillStagePrompts": FillStagePrompts,
+    "ArtsyStages_Extra": Extra,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_BuildPromptParts": "Build Prompt Parts",
     "ArtsyStages_FillBasePrompt": "Fill Base Prompt",
     "ArtsyStages_FillStagePrompts": "Fill Stage Prompts",
+    "ArtsyStages_Extra": "Extra",
 }

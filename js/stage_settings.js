@@ -201,7 +201,7 @@ app.registerExtension({
       attachStageSettingsUi(node);
     }
     if (nodeClassName(node) === STAGE_CONTROL_NODE) {
-      node.setSize([Math.max(node.size?.[0] || 0, 240), Math.max(node.size?.[1] || 0, 110)]);
+      node.setSize([Math.max(node.size?.[0] || 0, 220), Math.max(node.size?.[1] || 0, 90)]);
     }
   },
   async loadedGraphNode(node) {
@@ -209,7 +209,7 @@ app.registerExtension({
       attachStageSettingsUi(node);
     }
     if (nodeClassName(node) === STAGE_CONTROL_NODE) {
-      node.setSize([Math.max(node.size?.[0] || 0, 240), Math.max(node.size?.[1] || 0, 110)]);
+      node.setSize([Math.max(node.size?.[0] || 0, 220), Math.max(node.size?.[1] || 0, 90)]);
     }
   },
 });

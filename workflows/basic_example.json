@@ -1,15 +1,15 @@
 {
   "id": "3f24edc5-bc82-4ec3-9cd7-b100a68807ef",
   "revision": 0,
-  "last_node_id": 25,
-  "last_link_id": 35,
+  "last_node_id": 27,
+  "last_link_id": 37,
   "nodes": [
     {
       "id": 1,
       "type": "ArtsyStages_ComposeScene",
       "pos": [
-        -121.36588819848554,
-        53.24275383211982
+        -121.36588819848555,
+        190.0
       ],
       "size": [
         360,
@@ -64,8 +64,8 @@
       "id": 2,
       "type": "ArtsyStages_ResolveScene",
       "pos": [
-        278.6341118015144,
-        53.24275383211982
+        268.63411180151445,
+        190.0
       ],
       "size": [
         320,
@@ -168,8 +168,8 @@
       "id": 3,
       "type": "ArtsyStages_LoadCharacterCard",
       "pos": [
-        -121.36588819848551,
-        383.62137691605994
+        -121.36588819848555,
+        474.0
       ],
       "size": [
         360,
@@ -216,8 +216,8 @@
       "id": 24,
       "type": "ArtsyStages_OverrideCharacterTraits",
       "pos": [
-        278.6341118015144,
-        624
+        268.63411180151445,
+        1004.0
       ],
       "size": [
         360,
@@ -279,8 +279,8 @@
       "id": 4,
       "type": "ArtsyStages_SelectClothing",
       "pos": [
-        278.6341118015144,
-        383.62137691605994
+        268.63411180151445,
+        472.0
       ],
       "size": [
         360,
@@ -345,7 +345,7 @@
       "type": "ArtsyStages_LoadSubstrateCard",
       "pos": [
         -121.36588819848555,
-        536
+        650.0
       ],
       "size": [
         360,
@@ -395,8 +395,8 @@
       "id": 6,
       "type": "ArtsyStages_SelectStyleLoras",
       "pos": [
-        -121.36588819848552,
-        687.6294140072916
+        -121.36588819848555,
+        770.0
       ],
       "size": [
         360,
@@ -453,7 +453,7 @@
       "type": "ArtsyStages_BuildPromptParts",
       "pos": [
         698.6341118015146,
-        59.99999999999999
+        240.0
       ],
       "size": [
         360,
@@ -500,6 +500,20 @@
           "shape": 7,
           "type": "PROMPT_PARTS",
           "link": null
+        },
+        {
+          "name": "style_prompt_card",
+          "type": "STYLE_PROMPT_CARD",
+          "link": 36,
+          "shape": 7
+        },
+        {
+          "name": "extra",
+          "type": "STRING",
+          "widget": {
+            "name": "extra"
+          },
+          "link": 37
         }
       ],
       "outputs": [
@@ -556,7 +570,7 @@
       "type": "ArtsyStages_LoadBasePromptCard",
       "pos": [
         698.6341118015146,
-        613.3838679696605
+        793.3838679696605
       ],
       "size": [
         360,
@@ -600,7 +614,7 @@
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
         1098.6341118015146,
-        62
+        242.0
       ],
       "size": [
         280,
@@ -672,7 +686,7 @@
       "type": "CheckpointLoaderSimple",
       "pos": [
         1098.6341118015146,
-        260
+        440.0
       ],
       "size": [
         360,
@@ -732,7 +746,7 @@
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
         1569.317055900757,
-        82.2427538321198
+        262.2427538321198
       ],
       "size": [
         320,
@@ -813,7 +827,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         1929.3170559007567,
-        82.2427538321198
+        262.2427538321198
       ],
       "size": [
         400,
@@ -874,7 +888,7 @@
       "type": "CLIPTextEncode",
       "pos": [
         1939.8716219195776,
-        315.78056036824574
+        495.78056036824574
       ],
       "size": [
         400,
@@ -935,7 +949,7 @@
       "type": "EmptyLatentImage",
       "pos": [
         1589.317055900757,
-        358.62137691605994
+        538.62137691606
       ],
       "size": [
         280,
@@ -983,7 +997,7 @@
       "type": "KSampler",
       "pos": [
         2369.3170559007567,
-        82.2427538321198
+        262.2427538321198
       ],
       "size": [
         320,
@@ -1060,7 +1074,7 @@
       "type": "VAEDecode",
       "pos": [
         2729.3170559007567,
-        82.2427538321198
+        262.2427538321198
       ],
       "size": [
         220,
@@ -1484,8 +1498,8 @@
       "id": 25,
       "type": "ArtsyStages_SelectLocation",
       "pos": [
-        278.6341118015144,
-        623.62137691606
+        268.63411180151445,
+        708.0
       ],
       "size": [
         360,
@@ -1552,6 +1566,95 @@
         "control_after_generate": "fixed",
         "index": 0,
         "location": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 26,
+      "type": "ArtsyStages_LoadStylePromptCard",
+      "pos": [
+        -121.36588819848555,
+        950.0
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_LoadStylePromptCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "STYLE_PROMPT_CARD",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "Style Prompt",
+      "widgets_values": [
+        "toon.yaml",
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "toon.yaml",
+        "card_picker": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 27,
+      "type": "ArtsyStages_Extra",
+      "pos": [
+        -121.36588819848555,
+        1060.0
+      ],
+      "size": [
+        360,
+        210
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_Extra",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "extra",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            37
+          ]
+        }
+      ],
+      "title": "Extra",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "extra": "",
+        "extra_ui": ""
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -1829,6 +1932,22 @@
       25,
       0,
       "CHARACTER_CARD"
+    ],
+    [
+      36,
+      26,
+      0,
+      7,
+      5,
+      "STYLE_PROMPT_CARD"
+    ],
+    [
+      37,
+      27,
+      0,
+      7,
+      6,
+      "STRING"
     ]
   ],
   "groups": [
@@ -1837,9 +1956,9 @@
       "title": "Card selection",
       "bounding": [
         -141.36588819848555,
-        -30.000000000000014,
-        798.0761633861973,
-        1010.0
+        150.0,
+        790.0,
+        1218.0
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1849,7 +1968,7 @@
       "title": "Prompt assembly",
       "bounding": [
         678.6341118015146,
-        -30.000000000000014,
+        150.0,
         821.2375101180628,
         970.7388710434682
       ],
@@ -1861,7 +1980,7 @@
       "title": "Single sampler",
       "bounding": [
         1549.317055900757,
-        -25.00000000000002,
+        154.99999999999997,
         1435.3415298283367,
         628.62137691606
       ],
@@ -1875,7 +1994,7 @@
         -131.3678363166797,
         -734.5858227081532,
         1208.0781115043915,
-        1209.0536732957817
+        868.5858227081532
       ],
       "color": "#8a6a2f",
       "flags": {}
