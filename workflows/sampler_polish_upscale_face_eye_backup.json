@@ -1,8 +1,8 @@
 {
   "id": "948e99d5-910c-4636-a9b0-6770a4446c81",
   "revision": 0,
-  "last_node_id": 277,
-  "last_link_id": 295,
+  "last_node_id": 286,
+  "last_link_id": 304,
   "nodes": [
     {
       "id": 1,
@@ -176,7 +176,7 @@
       "type": "ArtsyStages_LoadCharacterCard",
       "pos": [
         2130,
-        -653.0741014268656
+        -700
       ],
       "size": [
         360,
@@ -224,7 +224,7 @@
       "type": "ArtsyStages_SelectClothing",
       "pos": [
         2510,
-        -676.0741014268656
+        -700
       ],
       "size": [
         360,
@@ -246,7 +246,7 @@
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
-          "link": 111
+          "link": 298
         }
       ],
       "outputs": [
@@ -255,7 +255,7 @@
           "type": "CHARACTER_CARD",
           "slot_index": 0,
           "links": [
-            145
+            299
           ]
         },
         {
@@ -289,7 +289,7 @@
       "type": "ArtsyStages_LoadSubstrateCard",
       "pos": [
         2130,
-        -438.0741014268656
+        -160
       ],
       "size": [
         360,
@@ -339,7 +339,7 @@
       "type": "ArtsyStages_SelectStyleLoras",
       "pos": [
         2130,
-        -279.0741014268656
+        -36
       ],
       "size": [
         360,
@@ -504,7 +504,7 @@
       "type": "ArtsyStages_LoadBasePromptCard",
       "pos": [
         2510,
-        -394.0741014268656
+        -160
       ],
       "size": [
         360,
@@ -1057,7 +1057,7 @@
       "type": "ArtsyStages_LoadBasePromptCard",
       "pos": [
         2510,
-        -242.07410142686558
+        -50
       ],
       "size": [
         360,
@@ -1102,7 +1102,7 @@
       "type": "ArtsyStages_Seed",
       "pos": [
         1896.1641165574986,
-        81.53467434252389
+        259.4605729156583
       ],
       "size": [
         280,
@@ -1188,11 +1188,11 @@
       "type": "ArtsyStages_StageSettings",
       "pos": [
         1896.1641165574986,
-        210.53467434252389
+        388.4605729156583
       ],
       "size": [
         400,
-        760
+        680
       ],
       "flags": {},
       "order": 9,
@@ -1208,44 +1208,17 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "slot_index": 0,
-          "links": [
-            93,
-            104
-          ]
-        },
-        {
-          "name": "steps",
-          "type": "INT",
-          "slot_index": 1,
-          "links": [
-            146
-          ]
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "slot_index": 2,
-          "links": [
-            175
-          ]
-        },
-        {
           "name": "settings",
           "type": "STAGE_SETTINGS",
-          "slot_index": 3,
+          "slot_index": 0,
           "links": [
-            138
+            300
           ]
         }
       ],
       "title": "Sampler Settings",
       "widgets_values": [
-        true,
         "image",
-        "medium",
         false,
         1,
         "",
@@ -1264,9 +1237,7 @@
         ""
       ],
       "widgets_values_named": {
-        "enabled": true,
         "stage": "image",
-        "strength": "medium",
         "override_char_weight": false,
         "char_weight": 1,
         "char_weight_slider": "",
@@ -1665,11 +1636,11 @@
       "type": "ArtsyStages_StageSettings",
       "pos": [
         1896.1641165574986,
-        1010.5346743425239
+        1188.4605729156583
       ],
       "size": [
         400,
-        760
+        680
       ],
       "flags": {},
       "order": 10,
@@ -1685,44 +1656,17 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "slot_index": 0,
-          "links": [
-            94,
-            105
-          ]
-        },
-        {
-          "name": "steps",
-          "type": "INT",
-          "slot_index": 1,
-          "links": [
-            152
-          ]
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "slot_index": 2,
-          "links": [
-            176
-          ]
-        },
-        {
           "name": "settings",
           "type": "STAGE_SETTINGS",
-          "slot_index": 3,
+          "slot_index": 0,
           "links": [
-            147
+            301
           ]
         }
       ],
       "title": "Base Polish Settings",
       "widgets_values": [
-        true,
         "polish",
-        "medium",
         false,
         1,
         "",
@@ -1741,9 +1685,7 @@
         ""
       ],
       "widgets_values_named": {
-        "enabled": true,
         "stage": "polish",
-        "strength": "medium",
         "override_char_weight": false,
         "char_weight": 1,
         "char_weight_slider": "",
@@ -1769,11 +1711,11 @@
       "type": "ArtsyStages_StageSettings",
       "pos": [
         2336.1641165574983,
-        210.53467434252389
+        388.4605729156583
       ],
       "size": [
         400,
-        760
+        680
       ],
       "flags": {},
       "order": 11,
@@ -1789,44 +1731,17 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "slot_index": 0,
-          "links": [
-            95,
-            106
-          ]
-        },
-        {
-          "name": "steps",
-          "type": "INT",
-          "slot_index": 1,
-          "links": [
-            177
-          ]
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "slot_index": 2,
-          "links": [
-            178
-          ]
-        },
-        {
           "name": "settings",
           "type": "STAGE_SETTINGS",
-          "slot_index": 3,
+          "slot_index": 0,
           "links": [
-            153
+            302
           ]
         }
       ],
       "title": "Upscale Settings",
       "widgets_values": [
-        true,
         "upscale",
-        "medium",
         false,
         1,
         "",
@@ -1845,9 +1760,7 @@
         ""
       ],
       "widgets_values_named": {
-        "enabled": true,
         "stage": "upscale",
-        "strength": "medium",
         "override_char_weight": false,
         "char_weight": 1,
         "char_weight_slider": "",
@@ -1873,11 +1786,11 @@
       "type": "ArtsyStages_StageSettings",
       "pos": [
         2776.1641165574983,
-        210.53467434252389
+        388.4605729156583
       ],
       "size": [
         400,
-        760
+        680
       ],
       "flags": {},
       "order": 12,
@@ -1893,44 +1806,17 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "slot_index": 0,
-          "links": [
-            97,
-            108
-          ]
-        },
-        {
-          "name": "steps",
-          "type": "INT",
-          "slot_index": 1,
-          "links": [
-            180
-          ]
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "slot_index": 2,
-          "links": [
-            181
-          ]
-        },
-        {
           "name": "settings",
           "type": "STAGE_SETTINGS",
-          "slot_index": 3,
+          "slot_index": 0,
           "links": [
-            160
+            303
           ]
         }
       ],
       "title": "Face Settings",
       "widgets_values": [
-        true,
         "face",
-        "medium",
         false,
         1,
         "",
@@ -1949,9 +1835,7 @@
         ""
       ],
       "widgets_values_named": {
-        "enabled": true,
         "stage": "face",
-        "strength": "medium",
         "override_char_weight": false,
         "char_weight": 1,
         "char_weight_slider": "",
@@ -1977,11 +1861,11 @@
       "type": "ArtsyStages_StageSettings",
       "pos": [
         2336.1641165574983,
-        1010.5346743425239
+        1188.4605729156583
       ],
       "size": [
         400,
-        760
+        680
       ],
       "flags": {},
       "order": 13,
@@ -1997,44 +1881,17 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "enabled",
-          "type": "BOOLEAN",
-          "slot_index": 0,
-          "links": [
-            96,
-            107
-          ]
-        },
-        {
-          "name": "steps",
-          "type": "INT",
-          "slot_index": 1,
-          "links": [
-            159
-          ]
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "slot_index": 2,
-          "links": [
-            179
-          ]
-        },
-        {
           "name": "settings",
           "type": "STAGE_SETTINGS",
-          "slot_index": 3,
+          "slot_index": 0,
           "links": [
-            154
+            304
           ]
         }
       ],
       "title": "Upscale Polish Settings",
       "widgets_values": [
-        true,
         "polish",
-        "medium",
         false,
         1,
         "",
@@ -2053,9 +1910,7 @@
         ""
       ],
       "widgets_values_named": {
-        "enabled": true,
         "stage": "polish",
-        "strength": "medium",
         "override_char_weight": false,
         "char_weight": 1,
         "char_weight_slider": "",
@@ -2081,7 +1936,7 @@
       "type": "ArtsyStages_EyeDetailSettings",
       "pos": [
         2776.1641165574983,
-        1010.5346743425239
+        1188.4605729156583
       ],
       "size": [
         400,
@@ -2200,7 +2055,7 @@
       "type": "ArtsyStages_StageToggle",
       "pos": [
         3216.1641165574983,
-        210.53467434252389
+        388.4605729156583
       ],
       "size": [
         280,
@@ -6188,7 +6043,7 @@
       "type": "ArtsyStages_ReviewImage",
       "pos": [
         158.6072981092648,
-        796
+        946.0
       ],
       "size": [
         360,
@@ -6304,7 +6159,7 @@
       "type": "ArtsyStages_ReviewImage",
       "pos": [
         558.6072981092644,
-        796
+        946.0
       ],
       "size": [
         360,
@@ -6420,7 +6275,7 @@
       "type": "ArtsyStages_ReviewImage",
       "pos": [
         958.6072981092649,
-        796
+        946.0
       ],
       "size": [
         360,
@@ -6607,7 +6462,7 @@
       "type": "Group Controller",
       "pos": [
         1896.1641165574986,
-        1811.5346743425239
+        1989.4605729156583
       ],
       "size": [
         520,
@@ -7040,7 +6895,7 @@
       "type": "Node Controller",
       "pos": [
         2456.1641165574983,
-        1811.5346743425239
+        1989.4605729156583
       ],
       "size": [
         440,
@@ -7167,7 +7022,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        47.534674342523886
+        225.4605729156583
       ],
       "size": [
         214,
@@ -7311,7 +7166,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        89.53467434252389
+        267.4605729156583
       ],
       "size": [
         214,
@@ -7695,7 +7550,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        131.53467434252389
+        309.4605729156583
       ],
       "size": [
         214,
@@ -7743,7 +7598,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        215.53467434252389
+        393.4605729156583
       ],
       "size": [
         214,
@@ -7983,7 +7838,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        257.5346743425239
+        435.4605729156583
       ],
       "size": [
         214,
@@ -8031,7 +7886,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        341.5346743425239
+        519.4605729156583
       ],
       "size": [
         214,
@@ -8079,7 +7934,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        467.5346743425239
+        645.4605729156583
       ],
       "size": [
         224.8052734375,
@@ -8319,7 +8174,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        509.5346743425239
+        687.4605729156583
       ],
       "size": [
         214,
@@ -8367,7 +8222,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        593.5346743425239
+        771.4605729156583
       ],
       "size": [
         214,
@@ -8415,7 +8270,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        761.5346743425239
+        939.4605729156583
       ],
       "size": [
         214,
@@ -8463,7 +8318,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        803.5346743425239
+        981.4605729156583
       ],
       "size": [
         214,
@@ -8511,7 +8366,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        845.5346743425239
+        1023.4605729156583
       ],
       "size": [
         214,
@@ -8943,7 +8798,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        719.5346743425239
+        897.4605729156583
       ],
       "size": [
         214,
@@ -8991,7 +8846,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        1013.5346743425239
+        1191.4605729156583
       ],
       "size": [
         214,
@@ -9039,7 +8894,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        971.5346743425239
+        1149.4605729156583
       ],
       "size": [
         214,
@@ -9087,7 +8942,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        173.53467434252389
+        351.4605729156583
       ],
       "size": [
         214,
@@ -9135,7 +8990,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        299.5346743425239
+        477.4605729156583
       ],
       "size": [
         214,
@@ -9183,7 +9038,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        383.5346743425239
+        561.4605729156583
       ],
       "size": [
         214,
@@ -9231,7 +9086,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        425.5346743425239
+        603.4605729156583
       ],
       "size": [
         214,
@@ -9279,7 +9134,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        551.5346743425239
+        729.4605729156583
       ],
       "size": [
         224.7984375,
@@ -9327,7 +9182,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        635.5346743425239
+        813.4605729156583
       ],
       "size": [
         214,
@@ -9375,7 +9230,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        677.5346743425239
+        855.4605729156583
       ],
       "size": [
         214,
@@ -9423,7 +9278,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        887.5346743425239
+        1065.4605729156583
       ],
       "size": [
         214,
@@ -9471,7 +9326,7 @@
       "type": "SetNode",
       "pos": [
         3692.1641165574983,
-        929.5346743425239
+        1107.4605729156583
       ],
       "size": [
         214,
@@ -13510,7 +13365,7 @@
       "type": "GetNode",
       "pos": [
         2205.268021596882,
-        128.53467434252389
+        306.4605729156583
       ],
       "size": [
         214,
@@ -13553,7 +13408,7 @@
       "type": "GetNode",
       "pos": [
         2205.268021596882,
-        170.53467434252389
+        348.4605729156583
       ],
       "size": [
         214,
@@ -14364,6 +14219,494 @@
       "widgets_values_named": {
         "Constant": "final_image"
       }
+    },
+    {
+      "id": 278,
+      "type": "ArtsyStages_OverrideCharacterTraits",
+      "pos": [
+        2130,
+        -520
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_OverrideCharacterTraits"
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "shape": 7,
+          "link": 111
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            298
+          ]
+        }
+      ],
+      "widgets_values": [
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        "passthrough",
+        false,
+        "passthrough"
+      ],
+      "widgets_values_named": {
+        "eyes": "passthrough",
+        "skin": "passthrough",
+        "hair_color": "passthrough",
+        "hair_length": "passthrough",
+        "hair_style": "passthrough",
+        "bangs": "passthrough",
+        "beautifully_styled_hair": false,
+        "breast_size": "passthrough"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 279,
+      "type": "ArtsyStages_SelectLocation",
+      "pos": [
+        2510,
+        -460
+      ],
+      "size": [
+        360,
+        280
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_SelectLocation"
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "type": "CHARACTER_CARD",
+          "shape": 7,
+          "link": 299
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            145
+          ]
+        },
+        {
+          "name": "location_card",
+          "type": "LOCATION_CARD",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        "auto",
+        "first",
+        0,
+        "fixed",
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "",
+        "card_picker": "",
+        "source": "auto",
+        "pick": "first",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "index": 0,
+        "location": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 282,
+      "type": "ArtsyStages_StageControl",
+      "pos": [
+        158.6072981092648,
+        -100.0
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_StageControl"
+      },
+      "inputs": [
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": 300
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            93,
+            104
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            146
+          ]
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            175
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "slot_index": 3,
+          "links": [
+            138
+          ]
+        }
+      ],
+      "title": "Sampler Control",
+      "widgets_values": [
+        true,
+        "medium"
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "strength": "medium"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 283,
+      "type": "ArtsyStages_StageControl",
+      "pos": [
+        158.6072981092648,
+        776.0
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_StageControl"
+      },
+      "inputs": [
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": 301
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            94,
+            105
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            152
+          ]
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            176
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "slot_index": 3,
+          "links": [
+            147
+          ]
+        }
+      ],
+      "title": "Base Polish Control",
+      "widgets_values": [
+        true,
+        "medium"
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "strength": "medium"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 284,
+      "type": "ArtsyStages_StageControl",
+      "pos": [
+        558.6072981092644,
+        -100.0
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_StageControl"
+      },
+      "inputs": [
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": 302
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            95,
+            106
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            177
+          ]
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            178
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "slot_index": 3,
+          "links": [
+            153
+          ]
+        }
+      ],
+      "title": "Upscale Control",
+      "widgets_values": [
+        true,
+        "medium"
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "strength": "medium"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 285,
+      "type": "ArtsyStages_StageControl",
+      "pos": [
+        958.6072981092649,
+        -100.0
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_StageControl"
+      },
+      "inputs": [
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": 303
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            97,
+            108
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            180
+          ]
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            181
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "slot_index": 3,
+          "links": [
+            160
+          ]
+        }
+      ],
+      "title": "Face Control",
+      "widgets_values": [
+        true,
+        "medium"
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "strength": "medium"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 286,
+      "type": "ArtsyStages_StageControl",
+      "pos": [
+        558.6072981092644,
+        776.0
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_StageControl"
+      },
+      "inputs": [
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "shape": 7,
+          "link": 304
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            96,
+            107
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            159
+          ]
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            179
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "STAGE_SETTINGS",
+          "slot_index": 3,
+          "links": [
+            154
+          ]
+        }
+      ],
+      "title": "Upscale Polish Control",
+      "widgets_values": [
+        true,
+        "medium"
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "strength": "medium"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     }
   ],
   "links": [
@@ -14977,7 +15320,7 @@
     ],
     [
       93,
-      42,
+      282,
       0,
       58,
       1,
@@ -14985,7 +15328,7 @@
     ],
     [
       94,
-      54,
+      283,
       0,
       58,
       2,
@@ -14993,7 +15336,7 @@
     ],
     [
       95,
-      43,
+      284,
       0,
       58,
       3,
@@ -15001,7 +15344,7 @@
     ],
     [
       96,
-      55,
+      286,
       0,
       58,
       4,
@@ -15009,7 +15352,7 @@
     ],
     [
       97,
-      44,
+      285,
       0,
       58,
       5,
@@ -15057,7 +15400,7 @@
     ],
     [
       104,
-      42,
+      282,
       0,
       115,
       1,
@@ -15065,7 +15408,7 @@
     ],
     [
       105,
-      54,
+      283,
       0,
       115,
       2,
@@ -15073,7 +15416,7 @@
     ],
     [
       106,
-      43,
+      284,
       0,
       115,
       3,
@@ -15081,7 +15424,7 @@
     ],
     [
       107,
-      55,
+      286,
       0,
       115,
       4,
@@ -15089,7 +15432,7 @@
     ],
     [
       108,
-      44,
+      285,
       0,
       115,
       5,
@@ -15137,7 +15480,7 @@
     ],
     [
       138,
-      42,
+      282,
       3,
       120,
       0,
@@ -15193,7 +15536,7 @@
     ],
     [
       145,
-      4,
+      279,
       0,
       127,
       0,
@@ -15201,7 +15544,7 @@
     ],
     [
       146,
-      42,
+      282,
       1,
       128,
       0,
@@ -15209,7 +15552,7 @@
     ],
     [
       147,
-      54,
+      283,
       3,
       129,
       0,
@@ -15249,7 +15592,7 @@
     ],
     [
       152,
-      54,
+      283,
       1,
       134,
       0,
@@ -15257,7 +15600,7 @@
     ],
     [
       153,
-      43,
+      284,
       3,
       135,
       0,
@@ -15265,7 +15608,7 @@
     ],
     [
       154,
-      55,
+      286,
       3,
       136,
       0,
@@ -15305,7 +15648,7 @@
     ],
     [
       159,
-      55,
+      286,
       1,
       141,
       0,
@@ -15313,7 +15656,7 @@
     ],
     [
       160,
-      44,
+      285,
       3,
       142,
       0,
@@ -15433,7 +15776,7 @@
     ],
     [
       175,
-      42,
+      282,
       2,
       157,
       0,
@@ -15441,7 +15784,7 @@
     ],
     [
       176,
-      54,
+      283,
       2,
       158,
       0,
@@ -15449,7 +15792,7 @@
     ],
     [
       177,
-      43,
+      284,
       1,
       159,
       0,
@@ -15457,7 +15800,7 @@
     ],
     [
       178,
-      43,
+      284,
       2,
       160,
       0,
@@ -15465,7 +15808,7 @@
     ],
     [
       179,
-      55,
+      286,
       2,
       161,
       0,
@@ -15473,7 +15816,7 @@
     ],
     [
       180,
-      44,
+      285,
       1,
       162,
       0,
@@ -15481,7 +15824,7 @@
     ],
     [
       181,
-      44,
+      285,
       2,
       163,
       0,
@@ -16075,7 +16418,7 @@
       111,
       3,
       0,
-      4,
+      278,
       0,
       "CHARACTER_CARD"
     ],
@@ -16726,6 +17069,62 @@
       112,
       4,
       "VAE"
+    ],
+    [
+      298,
+      278,
+      0,
+      4,
+      0,
+      "CHARACTER_CARD"
+    ],
+    [
+      299,
+      4,
+      0,
+      279,
+      0,
+      "CHARACTER_CARD"
+    ],
+    [
+      300,
+      42,
+      0,
+      282,
+      0,
+      "STAGE_SETTINGS"
+    ],
+    [
+      301,
+      54,
+      0,
+      283,
+      0,
+      "STAGE_SETTINGS"
+    ],
+    [
+      302,
+      43,
+      0,
+      284,
+      0,
+      "STAGE_SETTINGS"
+    ],
+    [
+      303,
+      44,
+      0,
+      285,
+      0,
+      "STAGE_SETTINGS"
+    ],
+    [
+      304,
+      55,
+      0,
+      286,
+      0,
+      "STAGE_SETTINGS"
     ]
   ],
   "groups": [
@@ -16736,7 +17135,7 @@
         1860,
         -1078.0741014268656,
         1280,
-        1000
+        1220
       ],
       "color": "#3f789e",
       "flags": {}
@@ -16758,7 +17157,7 @@
       "title": "Stage controls",
       "bounding": [
         1860,
-        -16,
+        161.92589857313442,
         2090.7723350524907,
         2987
       ],
@@ -16854,9 +17253,9 @@
       "title": "Review and save",
       "bounding": [
         -131.3927018907352,
-        -4.000000000000088,
+        -120.0,
         1881.6114518907352,
-        1937
+        2203.0
       ],
       "color": "#6a4c93",
       "flags": {}

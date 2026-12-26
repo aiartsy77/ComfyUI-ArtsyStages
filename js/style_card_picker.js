@@ -2,6 +2,8 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import {
   bindFavoriteStar,
+  bindFilterChips,
+  bindPreviewImage,
   confirmDelete,
   createChoiceButton,
   favoriteStarHtml,
@@ -57,6 +59,21 @@ async function apiJson(path, options) {
 
 function cardTypeLabel(cardType) {
   return cardType === "style" ? "Style" : "Substrate";
+}
+
+function cardTags(card) {
+  return (card.tags || []).map((tag) => String(tag || "").trim().toLowerCase()).filter(Boolean);
+}
+
+function styleLook(card) {
+  const tags = cardTags(card);
+  const looks = ["realistic", "3d", "2d"].filter((tag) => tags.includes(tag));
+  return looks.length === 1 ? looks[0] : "";
+}
+
+function styleCreators(cards) {
+  return [...new Set((cards || []).map((card) => String(card.creator || "").trim()).filter(Boolean))]
+    .sort((left, right) => left.localeCompare(right, undefined, { sensitivity: "base" }));
 }
 
 function matchesFilter(card, keyword) {
@@ -631,6 +648,7 @@ function attachCardPicker(node, cardType, options = {}) {
     pickerOpen = true;
     const { picker } = openPickerDialog({
       title: multi ? "Select style LoRAs" : `Select ${cardType} card`,
+      dialogClass: cardType === "style" ? "artsy-picker-dialog-large" : "",
       onClose: () => {
         pickerOpen = false;
       },
@@ -638,9 +656,17 @@ function attachCardPicker(node, cardType, options = {}) {
     picker.innerHTML = `
       <div class="artsy-card-toolbar">
         <input type="search" placeholder="Filter ${cardType} cards" />
+        ${cardType === "style" ? `<select class="artsy-filter-select" data-role="creator-filter"><option value="">All creators</option></select>` : ""}
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
+      ${cardType === "style" ? `
+      <div class="artsy-filter-chips" data-role="look-filters">
+        <button type="button" data-filter="">All styles</button>
+        <button type="button" data-filter="2d">2D</button>
+        <button type="button" data-filter="3d">3D</button>
+        <button type="button" data-filter="realistic">Realistic</button>
+      </div>` : ""}
       <div class="artsy-card-actions">
         <button type="button" class="primary" data-action="new">New card</button>
         <button type="button" data-action="edit">Edit selected</button>
@@ -652,11 +678,35 @@ function attachCardPicker(node, cardType, options = {}) {
     picker.classList.add(multi ? "artsy-style-picker" : "artsy-substrate-picker");
 
     const filterInput = picker.querySelector('input[type="search"]');
+    const creatorSelect = picker.querySelector('[data-role="creator-filter"]');
     const listEl = picker.querySelector(".artsy-card-list");
     const statusEl = picker.querySelector(".artsy-card-status");
     const favoritesButton = picker.querySelector('[data-action="favorites"]');
     let favoritesOnly = false;
+    let lookFilter = "";
     const modal = { render: () => render() };
+    if (cardType === "style") {
+      bindFilterChips(picker.querySelector('[data-role="look-filters"]'), {
+        value: lookFilter,
+        onChange: (next) => {
+          lookFilter = next;
+          render();
+        },
+      });
+    }
+
+    const fillCreatorFilter = () => {
+      if (!creatorSelect) {
+        return;
+      }
+      const current = creatorSelect.value;
+      const creators = styleCreators(catalog.cards);
+      creatorSelect.innerHTML = [
+        `<option value="">All creators</option>`,
+        ...creators.map((creator) => `<option value="${creator.replace(/"/g, "&quot;")}">${creator}</option>`),
+      ].join("");
+      creatorSelect.value = creators.includes(current) ? current : "";
+    };
 
     const focusedCard = () => {
       if (focusedId) {
@@ -709,9 +759,17 @@ function attachCardPicker(node, cardType, options = {}) {
     };
 
     const render = () => {
+      fillCreatorFilter();
       const keyword = filterInput.value.trim().toLowerCase();
+      const creator = creatorSelect ? creatorSelect.value : "";
       const cards = (catalog.cards || []).filter((card) => {
         if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        if (creator && String(card.creator || "").trim() !== creator) {
+          return false;
+        }
+        if (lookFilter && styleLook(card) !== lookFilter) {
           return false;
         }
         return matchesFilter(card, keyword);
@@ -756,23 +814,9 @@ function attachCardPicker(node, cardType, options = {}) {
             <div class="meta">
               <div class="name">${card.name || card.filename}</div>
               <div class="path">${preview}${card.error ? " — " + card.error : ""}</div>
-              <div class="artsy-badge-row">${(card.tags || []).map((tag) => `<span class="artsy-badge">${tag}</span>`).join("")}</div>
+              <div class="artsy-badge-row">${[styleLook(card), ...(card.tags || [])].filter((tag, index, all) => tag && all.indexOf(tag) === index).map((tag) => `<span class="artsy-badge">${tag}</span>`).join("")}</div>
             </div>
-            ${multi ? `<input type="number" class="artsy-style-weight" step="0.05" value="${weight}" title="Weight" />` : ""}
-            <div class="path">${card.id || ""}</div>
           `;
-          const applyWeight = (nextWeight, selectIfMissing) => {
-            const items = selectedItems();
-            const existing = items.find((item) => item.id === card.id);
-            if (existing) {
-              writeSelection(
-                items.map((item) => (item.id === card.id ? { ...item, weight: nextWeight } : item)),
-              );
-            } else if (selectIfMissing) {
-              writeSelection([...items, { id: card.id, weight: nextWeight }]);
-            }
-            modal.render();
-          };
           const toggle = () => {
             focusedId = card.id;
             if (!multi) {
@@ -789,16 +833,6 @@ function attachCardPicker(node, cardType, options = {}) {
             modal.render();
           };
           row.addEventListener("click", toggle);
-          const weightInput = row.querySelector(".artsy-style-weight");
-          if (weightInput) {
-            stopNodeDrag(weightInput);
-            weightInput.addEventListener("click", (event) => event.stopPropagation());
-            weightInput.addEventListener("mousedown", (event) => event.stopPropagation());
-            weightInput.addEventListener("change", () => {
-              focusedId = card.id;
-              applyWeight(Number(weightInput.value || 0), true);
-            });
-          }
           bindFavoriteStar(row.querySelector(".star"), card, {
             toggle: (_card, favorite) => apiJson(`/artsy_stages/style_cards/${cardType}/favorite`, {
               method: "POST",
@@ -809,6 +843,9 @@ function attachCardPicker(node, cardType, options = {}) {
             onError: (error) => {
               statusEl.textContent = error.message;
             },
+          });
+          bindPreviewImage(row.querySelector("img.thumb"), {
+            title: card.name || card.filename || "Style preview",
           });
           listEl.appendChild(row);
         }
@@ -831,6 +868,7 @@ function attachCardPicker(node, cardType, options = {}) {
     };
 
     filterInput.addEventListener("input", render);
+    creatorSelect?.addEventListener("change", render);
     favoritesButton.addEventListener("click", () => {
       favoritesOnly = !favoritesOnly;
       favoritesButton.classList.toggle("primary", favoritesOnly);

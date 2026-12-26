@@ -4,6 +4,8 @@ import { app } from "../../scripts/app.js";
 import { hideWidget, stopNodeDrag } from "./picker_ui.js";
 
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
+const STAGE_CONTROL_NODE = "ArtsyStages_StageControl";
+const STAGE_CHOICES = ["image", "polish", "upscale", "face"];
 const STYLE_ID = "artsy-stages-stage-settings-css";
 const WEIGHT_MIN = 0;
 const WEIGHT_MAX = 2;
@@ -151,7 +153,29 @@ function attachWeightSlider(node, widgetName) {
   render();
 }
 
+function migrateStageSettingsWidgets(node) {
+  const widgets = node.widgets;
+  if (!widgets?.length) {
+    return;
+  }
+  const enabledWidget = widgets.find((widget) => widget.name === "enabled");
+  const strengthWidget = widgets.find((widget) => widget.name === "strength");
+  if (!enabledWidget && !strengthWidget) {
+    return;
+  }
+  node.__artsyLegacyStageRun = {
+    enabled: enabledWidget ? Boolean(enabledWidget.value) : true,
+    strength: strengthWidget ? String(strengthWidget.value || "medium") : "medium",
+  };
+  for (let index = widgets.length - 1; index >= 0; index -= 1) {
+    if (widgets[index]?.name === "enabled" || widgets[index]?.name === "strength") {
+      widgets.splice(index, 1);
+    }
+  }
+}
+
 function attachStageSettingsUi(node) {
+  migrateStageSettingsWidgets(node);
   if (node.__artsyStageSettingsUi) {
     attachWeightSlider(node, "char_weight");
     attachWeightSlider(node, "clothing_weight");
@@ -176,10 +200,16 @@ app.registerExtension({
     if (nodeClassName(node) === STAGE_SETTINGS_NODE) {
       attachStageSettingsUi(node);
     }
+    if (nodeClassName(node) === STAGE_CONTROL_NODE) {
+      node.setSize([Math.max(node.size?.[0] || 0, 240), Math.max(node.size?.[1] || 0, 110)]);
+    }
   },
   async loadedGraphNode(node) {
     if (nodeClassName(node) === STAGE_SETTINGS_NODE) {
       attachStageSettingsUi(node);
+    }
+    if (nodeClassName(node) === STAGE_CONTROL_NODE) {
+      node.setSize([Math.max(node.size?.[0] || 0, 240), Math.max(node.size?.[1] || 0, 110)]);
     }
   },
 });

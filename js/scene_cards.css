@@ -2,6 +2,11 @@
   grid-template-columns: 28px 42px 1fr auto;
 }
 
+.artsy-pose-picker .artsy-card-row {
+  grid-template-columns: 28px 112px 1fr auto;
+  align-items: start;
+}
+
 .artsy-scene-picker .thumb,
 .artsy-compose .thumb {
   width: 36px;
@@ -10,6 +15,11 @@
   background: #111;
   border: 1px solid #444;
   border-radius: 3px;
+}
+
+.artsy-pose-picker .thumb {
+  width: 104px;
+  height: 104px;
 }
 
 .artsy-badge-row {

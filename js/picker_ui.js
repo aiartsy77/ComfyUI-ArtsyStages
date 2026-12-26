@@ -162,11 +162,14 @@ export function bindFavoriteStar(starButton, card, { toggle, onChanged, onError 
   }
 }
 
-export function openPickerDialog({ title, onClose }) {
+export function openPickerDialog({ title, onClose, dialogClass }) {
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop artsy-picker-backdrop";
   const dialog = document.createElement("div");
   dialog.className = "artsy-picker-dialog";
+  if (dialogClass) {
+    dialog.classList.add(dialogClass);
+  }
   stopNodeDrag(dialog);
   dialog.innerHTML = `
     <div class="artsy-picker-header">
@@ -193,7 +196,11 @@ export function openPickerDialog({ title, onClose }) {
     }
   };
   const onKeyDown = (event) => {
-    if (event.key === "Escape" && !document.querySelector(".artsy-editor-backdrop")) {
+    if (
+      event.key === "Escape" &&
+      !document.querySelector(".artsy-editor-backdrop") &&
+      !document.querySelector(".artsy-image-preview-backdrop")
+    ) {
       close();
     }
   };
@@ -208,4 +215,87 @@ export function openPickerDialog({ title, onClose }) {
   backdrop.appendChild(dialog);
   document.body.appendChild(backdrop);
   return { backdrop, dialog, picker, close };
+}
+
+export function bindFilterChips(host, { value, onChange }) {
+  const paint = (next) => {
+    for (const button of host.querySelectorAll("button[data-filter]")) {
+      button.classList.toggle("primary", button.dataset.filter === next);
+    }
+  };
+  host.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-filter]");
+    if (!button || !host.contains(button)) {
+      return;
+    }
+    const next = button.dataset.filter || "";
+    paint(next);
+    onChange?.(next);
+  });
+  paint(value || "");
+  return {
+    setValue(next) {
+      paint(next || "");
+    },
+  };
+}
+
+export function bindPreviewImage(image, { title } = {}) {
+  if (!image) {
+    return;
+  }
+  image.classList.add("artsy-preview-thumb");
+  image.title = title || "Click to enlarge";
+  image.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openImagePreview({ src: image.currentSrc || image.src, title: title || image.alt || "" });
+  });
+  for (const eventName of ["mousedown", "dblclick"]) {
+    image.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+  }
+}
+
+export function openImagePreview({ src, title }) {
+  if (!src) {
+    return;
+  }
+  document.querySelector(".artsy-image-preview-backdrop")?.remove();
+  const backdrop = document.createElement("div");
+  backdrop.className = "artsy-modal-backdrop artsy-image-preview-backdrop";
+  const dialog = document.createElement("div");
+  dialog.className = "artsy-image-preview";
+  stopNodeDrag(dialog);
+  dialog.innerHTML = `
+    <div class="artsy-picker-header">
+      <h3></h3>
+      <button type="button" data-action="close" title="Close">×</button>
+    </div>
+    <img alt="" />
+  `;
+  dialog.querySelector("h3").textContent = title || "Preview";
+  const image = dialog.querySelector("img");
+  image.src = src;
+  const close = () => {
+    backdrop.remove();
+    document.removeEventListener("keydown", onKeyDown);
+  };
+  const onKeyDown = (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      close();
+    }
+  };
+  dialog.querySelector('[data-action="close"]').addEventListener("click", close);
+  backdrop.addEventListener("click", (event) => {
+    if (event.target === backdrop) {
+      close();
+    }
+  });
+  document.addEventListener("keydown", onKeyDown);
+  backdrop.appendChild(dialog);
+  document.body.appendChild(backdrop);
 }

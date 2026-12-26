@@ -15,6 +15,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
         "character_cards": "/cards/characters",
         "clothing_cards": "/cards/clothing",
+        "location_cards": "/cards/locations",
         "perspective_cards": "/cards/perspectives",
         "expression_cards": "/cards/expressions",
         "pose_cards": "/cards/poses",

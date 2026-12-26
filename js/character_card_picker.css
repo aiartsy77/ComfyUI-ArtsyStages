@@ -239,6 +239,51 @@
   border-radius: 8px;
 }
 
+.artsy-picker-dialog.artsy-picker-dialog-large {
+  width: min(1180px, calc(100vw - 24px));
+  height: min(920px, calc(100vh - 24px));
+}
+
+.artsy-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.artsy-filter-select {
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.artsy-preview-thumb {
+  cursor: zoom-in;
+}
+
+.artsy-image-preview-backdrop {
+  z-index: 10040;
+}
+
+.artsy-image-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(96vw, 1400px);
+  max-height: calc(100vh - 24px);
+  padding: 12px;
+  color: #eee;
+  background: #1e1e1e;
+  border: 1px solid #555;
+  border-radius: 8px;
+}
+
+.artsy-image-preview img {
+  display: block;
+  max-width: min(92vw, 1320px);
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+  background: #111;
+}
+
 .artsy-picker-header,
 .artsy-picker-footer {
   display: flex;

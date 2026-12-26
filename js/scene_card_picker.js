@@ -2,6 +2,8 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import {
   bindFavoriteStar,
+  bindFilterChips,
+  bindPreviewImage,
   confirmDelete,
   createChoiceButton,
   favoriteStarHtml,
@@ -587,6 +589,7 @@ function attachScenePicker(node, cardType, options = {}) {
     pickerOpen = true;
     const { picker, close: closeModal } = openPickerDialog({
       title: `Select ${cardTypeLabel(cardType).toLowerCase()} card`,
+      dialogClass: cardType === "pose" ? "artsy-picker-dialog-large" : "",
       onClose: () => {
         pickerOpen = false;
       },
@@ -598,6 +601,13 @@ function attachScenePicker(node, cardType, options = {}) {
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
+      ${cardType === "pose" ? `
+      <div class="artsy-filter-chips" data-role="kind-filters">
+        <button type="button" data-filter="">All</button>
+        <button type="button" data-filter="prompt">Prompt</button>
+        <button type="button" data-filter="lora">LoRA</button>
+        <button type="button" data-filter="openpose">OpenPose</button>
+      </div>` : ""}
       <div class="artsy-card-actions">
         <button type="button" class="primary" data-action="new">New card</button>
         <button type="button" data-action="edit">Edit selected</button>
@@ -607,13 +617,26 @@ function attachScenePicker(node, cardType, options = {}) {
       <div class="artsy-card-status">No card selected</div>
     `;
     picker.classList.add("artsy-scene-picker");
+    if (cardType === "pose") {
+      picker.classList.add("artsy-pose-picker");
+    }
 
     const filterInput = picker.querySelector('input[type="search"]');
     const listEl = picker.querySelector(".artsy-card-list");
     const statusEl = picker.querySelector(".artsy-card-status");
     const favoritesButton = picker.querySelector('[data-action="favorites"]');
     let favoritesOnly = false;
+    let kindFilter = "";
     const modal = { render: () => render() };
+    if (cardType === "pose") {
+      bindFilterChips(picker.querySelector('[data-role="kind-filters"]'), {
+        value: kindFilter,
+        onChange: (next) => {
+          kindFilter = next;
+          render();
+        },
+      });
+    }
 
     const renderEmpty = () => {
       listEl.innerHTML = "";
@@ -636,6 +659,9 @@ function attachScenePicker(node, cardType, options = {}) {
       const keyword = filterInput.value.trim().toLowerCase();
       const cards = (catalog.cards || []).filter((card) => {
         if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        if (kindFilter && card.kind !== kindFilter) {
           return false;
         }
         return matchesFilter(card, keyword);
@@ -678,6 +704,9 @@ function attachScenePicker(node, cardType, options = {}) {
             onError: (error) => {
               statusEl.textContent = error.message;
             },
+          });
+          bindPreviewImage(row.querySelector("img.thumb"), {
+            title: card.name || card.filename || "OpenPose preview",
           });
           listEl.appendChild(row);
         }

@@ -1,8 +1,8 @@
 {
   "id": "3f24edc5-bc82-4ec3-9cd7-b100a68807ef",
   "revision": 0,
-  "last_node_id": 24,
-  "last_link_id": 34,
+  "last_node_id": 25,
+  "last_link_id": 35,
   "nodes": [
     {
       "id": 1,
@@ -311,8 +311,7 @@
           "type": "CHARACTER_CARD",
           "slot_index": 0,
           "links": [
-            4,
-            26
+            35
           ]
         },
         {
@@ -1480,6 +1479,82 @@
       },
       "color": "#222",
       "bgcolor": "#000"
+    },
+    {
+      "id": 25,
+      "type": "ArtsyStages_SelectLocation",
+      "pos": [
+        278.6341118015144,
+        623.62137691606
+      ],
+      "size": [
+        360,
+        280
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_SelectLocation",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "character_card",
+          "shape": 7,
+          "type": "CHARACTER_CARD",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHARACTER_CARD",
+          "slot_index": 0,
+          "links": [
+            4,
+            26
+          ]
+        },
+        {
+          "name": "location_card",
+          "type": "LOCATION_CARD",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        "auto",
+        "first",
+        0,
+        "fixed",
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "card": "",
+        "card_picker": "",
+        "source": "auto",
+        "pick": "first",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "index": 0,
+        "location": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     }
   ],
   "links": [
@@ -1581,7 +1656,7 @@
     ],
     [
       4,
-      4,
+      25,
       0,
       7,
       1,
@@ -1677,7 +1752,7 @@
     ],
     [
       26,
-      4,
+      25,
       0,
       22,
       2,
@@ -1744,6 +1819,14 @@
       3,
       0,
       24,
+      0,
+      "CHARACTER_CARD"
+    ],
+    [
+      35,
+      4,
+      0,
+      25,
       0,
       "CHARACTER_CARD"
     ]
@@ -1819,6 +1902,7 @@
   "version": 0.4,
   "seed_widgets": {
     "2": 0,
-    "15": 0
+    "15": 0,
+    "25": 4
   }
 }

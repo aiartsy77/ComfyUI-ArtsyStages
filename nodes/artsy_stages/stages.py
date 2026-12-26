@@ -318,16 +318,14 @@ class SelectCheckpoint:
 
 
 class StageSettings:
-    """Per-stage enable, strength, and optional setting overrides."""
+    """Per-stage overrides for weights, checkpoint, substrate, extra prompt, and style."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         choices = checkpoint_choices()
         return {
             "required": {
-                "enabled": ("BOOLEAN", {"default": True}),
                 "stage": (list(STAGE_CHOICES), {"default": "image"}),
-                "strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
                 "override_char_weight": ("BOOLEAN", {"default": False}),
                 "char_weight": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
                 "override_clothing_weight": ("BOOLEAN", {"default": False}),
@@ -343,16 +341,14 @@ class StageSettings:
             },
         }
 
-    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STAGE_SETTINGS")
-    RETURN_NAMES = ("enabled", "steps", "denoise", "settings")
+    RETURN_TYPES = ("STAGE_SETTINGS",)
+    RETURN_NAMES = ("settings",)
     FUNCTION = "build"
     CATEGORY = "ArtsyStages/Stages"
 
     def build(
         self,
-        enabled: bool = True,
         stage: str = "image",
-        strength: str = "medium",
         override_char_weight: bool = False,
         char_weight: float = 1.0,
         override_clothing_weight: bool = False,
@@ -365,15 +361,10 @@ class StageSettings:
         extra: str = "",
         override_style: bool = False,
         style_selection: str = "[]",
-    ) -> tuple[bool, int, float, dict[str, Any]]:
-        steps, denoise = strength_values(stage, strength)
+    ) -> tuple[dict[str, Any]]:
         settings = normalize_stage_settings(
             {
-                "enabled": enabled,
                 "stage": stage,
-                "strength": strength,
-                "steps": steps,
-                "denoise": denoise,
                 "override_char_weight": override_char_weight,
                 "char_weight": char_weight,
                 "override_clothing_weight": override_clothing_weight,
@@ -388,7 +379,7 @@ class StageSettings:
                 "style_selection": style_selection,
             }
         )
-        return (settings["enabled"], settings["steps"], settings["denoise"], settings)
+        return (settings,)
 
     @classmethod
     def VALIDATE_INPUTS(
@@ -464,6 +455,44 @@ class ResolveStage:
             float(resolved["character_weight"]),
             float(resolved["clothing_weight"]),
         )
+
+
+class StageControl:
+    """Compact enable and strength controls meant to sit next to Review Image."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "enabled": ("BOOLEAN", {"default": True}),
+                "strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
+            },
+            "optional": {
+                "settings": ("STAGE_SETTINGS",),
+            },
+        }
+
+    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "STAGE_SETTINGS")
+    RETURN_NAMES = ("enabled", "steps", "denoise", "settings")
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def build(
+        self,
+        enabled: bool = True,
+        strength: str = "medium",
+        settings: dict[str, Any] | None = None,
+    ) -> tuple[bool, int, float, dict[str, Any]]:
+        resolved = normalize_stage_settings(settings)
+        chosen_strength = _as_text(strength) or "medium"
+        if chosen_strength not in STRENGTH_CHOICES:
+            chosen_strength = "medium"
+        steps, denoise = strength_values(resolved["stage"], chosen_strength)
+        resolved["enabled"] = _as_bool(enabled, True)
+        resolved["strength"] = chosen_strength
+        resolved["steps"] = steps
+        resolved["denoise"] = denoise
+        return (resolved["enabled"], steps, denoise, resolved)
 
 
 class StageToggle:
@@ -550,6 +579,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_Seed": Seed,
     "ArtsyStages_SelectCheckpoint": SelectCheckpoint,
     "ArtsyStages_StageSettings": StageSettings,
+    "ArtsyStages_StageControl": StageControl,
     "ArtsyStages_ResolveStage": ResolveStage,
     "ArtsyStages_StageToggle": StageToggle,
     "ArtsyStages_EyeDetailSettings": EyeDetailSettings,
@@ -559,6 +589,7 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_Seed": "Seed",
     "ArtsyStages_SelectCheckpoint": "Select Checkpoint",
     "ArtsyStages_StageSettings": "Stage Settings",
+    "ArtsyStages_StageControl": "Stage Control",
     "ArtsyStages_ResolveStage": "Resolve Stage",
     "ArtsyStages_StageToggle": "Stage Toggle",
     "ArtsyStages_EyeDetailSettings": "Eye Detail Settings",

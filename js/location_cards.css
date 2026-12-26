@@ -1,0 +1,17 @@
+.artsy-location-picker .artsy-card-row {
+  grid-template-columns: 28px 1fr auto;
+}
+
+.artsy-location-form textarea {
+  min-height: 56px;
+  font: 12px/1.4 sans-serif;
+  white-space: pre-wrap;
+}
+
+.artsy-location-form textarea[name="locations"] {
+  min-height: 140px;
+}
+
+.artsy-location-form textarea.artsy-notes {
+  min-height: 70px;
+}

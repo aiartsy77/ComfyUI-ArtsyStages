@@ -165,8 +165,11 @@ def _scene_visibility(scene: dict[str, Any] | None) -> tuple[bool, bool]:
 
 
 def _first_location(card: dict[str, Any]) -> str:
-    """Return the first non-empty location from a character card."""
+    """Return the selected location, or the first non-empty location on a character card."""
     locations = card.get("locations") if isinstance(card.get("locations"), dict) else {}
+    selected = _as_text(locations.get("selected"))
+    if selected:
+        return selected
     for item in locations.get("list") or []:
         text = _as_text(item)
         if text:
@@ -207,7 +210,7 @@ def parts_from_character(card: dict[str, Any] | None, scene: dict[str, Any] | No
         )
     )
     parts["footwear"] = resolve_color_markers(_nested_text(card, "clothing", "footwear"))
-    parts["location"] = _first_location(card)
+    parts["location"] = strip_lora_tags(_first_location(card))
     parts["extra"] = resolve_color_markers(_as_text(card.get("extra")))
     return parts
 
@@ -265,10 +268,14 @@ def build_prompt_parts(
         )
         stacks.append(character_stack)
         card_clothing_lora = _nested_text(character_card, "clothing", "lora")
+        location_stack = empty_lora_stack()
         default_location_lora = _nested_text(character_card, "locations", "default_lora")
         if default_location_lora:
-            location_stack = empty_lora_stack()
             add_lora_text(location_stack, "location", default_location_lora)
+        location_text = _first_location(character_card)
+        if location_text:
+            add_lora_text(location_stack, "location", location_text)
+        if location_stack.get("entries"):
             stacks.append(location_stack)
 
     overlay = empty_prompt_parts()
