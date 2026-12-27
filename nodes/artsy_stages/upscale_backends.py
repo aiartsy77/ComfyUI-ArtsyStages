@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
+from .loras import strip_lora_tags
+from .prompts import _card_prompt, _cleanup_prompt, build_prompt_parts, fill_base_prompt
 from .stages import (
     DEFAULT_UPSCALE_BY,
     PIXEL_MULTIPLE,
@@ -14,6 +17,8 @@ from .stages import (
     _as_text,
     snap_multiple,
 )
+
+EMBEDDING_RE = re.compile(r"\bembedding:[^\s,]+", re.IGNORECASE)
 
 UPSCALE_BACKEND_CHOICES: tuple[str, ...] = (
     "illustrious",
@@ -207,11 +212,68 @@ class PickUpscaleImage:
         return (image,)
 
 
+def sanitize_backend_upscale_prompt(text: str) -> str:
+    """Drop Illustrious LoRA tags and embeddings from a prompt used by other backends."""
+    cleaned = strip_lora_tags(text or "")
+    cleaned = EMBEDDING_RE.sub(" ", cleaned)
+    return _cleanup_prompt(cleaned)
+
+
+class ResolveBackendUpscalePrompt:
+    """Fill the image base prompt for non-Illustrious upscale backends."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "card": ("BASE_PROMPT_CARD",),
+            },
+            "optional": {
+                "scene": ("SCENE",),
+                "character_card": ("CHARACTER_CARD",),
+                "substrate_card": ("SUBSTRATE_CARD",),
+                "style_selection": ("STYLE_SELECTION",),
+                "parts": ("PROMPT_PARTS",),
+                "extra": ("STRING", {"forceInput": True}),
+                "style_prompt_card": ("STYLE_PROMPT_CARD",),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("prompt", "missing")
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def resolve(
+        self,
+        card: dict[str, Any],
+        scene: dict[str, Any] | None = None,
+        character_card: dict[str, Any] | None = None,
+        substrate_card: dict[str, Any] | None = None,
+        style_selection: dict[str, Any] | None = None,
+        parts: dict[str, Any] | None = None,
+        extra: str = "",
+        style_prompt_card: dict[str, Any] | None = None,
+    ) -> tuple[str, str]:
+        built, _loras, _negative = build_prompt_parts(
+            scene=scene,
+            character_card=character_card,
+            parts=parts,
+            extra=extra or "",
+            substrate_card=substrate_card,
+            style_selection=style_selection,
+            style_prompt_card=style_prompt_card,
+        )
+        prompt, missing = fill_base_prompt(_card_prompt(card, "Image"), built)
+        return (sanitize_backend_upscale_prompt(prompt), ", ".join(missing))
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_UpscaleBackendControl": UpscaleBackendControl,
     "ArtsyStages_UpscaleBackendFlags": UpscaleBackendFlags,
     "ArtsyStages_ResolveUpscaleTargetSize": ResolveUpscaleTargetSize,
     "ArtsyStages_PickUpscaleImage": PickUpscaleImage,
+    "ArtsyStages_ResolveBackendUpscalePrompt": ResolveBackendUpscalePrompt,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
@@ -219,4 +281,5 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_UpscaleBackendFlags": "Upscale Backend Flags",
     "ArtsyStages_ResolveUpscaleTargetSize": "Resolve Upscale Target Size",
     "ArtsyStages_PickUpscaleImage": "Pick Upscale Image",
+    "ArtsyStages_ResolveBackendUpscalePrompt": "Resolve Backend Upscale Prompt",
 }

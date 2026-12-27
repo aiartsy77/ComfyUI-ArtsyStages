@@ -1,8 +1,8 @@
 {
   "id": "7a80415a-105b-4002-9432-d3610c881141",
   "revision": 0,
-  "last_node_id": 442,
-  "last_link_id": 593,
+  "last_node_id": 446,
+  "last_link_id": 599,
   "nodes": [
     {
       "id": 1,
@@ -3226,8 +3226,8 @@
           "type": "PROMPT_PARTS",
           "slot_index": 0,
           "links": [
-            39,
-            158
+            158,
+            595
           ]
         },
         {
@@ -3270,79 +3270,6 @@
         "extra_favorites": "",
         "negative": ""
       },
-      "color": "#223",
-      "bgcolor": "#335"
-    },
-    {
-      "id": 69,
-      "type": "ArtsyStages_FillBasePrompt",
-      "pos": [
-        7841.611838842102,
-        1366.3687908838333
-      ],
-      "size": [
-        300,
-        120
-      ],
-      "flags": {},
-      "order": 345,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "ArtsyStages_FillBasePrompt",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "card",
-          "type": "BASE_PROMPT_CARD",
-          "link": 224
-        },
-        {
-          "name": "scene",
-          "shape": 7,
-          "type": "SCENE",
-          "link": null
-        },
-        {
-          "name": "parts",
-          "shape": 7,
-          "type": "PROMPT_PARTS",
-          "link": 39
-        }
-      ],
-      "outputs": [
-        {
-          "name": "prompt",
-          "type": "STRING",
-          "slot_index": 0,
-          "links": [
-            397
-          ]
-        },
-        {
-          "name": "template",
-          "type": "STRING",
-          "slot_index": 1,
-          "links": []
-        },
-        {
-          "name": "missing",
-          "type": "STRING",
-          "slot_index": 2,
-          "links": []
-        },
-        {
-          "name": "parts",
-          "type": "PROMPT_PARTS",
-          "slot_index": 3,
-          "links": []
-        }
-      ],
-      "title": "Upscale Prompt",
       "color": "#223",
       "bgcolor": "#335"
     },
@@ -3553,7 +3480,7 @@
           "widget": {
             "name": "text"
           },
-          "link": 593
+          "link": 596
         },
         {
           "name": "clip",
@@ -6803,8 +6730,8 @@
             "invert": false
           },
           {
-            "key": "Upscale",
-            "label": "Upscale",
+            "key": "Upscale Illustrious",
+            "label": "Upscale Illustrious",
             "enabled": true,
             "disableMode": "bypass",
             "invert": false
@@ -6842,11 +6769,11 @@
           "widget_ue_connectable": {
             "Sampler": true,
             "Base polish": true,
-            "Upscale": true,
             "Upscale polish": true,
             "Face detailer": true,
             "Eye detailer": true,
-            "Final upscale": true
+            "Final upscale": true,
+            "Upscale Illustrious": true
           },
           "version": "8.0.1",
           "input_ue_unconnectable": {}
@@ -6854,7 +6781,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -6869,7 +6796,7 @@
           "link": 94
         },
         {
-          "name": "Upscale",
+          "name": "Upscale Illustrious",
           "type": "BOOLEAN",
           "link": 549
         },
@@ -7293,7 +7220,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -11449,8 +11376,8 @@
       "id": 206,
       "type": "GetNode",
       "pos": [
-        7571.978205226261,
-        1394.3687908838333
+        7572,
+        1394
       ],
       "size": [
         214,
@@ -11476,7 +11403,7 @@
           "name": "BASE_PROMPT_CARD",
           "type": "BASE_PROMPT_CARD",
           "links": [
-            224
+            597
           ]
         }
       ],
@@ -17052,8 +16979,8 @@
       "id": 338,
       "type": "SetNode",
       "pos": [
-        8185.821227123696,
-        1394.3687908838333
+        8186,
+        1366
       ],
       "size": [
         210,
@@ -17078,7 +17005,7 @@
         {
           "name": "STRING",
           "type": "STRING",
-          "link": 397
+          "link": 599
         }
       ],
       "outputs": [
@@ -17641,8 +17568,8 @@
       "properties": {
         "controls": [
           {
-            "key": "Upscale",
-            "label": "Upscale",
+            "key": "Upscale Illustrious",
+            "label": "Upscale Illustrious",
             "enabled": true,
             "disableMode": "bypass",
             "invert": false
@@ -17705,12 +17632,12 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
         {
-          "name": "Upscale",
+          "name": "Upscale Illustrious",
           "type": "BOOLEAN",
           "link": 541
         },
@@ -22354,19 +22281,19 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "*",
-          "type": "*",
+          "name": "STRING",
+          "type": "STRING",
           "links": [
             588
           ]
         }
       ],
-      "title": "Get_upscale_checkpoint",
+      "title": "Get_upscale_prompt",
       "widgets_values": [
-        "upscale_checkpoint"
+        "upscale_prompt"
       ],
       "widgets_values_named": {
-        "Constant": "upscale_checkpoint"
+        "Constant": "upscale_prompt"
       }
     },
     {
@@ -22522,42 +22449,254 @@
       }
     },
     {
-      "id": 442,
-      "type": "GetNode",
+      "id": 443,
+      "type": "ArtsyStages_FillBasePrompt",
       "pos": [
-        5433.716659545898,
-        2330.5
+        5650,
+        1972
       ],
       "size": [
-        210,
-        34
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_FillBasePrompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "link": 594
+        },
+        {
+          "name": "scene",
+          "shape": 7,
+          "type": "SCENE",
+          "link": null
+        },
+        {
+          "name": "parts",
+          "shape": 7,
+          "type": "PROMPT_PARTS",
+          "link": 595
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            596
+          ]
+        },
+        {
+          "name": "template",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "missing",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "parts",
+          "type": "PROMPT_PARTS",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "title": "Upscale Prompt",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 444,
+      "type": "GetNode",
+      "pos": [
+        5434,
+        1972
+      ],
+      "size": [
+        214,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 200,
+      "order": 0,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes"
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
       },
       "inputs": [],
       "outputs": [
         {
-          "name": "STRING",
-          "type": "STRING",
+          "name": "BASE_PROMPT_CARD",
+          "type": "BASE_PROMPT_CARD",
           "links": [
-            593
+            594
           ]
         }
       ],
-      "title": "Get_upscale_prompt",
+      "title": "Get_image_base_prompt",
       "widgets_values": [
-        "upscale_prompt"
+        "image_base_prompt"
       ],
       "widgets_values_named": {
-        "Constant": "upscale_prompt"
+        "Constant": "image_base_prompt"
       }
+    },
+    {
+      "id": 445,
+      "type": "GetNode",
+      "pos": [
+        7572,
+        1320
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "PROMPT_PARTS",
+          "type": "PROMPT_PARTS",
+          "links": [
+            598
+          ]
+        }
+      ],
+      "title": "Get_base_parts",
+      "widgets_values": [
+        "base_parts"
+      ],
+      "widgets_values_named": {
+        "Constant": "base_parts"
+      }
+    },
+    {
+      "id": 446,
+      "type": "ArtsyStages_ResolveBackendUpscalePrompt",
+      "pos": [
+        7842,
+        1328
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_ResolveBackendUpscalePrompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "BASE_PROMPT_CARD",
+          "link": 597
+        },
+        {
+          "name": "scene",
+          "shape": 7,
+          "type": "SCENE",
+          "link": null
+        },
+        {
+          "name": "character_card",
+          "shape": 7,
+          "type": "CHARACTER_CARD",
+          "link": null
+        },
+        {
+          "name": "substrate_card",
+          "shape": 7,
+          "type": "SUBSTRATE_CARD",
+          "link": null
+        },
+        {
+          "name": "style_selection",
+          "shape": 7,
+          "type": "STYLE_SELECTION",
+          "link": null
+        },
+        {
+          "name": "parts",
+          "shape": 7,
+          "type": "PROMPT_PARTS",
+          "link": 598
+        },
+        {
+          "name": "extra",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "style_prompt_card",
+          "shape": 7,
+          "type": "STYLE_PROMPT_CARD",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            599
+          ]
+        },
+        {
+          "name": "missing",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Backend Upscale Prompt",
+      "color": "#223",
+      "bgcolor": "#335"
     }
   ],
   "links": [
@@ -22792,14 +22931,6 @@
       66,
       4,
       "VAE"
-    ],
-    [
-      39,
-      68,
-      0,
-      69,
-      2,
-      "PROMPT_PARTS"
     ],
     [
       40,
@@ -23922,14 +24053,6 @@
       "PROMPT_PARTS"
     ],
     [
-      224,
-      206,
-      0,
-      69,
-      0,
-      "BASE_PROMPT_CARD"
-    ],
-    [
       225,
       207,
       0,
@@ -24590,14 +24713,6 @@
       52,
       0,
       336,
-      0,
-      "STRING"
-    ],
-    [
-      397,
-      69,
-      0,
-      338,
       0,
       "STRING"
     ],
@@ -26538,10 +26653,50 @@
       "STRING"
     ],
     [
-      593,
-      442,
+      594,
+      444,
+      0,
+      443,
+      0,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      595,
+      68,
+      0,
+      443,
+      2,
+      "PROMPT_PARTS"
+    ],
+    [
+      596,
+      443,
       0,
       72,
+      0,
+      "STRING"
+    ],
+    [
+      597,
+      206,
+      0,
+      446,
+      0,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      598,
+      445,
+      0,
+      446,
+      5,
+      "PROMPT_PARTS"
+    ],
+    [
+      599,
+      446,
+      0,
+      338,
       0,
       "STRING"
     ]
@@ -26615,7 +26770,7 @@
     },
     {
       "id": 6,
-      "title": "Upscale",
+      "title": "Upscale Illustrious",
       "bounding": [
         4580,
         1881,
@@ -26825,8 +26980,8 @@
       "bounding": [
         7561.978205226261,
         810.3115547444864,
-        808.876362351536,
-        686.0572361393469
+        850,
+        760
       ],
       "color": "#3f789e",
       "flags": {}
