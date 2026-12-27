@@ -1,5 +1,6 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
   bindFilterChips,
@@ -554,9 +555,10 @@ function attachScenePicker(node, cardType, options = {}) {
       return;
     }
     const current = selectedCard();
+    const showChoiceDetail = options.showChoiceDetail !== false;
     updateChoiceButton(choiceButton, {
       name: current?.name || current?.filename || selectedValue(),
-      detail: choiceDetail(current, selectedValue()),
+      detail: showChoiceDetail ? choiceDetail(current, selectedValue()) : "",
       emptyName: allowEmpty ? "None" : `No ${cardTypeLabel(cardType).toLowerCase()} selected`,
       emptyDetail: allowEmpty ? "No style prompt phrase" : "Click to choose, filter, or manage cards",
     });
@@ -579,8 +581,11 @@ function attachScenePicker(node, cardType, options = {}) {
     }
   };
 
-  const refreshCatalog = async (modal) => {
-    catalog = await apiJson(`/artsy_stages/scene_cards/${cardType}`);
+  const refreshCatalog = async (modal, { refresh = false } = {}) => {
+    catalog = await fetchCardCatalog(`/artsy_stages/scene_cards/${cardType}`, apiJson, {
+      includeTemplate: refresh || !catalog.template_yaml,
+      refresh,
+    });
     if (!allowEmpty && !selectedValue() && catalog.cards?.length) {
       setSelected(catalog.cards[0], modal);
       return catalog;
@@ -770,7 +775,7 @@ function attachScenePicker(node, cardType, options = {}) {
       render();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-      refreshCatalog(modal).catch((error) => {
+      refreshCatalog(modal, { refresh: true }).catch((error) => {
         statusEl.textContent = error.message;
       });
     });
@@ -787,7 +792,7 @@ function attachScenePicker(node, cardType, options = {}) {
         catalog,
         overwrite: false,
         onSaved: async (path) => {
-          await refreshCatalog(modal);
+          await refreshCatalog(modal, { refresh: true });
           const created = (catalog.cards || []).find((card) => card.path === path);
           if (created) {
             setSelected(created, modal);
@@ -818,7 +823,7 @@ function attachScenePicker(node, cardType, options = {}) {
           catalog,
           overwrite: true,
           onSaved: async () => {
-            await refreshCatalog(modal);
+            await refreshCatalog(modal, { refresh: true });
           },
         });
       } catch (error) {
@@ -851,16 +856,22 @@ function attachScenePicker(node, cardType, options = {}) {
           body: JSON.stringify({ path: current.path }),
         });
         setSelected(null, modal);
-        await refreshCatalog(modal);
+        await refreshCatalog(modal, { refresh: true });
       } catch (error) {
         statusEl.textContent = error.message;
       }
     });
 
-    refreshCatalog(modal).catch((error) => {
-      statusEl.textContent = error.message;
-      renderEmpty();
-    });
+    if (catalog.cards?.length) {
+      render();
+    } else {
+      listEl.innerHTML = `<div class="artsy-empty">Loading ${cardType} cards…</div>`;
+      statusEl.textContent = `Loading ${cardType} cards…`;
+      refreshCatalog(modal, { refresh: false }).catch((error) => {
+        statusEl.textContent = error.message;
+        renderEmpty();
+      });
+    }
     filterInput.focus();
   };
 
@@ -872,7 +883,7 @@ function attachScenePicker(node, cardType, options = {}) {
   node[`__artsyScenePicker_${widgetName}`] = picker;
 
   renderChoice();
-  refreshCatalog().catch((error) => {
+  refreshCatalog(null, { refresh: false }).catch((error) => {
     if (choiceButton) {
       updateChoiceButton(choiceButton, {
         name: "Could not load cards",
@@ -938,7 +949,7 @@ function attachCompose(node) {
         name: card
           ? `${cardTypeLabel(cardType)}: ${card.name || card.id}`
           : `${cardTypeLabel(cardType)}: ${widgetValue(cardType) || "none"}`,
-        detail: card ? card.id : "Click to choose, filter, or manage cards",
+        detail: card ? "" : "Click to choose, filter, or manage cards",
       });
       slot.classList.toggle(
         "dimmed",
@@ -965,6 +976,7 @@ function attachCompose(node) {
       selectBy: "id",
       headless: true,
       choiceButton: slot,
+      showChoiceDetail: false,
       onChange: updateSummary,
     });
   }

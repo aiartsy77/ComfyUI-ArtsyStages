@@ -4,6 +4,7 @@
 
 paths:
   character_cards: /cards/characters
+  archetype_cards: /cards/archetypes
   clothing_cards: /cards/clothing
   location_cards: /cards/locations
   perspective_cards: /cards/perspectives

@@ -13,7 +13,14 @@ import yaml
 from .cards import empty_character_card
 from .config import PACK_ROOT, get_configured_dir, get_path_setting
 from .favorites import path_is_favorite, update_favorite_paths
-from .loras import format_lora_tag, parse_lora_tags, strip_lora_tags
+from .loras import (
+    build_lora_file_index,
+    build_lora_lookup,
+    format_lora_tag,
+    parse_lora_tags,
+    resolve_lora_file,
+    strip_lora_tags,
+)
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
 FAVORITES_PATH = PACK_ROOT / "data" / "clothing_card_favorites.json"
@@ -472,6 +479,24 @@ def delete_clothing_card(relative_path: str) -> str:
     return stored
 
 
+def clothing_lora_relative_path(
+    lora_text: str,
+    *,
+    lora_index: list[tuple[str, str]] | None = None,
+    lora_lookup: dict[str, str] | None = None,
+) -> str:
+    """Resolve the installed LoRA file path referenced by a clothing LoRA field."""
+    text = normalize_clothing_lora(lora_text)
+    if not text:
+        return ""
+    tags = parse_lora_tags(text)
+    name = tags[0]["name"] if tags else strip_lora_tags(text)
+    if not name or name.lower().startswith("<lora:"):
+        return ""
+    resolved = resolve_lora_file(name, lora_index, lora_lookup)
+    return resolved or ""
+
+
 def clothing_prompt_preview(card: dict[str, Any] | None) -> str:
     """Return a short clothing summary for picker rows."""
     if not isinstance(card, dict):
@@ -485,9 +510,15 @@ def clothing_prompt_preview(card: dict[str, Any] | None) -> str:
     )
 
 
-def summarize_clothing_card(relative_path: str) -> dict[str, Any]:
+def summarize_clothing_card(
+    relative_path: str,
+    *,
+    favorites: set[str] | None = None,
+    lora_index: list[tuple[str, str]] | None = None,
+    lora_lookup: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """Return list metadata for one clothing card, including invalid files."""
-    favorites = load_favorite_paths()
+    favorite_paths = favorites if favorites is not None else load_favorite_paths()
     folder = str(Path(relative_path).parent.as_posix())
     if folder == ".":
         folder = ""
@@ -498,38 +529,87 @@ def summarize_clothing_card(relative_path: str) -> dict[str, Any]:
         "id": Path(relative_path).stem,
         "name": Path(relative_path).stem,
         "tags": [],
-        "favorite": path_is_favorite(relative_path, favorites),
+        "favorite": path_is_favorite(relative_path, favorite_paths),
         "error": "",
         "lora": "",
+        "lora_path": "",
         "prompt": "",
     }
     try:
-        card = load_clothing_card(relative_path)
-        summary["id"] = str(card.get("id") or summary["id"])
-        summary["name"] = str(card.get("name") or summary["name"])
-        summary["tags"] = list(card.get("tags") or [])
-        clothing = card.get("clothing") if isinstance(card.get("clothing"), dict) else {}
-        summary["lora"] = str(clothing.get("lora") or "")
-        summary["prompt"] = clothing_prompt_preview(card)
+        loaded = _read_yaml_mapping(resolve_clothing_card_path(relative_path))
+        clothing = _mapping(loaded.get("clothing"))
+        override = _mapping(loaded.get("outfit_override"))
+        card_path = Path(relative_path)
+        summary["id"] = _as_text(loaded.get("id")) or card_path.stem
+        summary["name"] = _as_text(loaded.get("name")) or _as_text(override.get("name")) or summary["id"]
+        summary["tags"] = _as_str_list(loaded.get("tags"))
+        lora_text = normalize_clothing_lora(
+            clothing.get("lora") or override.get("lora") or loaded.get("lora")
+        )
+        summary["lora"] = lora_text
+        summary["lora_path"] = clothing_lora_relative_path(
+            lora_text,
+            lora_index=lora_index,
+            lora_lookup=lora_lookup,
+        )
+        summary["prompt"] = _join_prompt(
+            _as_text(clothing.get("upper_body")),
+            _as_text(clothing.get("lower_body")),
+            _as_text(clothing.get("footwear")),
+            lora_text,
+        )
     except (OSError, ValueError, yaml.YAMLError) as exc:
         summary["error"] = str(exc)
     return summary
 
 
-def list_clothing_cards() -> dict[str, Any]:
-    """Return picker payload: cards, folders, and path configuration."""
-    cards = [summarize_clothing_card(path) for path in list_clothing_card_files()]
+def _build_clothing_catalog(*, include_template: bool) -> dict[str, Any]:
+    directory = get_clothing_cards_dir().resolve()
+    favorites = load_favorite_paths()
+    lora_index = build_lora_file_index()
+    lora_lookup = build_lora_lookup(lora_index)
+    cards: list[dict[str, Any]] = []
+    folders: list[str] = []
+    for path in directory.rglob("*"):
+        if path.is_dir():
+            folders.append(_posix_relative(path, directory))
+            continue
+        if path.suffix.lower() not in CARD_EXTENSIONS:
+            continue
+        relative_path = _posix_relative(path, directory)
+        cards.append(
+            summarize_clothing_card(
+                relative_path,
+                favorites=favorites,
+                lora_index=lora_index,
+                lora_lookup=lora_lookup,
+            )
+        )
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
+    folders.sort(key=str.lower)
     return {
         "configured_path": get_clothing_cards_path_setting(),
-        "directory": str(get_clothing_cards_dir()),
+        "directory": str(directory),
         "config_file": str(PACK_ROOT / "config.yaml"),
         "template_file": str(PACK_ROOT / "clothing_card.yaml"),
         "cards": cards,
-        "folders": list_clothing_card_folders(),
-        "template": empty_clothing_card(),
-        "template_yaml": get_template_yaml(),
+        "folders": folders,
+        "template": empty_clothing_card() if include_template else {},
+        "template_yaml": get_template_yaml() if include_template else "",
     }
+
+
+def list_clothing_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+    """Return picker payload: cards, folders, and path configuration."""
+    from .card_catalog_cache import cached_catalog_list
+
+    return cached_catalog_list(
+        "clothing_cards",
+        refresh=refresh,
+        build=lambda: _build_clothing_catalog(include_template=include_template),
+        load_favorites=load_favorite_paths,
+        variant=f"tpl={int(include_template)}",
+    )
 
 
 def apply_clothing_card(

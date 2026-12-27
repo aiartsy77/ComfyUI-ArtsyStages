@@ -831,8 +831,7 @@ def summarize_scene_card(card_type: str, relative_path: str) -> dict[str, Any]:
     return summary
 
 
-def list_scene_cards(card_type: str) -> dict[str, Any]:
-    """Return picker payload: cards, folders, and path configuration."""
+def _build_scene_catalog(card_type: str, *, include_template: bool) -> dict[str, Any]:
     info = card_type_info(card_type)
     cards = [summarize_scene_card(card_type, path) for path in list_scene_card_files(card_type)]
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
@@ -845,11 +844,24 @@ def list_scene_cards(card_type: str) -> dict[str, Any]:
         "template_file": str(PACK_ROOT / info["template_file"]),
         "cards": cards,
         "folders": list_scene_card_folders(card_type),
-        "template": empty_scene_card(card_type),
-        "template_yaml": get_template_yaml(card_type),
+        "template": empty_scene_card(card_type) if include_template else {},
+        "template_yaml": get_template_yaml(card_type) if include_template else "",
         "openpose_configured": bool(openpose_dir),
         "kinds": sorted(info["kinds"]),
     }
+
+
+def list_scene_cards(card_type: str, *, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+    """Return picker payload: cards, folders, and path configuration."""
+    from .card_catalog_cache import cached_catalog_list
+
+    return cached_catalog_list(
+        f"scene_cards:{card_type}",
+        refresh=refresh,
+        build=lambda: _build_scene_catalog(card_type, include_template=include_template),
+        load_favorites=lambda: load_favorite_paths(card_type),
+        variant=f"tpl={int(include_template)}",
+    )
 
 
 def resolve_openpose_file(relative_path: str) -> Path | None:

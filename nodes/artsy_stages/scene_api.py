@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
 from .scene_cards import (
     CARD_TYPES,
     delete_scene_card,
     dump_scene_card,
     list_scene_cards,
+    load_favorite_paths,
     load_scene_card,
     normalize_scene_card,
     parse_scene_card_yaml,
@@ -54,7 +56,15 @@ def register_scene_routes() -> None:
     async def get_scene_cards(request: Any) -> Any:
         try:
             card_type = _require_card_type(str(request.match_info.get("card_type", "")))
-            return web.json_response(list_scene_cards(card_type))
+            refresh = request_refresh_flag(request.rel_url.query.get("refresh", ""))
+            include_template = str(request.rel_url.query.get("include_template", "1")).strip().lower() not in {
+                "0",
+                "false",
+                "no",
+            }
+            return web.json_response(
+                list_scene_cards(card_type, refresh=refresh, include_template=include_template)
+            )
         except ValueError as exc:
             return _json_error(web, str(exc), 400)
         except (OSError, ValueError) as exc:
@@ -133,6 +143,7 @@ def register_scene_routes() -> None:
             return _json_error(web, str(exc), 409)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog(f"scene_cards:{card_type}")
         return web.json_response({
             "path": saved,
             "card": load_scene_card(card_type, saved),
@@ -158,6 +169,7 @@ def register_scene_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        patch_catalog_favorites(f"scene_cards:{card_type}", load_favorite_paths(card_type))
         return web.json_response({"path": relative_path.replace("\\", "/"), "favorite": state})
 
     @routes.post("/artsy_stages/scene_cards/{card_type}/delete")
@@ -178,6 +190,7 @@ def register_scene_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog(f"scene_cards:{card_type}")
         return web.json_response(deleted)
 
     @routes.get("/artsy_stages/openpose/image")

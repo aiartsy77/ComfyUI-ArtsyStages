@@ -29,8 +29,13 @@ SKIN_OPTIONS = {
     "skip": "",
     "white": "white skin",
     "caucasian": "caucasian",
+    "pale": "pale skin",
+    "fair": "fair skin",
     "light": "light skin",
+    "tanned": "tanned skin",
+    "olive": "olive skin",
     "brown": "brown skin",
+    "dark": "dark-skinned female",
     "black": "black skin",
 }
 HAIR_COLORS = (
@@ -131,6 +136,7 @@ _SKIN_TONE_EXACT = {
     "dark-skinned female",
     "pale skin",
     "fair skin",
+    "olive skin",
 }
 _BREAST_RE = re.compile(
     r"^(?:(?:flat chest)|(?:(?:small|medium|large|huge|massive|big|gigantic|"

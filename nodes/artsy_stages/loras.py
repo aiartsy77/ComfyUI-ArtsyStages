@@ -209,32 +209,61 @@ def format_lora_stack(stack: dict[str, Any] | None) -> str:
     return "; ".join(parts)
 
 
-def resolve_lora_file(name: str) -> str | None:
-    """Find a LoRA file by relative path, filename, or stem."""
+def build_lora_file_index() -> list[tuple[str, str]]:
+    """Return installed LoRA paths as (original, posix) pairs for fast repeated lookups."""
     import folder_paths
 
+    available = folder_paths.get_filename_list("loras")
+    return [(item, item.replace("\\", "/")) for item in available]
+
+
+def build_lora_lookup(lora_index: list[tuple[str, str]] | None = None) -> dict[str, str]:
+    """Map lowercase path, filename, and stem keys to a ComfyUI LoRA list entry."""
+    if lora_index is None:
+        lora_index = build_lora_file_index()
+    lookup: dict[str, str] = {}
+    for original, posix in lora_index:
+        lookup[posix.lower()] = original
+        lookup[Path(posix).name.lower()] = original
+        lookup.setdefault(Path(posix).stem.lower(), original)
+    return lookup
+
+
+def resolve_lora_file(
+    name: str,
+    lora_index: list[tuple[str, str]] | None = None,
+    lora_lookup: dict[str, str] | None = None,
+) -> str | None:
+    """Find a LoRA file by relative path, filename, or stem."""
     raw = _as_text(name).replace("\\", "/")
     if not raw:
         return None
-
-    available = folder_paths.get_filename_list("loras")
     candidates = [raw]
     if not Path(raw).suffix:
         candidates.extend([f"{raw}.safetensors", f"{raw}.ckpt", f"{raw}.pt"])
-
-    normalized_available = [(item, item.replace("\\", "/")) for item in available]
+    if lora_lookup is not None:
+        for candidate in candidates:
+            matched = lora_lookup.get(candidate.lower())
+            if not matched:
+                matched = lora_lookup.get(Path(candidate).name.lower())
+            if matched:
+                return matched
+        stem = Path(raw).stem.lower()
+        matched = lora_lookup.get(stem)
+        if matched:
+            return matched
+    if lora_index is None:
+        lora_index = build_lora_file_index()
     for candidate in candidates:
         candidate_name = Path(candidate).name.lower()
-        for original, posix in normalized_available:
+        for original, posix in lora_index:
             if posix.lower() == candidate.lower() or Path(posix).name.lower() == candidate_name:
                 return original
-
     stem = Path(raw).stem.lower()
-    for original, posix in normalized_available:
+    for original, posix in lora_index:
         if Path(posix).stem.lower() == stem:
             return original
-
-    for original, posix in normalized_available:
+    for original, posix in lora_index:
         filename = Path(posix).name.lower()
         if filename.startswith(stem) or posix.lower().startswith(raw.lower()):
             return original

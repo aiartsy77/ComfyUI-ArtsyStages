@@ -14,6 +14,7 @@ CONFIG_PATH = PACK_ROOT / "config.yaml"
 DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
         "character_cards": "/cards/characters",
+        "archetype_cards": "/cards/archetypes",
         "clothing_cards": "/cards/clothing",
         "location_cards": "/cards/locations",
         "perspective_cards": "/cards/perspectives",
@@ -121,6 +122,16 @@ def get_character_cards_path_setting() -> str:
 def get_character_cards_dir() -> Path:
     """Return the configured character card directory, creating it if needed."""
     return get_configured_dir("character_cards")
+
+
+def get_archetype_cards_path_setting() -> str:
+    """Return the configured archetype cards path string."""
+    return get_path_setting("archetype_cards")
+
+
+def get_archetype_cards_dir() -> Path:
+    """Return the configured archetype card directory, creating it if needed."""
+    return get_configured_dir("archetype_cards")
 
 
 def get_openpose_dir() -> Path | None:

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
 from .cards import (
     delete_character_card,
     list_character_cards,
     load_character_card,
+    load_favorite_paths,
     read_character_card_text,
     sanitize_card_relative_path,
     save_character_card,
@@ -40,8 +42,16 @@ def register_routes() -> None:
 
     @routes.get("/artsy_stages/character_cards")
     async def get_character_cards(request: Any) -> Any:
+        refresh = request_refresh_flag(request.rel_url.query.get("refresh", ""))
+        include_template = str(request.rel_url.query.get("include_template", "1")).strip().lower() not in {
+            "0",
+            "false",
+            "no",
+        }
         try:
-            return web.json_response(list_character_cards())
+            return web.json_response(
+                list_character_cards(refresh=refresh, include_template=include_template)
+            )
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 500)
 
@@ -89,6 +99,7 @@ def register_routes() -> None:
             return _json_error(web, str(exc), 409)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog("character_cards")
         return web.json_response({
             "path": saved,
             "card": load_character_card(saved),
@@ -111,6 +122,7 @@ def register_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        patch_catalog_favorites("character_cards", load_favorite_paths())
         return web.json_response({"path": relative_path.replace("\\", "/"), "favorite": state})
 
     @routes.post("/artsy_stages/character_cards/delete")
@@ -128,6 +140,7 @@ def register_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog("character_cards")
         return web.json_response({"path": deleted})
 
     _ROUTES_REGISTERED = True

@@ -358,8 +358,7 @@ def summarize_character_card(relative_path: str) -> dict[str, Any]:
     return summary
 
 
-def list_character_cards() -> dict[str, Any]:
-    """Return picker payload: cards, folders, and path configuration."""
+def _build_character_catalog(*, include_template: bool) -> dict[str, Any]:
     cards = [summarize_character_card(path) for path in list_character_card_files()]
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
     return {
@@ -369,9 +368,22 @@ def list_character_cards() -> dict[str, Any]:
         "template_file": str(PACK_ROOT / "character_card.yaml"),
         "cards": cards,
         "folders": list_character_card_folders(),
-        "template": empty_character_card(),
-        "template_yaml": get_template_yaml(),
+        "template": empty_character_card() if include_template else {},
+        "template_yaml": get_template_yaml() if include_template else "",
     }
+
+
+def list_character_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+    """Return picker payload: cards, folders, and path configuration."""
+    from .card_catalog_cache import cached_catalog_list
+
+    return cached_catalog_list(
+        "character_cards",
+        refresh=refresh,
+        build=lambda: _build_character_catalog(include_template=include_template),
+        load_favorites=load_favorite_paths,
+        variant=f"tpl={int(include_template)}",
+    )
 
 
 class LoadCharacterCard:

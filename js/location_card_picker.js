@@ -1,5 +1,6 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
   bindFilterChips,
@@ -343,8 +344,11 @@ function attachPicker(node) {
     }
   };
 
-  const refreshCatalog = async (modal) => {
-    catalog = await apiJson("/artsy_stages/location_cards");
+  const refreshCatalog = async (modal, { refresh = false } = {}) => {
+    catalog = await fetchCardCatalog("/artsy_stages/location_cards", apiJson, {
+      includeTemplate: refresh || !catalog.template_yaml,
+      refresh,
+    });
     renderChoice();
     if (modal) {
       modal.render();
@@ -488,7 +492,7 @@ function attachPicker(node) {
         catalog,
         overwrite: false,
         onSaved: async (path) => {
-          await refreshCatalog(modal);
+          await refreshCatalog(modal, { refresh: true });
           setSelectedPath(path, modal);
         },
       });
@@ -501,7 +505,7 @@ function attachPicker(node) {
       render();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-      refreshCatalog(modal).catch((error) => {
+      refreshCatalog(modal, { refresh: true }).catch((error) => {
         statusEl.textContent = error.message;
       });
     });
@@ -532,7 +536,7 @@ function attachPicker(node) {
           catalog,
           overwrite: true,
           onSaved: async () => {
-            await refreshCatalog(modal);
+            await refreshCatalog(modal, { refresh: true });
           },
         });
       } catch (error) {
@@ -563,16 +567,22 @@ function attachPicker(node) {
         if (cardWidget) {
           cardWidget.value = "";
         }
-        await refreshCatalog(modal);
+        await refreshCatalog(modal, { refresh: true });
       } catch (error) {
         statusEl.textContent = error.message;
       }
     });
 
-    refreshCatalog(modal).catch((error) => {
-      statusEl.textContent = error.message;
-      renderEmpty();
-    });
+    if (catalog.cards?.length) {
+      render();
+    } else {
+      listEl.innerHTML = `<div class="artsy-empty">Loading location cards…</div>`;
+      statusEl.textContent = "Loading location cards…";
+      refreshCatalog(modal, { refresh: false }).catch((error) => {
+        statusEl.textContent = error.message;
+        renderEmpty();
+      });
+    }
     filterInput.focus();
   };
 
@@ -592,7 +602,7 @@ function attachPicker(node) {
 
   fitCompactNode(node, 320, 280, 560);
   renderChoice();
-  refreshCatalog().catch((error) => {
+  refreshCatalog(null, { refresh: false }).catch((error) => {
     updateChoiceButton(choiceButton, {
       name: "Could not load cards",
       detail: error.message,

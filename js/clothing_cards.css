@@ -1,5 +1,31 @@
 .artsy-clothing-picker .artsy-card-row {
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 28px 112px 1fr auto;
+  align-items: start;
+}
+
+.artsy-clothing-picker .thumb {
+  width: 104px;
+  height: auto;
+  max-height: 156px;
+  object-fit: contain;
+  object-position: center;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 3px;
+}
+
+.artsy-clothing-picker .thumb.empty {
+  display: block;
+  height: 104px;
+}
+
+.artsy-clothing-picker img.thumb:not([src]) {
+  visibility: hidden;
+  min-height: 104px;
+}
+
+.artsy-clothing-picker img.thumb.empty {
+  visibility: hidden;
 }
 
 .artsy-clothing-form textarea {

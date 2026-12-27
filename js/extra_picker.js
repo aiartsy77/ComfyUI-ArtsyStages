@@ -1,5 +1,6 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
   confirmDelete,
@@ -345,8 +346,11 @@ export function openExtraBook({ getExtra, setExtra }) {
       : "Select an extra, then Join or Replace";
   };
 
-  const refreshCatalog = async () => {
-    catalog = await apiJson(`/artsy_stages/scene_cards/${CARD_TYPE}`);
+  const refreshCatalog = async ({ refresh = false } = {}) => {
+    catalog = await fetchCardCatalog(`/artsy_stages/scene_cards/${CARD_TYPE}`, apiJson, {
+      includeTemplate: refresh || !catalog.template_yaml,
+      refresh,
+    });
     if (selected) {
       selected = (catalog.cards || []).find((card) => card.path === selected.path) || null;
     }
@@ -380,7 +384,7 @@ export function openExtraBook({ getExtra, setExtra }) {
       catalog,
       overwrite: Boolean(extras.overwrite),
       onSaved: async (savedPath) => {
-        await refreshCatalog();
+        await refreshCatalog({ refresh: true });
         selected = (catalog.cards || []).find((item) => item.path === savedPath) || selected;
         render();
       },
@@ -394,7 +398,7 @@ export function openExtraBook({ getExtra, setExtra }) {
     render();
   });
   picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-    refreshCatalog().catch((error) => {
+    refreshCatalog({ refresh: true }).catch((error) => {
       statusEl.textContent = error.message;
     });
   });
@@ -452,13 +456,13 @@ export function openExtraBook({ getExtra, setExtra }) {
         body: JSON.stringify({ path: selected.path }),
       });
       selected = null;
-      await refreshCatalog();
+      await refreshCatalog({ refresh: true });
     } catch (error) {
       statusEl.textContent = error.message;
     }
   });
 
-  refreshCatalog().catch((error) => {
+  refreshCatalog({ refresh: false }).catch((error) => {
     statusEl.textContent = error.message;
     renderEmpty();
   });
@@ -479,7 +483,10 @@ async function saveCurrentExtra(getExtra) {
   if (!current) {
     throw new Error("The extra field is empty.");
   }
-  const catalog = await apiJson(`/artsy_stages/scene_cards/${CARD_TYPE}`);
+  const catalog = await fetchCardCatalog(`/artsy_stages/scene_cards/${CARD_TYPE}`, apiJson, {
+    includeTemplate: true,
+    refresh: false,
+  });
   const id = suggestedId(current);
   openExtraEditor({
     title: "Save current extra",

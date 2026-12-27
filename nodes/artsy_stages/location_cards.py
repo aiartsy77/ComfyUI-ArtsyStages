@@ -440,8 +440,7 @@ def summarize_location_card(relative_path: str) -> dict[str, Any]:
     return summary
 
 
-def list_location_cards() -> dict[str, Any]:
-    """Return picker payload: cards, folders, and path configuration."""
+def _build_location_catalog(*, include_template: bool) -> dict[str, Any]:
     cards = [summarize_location_card(path) for path in list_location_card_files()]
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
     return {
@@ -451,9 +450,22 @@ def list_location_cards() -> dict[str, Any]:
         "template_file": str(PACK_ROOT / "location_card.yaml"),
         "cards": cards,
         "folders": list_location_card_folders(),
-        "template": empty_location_card(),
-        "template_yaml": get_template_yaml(),
+        "template": empty_location_card() if include_template else {},
+        "template_yaml": get_template_yaml() if include_template else "",
     }
+
+
+def list_location_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+    """Return picker payload: cards, folders, and path configuration."""
+    from .card_catalog_cache import cached_catalog_list
+
+    return cached_catalog_list(
+        "location_cards",
+        refresh=refresh,
+        build=lambda: _build_location_catalog(include_template=include_template),
+        load_favorites=load_favorite_paths,
+        variant=f"tpl={int(include_template)}",
+    )
 
 
 def character_locations(character_card: dict[str, Any] | None) -> list[str]:

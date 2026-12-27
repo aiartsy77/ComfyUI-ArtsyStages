@@ -629,8 +629,7 @@ def summarize_style_card(card_type: str, relative_path: str) -> dict[str, Any]:
     return summary
 
 
-def list_style_cards(card_type: str) -> dict[str, Any]:
-    """Return picker payload: cards, folders, and path configuration."""
+def _build_style_catalog(card_type: str, *, include_template: bool) -> dict[str, Any]:
     info = card_type_info(card_type)
     cards = [summarize_style_card(card_type, path) for path in list_style_card_files(card_type)]
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
@@ -642,9 +641,22 @@ def list_style_cards(card_type: str) -> dict[str, Any]:
         "template_file": str(PACK_ROOT / info["template_file"]),
         "cards": cards,
         "folders": list_style_card_folders(card_type),
-        "template": empty_style_card(card_type),
-        "template_yaml": get_template_yaml(card_type),
+        "template": empty_style_card(card_type) if include_template else {},
+        "template_yaml": get_template_yaml(card_type) if include_template else "",
     }
+
+
+def list_style_cards(card_type: str, *, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+    """Return picker payload: cards, folders, and path configuration."""
+    from .card_catalog_cache import cached_catalog_list
+
+    return cached_catalog_list(
+        f"style_cards:{card_type}",
+        refresh=refresh,
+        build=lambda: _build_style_catalog(card_type, include_template=include_template),
+        load_favorites=lambda: load_favorite_paths(card_type),
+        variant=f"tpl={int(include_template)}",
+    )
 
 
 def substrate_prompt_text(card: dict[str, Any] | None) -> str:

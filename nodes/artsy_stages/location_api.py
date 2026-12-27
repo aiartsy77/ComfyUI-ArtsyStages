@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
 from .location_cards import (
     delete_location_card,
     dump_location_card,
     list_location_cards,
+    load_favorite_paths,
     load_location_card,
     normalize_location_card,
     parse_location_card_yaml,
@@ -42,9 +44,17 @@ def register_location_routes() -> None:
     routes = instance.routes
 
     @routes.get("/artsy_stages/location_cards")
-    async def get_location_cards(_request: Any) -> Any:
+    async def get_location_cards(request: Any) -> Any:
+        refresh = request_refresh_flag(request.rel_url.query.get("refresh", ""))
+        include_template = str(request.rel_url.query.get("include_template", "1")).strip().lower() not in {
+            "0",
+            "false",
+            "no",
+        }
         try:
-            return web.json_response(list_location_cards())
+            return web.json_response(
+                list_location_cards(refresh=refresh, include_template=include_template)
+            )
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 500)
 
@@ -113,6 +123,7 @@ def register_location_routes() -> None:
             return _json_error(web, str(exc), 409)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog("location_cards")
         return web.json_response({
             "path": saved,
             "card": load_location_card(saved),
@@ -135,6 +146,7 @@ def register_location_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        patch_catalog_favorites("location_cards", load_favorite_paths())
         return web.json_response({"path": relative_path.replace("\\", "/"), "favorite": state})
 
     @routes.post("/artsy_stages/location_cards/delete")
@@ -152,6 +164,7 @@ def register_location_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog("location_cards")
         return web.json_response({"path": deleted})
 
     _ROUTES_REGISTERED = True

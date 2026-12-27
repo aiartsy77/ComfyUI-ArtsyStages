@@ -80,6 +80,15 @@
   opacity: 0.65;
 }
 
+.artsy-compose-selected .artsy-card-choice-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.artsy-compose-selected .artsy-card-choice .path:empty {
+  display: none;
+}
+
 .artsy-compose label {
   display: flex;
   flex-direction: column;

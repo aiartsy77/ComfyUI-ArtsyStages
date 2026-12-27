@@ -1,10 +1,14 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
+  bindPreviewImage,
   confirmDelete,
   createChoiceButton,
+  createLazyImageLoader,
   favoriteStarHtml,
+  renderRowsBatched,
   fitCompactNode,
   hideWidget,
   openPickerDialog,
@@ -59,6 +63,7 @@ function matchesFilter(card, keyword) {
     card.folder,
     card.filename,
     card.lora,
+    card.lora_path,
     card.prompt,
     (card.tags || []).join(" "),
   ]
@@ -143,6 +148,28 @@ function loraPreviewUrl(loraPath) {
     return "";
   }
   return api.apiURL(`/artsy_stages/loras/preview?path=${encodeURIComponent(loraPath)}`);
+}
+
+function clothingThumbHtml(card) {
+  if (!card.lora_path) {
+    return `<div class="thumb empty"></div>`;
+  }
+  return `<img class="thumb" alt="" decoding="async" data-src="${loraPreviewUrl(card.lora_path)}" />`;
+}
+
+function bindClothingThumb(image, { title } = {}) {
+  if (!image) {
+    return;
+  }
+  image.addEventListener(
+    "error",
+    () => {
+      image.classList.add("empty");
+      image.removeAttribute("src");
+    },
+    { once: true },
+  );
+  bindPreviewImage(image, { title });
 }
 
 function openNewCardChoice({ onBlank, onFromLora }) {
@@ -512,8 +539,11 @@ function attachPicker(node) {
     }
   };
 
-  const refreshCatalog = async (modal) => {
-    catalog = await apiJson("/artsy_stages/clothing_cards");
+  const refreshCatalog = async (modal, { refresh = false } = {}) => {
+    catalog = await fetchCardCatalog("/artsy_stages/clothing_cards", apiJson, {
+      includeTemplate: refresh || !catalog.template_yaml,
+      refresh,
+    });
     if (!selectedPath() && catalog.cards?.length) {
       setSelectedPath(catalog.cards[0].path, modal);
       return;
@@ -529,10 +559,14 @@ function attachPicker(node) {
       return;
     }
     pickerOpen = true;
+    let lazyThumbs = null;
+    let rowRenderJob = null;
     const { picker, close: closeModal } = openPickerDialog({
       title: "Select clothing",
       onClose: () => {
         pickerOpen = false;
+        rowRenderJob?.cancel();
+        lazyThumbs?.disconnect();
       },
     });
 
@@ -556,8 +590,53 @@ function attachPicker(node) {
     const listEl = picker.querySelector(".artsy-card-list");
     const statusEl = picker.querySelector(".artsy-card-status");
     const favoritesButton = picker.querySelector('[data-action="favorites"]');
+    lazyThumbs = createLazyImageLoader({ root: listEl, rootMargin: "200px 0px" });
     let favoritesOnly = false;
     const modal = { render: () => render() };
+
+    const updateSelectionStatus = () => {
+      const current = selectedCard();
+      statusEl.textContent = current
+        ? `Selected: ${current.name || current.filename} (${current.path})`
+        : selectedPath()
+          ? `Selected: ${selectedPath()}`
+          : "No card selected";
+    };
+
+    const buildCardRow = (card) => {
+      const row = document.createElement("div");
+      row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
+      row.innerHTML = `
+        ${favoriteStarHtml(card.favorite)}
+        ${clothingThumbHtml(card)}
+        <div class="meta">
+          <div class="name">${card.name || card.filename}</div>
+          <div class="path">${card.prompt || card.path}${card.error ? " — " + card.error : ""}</div>
+          <div class="artsy-badge-row">${(card.tags || []).map((tag) => `<span class="artsy-badge">${tag}</span>`).join("")}</div>
+        </div>
+        <div class="path">${card.id || ""}</div>
+      `;
+      bindClothingThumb(row.querySelector("img.thumb"), {
+        title: card.name || card.filename || "Clothing preview",
+      });
+      row.addEventListener("click", () => setSelectedPath(card.path, modal));
+      row.addEventListener("dblclick", () => {
+        setSelectedPath(card.path, modal);
+        closeModal();
+      });
+      bindFavoriteStar(row.querySelector(".star"), card, {
+        toggle: (_card, favorite) => apiJson("/artsy_stages/clothing_cards/favorite", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: card.path, favorite }),
+        }),
+        onChanged: () => modal.render(),
+        onError: (error) => {
+          statusEl.textContent = error.message;
+        },
+      });
+      return row;
+    };
 
     const renderEmpty = () => {
       listEl.innerHTML = "";
@@ -581,6 +660,7 @@ function attachPicker(node) {
     };
 
     const render = () => {
+      rowRenderJob?.cancel();
       const keyword = filterInput.value.trim().toLowerCase();
       const cards = (catalog.cards || []).filter((card) => {
         if (favoritesOnly && !card.favorite) {
@@ -590,47 +670,31 @@ function attachPicker(node) {
       });
       if (!(catalog.cards || []).length) {
         renderEmpty();
-      } else if (!cards.length) {
-        listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
-      } else {
-        listEl.innerHTML = "";
-        for (const card of cards) {
-          const row = document.createElement("div");
-          row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
-          row.innerHTML = `
-            ${favoriteStarHtml(card.favorite)}
-            <div class="meta">
-              <div class="name">${card.name || card.filename}</div>
-              <div class="path">${card.prompt || card.path}${card.error ? " — " + card.error : ""}</div>
-              <div class="artsy-badge-row">${(card.tags || []).map((tag) => `<span class="artsy-badge">${tag}</span>`).join("")}</div>
-            </div>
-            <div class="path">${card.id || ""}</div>
-          `;
-          row.addEventListener("click", () => setSelectedPath(card.path, modal));
-          row.addEventListener("dblclick", () => {
-            setSelectedPath(card.path, modal);
-            closeModal();
-          });
-          bindFavoriteStar(row.querySelector(".star"), card, {
-            toggle: (_card, favorite) => apiJson("/artsy_stages/clothing_cards/favorite", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ path: card.path, favorite }),
-            }),
-            onChanged: () => modal.render(),
-            onError: (error) => {
-              statusEl.textContent = error.message;
-            },
-          });
-          listEl.appendChild(row);
-        }
+        statusEl.textContent = "Loading clothing cards…";
+        return;
       }
-      const current = selectedCard();
-      statusEl.textContent = current
-        ? `Selected: ${current.name || current.filename} (${current.path})`
-        : selectedPath()
-          ? `Selected: ${selectedPath()}`
-          : "No card selected";
+      if (!cards.length) {
+        listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
+        updateSelectionStatus();
+        return;
+      }
+      statusEl.textContent = `Loading list… 0/${cards.length}`;
+      rowRenderJob = renderRowsBatched({
+        container: listEl,
+        items: cards,
+        batchSize: 40,
+        buildRow: (card) => buildCardRow(card),
+        onProgress: (done, total) => {
+          lazyThumbs.observeAll(listEl);
+          if (done < total) {
+            statusEl.textContent = `Loading list… ${done}/${total}`;
+          }
+        },
+        onDone: () => {
+          lazyThumbs.observeAll(listEl);
+          updateSelectionStatus();
+        },
+      });
     };
 
     const openBlankEditor = (card = null, extras = {}) => {
@@ -644,7 +708,7 @@ function attachPicker(node) {
         catalog,
         overwrite: false,
         onSaved: async (path) => {
-          await refreshCatalog(modal);
+          await refreshCatalog(modal, { refresh: true });
           setSelectedPath(path, modal);
         },
       });
@@ -657,7 +721,7 @@ function attachPicker(node) {
       render();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-      refreshCatalog(modal).catch((error) => {
+      refreshCatalog(modal, { refresh: true }).catch((error) => {
         statusEl.textContent = error.message;
       });
     });
@@ -705,7 +769,7 @@ function attachPicker(node) {
           catalog,
           overwrite: true,
           onSaved: async () => {
-            await refreshCatalog(modal);
+            await refreshCatalog(modal, { refresh: true });
           },
         });
       } catch (error) {
@@ -736,16 +800,22 @@ function attachPicker(node) {
         if (cardWidget) {
           cardWidget.value = "";
         }
-        await refreshCatalog(modal);
+        await refreshCatalog(modal, { refresh: true });
       } catch (error) {
         statusEl.textContent = error.message;
       }
     });
 
-    refreshCatalog(modal).catch((error) => {
-      statusEl.textContent = error.message;
-      renderEmpty();
-    });
+    if (catalog.cards?.length) {
+      render();
+    } else {
+      listEl.innerHTML = `<div class="artsy-empty">Loading clothing cards…</div>`;
+      statusEl.textContent = "Loading clothing cards…";
+      refreshCatalog(modal, { refresh: false }).catch((error) => {
+        statusEl.textContent = error.message;
+        renderEmpty();
+      });
+    }
     filterInput.focus();
   };
 
@@ -766,7 +836,7 @@ function attachPicker(node) {
 
   fitCompactNode(node, 320, 220, 520);
   renderChoice();
-  refreshCatalog().catch((error) => {
+  refreshCatalog(null, { refresh: false }).catch((error) => {
     updateChoiceButton(choiceButton, {
       name: "Could not load cards",
       detail: error.message,

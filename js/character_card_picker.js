@@ -1,5 +1,6 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
   confirmDelete,
@@ -231,8 +232,11 @@ function attachPicker(node) {
     }
   };
 
-  const refreshCatalog = async (modal) => {
-    catalog = await apiJson("/artsy_stages/character_cards");
+  const refreshCatalog = async (modal, { refresh = false } = {}) => {
+    catalog = await fetchCardCatalog("/artsy_stages/character_cards", apiJson, {
+      includeTemplate: refresh || !catalog.template_yaml,
+      refresh,
+    });
     if (!selectedPath() && catalog.cards?.length) {
       setSelectedPath(catalog.cards[0].path, modal);
       return;
@@ -361,7 +365,7 @@ function attachPicker(node) {
       render();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-      refreshCatalog(modal).catch((error) => {
+      refreshCatalog(modal, { refresh: true }).catch((error) => {
         statusEl.textContent = error.message;
       });
     });
@@ -375,7 +379,7 @@ function attachPicker(node) {
         folders: catalog.folders || [],
         overwrite: false,
         onSaved: async (path) => {
-          await refreshCatalog(modal);
+          await refreshCatalog(modal, { refresh: true });
           setSelectedPath(path, modal);
         },
       });
@@ -399,7 +403,7 @@ function attachPicker(node) {
           folders: catalog.folders || [],
           overwrite: true,
           onSaved: async () => {
-            await refreshCatalog(modal);
+            await refreshCatalog(modal, { refresh: true });
           },
         });
       } catch (error) {
@@ -430,16 +434,22 @@ function attachPicker(node) {
         if (cardWidget) {
           cardWidget.value = "";
         }
-        await refreshCatalog(modal);
+        await refreshCatalog(modal, { refresh: true });
       } catch (error) {
         statusEl.textContent = error.message;
       }
     });
 
-    refreshCatalog(modal).catch((error) => {
-      statusEl.textContent = error.message;
-      renderEmpty();
-    });
+    if (catalog.cards?.length) {
+      render();
+    } else {
+      listEl.innerHTML = `<div class="artsy-empty">Loading character cards…</div>`;
+      statusEl.textContent = "Loading character cards…";
+      refreshCatalog(modal, { refresh: false }).catch((error) => {
+        statusEl.textContent = error.message;
+        renderEmpty();
+      });
+    }
     filterInput.focus();
   };
 
@@ -460,7 +470,7 @@ function attachPicker(node) {
 
   fitCompactNode(node, 320, 160, 520);
   renderChoice();
-  refreshCatalog().catch((error) => {
+  refreshCatalog(null, { refresh: false }).catch((error) => {
     updateChoiceButton(choiceButton, {
       name: "Could not load cards",
       detail: error.message,

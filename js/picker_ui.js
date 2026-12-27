@@ -240,6 +240,98 @@ export function bindFilterChips(host, { value, onChange }) {
   };
 }
 
+/** Append picker rows in chunks so large lists do not block the UI thread. */
+export function renderRowsBatched({
+  container,
+  items,
+  batchSize = 48,
+  clear = true,
+  buildRow,
+  onProgress,
+  onDone,
+}) {
+  let cancelled = false;
+  if (clear) {
+    container.innerHTML = "";
+  }
+  let index = 0;
+  const step = () => {
+    if (cancelled) {
+      return;
+    }
+    const end = Math.min(index + batchSize, items.length);
+    const fragment = document.createDocumentFragment();
+    for (; index < end; index += 1) {
+      fragment.appendChild(buildRow(items[index], index));
+    }
+    container.appendChild(fragment);
+    onProgress?.(index, items.length);
+    if (index < items.length) {
+      requestAnimationFrame(step);
+      return;
+    }
+    onDone?.(items.length);
+  };
+  requestAnimationFrame(step);
+  return {
+    cancel() {
+      cancelled = true;
+    },
+  };
+}
+
+/** Load picker thumbnails only when they scroll into view. */
+export function createLazyImageLoader({ root = null, rootMargin = "160px 0px" } = {}) {
+  let observer = null;
+
+  const ensureObserver = () => {
+    if (observer) {
+      return observer;
+    }
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            continue;
+          }
+          const image = entry.target;
+          observer.unobserve(image);
+          const src = image.dataset.src;
+          if (!src || image.dataset.loaded === "1") {
+            continue;
+          }
+          image.dataset.loaded = "1";
+          image.src = src;
+          image.removeAttribute("data-src");
+        }
+      },
+      { root, rootMargin, threshold: 0.01 },
+    );
+    return observer;
+  };
+
+  return {
+    observe(image) {
+      if (!image?.dataset?.src || image.dataset.loaded === "1") {
+        return;
+      }
+      ensureObserver().observe(image);
+    },
+    observeAll(container, selector = "img.thumb[data-src]") {
+      if (!container) {
+        return;
+      }
+      for (const image of container.querySelectorAll(selector)) {
+        this.observe(image);
+      }
+    },
+    disconnect() {
+      observer?.disconnect();
+      observer = null;
+    },
+  };
+}
+
 export function bindPreviewImage(image, { title } = {}) {
   if (!image) {
     return;

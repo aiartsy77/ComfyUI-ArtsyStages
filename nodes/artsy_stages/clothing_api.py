@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
+from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
 from .clothing_cards import (
     card_from_clothing_lora,
     delete_clothing_card,
     dump_clothing_card,
     list_clothing_cards,
     load_clothing_card,
+    load_favorite_paths,
     normalize_clothing_card,
     parse_clothing_card_yaml,
     read_clothing_card_text,
@@ -44,9 +46,17 @@ def register_clothing_routes() -> None:
     routes = instance.routes
 
     @routes.get("/artsy_stages/clothing_cards")
-    async def get_clothing_cards(_request: Any) -> Any:
+    async def get_clothing_cards(request: Any) -> Any:
+        refresh = request_refresh_flag(request.rel_url.query.get("refresh", ""))
+        include_template = str(request.rel_url.query.get("include_template", "1")).strip().lower() not in {
+            "0",
+            "false",
+            "no",
+        }
         try:
-            return web.json_response(list_clothing_cards())
+            return web.json_response(
+                list_clothing_cards(refresh=refresh, include_template=include_template)
+            )
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 500)
 
@@ -115,6 +125,7 @@ def register_clothing_routes() -> None:
             return _json_error(web, str(exc), 409)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog("clothing_cards")
         return web.json_response({
             "path": saved,
             "card": load_clothing_card(saved),
@@ -137,6 +148,7 @@ def register_clothing_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        patch_catalog_favorites("clothing_cards", load_favorite_paths())
         return web.json_response({"path": relative_path.replace("\\", "/"), "favorite": state})
 
     @routes.post("/artsy_stages/clothing_cards/delete")
@@ -154,6 +166,7 @@ def register_clothing_routes() -> None:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
+        invalidate_catalog("clothing_cards")
         return web.json_response({"path": deleted})
 
     @routes.get("/artsy_stages/clothing_cards/from_lora")

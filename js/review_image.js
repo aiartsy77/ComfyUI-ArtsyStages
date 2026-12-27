@@ -245,8 +245,20 @@ function setResolution(ui, width, height) {
   ui.resolution.textContent = `${width} × ${height}`;
 }
 
+function updatePreviewActions(ui) {
+  const hasImage = Boolean(ui.previewUrl);
+  if (ui.openButton) {
+    ui.openButton.hidden = !hasImage;
+  }
+  if (ui.clearButton) {
+    ui.clearButton.hidden = !hasImage;
+  }
+}
+
 function setPreview(ui, url) {
   const frame = ui.root.querySelector(".artsy-review-preview");
+  ui.previewUrl = url || "";
+  updatePreviewActions(ui);
   if (!url) {
     frame.innerHTML = `<div class="artsy-review-empty">Queue the workflow or load an image file.</div>`;
     setResolution(ui, 0, 0);
@@ -448,7 +460,8 @@ function attachReview(node) {
       </div>
       <div class="artsy-review-status">Load a file or run the previous stage.</div>
       <div class="artsy-review-actions">
-        <button type="button" class="artsy-review-clear" title="Unload file and use wired input">Unload file</button>
+        <button type="button" class="artsy-review-open" hidden title="Open image in a new tab">Open</button>
+        <button type="button" class="artsy-review-clear" hidden title="Clear preview and use wired input">Clear image</button>
         <button type="button" class="artsy-review-continue">Continue from here</button>
         <button type="button" class="artsy-review-stop">Stop</button>
       </div>
@@ -461,6 +474,7 @@ function attachReview(node) {
     status: root.querySelector(".artsy-review-status"),
     resolution: root.querySelector(".artsy-review-resolution"),
     modeButtons: [...root.querySelectorAll(".artsy-review-mode")],
+    openButton: root.querySelector(".artsy-review-open"),
     clearButton: root.querySelector(".artsy-review-clear"),
     continueButton: root.querySelector(".artsy-review-continue"),
     stopButton: root.querySelector(".artsy-review-stop"),
@@ -468,6 +482,7 @@ function attachReview(node) {
     stopped: false,
     busy: false,
     hasPreview: false,
+    previewUrl: "",
   };
   node._artsyReview = ui;
   attachedNodes.set(String(node.id), node);
@@ -484,6 +499,13 @@ function attachReview(node) {
       setNodeMode(node, button.dataset.mode);
     });
   }
+  ui.openButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (ui.previewUrl) {
+      window.open(ui.previewUrl, "_blank", "noopener,noreferrer");
+    }
+  });
   ui.clearButton.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
