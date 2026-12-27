@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from .loras import empty_lora_stack, format_lora_tag, normalize_lora_stack
@@ -20,6 +21,18 @@ from .style_cards import (
 STAGE_CHOICES = ("image", "polish", "upscale", "face")
 STRENGTH_CHOICES = ("light", "medium", "strong", "very_strong")
 EXTRA_MODE_CHOICES = ("pass through", "override", "append")
+TILE_MODE_CHOICES = ("upscaled resolution", "1024", "base resolution")
+RESOLUTION_MODE_CHOICES = ("pixels", "megapixels")
+RATIO_CHOICES = ("1:1", "5:4", "4:5", "4:3", "3:4", "3:2", "2:3", "16:9", "9:16", "2:1", "1:2")
+TABLE_MEGAPIXELS = (0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
+DEFAULT_BASE_WIDTH = 832
+DEFAULT_BASE_HEIGHT = 1216
+DEFAULT_UPSCALE_BY = 1.4
+DEFAULT_MEGAPIXELS = 1.0
+DEFAULT_RATIO = "2:3"
+DEFAULT_UPSCALE_MEGAPIXELS = 2.0
+PIXEL_MULTIPLE = 32
+MP_PIXELS = 1_000_000
 DEFAULT_EYE_PROMPT = (
     "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, "
     "eye highlights, clear iris, round iris, round pupil, black pupils"
@@ -148,6 +161,160 @@ def resolve_extra_text(mode: str, base_extra: str, stage_extra: str) -> str:
     if chosen == "append":
         return _join_prompt(base_extra, stage_extra)
     return _as_text(base_extra)
+
+
+def _as_int(value: Any, default: int = 0) -> int:
+    """Coerce a widget value to int."""
+    if isinstance(value, bool) or value is None or value == "":
+        return default
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _tile_dim(value: float) -> int:
+    """Clamp a tile edge to a usable pixel size."""
+    return max(64, int(round(float(value))))
+
+
+def image_pixel_size(image: Any) -> tuple[int, int] | None:
+    """Return width and height for a Comfy IMAGE tensor when available."""
+    shape = getattr(image, "shape", None)
+    if shape is None or len(shape) < 3:
+        return None
+    return int(shape[2]), int(shape[1])
+
+
+def snap_multiple(value: float, multiple: int = PIXEL_MULTIPLE, minimum: int = 64) -> int:
+    """Snap a pixel size to a multiple, keeping a usable minimum."""
+    snapped = int(math.floor(float(value) / multiple + 0.5) * multiple)
+    return max(minimum, snapped)
+
+
+def parse_ratio(value: Any) -> tuple[int, int]:
+    """Parse a ratio string such as 2:3 into width and height parts."""
+    text = _as_text(value).replace("/", ":")
+    parts = [part.strip() for part in text.split(":") if part.strip()]
+    if len(parts) != 2:
+        return 2, 3
+    try:
+        width_part = max(1, int(parts[0]))
+        height_part = max(1, int(parts[1]))
+    except ValueError:
+        return 2, 3
+    return width_part, height_part
+
+
+def megapixels_of(width: int, height: int) -> float:
+    """Return megapixels for a pixel size, using 1 MP = 1,000,000 pixels."""
+    return (max(1, int(width)) * max(1, int(height))) / MP_PIXELS
+
+
+def ratio_is_exact(width: int, height: int, ratio: str) -> bool:
+    """Return True when width:height matches the requested ratio exactly."""
+    ratio_w, ratio_h = parse_ratio(ratio)
+    return int(width) * ratio_h == int(height) * ratio_w
+
+
+def closest_ratio(width: int, height: int) -> str:
+    """Return the catalog ratio closest to a pixel size."""
+    actual = max(1, int(width)) / max(1, int(height))
+    best = DEFAULT_RATIO
+    best_error = float("inf")
+    for choice in RATIO_CHOICES:
+        ratio_w, ratio_h = parse_ratio(choice)
+        error = abs(actual / (ratio_w / ratio_h) - 1.0)
+        if error < best_error:
+            best = choice
+            best_error = error
+    return best
+
+
+def resolve_mp_size(megapixels: float, ratio: str) -> tuple[int, int, bool]:
+    """Return a 32-multiple size near the requested megapixels and ratio."""
+    ratio_w, ratio_h = parse_ratio(ratio)
+    target = max(0.05, _as_float(megapixels, DEFAULT_MEGAPIXELS)) * MP_PIXELS
+    ideal_w = math.sqrt(target * ratio_w / ratio_h)
+    ideal_h = math.sqrt(target * ratio_h / ratio_w)
+    width = snap_multiple(ideal_w)
+    height = snap_multiple(ideal_h)
+    return width, height, ratio_is_exact(width, height, ratio)
+
+
+def resolve_generation_size(
+    mode: str = "pixels",
+    width: int = DEFAULT_BASE_WIDTH,
+    height: int = DEFAULT_BASE_HEIGHT,
+    upscale_by: float = DEFAULT_UPSCALE_BY,
+    megapixels: float = DEFAULT_MEGAPIXELS,
+    ratio: str = DEFAULT_RATIO,
+    upscale_megapixels: float = DEFAULT_UPSCALE_MEGAPIXELS,
+) -> tuple[int, int, float]:
+    """Resolve base width, base height, and upscale factor from either input mode."""
+    chosen_mode = _as_text(mode).lower() or "pixels"
+    if chosen_mode == "megapixels":
+        base_width, base_height, _exact = resolve_mp_size(megapixels, ratio)
+        up_width, up_height, _up_exact = resolve_mp_size(upscale_megapixels, ratio)
+        scale = math.sqrt((up_width * up_height) / max(1, base_width * base_height))
+        if scale <= 0:
+            scale = DEFAULT_UPSCALE_BY
+        return base_width, base_height, scale
+    base_width = snap_multiple(_as_int(width, DEFAULT_BASE_WIDTH))
+    base_height = snap_multiple(_as_int(height, DEFAULT_BASE_HEIGHT))
+    scale = _as_float(upscale_by, DEFAULT_UPSCALE_BY)
+    if scale <= 0:
+        scale = DEFAULT_UPSCALE_BY
+    return base_width, base_height, scale
+
+
+def resolution_table() -> dict[str, Any]:
+    """Build the megapixel-by-ratio reference table used by the frontend."""
+    rows = []
+    for megapixels in TABLE_MEGAPIXELS:
+        cells = []
+        for ratio in RATIO_CHOICES:
+            width, height, exact = resolve_mp_size(megapixels, ratio)
+            cells.append(
+                {
+                    "ratio": ratio,
+                    "width": width,
+                    "height": height,
+                    "exact": exact,
+                    "megapixels": round(megapixels_of(width, height), 3),
+                }
+            )
+        rows.append({"megapixels": megapixels, "cells": cells})
+    return {
+        "multiple": PIXEL_MULTIPLE,
+        "mp_pixels": MP_PIXELS,
+        "megapixels": list(TABLE_MEGAPIXELS),
+        "ratios": list(RATIO_CHOICES),
+        "rows": rows,
+    }
+
+
+def resolve_tile_size(
+    tile_mode: str,
+    base_width: int,
+    base_height: int,
+    upscale_by: float = 1.0,
+    image: Any = None,
+) -> tuple[int, int]:
+    """Resolve tile width and height from the selected tiling mode."""
+    mode = _as_text(tile_mode).lower()
+    width = max(1, _as_int(base_width, DEFAULT_BASE_WIDTH))
+    height = max(1, _as_int(base_height, DEFAULT_BASE_HEIGHT))
+    source = image_pixel_size(image)
+    source_width, source_height = source if source else (width, height)
+    scale = _as_float(upscale_by, 1.0)
+    if scale <= 0:
+        scale = 1.0
+    if mode in {"upscaled resolution", "upscaled", "one tile"}:
+        return _tile_dim(source_width * scale), _tile_dim(source_height * scale)
+    if mode in {"1024", "1024x1024"}:
+        return 1024, 1024
+    return _tile_dim(width), _tile_dim(height)
 
 
 def strength_values(stage: str, strength: str) -> tuple[int, float]:
@@ -310,6 +477,95 @@ class Seed:
 
     def value(self, seed: int) -> tuple[int]:
         return (int(seed),)
+
+
+class BaseResolution:
+    """Shared base resolution and upscale factor for latents, tiles, and Ultimate SD Upscale."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "mode": (list(RESOLUTION_MODE_CHOICES), {"default": "pixels"}),
+                "width": ("INT", {"default": DEFAULT_BASE_WIDTH, "min": 64, "max": 8192, "step": PIXEL_MULTIPLE}),
+                "height": ("INT", {"default": DEFAULT_BASE_HEIGHT, "min": 64, "max": 8192, "step": PIXEL_MULTIPLE}),
+                "upscale_by": ("FLOAT", {"default": DEFAULT_UPSCALE_BY, "min": 0.05, "max": 8.0, "step": 0.05}),
+                "megapixels": ("FLOAT", {"default": DEFAULT_MEGAPIXELS, "min": 0.05, "max": 16.0, "step": 0.05}),
+                "ratio": (list(RATIO_CHOICES), {"default": DEFAULT_RATIO}),
+                "upscale_megapixels": (
+                    "FLOAT",
+                    {"default": DEFAULT_UPSCALE_MEGAPIXELS, "min": 0.05, "max": 32.0, "step": 0.05},
+                ),
+            },
+        }
+
+    RETURN_TYPES = ("INT", "INT", "FLOAT")
+    RETURN_NAMES = ("width", "height", "upscale_by")
+    FUNCTION = "value"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def value(
+        self,
+        mode: str = "pixels",
+        width: int = DEFAULT_BASE_WIDTH,
+        height: int = DEFAULT_BASE_HEIGHT,
+        upscale_by: float = DEFAULT_UPSCALE_BY,
+        megapixels: float = DEFAULT_MEGAPIXELS,
+        ratio: str = DEFAULT_RATIO,
+        upscale_megapixels: float = DEFAULT_UPSCALE_MEGAPIXELS,
+    ) -> tuple[int, int, float]:
+        return resolve_generation_size(
+            mode=mode,
+            width=width,
+            height=height,
+            upscale_by=upscale_by,
+            megapixels=megapixels,
+            ratio=ratio,
+            upscale_megapixels=upscale_megapixels,
+        )
+
+
+class ResolveTileSize:
+    """Choose tile width and height for Ultimate SD Upscale stages."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "tile_mode": (list(TILE_MODE_CHOICES), {"default": "1024"}),
+                "base_width": ("INT", {"forceInput": True}),
+                "base_height": ("INT", {"forceInput": True}),
+                "upscale_by": ("FLOAT", {"default": 1.0, "min": 0.05, "max": 8.0, "step": 0.05}),
+            },
+            "optional": {
+                "image": ("IMAGE",),
+            },
+        }
+
+    RETURN_TYPES = ("INT", "INT")
+    RETURN_NAMES = ("tile_width", "tile_height")
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def resolve(
+        self,
+        tile_mode: str = "1024",
+        base_width: int = DEFAULT_BASE_WIDTH,
+        base_height: int = DEFAULT_BASE_HEIGHT,
+        upscale_by: float = 1.0,
+        image: Any = None,
+    ) -> tuple[int, int]:
+        scale = _as_float(upscale_by, 1.0)
+        if scale <= 0:
+            scale = 1.0
+        tile_width, tile_height = resolve_tile_size(
+            tile_mode,
+            base_width,
+            base_height,
+            upscale_by=scale,
+            image=image,
+        )
+        return (tile_width, tile_height)
 
 
 class SelectCheckpoint:
@@ -572,7 +828,7 @@ class StageToggle:
 
 
 class EyeDetailSettings:
-    """Compact eye-detailer settings: checkpoint, optional LoRAs, and an eye-color prompt."""
+    """Eye-detailer settings: checkpoint, optional LoRAs, and an eye-color prompt."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -580,8 +836,8 @@ class EyeDetailSettings:
         loras = lora_choices()
         return {
             "required": {
-                "enabled": ("BOOLEAN", {"default": True}),
-                "strength": (list(STRENGTH_CHOICES), {"default": "medium"}),
+                "enabled": ("BOOLEAN", {"forceInput": True}),
+                "strength": ("STRING", {"forceInput": True, "default": "medium"}),
                 "checkpoint": (checkpoints, {"default": checkpoints[0]}),
                 "lora_1": (loras, {"default": loras[0]}),
                 "weight_1": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
@@ -595,8 +851,8 @@ class EyeDetailSettings:
             },
         }
 
-    RETURN_TYPES = ("BOOLEAN", "INT", "FLOAT", "*", "LORA_STACK", "STRING", "STRING")
-    RETURN_NAMES = ("enabled", "steps", "denoise", "checkpoint", "loras", "prompt", "strength")
+    RETURN_TYPES = ("INT", "FLOAT", "*", "LORA_STACK", "STRING")
+    RETURN_NAMES = ("steps", "denoise", "checkpoint", "loras", "prompt")
     FUNCTION = "build"
     CATEGORY = "ArtsyStages/Stages"
 
@@ -612,7 +868,7 @@ class EyeDetailSettings:
         prompt: str = DEFAULT_EYE_PROMPT,
         character_card: dict[str, Any] | None = None,
         parts: dict[str, Any] | None = None,
-    ) -> tuple[bool, int, float, str, dict[str, Any], str, str]:
+    ) -> tuple[int, float, str, dict[str, Any], str]:
         from .prompts import fill_eye_prompt
 
         chosen_strength = _as_text(strength) or "medium"
@@ -621,18 +877,18 @@ class EyeDetailSettings:
         steps, denoise = strength_values("eye", chosen_strength)
         filled = fill_eye_prompt(prompt or DEFAULT_EYE_PROMPT, character_card=character_card, parts=parts)
         return (
-            _as_bool(enabled, True),
             steps,
             denoise,
             _as_text(checkpoint),
             build_eye_lora_stack(lora_1, weight_1, lora_2, weight_2),
             filled,
-            chosen_strength,
         )
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_Seed": Seed,
+    "ArtsyStages_BaseResolution": BaseResolution,
+    "ArtsyStages_ResolveTileSize": ResolveTileSize,
     "ArtsyStages_SelectCheckpoint": SelectCheckpoint,
     "ArtsyStages_StageSettings": StageSettings,
     "ArtsyStages_StageControl": StageControl,
@@ -644,6 +900,8 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_Seed": "Seed",
+    "ArtsyStages_BaseResolution": "Resolution",
+    "ArtsyStages_ResolveTileSize": "Resolve Tile Size",
     "ArtsyStages_SelectCheckpoint": "Select Checkpoint",
     "ArtsyStages_StageSettings": "Stage Settings",
     "ArtsyStages_StageControl": "Stage Control",
