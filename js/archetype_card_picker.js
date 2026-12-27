@@ -13,7 +13,7 @@ import {
   updateChoiceButton,
 } from "./picker_ui.js";
 
-const NODE_CLASS = "ArtsyStages_LoadArchetypeCard";
+const NODE_CLASS = "ArtsyStages_SelectArchetype";
 const STYLE_ID = "artsy-stages-character-card-css";
 
 function loadStyles() {
@@ -426,7 +426,7 @@ function attachPicker(node) {
 
 function isArchetypeNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
-  return names.includes(NODE_CLASS);
+  return names.includes(NODE_CLASS) || names.includes("SelectArchetype");
 }
 
 app.registerExtension({

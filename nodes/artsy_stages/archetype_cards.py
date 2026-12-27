@@ -385,8 +385,8 @@ def apply_archetype_card(
     return _deep_merge_archetype(base, update)
 
 
-class LoadArchetypeCard:
-    """Load a YAML archetype card (appearance template without character LoRA identity)."""
+class SelectArchetype:
+    """Pick an archetype card and merge it onto an incoming character card."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -400,18 +400,31 @@ class LoadArchetypeCard:
                     },
                 ),
             },
+            "optional": {
+                "character_card": ("CHARACTER_CARD",),
+            },
         }
 
-    RETURN_TYPES = ("ARCHETYPE_CARD",)
-    RETURN_NAMES = ("card",)
-    FUNCTION = "load"
+    RETURN_TYPES = ("CHARACTER_CARD", "ARCHETYPE_CARD")
+    RETURN_NAMES = ("card", "archetype")
+    FUNCTION = "select"
     CATEGORY = "ArtsyStages/Cards"
 
-    def load(self, card: str) -> tuple[dict[str, Any]]:
-        return (load_archetype_card(card),)
+    def select(
+        self,
+        card: str,
+        character_card: dict[str, Any] | None = None,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        archetype = load_archetype_card(card)
+        merged = apply_archetype_card(character_card, archetype)
+        return (merged, archetype)
 
     @classmethod
-    def IS_CHANGED(cls, card: str) -> str:
+    def IS_CHANGED(
+        cls,
+        card: str,
+        character_card: dict[str, Any] | None = None,
+    ) -> str:
         try:
             mtime = resolve_archetype_card_path(card).stat().st_mtime
         except (OSError, ValueError):
@@ -419,7 +432,11 @@ class LoadArchetypeCard:
         return str(mtime)
 
     @classmethod
-    def VALIDATE_INPUTS(cls, card: str) -> bool | str:
+    def VALIDATE_INPUTS(
+        cls,
+        card: str,
+        character_card: dict[str, Any] | None = None,
+    ) -> bool | str:
         try:
             resolve_archetype_card_path(card)
         except (OSError, ValueError) as exc:
@@ -427,37 +444,10 @@ class LoadArchetypeCard:
         return True
 
 
-class ApplyArchetype:
-    """Merge an archetype card onto a character card."""
-
-    @classmethod
-    def INPUT_TYPES(cls) -> dict[str, Any]:
-        return {
-            "required": {
-                "character_card": ("CHARACTER_CARD",),
-                "archetype_card": ("ARCHETYPE_CARD",),
-            },
-        }
-
-    RETURN_TYPES = ("CHARACTER_CARD",)
-    RETURN_NAMES = ("card",)
-    FUNCTION = "apply"
-    CATEGORY = "ArtsyStages/Cards"
-
-    def apply(
-        self,
-        character_card: dict[str, Any],
-        archetype_card: dict[str, Any],
-    ) -> tuple[dict[str, Any]]:
-        return (apply_archetype_card(character_card, archetype_card),)
-
-
 NODE_CLASS_MAPPINGS: dict[str, type] = {
-    "ArtsyStages_LoadArchetypeCard": LoadArchetypeCard,
-    "ArtsyStages_ApplyArchetype": ApplyArchetype,
+    "ArtsyStages_SelectArchetype": SelectArchetype,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_LoadArchetypeCard": "Load Archetype Card",
-    "ArtsyStages_ApplyArchetype": "Apply Archetype",
+    "ArtsyStages_SelectArchetype": "Select Archetype",
 }
