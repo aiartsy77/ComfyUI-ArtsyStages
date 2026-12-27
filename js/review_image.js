@@ -9,6 +9,28 @@ const STYLE_ID = "artsy-stages-review-image-css";
 const REVIEW_MODES = ["pass", "pause", "stop"];
 const attachedNodes = new Map();
 
+function clearLoadedImage(node, { clearHeld = true } = {}) {
+  const widget = widgetByName(node, "loaded_image");
+  const ui = node._artsyReview;
+  if (widget) {
+    widget.value = "(from input)";
+    widget.callback?.("(from input)");
+  }
+  if (clearHeld) {
+    api.fetchApi("/artsy_stages/review/clear", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ node_id: String(node.id) }),
+    }).catch(() => {});
+  }
+  if (ui) {
+    ui.hasPreview = false;
+    setPreview(ui, "");
+    setStatus(ui, "Using the connected image input.", false, false);
+  }
+  node.setDirtyCanvas?.(true, true);
+}
+
 function loadStyles() {
   if (document.getElementById(STYLE_ID)) {
     return;
@@ -426,6 +448,7 @@ function attachReview(node) {
       </div>
       <div class="artsy-review-status">Load a file or run the previous stage.</div>
       <div class="artsy-review-actions">
+        <button type="button" class="artsy-review-clear" title="Unload file and use wired input">Unload file</button>
         <button type="button" class="artsy-review-continue">Continue from here</button>
         <button type="button" class="artsy-review-stop">Stop</button>
       </div>
@@ -438,6 +461,7 @@ function attachReview(node) {
     status: root.querySelector(".artsy-review-status"),
     resolution: root.querySelector(".artsy-review-resolution"),
     modeButtons: [...root.querySelectorAll(".artsy-review-mode")],
+    clearButton: root.querySelector(".artsy-review-clear"),
     continueButton: root.querySelector(".artsy-review-continue"),
     stopButton: root.querySelector(".artsy-review-stop"),
     waiting: false,
@@ -460,6 +484,11 @@ function attachReview(node) {
       setNodeMode(node, button.dataset.mode);
     });
   }
+  ui.clearButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    clearLoadedImage(node, { clearHeld: true });
+  });
   ui.continueButton.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();

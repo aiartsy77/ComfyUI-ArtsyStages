@@ -42,6 +42,16 @@ class ReviewStore:
 
 STORE = ReviewStore()
 
+def clear_held_image(node_id: Any) -> None:
+    """Drop in-memory and on-disk held preview state for a node."""
+    key = _node_key(node_id)
+    STORE.held_images.pop(key, None)
+    STORE.previews.pop(key, None)
+    path = held_image_path(node_id)
+    try:
+        path.unlink(missing_ok=True)
+    except OSError:
+        pass
 
 def _as_text(value: Any) -> str:
     """Coerce a value to a stripped string."""
@@ -98,7 +108,7 @@ def list_input_images() -> list[str]:
         names = folder_paths.filter_files_content_types(names, ["image"])
     except OSError:
         names = []
-        names = sorted(set(names), key=str.lower)
+    names = sorted(set(names), key=str.lower)
     return [FROM_INPUT, *names]
 
 
@@ -195,19 +205,17 @@ def resolve_review_image(
     loaded_image: str = "",
     prefer_held: bool = False,
 ) -> Any:
-    """Choose the image to preview: loaded file, held image, or wired input."""
+    """Choose the image to preview: loaded file, wired input, or held image."""
     loaded_name = _loaded_image_name(loaded_image)
     if loaded_name:
         return load_image_tensor(loaded_name)
-    if prefer_held:
-        held = load_held_image(node_id)
-        if held is not None:
-            return held
-    if image is not None:
+    if image is not None and not prefer_held:
         return image
     held = load_held_image(node_id)
     if held is not None:
         return held
+    if image is not None:
+        return image
     raise ValueError("Connect an image or load an image file into Review Image.")
 
 
