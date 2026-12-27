@@ -26,9 +26,12 @@ EYE_COLORS = (
     "yellow",
 )
 SKIN_OPTIONS = {
-    "perfect smooth": "perfect smooth skin",
-    "tanned skin": "tanned skin",
-    "dark skin": "dark skin",
+    "skip": "",
+    "white": "white skin",
+    "caucasian": "caucasian",
+    "light": "light skin",
+    "brown": "brown skin",
+    "black": "black skin",
 }
 HAIR_COLORS = (
     "white",
@@ -114,6 +117,11 @@ _BANGS_EXACT = {
 }
 _SKIN_TONE_EXACT = {
     "perfect smooth skin",
+    "white skin",
+    "caucasian",
+    "light skin",
+    "brown skin",
+    "black skin",
     "tanned skin",
     "tan skin",
     "tan",
@@ -121,7 +129,6 @@ _SKIN_TONE_EXACT = {
     "dark skin",
     "dark skinned female",
     "dark-skinned female",
-    "brown skin",
     "pale skin",
     "fair skin",
 }
@@ -280,10 +287,15 @@ def apply_character_trait_overrides(
 
     skin_choice = _choice(skin, SKIN_OPTIONS)
     if skin_choice != PASSTHROUGH:
+        additions: list[str] = []
+        if skin_choice != "skip":
+            phrase = SKIN_OPTIONS[skin_choice]
+            if phrase:
+                additions = [phrase]
         traits["skin"] = _patch_tokens(
             _as_text(traits.get("skin")),
             drop=_is_skin_tone_token,
-            additions=[SKIN_OPTIONS[skin_choice]],
+            additions=additions,
         )
 
     hair_text = _as_text(traits.get("hair"))

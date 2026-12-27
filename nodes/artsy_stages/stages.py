@@ -34,7 +34,7 @@ DEFAULT_UPSCALE_MEGAPIXELS = 2.0
 PIXEL_MULTIPLE = 32
 MP_PIXELS = 1_000_000
 DEFAULT_EYE_PROMPT = (
-    "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, "
+    "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, <skin>, "
     "eye highlights, clear iris, round iris, round pupil, black pupils"
 )
 REFINE_PRESETS: dict[str, tuple[int, float]] = {

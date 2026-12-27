@@ -25,6 +25,7 @@ PROMPT_PART_KEYS = (
     "character",
     "perspective",
     "eyecolor",
+    "skin",
     "expression",
     "hair",
     "clothing_lora_tag",
@@ -197,9 +198,9 @@ def parts_from_character(card: dict[str, Any] | None, scene: dict[str, Any] | No
     if not parts["character"]:
         parts["character"] = _as_text(card.get("name")) or _as_text(card.get("id"))
     parts["eyecolor"] = _nested_text(card, "traits", "eyes")
+    parts["skin"] = _nested_text(card, "traits", "skin")
     parts["hair"] = _nested_text(card, "traits", "hair")
     parts["body"] = _join_prompt(
-        _nested_text(card, "traits", "skin"),
         _nested_text(card, "body", "description"),
         _nested_text(card, "body", "front") if front else "",
         _nested_text(card, "body", "rear") if rear else "",

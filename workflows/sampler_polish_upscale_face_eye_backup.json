@@ -2196,7 +2196,7 @@
         0.3,
         "",
         1,
-        "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, eye highlights, clear iris, round iris, round pupil, black pupils"
+        "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, <skin>, eye highlights, clear iris, round iris, round pupil, black pupils"
       ],
       "widgets_values_named": {
         "checkpoint": "Illustrious\\cherryfish_v50.safetensors",
@@ -2204,7 +2204,7 @@
         "weight_1": 0.3,
         "lora_2": "",
         "weight_2": 1,
-        "prompt": "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, eye highlights, clear iris, round iris, round pupil, black pupils"
+        "prompt": "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, <skin>, eye highlights, clear iris, round iris, round pupil, black pupils"
       },
       "color": "#323",
       "bgcolor": "#535"
