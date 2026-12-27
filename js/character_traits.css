@@ -1,0 +1,21 @@
+.artsy-character-traits-reset {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2px 0 4px;
+}
+
+.artsy-character-traits-reset button {
+  width: 100%;
+  min-height: 26px;
+  padding: 4px 8px;
+  color: var(--fg-color, #ddd);
+  cursor: pointer;
+  background: var(--comfy-input-bg, #222);
+  border: 1px solid var(--border-color, #444);
+  border-radius: 6px;
+  font: 12px/1.35 sans-serif;
+}
+
+.artsy-character-traits-reset button:hover {
+  background: var(--comfy-menu-bg, #333);
+}
