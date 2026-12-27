@@ -12,6 +12,7 @@ from .config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_ch
 from .loras import parse_lora_tags
 from .stages import STRENGTH_CHOICES, normalize_stage_settings
 from .style_cards import is_none_substrate_choice, load_style_card, resolve_style_selection
+from .upscale_backends import backend_label, backend_recipe_token, normalize_backend
 
 TOKEN_RE = re.compile(r"\{([a-z][a-z0-9_]*)\}")
 UNSAFE_SEGMENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
@@ -242,12 +243,19 @@ def build_recipe(
     eye_enabled: bool | None,
     eye_strength: str,
     final_enabled: bool | None,
+    upscale_backend: str = "illustrious",
 ) -> str:
     """Return a compact recipe suffix for non-default stage choices."""
     parts: list[str] = []
-    for _stage_name, skip_token, strength_token, settings in stages:
+    backend = normalize_backend(upscale_backend)
+    for stage_name, skip_token, strength_token, settings in stages:
         if not settings["enabled"]:
             parts.append(skip_token)
+            continue
+        if stage_name == "upscale" and backend != "illustrious":
+            token = backend_recipe_token(backend)
+            if token:
+                parts.append(token)
             continue
         strength = settings["strength"] if settings["strength"] in STRENGTH_CHOICES else "medium"
         if strength != "medium":
@@ -288,6 +296,7 @@ def build_save_labels(
     final_enabled: bool | None = None,
     project: str = "",
     group: str = "",
+    upscale_backend: str = "illustrious",
 ) -> dict[str, Any]:
     """Build folder and filename tokens from cards and stage settings."""
     character = sanitize_segment(card_id(character_card, "character"), "character")
@@ -307,8 +316,13 @@ def build_save_labels(
         upscale_polish_settings,
         face_settings,
     )
+    backend = normalize_backend(upscale_backend)
     enabled_stages = [item for item in stages if item[3]["enabled"]]
-    look_stages = enabled_stages or (
+    look_stages = [
+        item
+        for item in enabled_stages
+        if not (item[0] == "upscale" and backend != "illustrious")
+    ] or (
         [("image", "noimage", "i", normalize_stage_settings({"stage": "image"}))]
     )
     looks: list[tuple[str, str, str]] = []
@@ -365,6 +379,7 @@ def build_save_labels(
         eye_enabled=eye_enabled,
         eye_strength=eye_strength,
         final_enabled=final_enabled,
+        upscale_backend=backend,
     )
     tokens = {
         "character": mark_mixed(character, char_mixed),
@@ -392,6 +407,7 @@ def build_save_labels(
         "cloth_weights": cloth_weights,
         "recipe": recipe,
         "seed": int(seed),
+        "upscale_backend": backend,
     }
     tokens["hash"] = labels_hash(hash_payload)
     return {
@@ -401,6 +417,8 @@ def build_save_labels(
         "clothing_mixed": cloth_mixed,
         "look_mixed": look_mixed,
         "recipe": recipe,
+        "upscale_backend": backend,
+        "upscale_backend_label": backend_label(backend),
     }
 
 
@@ -551,6 +569,7 @@ class ResolveSaveLabels:
                 "eye_checkpoint": ("STRING", {"default": "", "forceInput": True}),
                 "final_enabled": ("BOOLEAN", {"forceInput": True}),
                 "eye_strength": ("STRING", {"default": "medium", "forceInput": True}),
+                "upscale_backend": ("STRING", {"default": "illustrious", "forceInput": True}),
             },
         }
 
@@ -576,6 +595,7 @@ class ResolveSaveLabels:
         eye_strength: str = "medium",
         eye_checkpoint: str = "",
         final_enabled: bool | None = None,
+        upscale_backend: str = "illustrious",
     ) -> tuple[dict[str, Any], str]:
         labels = build_save_labels(
             seed=seed,
@@ -593,6 +613,7 @@ class ResolveSaveLabels:
             eye_strength=eye_strength,
             eye_checkpoint=eye_checkpoint,
             final_enabled=None if final_enabled is None else _as_bool(final_enabled, True),
+            upscale_backend=upscale_backend,
         )
         tokens = labels["tokens"]
         summary = " | ".join(
@@ -688,6 +709,10 @@ class SaveImage:
             tokens = labels.get("tokens") if isinstance(labels.get("tokens"), dict) else {}
             for key in ("character", "look", "clothing", "seed", "recipe"):
                 metadata[key] = _as_text(tokens.get(key))
+            metadata["upscale_backend"] = _as_text(labels.get("upscale_backend") or "illustrious")
+            metadata["upscale_backend_label"] = _as_text(
+                labels.get("upscale_backend_label") or backend_label(metadata["upscale_backend"])
+            )
         metadata.update(scene_metadata(scene))
         saved: list[str] = []
         frames = list(images)

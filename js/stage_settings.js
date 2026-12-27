@@ -5,6 +5,7 @@ import { hideWidget, stopNodeDrag } from "./picker_ui.js";
 
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 const STAGE_CONTROL_NODE = "ArtsyStages_StageControl";
+const UPSCALE_BACKEND_CONTROL_NODE = "ArtsyStages_UpscaleBackendControl";
 const EYE_DETAIL_SETTINGS_NODE = "ArtsyStages_EyeDetailSettings";
 const STAGE_CHOICES = ["image", "polish", "upscale", "face"];
 const STYLE_ID = "artsy-stages-stage-settings-css";
@@ -219,6 +220,9 @@ app.registerExtension({
     if (nodeClassName(node) === STAGE_CONTROL_NODE) {
       node.setSize([Math.max(node.size?.[0] || 0, 220), Math.max(node.size?.[1] || 0, 90)]);
     }
+    if (nodeClassName(node) === UPSCALE_BACKEND_CONTROL_NODE) {
+      node.setSize([Math.max(node.size?.[0] || 0, 280), Math.max(node.size?.[1] || 0, 130)]);
+    }
   },
   async loadedGraphNode(node) {
     if (nodeClassName(node) === STAGE_SETTINGS_NODE) {
@@ -229,6 +233,9 @@ app.registerExtension({
     }
     if (nodeClassName(node) === STAGE_CONTROL_NODE) {
       node.setSize([Math.max(node.size?.[0] || 0, 220), Math.max(node.size?.[1] || 0, 90)]);
+    }
+    if (nodeClassName(node) === UPSCALE_BACKEND_CONTROL_NODE) {
+      node.setSize([Math.max(node.size?.[0] || 0, 280), Math.max(node.size?.[1] || 0, 130)]);
     }
   },
 });
