@@ -1,0 +1,129 @@
+﻿Moved 66 packs at 2026-12-27T18:16:43.1463418+01:00
+
+MOVED:
+Anomalous_Model_Browser
+cg-use-everywhere
+comfyangel
+ComfyLiterals
+ComfyUI_Comfyroll_CustomNodes
+comfyui_controlnet_aux
+ComfyUI_Custom_Switch
+comfyui_essentials
+comfyui_fl-cosyvoice3
+ComfyUI_InvSR
+comfyui_ipadapter_plus
+comfyui_layerstyle
+comfyui_lora_tag_loader
+comfyui_marascott_nodes
+comfyui_nvidia_rtx_nodes
+comfyui_segment_anything
+comfyui_smznodes
+comfyui_stringessentials
+comfyui-browser
+ComfyUI-Crystools
+ComfyUI-DaSiWa-Nodes
+comfyui-dynamicprompts
+comfyui-easy-media
+ComfyUI-FFmpeg
+comfyui-florence2
+comfyui-frame-interpolation
+ComfyUI-GGUF
+ComfyUI-HunyuanVideo-Foley
+comfyui-image-picker
+comfyui-image-saver
+comfyui-inspire-pack
+comfyui-inspyrenet-rembg
+comfyui-itools
+comfyui-lora-manager
+ComfyUI-LTXVideo
+ComfyUI-MediaMixer
+comfyui-minimax-h3-turbo
+comfyui-mmaudio
+comfyui-mmaudio-suite
+Comfyui-MMH3-UltimateUpscale
+comfyui-mxtoolkit
+ComfyUI-outputlists_combiner
+ComfyUI-peernodes
+comfyui-piflow
+ComfyUI-Pixaroma
+comfyui-pose-gallery
+comfyui-prompt-control
+comfyui-qwenmultiangle
+ComfyUI-Qwen-TTS
+comfyui-rmbg
+ComfyUI-segment-anything-2
+comfyui-spectrum-minimax-h3
+comfyui-togglemaster
+comfyui-vrgamedevgirl
+ComfyUI-WanAnimatePreprocess
+ComfyUI-WanAnimatePreprocess-track
+ComfyUI-WanVideoWrapper
+ComfyUI-WildPromptor
+crt-nodes
+derfuu_comfyui_moddednodes
+h3-character-sheet-designer
+IAMCCS-nodes
+save-image-extended-comfyui
+vnccs
+vnccs-utils
+wywywywy-pause
+
+LEFT IN custom_nodes:
+bexplains-h3-refpacks
+bexplains-refpacks
+Comfyui_Minimax_h3_latent_Upscaler
+comfyui_ultimatesdupscale
+ComfyUI-ArtsyStages
+ComfyUI-ArtsyVideoComposer
+comfyui-custom-scripts
+comfyui-drama3-t8
+comfyui-dramabox
+comfyui-easy-use
+comfyui-impact-pack
+comfyui-impact-subpack
+comfyui-kjnodes
+comfyui-logicutils
+comfyui-manager
+comfyui-obvpm
+comfyui-obvpm-timeline
+comfyui-switchboard
+comfyui-various
+ComfyUI-VideoHelperSuite
+ComfyUI-WepeNerd
+egregora-audio-super-resolution
+preview-video-temporary
+rgthree-comfy
+steppe
+was-ns
+whiterabbit
+
+SKIPPED:
+skip-system: .disabled
+keep: bexplains-h3-refpacks
+keep: bexplains-refpacks
+keep: ComfyUI-ArtsyStages
+keep: ComfyUI-ArtsyVideoComposer
+keep: comfyui-custom-scripts
+keep: comfyui-drama3-t8
+keep: comfyui-dramabox
+keep: comfyui-easy-use
+keep: comfyui-impact-pack
+keep: comfyui-impact-subpack
+keep: comfyui-kjnodes
+keep: comfyui-logicutils
+keep: comfyui-manager
+keep: comfyui-obvpm
+keep: comfyui-obvpm-timeline
+keep: comfyui-switchboard
+keep: comfyui-various
+keep: ComfyUI-VideoHelperSuite
+keep: ComfyUI-WepeNerd
+keep: Comfyui_Minimax_h3_latent_Upscaler
+keep: comfyui_ultimatesdupscale
+keep: egregora-audio-super-resolution
+keep: preview-video-temporary
+keep: rgthree-comfy
+keep: steppe
+keep: was-ns
+keep: whiterabbit
+skip-system: __pycache__
