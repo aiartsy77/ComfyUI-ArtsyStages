@@ -12,7 +12,7 @@ from typing import Any
 import yaml
 
 from .cards import empty_character_card
-from .config import PACK_ROOT, get_configured_dir, get_path_setting
+from .config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
 from .favorites import path_is_favorite, update_favorite_paths
 from .loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
@@ -182,7 +182,7 @@ def dump_location_card(card: dict[str, Any]) -> str:
 
 def get_template_yaml() -> str:
     """Return the location card template YAML text."""
-    template_path = PACK_ROOT / "location_card.yaml"
+    template_path = get_card_template_path("location_card.yaml")
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
     return dump_location_card(empty_location_card())
@@ -447,7 +447,7 @@ def _build_location_catalog(*, include_template: bool) -> dict[str, Any]:
         "configured_path": get_location_cards_path_setting(),
         "directory": str(get_location_cards_dir()),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(PACK_ROOT / "location_card.yaml"),
+        "template_file": str(get_card_template_path("location_card.yaml")),
         "cards": cards,
         "folders": list_location_card_folders(),
         "template": empty_location_card() if include_template else {},

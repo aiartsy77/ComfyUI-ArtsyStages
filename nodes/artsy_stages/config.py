@@ -10,21 +10,23 @@ import yaml
 
 PACK_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = PACK_ROOT / "config.yaml"
+ILLUSTRIOUS_TEMPLATE_DIR = PACK_ROOT / "templates" / "illustrious"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
-        "character_cards": "/cards/characters",
-        "archetype_cards": "/cards/archetypes",
-        "clothing_cards": "/cards/clothing",
-        "location_cards": "/cards/locations",
-        "perspective_cards": "/cards/perspectives",
-        "expression_cards": "/cards/expressions",
-        "pose_cards": "/cards/poses",
-        "base_prompt_cards": "/cards/base_prompts",
-        "style_prompt_cards": "/cards/style_prompts",
-        "extra_cards": "/cards/extras",
-        "substrate_cards": "/cards/substrates",
-        "style_cards": "/cards/styles",
+        "character_cards": "/cards/illustrious/characters",
+        "archetype_cards": "/cards/illustrious/archetypes",
+        "clothing_cards": "/cards/illustrious/clothing",
+        "location_cards": "/cards/illustrious/locations",
+        "perspective_cards": "/cards/illustrious/perspectives",
+        "expression_cards": "/cards/illustrious/expressions",
+        "pose_cards": "/cards/illustrious/poses",
+        "base_prompt_cards": "/cards/illustrious/base_prompts",
+        "style_prompt_cards": "/cards/illustrious/style_prompts",
+        "extra_cards": "/cards/illustrious/extras",
+        "substrate_cards": "/cards/illustrious/substrates",
+        "style_cards": "/cards/illustrious/styles",
+        "upscale_prompt_cards": "/cards/upscale",
         "openpose": "",
     },
     "save": {
@@ -112,6 +114,25 @@ def get_configured_dir(key: str, *, create: bool = True) -> Path:
     if create:
         directory.mkdir(parents=True, exist_ok=True)
     return directory
+
+
+def get_card_template_path(filename: str) -> Path:
+    """Return the path to an Illustrious card YAML template."""
+    return ILLUSTRIOUS_TEMPLATE_DIR / filename
+
+
+def resolve_upscale_prompt_card_path(filename: str | Path) -> Path:
+    """Resolve a YAML file under the configured upscale prompt card folder."""
+    text = str(filename).replace("\\", "/").strip()
+    if not text or "/" in text or ".." in text:
+        raise ValueError("Upscale prompt card path must be a file name.")
+    name = Path(text).name
+    if not name:
+        raise ValueError("Upscale prompt card path must be a file name.")
+    card_path = get_configured_dir("upscale_prompt_cards", create=False) / name
+    if not card_path.is_file():
+        raise FileNotFoundError(f"Upscale prompt card not found: {name}")
+    return card_path.resolve()
 
 
 def get_character_cards_path_setting() -> str:

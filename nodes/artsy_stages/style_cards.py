@@ -10,7 +10,7 @@ from typing import Any
 
 import yaml
 
-from .config import PACK_ROOT, get_configured_dir, get_path_setting
+from .config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
 from .favorites import path_is_favorite, update_favorite_paths
 from .loras import (
     empty_lora_stack,
@@ -282,7 +282,7 @@ def dump_style_card(card_type: str, card: dict[str, Any]) -> str:
 
 def get_template_yaml(card_type: str) -> str:
     """Return the substrate or style card template YAML text."""
-    template_path = PACK_ROOT / card_type_info(card_type)["template_file"]
+    template_path = get_card_template_path(card_type_info(card_type)["template_file"])
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
     return dump_style_card(card_type, empty_style_card(card_type))
@@ -638,7 +638,7 @@ def _build_style_catalog(card_type: str, *, include_template: bool) -> dict[str,
         "configured_path": get_style_cards_path_setting(card_type),
         "directory": str(get_style_cards_dir(card_type)),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(PACK_ROOT / info["template_file"]),
+        "template_file": str(get_card_template_path(info["template_file"])),
         "cards": cards,
         "folders": list_style_card_folders(card_type),
         "template": empty_style_card(card_type) if include_template else {},

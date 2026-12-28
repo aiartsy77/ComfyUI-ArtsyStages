@@ -12,6 +12,7 @@ import yaml
 
 from .config import (
     PACK_ROOT,
+    get_card_template_path,
     get_configured_dir,
     get_openpose_dir,
     get_path_setting,
@@ -533,7 +534,7 @@ def dump_scene_card(card_type: str, card: dict[str, Any]) -> str:
 
 def get_template_yaml(card_type: str) -> str:
     """Return the scene card template YAML text."""
-    template_path = PACK_ROOT / card_type_info(card_type)["template_file"]
+    template_path = get_card_template_path(card_type_info(card_type)["template_file"])
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
     return dump_scene_card(card_type, empty_scene_card(card_type))
@@ -544,6 +545,15 @@ def load_scene_card(card_type: str, filename: str | Path) -> dict[str, Any]:
     card_path = resolve_scene_card_path(card_type, str(filename))
     loaded = _read_yaml_mapping(card_path)
     return normalize_scene_card(card_type, loaded, fallback_id=card_path.stem)
+
+
+def load_upscale_prompt_card(filename: str | Path) -> dict[str, Any]:
+    """Load a non-Illustrious upscale prompt card from cards/upscale."""
+    from .config import resolve_upscale_prompt_card_path
+
+    card_path = resolve_upscale_prompt_card_path(filename)
+    loaded = _read_yaml_mapping(card_path)
+    return normalize_scene_card("base_prompt", loaded, fallback_id=card_path.stem)
 
 
 def read_scene_card_text(card_type: str, relative_path: str) -> str:
@@ -842,7 +852,7 @@ def _build_scene_catalog(card_type: str, *, include_template: bool) -> dict[str,
         "configured_path": get_scene_cards_path_setting(card_type),
         "directory": str(get_scene_cards_dir(card_type)),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(PACK_ROOT / info["template_file"]),
+        "template_file": str(get_card_template_path(info["template_file"])),
         "cards": cards,
         "folders": list_scene_card_folders(card_type),
         "template": empty_scene_card(card_type) if include_template else {},

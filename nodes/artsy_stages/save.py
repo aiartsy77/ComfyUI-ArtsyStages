@@ -10,18 +10,27 @@ from typing import Any
 
 from .config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_choices
 from .loras import parse_lora_tags
-from .stages import STRENGTH_CHOICES, normalize_stage_settings
+from .scene_cards import style_prompt_card_text
+from .stages import STRENGTH_CHOICES, default_stage_cfg, normalize_stage_settings, resolve_stage_values
 from .style_cards import is_none_substrate_choice, load_style_card, resolve_style_selection
-from .upscale_backends import backend_label, backend_recipe_token, normalize_backend
+from .upscale_backends import (
+    backend_cfg,
+    backend_checkpoint,
+    backend_label,
+    backend_recipe_token,
+    normalize_backend,
+)
 
 TOKEN_RE = re.compile(r"\{([a-z][a-z0-9_]*)\}")
 UNSAFE_SEGMENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
-STRENGTH_ABBR = {
-    "light": "L",
-    "medium": "M",
-    "strong": "S",
-    "very_strong": "VS",
+STRENGTH_NUM = {
+    "light": "1",
+    "medium": "2",
+    "strong": "3",
+    "very_strong": "4",
 }
+RECIPE_STAGE_ORDER = ("image", "polish", "upscale", "upscale_polish", "face")
+RECIPE_BASELINE_TAPE = "2NNNN"
 ALLOWED_TOKENS = {
     "character",
     "character_w",
@@ -237,6 +246,135 @@ def collect_connected_stages(
     return connected
 
 
+def strength_recipe_char(strength: str) -> str:
+    """Map a stage strength to a recipe digit."""
+    chosen = strength if strength in STRENGTH_CHOICES else "medium"
+    return STRENGTH_NUM[chosen]
+
+
+def stage_recipe_char(settings: dict[str, Any], *, stage_name: str, upscale_backend: str) -> str:
+    """Return N or a strength digit for one pipeline stage."""
+    if not settings.get("enabled"):
+        return "N"
+    backend = normalize_backend(upscale_backend)
+    if stage_name == "upscale" and backend != "illustrious":
+        return "N"
+    return strength_recipe_char(_as_text(settings.get("strength")) or "medium")
+
+
+def stage_settings_map(
+    stages: list[tuple[str, str, str, dict[str, Any]]],
+) -> dict[str, dict[str, Any]]:
+    """Index connected stage settings by stage name."""
+    return {stage_name: settings for stage_name, _, _, settings in stages}
+
+
+def substrate_snapshot(card: dict[str, Any] | None) -> dict[str, str]:
+    """Return compact substrate metadata for PNG embedding."""
+    if not isinstance(card, dict) or not card:
+        return {"id": "none", "name": ""}
+    return {
+        "id": card_id(card, "none"),
+        "name": _as_text(card.get("name")),
+    }
+
+
+def style_loras_snapshot(selection: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Return style LoRA names and weights from a style selection."""
+    snapshots: list[dict[str, Any]] = []
+    for item in style_entries(selection):
+        name = _as_text(item.get("name"))
+        if not name:
+            continue
+        snapshots.append(
+            {
+                "id": _as_text(item.get("id")) or name,
+                "name": name,
+                "weight": float(item.get("weight") or 1.0),
+            }
+        )
+    return snapshots
+
+
+def resolve_run_cfg(
+    settings: dict[str, Any] | None,
+    *,
+    stage: str,
+    upscale_backend: str,
+) -> float:
+    """Return the CFG encoded for save metadata."""
+    normalized = normalize_stage_settings(settings)
+    if normalized.get("override_cfg"):
+        return float(normalized["cfg"])
+    backend = normalize_backend(upscale_backend)
+    if stage == "upscale" and backend != "illustrious":
+        return backend_cfg(backend)
+    return default_stage_cfg(stage)
+
+
+def stage_run_snapshot(
+    settings: dict[str, Any] | None,
+    *,
+    stage: str,
+    base_checkpoint: str,
+    base_substrate_card: dict[str, Any] | None,
+    base_style_selection: dict[str, Any] | None,
+    base_style_prompt_card: dict[str, Any] | None,
+    upscale_backend: str,
+) -> dict[str, Any]:
+    """Resolve one stage's look and sampler settings for PNG metadata."""
+    resolved = resolve_stage_values(
+        settings,
+        base_checkpoint=base_checkpoint,
+        base_substrate_card=base_substrate_card,
+        base_style_selection=base_style_selection,
+        base_style_prompt_card=base_style_prompt_card,
+    )
+    checkpoint = _as_text(resolved["checkpoint"])
+    backend = normalize_backend(upscale_backend)
+    if stage == "upscale" and backend != "illustrious":
+        backend_ckpt = backend_checkpoint(backend)
+        if backend_ckpt:
+            checkpoint = backend_ckpt
+    return {
+        "enabled": bool(resolved["enabled"]),
+        "checkpoint": checkpoint,
+        "substrate": substrate_snapshot(resolved["substrate_card"]),
+        "style_prompt": style_prompt_card_text(resolved["style_prompt_card"]),
+        "style_loras": style_loras_snapshot(resolved["style_selection"]),
+        "cfg": resolve_run_cfg(resolved["settings"], stage=stage, upscale_backend=upscale_backend),
+        "steps": int(resolved["steps"]),
+        "denoise": float(resolved["denoise"]),
+        "strength": _as_text(resolved["settings"].get("strength")),
+    }
+
+
+def build_save_runs(
+    *,
+    checkpoint: str,
+    substrate_card: dict[str, Any] | None,
+    style_selection: dict[str, Any] | None,
+    style_prompt_card: dict[str, Any] | None,
+    image_settings: dict[str, Any] | None,
+    upscale_settings: dict[str, Any] | None,
+    face_settings: dict[str, Any] | None,
+    upscale_backend: str,
+) -> dict[str, Any]:
+    """Build per-stage run metadata for sampler, upscale, and face detailer."""
+    shared = {
+        "base_checkpoint": checkpoint,
+        "base_substrate_card": substrate_card,
+        "base_style_selection": style_selection,
+        "base_style_prompt_card": style_prompt_card,
+        "upscale_backend": upscale_backend,
+    }
+    return {
+        "sampler": stage_run_snapshot(image_settings, stage="image", **shared),
+        "upscale": stage_run_snapshot(upscale_settings, stage="upscale", **shared),
+        "face": stage_run_snapshot(face_settings, stage="face", **shared),
+    }
+
+
 def build_recipe(
     stages: list[tuple[str, str, str, dict[str, Any]]],
     *,
@@ -245,30 +383,28 @@ def build_recipe(
     final_enabled: bool | None,
     upscale_backend: str = "illustrious",
 ) -> str:
-    """Return a compact recipe suffix for non-default stage choices."""
-    parts: list[str] = []
+    """Return a recipe suffix: _IPUHF tape plus optional backend, _ED, and _nofinal."""
     backend = normalize_backend(upscale_backend)
-    for stage_name, skip_token, strength_token, settings in stages:
-        if not settings["enabled"]:
-            parts.append(skip_token)
-            continue
-        if stage_name == "upscale" and backend != "illustrious":
-            token = backend_recipe_token(backend)
-            if token:
-                parts.append(token)
-            continue
-        strength = settings["strength"] if settings["strength"] in STRENGTH_CHOICES else "medium"
-        if strength != "medium":
-            parts.append(f"{strength_token}{STRENGTH_ABBR.get(strength, strength[:2].upper())}")
-    if eye_enabled is False:
-        parts.append("noeye")
-    elif eye_enabled is True:
-        strength = _as_text(eye_strength) or "medium"
-        if strength != "medium":
-            parts.append(f"e{STRENGTH_ABBR.get(strength, strength[:2].upper())}")
+    by_name = stage_settings_map(stages)
+    missing = normalize_stage_settings({"stage": "image", "enabled": False})
+    tape_chars: list[str] = []
+    for stage_name in RECIPE_STAGE_ORDER:
+        settings = by_name.get(stage_name, missing)
+        tape_chars.append(stage_recipe_char(settings, stage_name=stage_name, upscale_backend=backend))
+    tape = "".join(tape_chars)
+    extras: list[str] = []
+    upscale_settings = by_name.get("upscale", missing)
+    if upscale_settings.get("enabled") and backend != "illustrious":
+        token = backend_recipe_token(backend)
+        if token:
+            extras.append(f"_{token}")
+    if eye_enabled is True:
+        extras.append("_ED")
     if final_enabled is False:
-        parts.append("nofinal")
-    return f"_{'_'.join(parts)}" if parts else ""
+        extras.append("_nofinal")
+    if tape == RECIPE_BASELINE_TAPE and not extras:
+        return ""
+    return f"_{tape}{''.join(extras)}"
 
 
 def labels_hash(payload: dict[str, Any]) -> str:
@@ -297,6 +433,7 @@ def build_save_labels(
     project: str = "",
     group: str = "",
     upscale_backend: str = "illustrious",
+    style_prompt_card: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build folder and filename tokens from cards and stage settings."""
     character = sanitize_segment(card_id(character_card, "character"), "character")
@@ -399,6 +536,16 @@ def build_save_labels(
         "mode": "",
         "hash": "",
     }
+    runs = build_save_runs(
+        checkpoint=checkpoint,
+        substrate_card=substrate_card,
+        style_selection=style_selection,
+        style_prompt_card=style_prompt_card,
+        image_settings=image_settings,
+        upscale_settings=upscale_settings,
+        face_settings=face_settings,
+        upscale_backend=backend,
+    )
     hash_payload = {
         "tokens": {key: value for key, value in tokens.items() if key != "hash"},
         "character_lora": character_lora_name,
@@ -408,6 +555,7 @@ def build_save_labels(
         "recipe": recipe,
         "seed": int(seed),
         "upscale_backend": backend,
+        "runs": runs,
     }
     tokens["hash"] = labels_hash(hash_payload)
     return {
@@ -419,6 +567,7 @@ def build_save_labels(
         "recipe": recipe,
         "upscale_backend": backend,
         "upscale_backend_label": backend_label(backend),
+        "runs": runs,
     }
 
 
@@ -560,6 +709,7 @@ class ResolveSaveLabels:
                 "clothing_card": ("CLOTHING_CARD",),
                 "substrate_card": ("SUBSTRATE_CARD",),
                 "style_selection": ("STYLE_SELECTION",),
+                "style_prompt_card": ("STYLE_PROMPT_CARD",),
                 "image_settings": ("STAGE_SETTINGS",),
                 "polish_settings": ("STAGE_SETTINGS",),
                 "upscale_settings": ("STAGE_SETTINGS",),
@@ -586,6 +736,7 @@ class ResolveSaveLabels:
         clothing_card: dict[str, Any] | None = None,
         substrate_card: dict[str, Any] | None = None,
         style_selection: dict[str, Any] | None = None,
+        style_prompt_card: dict[str, Any] | None = None,
         image_settings: dict[str, Any] | None = None,
         polish_settings: dict[str, Any] | None = None,
         upscale_settings: dict[str, Any] | None = None,
@@ -604,12 +755,13 @@ class ResolveSaveLabels:
             clothing_card=clothing_card,
             substrate_card=substrate_card,
             style_selection=style_selection,
+            style_prompt_card=style_prompt_card,
             image_settings=image_settings,
             polish_settings=polish_settings,
             upscale_settings=upscale_settings,
             upscale_polish_settings=upscale_polish_settings,
             face_settings=face_settings,
-            eye_enabled=None if eye_enabled is None else _as_bool(eye_enabled, True),
+            eye_enabled=None if eye_enabled is None else _as_bool(eye_enabled, False),
             eye_strength=eye_strength,
             eye_checkpoint=eye_checkpoint,
             final_enabled=None if final_enabled is None else _as_bool(final_enabled, True),
@@ -713,6 +865,19 @@ class SaveImage:
             metadata["upscale_backend_label"] = _as_text(
                 labels.get("upscale_backend_label") or backend_label(metadata["upscale_backend"])
             )
+            runs = labels.get("runs")
+            if isinstance(runs, dict):
+                metadata["artsy_runs"] = runs
+                for run_key, run_payload in runs.items():
+                    if not isinstance(run_payload, dict):
+                        continue
+                    prefix = f"artsy_{run_key}"
+                    metadata[f"{prefix}_checkpoint"] = _as_text(run_payload.get("checkpoint"))
+                    substrate = run_payload.get("substrate") if isinstance(run_payload.get("substrate"), dict) else {}
+                    metadata[f"{prefix}_substrate"] = _as_text(substrate.get("id"))
+                    metadata[f"{prefix}_style_prompt"] = _as_text(run_payload.get("style_prompt"))
+                    metadata[f"{prefix}_style_loras"] = run_payload.get("style_loras") or []
+                    metadata[f"{prefix}_cfg"] = run_payload.get("cfg")
         metadata.update(scene_metadata(scene))
         saved: list[str] = []
         frames = list(images)

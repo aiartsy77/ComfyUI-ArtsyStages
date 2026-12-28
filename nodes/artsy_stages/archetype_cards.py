@@ -15,7 +15,7 @@ from .cards import (
     _apply_defaults,
     empty_character_card,
 )
-from .config import PACK_ROOT, get_archetype_cards_dir, get_archetype_cards_path_setting
+from .config import PACK_ROOT, get_archetype_cards_dir, get_archetype_cards_path_setting, get_card_template_path
 from .favorites import path_is_favorite, update_favorite_paths
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
@@ -55,7 +55,7 @@ def _posix_relative(path: Path, root: Path) -> str:
 
 
 def get_template_yaml() -> str:
-    template_path = PACK_ROOT / "archetype_card.yaml"
+    template_path = get_card_template_path("archetype_card.yaml")
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
     return yaml.safe_dump(
@@ -338,7 +338,7 @@ def _build_archetype_catalog(*, include_template: bool) -> dict[str, Any]:
         "configured_path": get_archetype_cards_path_setting(),
         "directory": str(get_archetype_cards_dir()),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(PACK_ROOT / "archetype_card.yaml"),
+        "template_file": str(get_card_template_path("archetype_card.yaml")),
         "cards": cards,
         "folders": list_archetype_card_folders(),
         "template": empty_archetype_card() if include_template else {},

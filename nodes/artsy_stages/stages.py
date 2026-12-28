@@ -45,6 +45,20 @@ REFINE_PRESETS: dict[str, tuple[int, float]] = {
 }
 
 # Image keeps denoise at 1.0 and scales steps. Refine stages use the polish table.
+DEFAULT_STAGE_CFG: dict[str, float] = {
+    "image": 3.0,
+    "polish": 3.0,
+    "upscale": 3.0,
+    "face": 3.0,
+}
+
+
+def default_stage_cfg(stage: str) -> float:
+    """Return the default sampler CFG for a stage."""
+    chosen = _as_text(stage) or "image"
+    return float(DEFAULT_STAGE_CFG.get(chosen, DEFAULT_STAGE_CFG["image"]))
+
+
 STRENGTH_PRESETS: dict[str, dict[str, tuple[int, float]]] = {
     "image": {
         "light": (16, 1.0),
@@ -343,6 +357,8 @@ def empty_stage_settings(stage: str = "image") -> dict[str, Any]:
         "style_selection": "[]",
         "override_style_prompt": False,
         "style_prompt": "",
+        "override_cfg": False,
+        "cfg": default_stage_cfg(stage if stage in STAGE_CHOICES else "image"),
     }
 
 
@@ -378,6 +394,8 @@ def normalize_stage_settings(settings: dict[str, Any] | None) -> dict[str, Any]:
             "style_selection": _as_text(raw.get("style_selection")) or "[]",
             "override_style_prompt": _as_bool(raw.get("override_style_prompt")),
             "style_prompt": _as_text(raw.get("style_prompt")),
+            "override_cfg": _as_bool(raw.get("override_cfg")),
+            "cfg": _as_float(raw.get("cfg"), default_stage_cfg(stage)),
         }
     )
     return normalized
@@ -607,6 +625,8 @@ class StageSettings:
                 "style_selection": ("STRING", {"default": "[]", "multiline": False}),
                 "override_style_prompt": ("BOOLEAN", {"default": False}),
                 "style_prompt": ("STRING", {"default": "", "multiline": False}),
+                "override_cfg": ("BOOLEAN", {"default": False}),
+                "cfg": ("FLOAT", {"default": 3.0, "min": 0.0, "max": 30.0, "step": 0.5}),
             },
         }
 
@@ -632,6 +652,8 @@ class StageSettings:
         style_selection: str = "[]",
         override_style_prompt: bool = False,
         style_prompt: str = "",
+        override_cfg: bool = False,
+        cfg: float = 3.0,
     ) -> tuple[dict[str, Any]]:
         settings = normalize_stage_settings(
             {
@@ -650,6 +672,8 @@ class StageSettings:
                 "style_selection": style_selection,
                 "override_style_prompt": override_style_prompt,
                 "style_prompt": style_prompt,
+                "override_cfg": override_cfg,
+                "cfg": cfg,
             }
         )
         return (settings,)

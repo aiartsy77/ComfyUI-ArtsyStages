@@ -37,12 +37,12 @@ Configurable paths in `config.yaml`:
 
 ```yaml
 paths:
-  character_cards: /cards/characters
-  perspective_cards: /cards/perspectives
-  expression_cards: /cards/expressions
-  pose_cards: /cards/poses
-  substrate_cards: /cards/substrates
-  style_cards: /cards/styles
+  character_cards: /cards/illustrious/characters
+  perspective_cards: /cards/illustrious/perspectives
+  expression_cards: /cards/illustrious/expressions
+  pose_cards: /cards/illustrious/poses
+  substrate_cards: /cards/illustrious/substrates
+  style_cards: /cards/illustrious/styles
   openpose: ""   # absolute or pack-relative folder of OpenPose images
 ```
 
@@ -75,7 +75,7 @@ Shared fields on every scene card:
 | `tags` | Free labels for filtering and conditions |
 | `notes` | Optional author notes, never sent to the prompt |
 
-Empty templates live at pack root, like `character_card.yaml`:
+Empty templates live under `templates/illustrious/`, like `character_card.yaml`:
 
 - `perspective_card.yaml`
 - `expression_card.yaml`

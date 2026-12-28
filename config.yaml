@@ -3,18 +3,19 @@
 # unless that absolute path already exists on disk).
 
 paths:
-  character_cards: /cards/characters
-  archetype_cards: /cards/archetypes
-  clothing_cards: /cards/clothing
-  location_cards: /cards/locations
-  perspective_cards: /cards/perspectives
-  expression_cards: /cards/expressions
-  pose_cards: /cards/poses
-  base_prompt_cards: /cards/base_prompts
-  style_prompt_cards: /cards/style_prompts
-  extra_cards: /cards/extras
-  substrate_cards: /cards/substrates
-  style_cards: /cards/styles
+  character_cards: /cards/illustrious/characters
+  archetype_cards: /cards/illustrious/archetypes
+  clothing_cards: /cards/illustrious/clothing
+  location_cards: /cards/illustrious/locations
+  perspective_cards: /cards/illustrious/perspectives
+  expression_cards: /cards/illustrious/expressions
+  pose_cards: /cards/illustrious/poses
+  base_prompt_cards: /cards/illustrious/base_prompts
+  style_prompt_cards: /cards/illustrious/style_prompts
+  extra_cards: /cards/illustrious/extras
+  substrate_cards: /cards/illustrious/substrates
+  style_cards: /cards/illustrious/styles
+  upscale_prompt_cards: /cards/upscale
   openpose: "D:/ai/ai-data/controlnet_poses"
 
 # Output naming. The workflow Resolve Save Path node can override gallery_root.

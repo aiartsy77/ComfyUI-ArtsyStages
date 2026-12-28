@@ -10,7 +10,7 @@ from typing import Any
 
 import yaml
 
-from .config import PACK_ROOT, get_character_cards_dir, get_character_cards_path_setting
+from .config import PACK_ROOT, get_card_template_path, get_character_cards_dir, get_character_cards_path_setting
 from .favorites import path_is_favorite, update_favorite_paths
 from .loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
@@ -212,7 +212,7 @@ def apply_character_overrides(
 
 def get_template_yaml() -> str:
     """Return the character card template YAML text."""
-    template_path = PACK_ROOT / "character_card.yaml"
+    template_path = get_card_template_path("character_card.yaml")
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
     return yaml.safe_dump(
@@ -365,7 +365,7 @@ def _build_character_catalog(*, include_template: bool) -> dict[str, Any]:
         "configured_path": get_character_cards_path_setting(),
         "directory": str(get_character_cards_dir()),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(PACK_ROOT / "character_card.yaml"),
+        "template_file": str(get_card_template_path("character_card.yaml")),
         "cards": cards,
         "folders": list_character_card_folders(),
         "template": empty_character_card() if include_template else {},

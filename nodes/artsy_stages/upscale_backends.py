@@ -14,7 +14,8 @@ from .prompts import (
     merge_prompt_parts,
     parts_from_scene,
 )
-from .scene_cards import load_scene_card, resolve_scene_card_path
+from .config import resolve_upscale_prompt_card_path
+from .scene_cards import load_upscale_prompt_card
 from .stages import (
     DEFAULT_UPSCALE_BY,
     PIXEL_MULTIPLE,
@@ -64,6 +65,31 @@ UPSCALE_BACKEND_RECIPE: dict[str, str] = {
     "flux_2_klein_base_9b": "ukleinb",
     "flux_2_klein_4b": "uklein4",
     "flux_2_klein_base_4b": "uklein4b",
+}
+
+UPSCALE_BACKEND_CFG: dict[str, float] = {
+    "illustrious": 3.0,
+    "krea_2": 4.0,
+    "krea_2_turbo": 1.0,
+    "minimax_h3_image": 4.0,
+    "moss": 5.0,
+    "flux_dev": 3.5,
+    "flux_2_klein_9b": 1.0,
+    "flux_2_klein_base_9b": 4.0,
+    "flux_2_klein_4b": 1.0,
+    "flux_2_klein_base_4b": 4.0,
+}
+
+UPSCALE_BACKEND_CHECKPOINT: dict[str, str] = {
+    "krea_2": "krea2/hyphoria_krea2_int8_convrot.safetensors",
+    "krea_2_turbo": "krea2/krea2_turbo_fp8_scaled.safetensors",
+    "minimax_h3_image": "minimax/minimax_h3_image_pruned_int8_convrot.safetensors",
+    "moss": "moss/moss_image_sft_int8_convrot.safetensors",
+    "flux_dev": "flux/flux_dev.safetensors",
+    "flux_2_klein_9b": "flux/flux-2-klein-9b-fp8.safetensors",
+    "flux_2_klein_base_9b": "flux/flux-2-klein-base-9b-fp8.safetensors",
+    "flux_2_klein_4b": "flux/flux-2-klein-4b-fp8.safetensors",
+    "flux_2_klein_base_4b": "flux/flux-2-klein-base-4b.safetensors",
 }
 
 UPSCALE_BACKEND_PROMPT_FILES: dict[str, str] = {
@@ -121,6 +147,16 @@ def backend_label(value: Any) -> str:
 def backend_recipe_token(value: Any) -> str:
     """Return a compact filename token for a non-illustrious backend."""
     return UPSCALE_BACKEND_RECIPE.get(normalize_backend(value), "")
+
+
+def backend_cfg(value: Any) -> float:
+    """Return the KSampler CFG used for an upscale backend branch."""
+    return float(UPSCALE_BACKEND_CFG.get(normalize_backend(value), UPSCALE_BACKEND_CFG["illustrious"]))
+
+
+def backend_checkpoint(value: Any) -> str:
+    """Return the checkpoint filename used by a non-illustrious upscale backend."""
+    return UPSCALE_BACKEND_CHECKPOINT.get(normalize_backend(value), "")
 
 
 def backend_group_enabled(enabled: bool, backend: str, target: str) -> bool:
@@ -265,7 +301,7 @@ def load_backend_upscale_prompt_card(backend: Any) -> dict[str, Any]:
     filename = UPSCALE_BACKEND_PROMPT_FILES.get(key)
     if not filename:
         raise ValueError(f"No upscale prompt card mapped for backend: {backend_label(key)}")
-    return load_scene_card("base_prompt", filename)
+    return load_upscale_prompt_card(filename)
 
 
 def resolve_backend_upscale_prompt_card(backend: Any, card: dict[str, Any] | None) -> dict[str, Any]:
@@ -307,7 +343,7 @@ class LoadBackendUpscaleBasePromptCard:
     def IS_CHANGED(cls, backend: str) -> float:
         try:
             filename = UPSCALE_BACKEND_PROMPT_FILES[normalize_backend(backend)]
-            return resolve_scene_card_path("base_prompt", filename).stat().st_mtime
+            return resolve_upscale_prompt_card_path(filename).stat().st_mtime
         except (OSError, ValueError, KeyError):
             return 0.0
 

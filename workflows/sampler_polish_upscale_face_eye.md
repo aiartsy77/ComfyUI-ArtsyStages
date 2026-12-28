@@ -130,7 +130,7 @@ Each backend group typically:
 - `Get_upscale_prompt` → per-group **`Upscale LoRAs …`** → CLIP encode  
 - **`UpscaleBackendLoras`** applies LoRAs on MODEL/CLIP, outputs leftover **`extra`** trigger text, and appends that text to the positive prompt on a new line  
 - Checkpoint/VAE/sampler tuned in `scripts/patch_sampler_upscale_backends.py`  
-- Base prompt YAML under `cards/base_prompts/UPSCALE_*.yaml`
+- Upscale prompt YAML under `cards/upscale/UPSCALE_*.yaml`
 
 **Shared resolver (Upscale handling group):**
 
@@ -195,7 +195,7 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 
 ## Related project files
 
-- Backend prompt YAML: `cards/base_prompts/UPSCALE_*.yaml`  
+- Backend prompt YAML: `cards/upscale/UPSCALE_*.yaml`  
 - Upscale backend definitions: `nodes/artsy_stages/upscale_backends.py`  
 - Prompt fill / strip rules: `nodes/artsy_stages/prompts.py`  
 - UI backend labels: `js/upscale_backend.js`
