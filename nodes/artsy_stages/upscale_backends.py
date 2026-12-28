@@ -11,6 +11,8 @@ from .prompts import (
     _cleanup_prompt,
     build_backend_upscale_prompt_parts,
     fill_base_prompt,
+    merge_prompt_parts,
+    parts_from_scene,
 )
 from .scene_cards import load_scene_card, resolve_scene_card_path
 from .stages import (
@@ -268,9 +270,14 @@ def load_backend_upscale_prompt_card(backend: Any) -> dict[str, Any]:
 
 def resolve_backend_upscale_prompt_card(backend: Any, card: dict[str, Any] | None) -> dict[str, Any]:
     """Pick an override card or the default YAML for this backend."""
+    key = normalize_backend(backend)
+    if key == "illustrious":
+        if isinstance(card, dict) and _as_text(card.get("prompt")):
+            return card
+        raise ValueError("Illustrious upscale requires an image base prompt card on the card input.")
     if isinstance(card, dict) and _as_text(card.get("prompt")):
         card_backend = _as_text(card.get("upscale_backend"))
-        if not card_backend or normalize_backend(card_backend) == normalize_backend(backend):
+        if not card_backend or normalize_backend(card_backend) == key:
             return card
     return load_backend_upscale_prompt_card(backend)
 
@@ -315,7 +322,16 @@ class LoadBackendUpscaleBasePromptCard:
 
 
 class ResolveBackendUpscalePrompt:
-    """Fill a backend-specific upscale prompt without Illustrious LoRA slots."""
+    """Resolve the upscale positive prompt for the chosen backend."""
+
+    @staticmethod
+    def _prompt_for_illustrious(
+        prompt_card: dict[str, Any],
+        scene: dict[str, Any] | None,
+        parts: dict[str, Any] | None,
+    ) -> tuple[str, list[str]]:
+        merged = merge_prompt_parts(parts_from_scene(scene), parts)
+        return fill_base_prompt(_card_prompt(prompt_card, "Image"), merged)
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -346,16 +362,22 @@ class ResolveBackendUpscalePrompt:
         parts: dict[str, Any] | None = None,
         extra: str = "",
     ) -> tuple[str, str, str]:
+        key = normalize_backend(backend)
         prompt_card = resolve_backend_upscale_prompt_card(backend, card)
-        built = build_backend_upscale_prompt_parts(
-            scene=scene,
-            character_card=character_card,
-            parts=parts,
-            extra=extra or "",
-        )
-        prompt, missing = fill_base_prompt(_card_prompt(prompt_card, "Image"), built)
+        if key == "illustrious":
+            prompt, missing = self._prompt_for_illustrious(prompt_card, scene, parts)
+            cleaned = _cleanup_prompt(prompt)
+        else:
+            built = build_backend_upscale_prompt_parts(
+                scene=scene,
+                character_card=character_card,
+                parts=parts,
+                extra=extra or "",
+            )
+            prompt, missing = fill_base_prompt(_card_prompt(prompt_card, "Image"), built)
+            cleaned = sanitize_backend_upscale_prompt(prompt)
         template_id = _as_text(prompt_card.get("id")) or _as_text(prompt_card.get("name"))
-        return (sanitize_backend_upscale_prompt(prompt), ", ".join(missing), template_id)
+        return (cleaned, ", ".join(missing), template_id)
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {

@@ -10,7 +10,8 @@ DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "sampler_
 CONTROL_NODE = 282
 SCENE_GET = 204
 CHARACTER_GET = 205
-IMAGE_PROMPT_GET = 206
+IMAGE_BASE_PROMPT_GET = 442
+UPSCALE_PARTS_NODE = 68
 RESOLVER_NODE = 460
 UPSCALE_CONTROL_OUTPUT_BACKEND = 2
 
@@ -97,6 +98,10 @@ def patch_workflow(path: Path) -> None:
             "STRING",
         )
 
+    card_idx = input_slot(resolver, "card")
+    if resolver["inputs"][card_idx].get("link") is None:
+        add_link(data, IMAGE_BASE_PROMPT_GET, 0, RESOLVER_NODE, card_idx, "BASE_PROMPT_CARD")
+
     scene_idx = input_slot(resolver, "scene")
     if resolver["inputs"][scene_idx].get("link") is None:
         add_link(data, SCENE_GET, 0, RESOLVER_NODE, scene_idx, "SCENE")
@@ -105,14 +110,14 @@ def patch_workflow(path: Path) -> None:
     if resolver["inputs"][character_idx].get("link") is None:
         add_link(data, CHARACTER_GET, 0, RESOLVER_NODE, character_idx, "CHARACTER_CARD")
 
+    parts_idx = input_slot(resolver, "parts")
+    if resolver["inputs"][parts_idx].get("link") is None:
+        add_link(data, UPSCALE_PARTS_NODE, 0, RESOLVER_NODE, parts_idx, "PROMPT_PARTS")
+
     if len(resolver.get("outputs") or []) < 3:
         resolver["outputs"].append(
             {"name": "template_id", "type": "STRING", "slot_index": 2, "links": []}
         )
-
-    image_get = node_by_id(data["nodes"], IMAGE_PROMPT_GET)
-    if image_get["outputs"][0].get("links") == []:
-        image_get["outputs"][0]["links"] = None
 
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
     print(f"Updated {path} last_link_id={data['last_link_id']}")

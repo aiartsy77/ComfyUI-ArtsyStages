@@ -2,7 +2,7 @@
   "id": "7a80415a-105b-4002-9432-d3610c881141",
   "revision": 0,
   "last_node_id": 502,
-  "last_link_id": 685,
+  "last_link_id": 687,
   "nodes": [
     {
       "id": 1,
@@ -3227,7 +3227,8 @@
           "slot_index": 0,
           "links": [
             158,
-            626
+            626,
+            687
           ]
         },
         {
@@ -21881,7 +21882,8 @@
           "name": "BASE_PROMPT_CARD",
           "type": "BASE_PROMPT_CARD",
           "links": [
-            625
+            625,
+            686
           ]
         }
       ],
@@ -22387,9 +22389,7 @@
         {
           "name": "PROMPT_PARTS",
           "type": "PROMPT_PARTS",
-          "links": [
-            629
-          ]
+          "links": []
         }
       ],
       "title": "Get_base_parts",
@@ -22431,7 +22431,7 @@
         {
           "name": "card",
           "type": "BASE_PROMPT_CARD",
-          "link": null
+          "link": 686
         },
         {
           "name": "scene",
@@ -22449,7 +22449,7 @@
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
-          "link": 629
+          "link": 687
         },
         {
           "name": "extra",
@@ -27253,14 +27253,6 @@
       "STRING"
     ],
     [
-      629,
-      459,
-      0,
-      460,
-      5,
-      "PROMPT_PARTS"
-    ],
-    [
       630,
       460,
       0,
@@ -28843,6 +28835,22 @@
       460,
       3,
       "CHARACTER_CARD"
+    ],
+    [
+      686,
+      442,
+      0,
+      460,
+      1,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      687,
+      68,
+      0,
+      460,
+      4,
+      "PROMPT_PARTS"
     ]
   ],
   "groups": [
