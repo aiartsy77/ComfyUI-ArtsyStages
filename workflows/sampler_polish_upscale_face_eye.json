@@ -15966,7 +15966,7 @@
       ],
       "size": [
         280,
-        246
+        292
       ],
       "flags": {},
       "order": 138,
@@ -15981,7 +15981,7 @@
           "input_ue_unconnectable": {}
         },
         "widgetHeights": {
-          "resolution_ui": 118
+          "resolution_ui": 124
         }
       },
       "inputs": [],
@@ -16018,7 +16018,8 @@
         1.8,
         1.01,
         "2:3",
-        1.99
+        1.99,
+        "32"
       ],
       "widgets_values_named": {
         "resolution_ui": "",
@@ -16028,7 +16029,8 @@
         "upscale_by": 1.8,
         "megapixels": 1.01,
         "ratio": "2:3",
-        "upscale_megapixels": 1.99
+        "upscale_megapixels": 1.99,
+        "multiple": "32"
       },
       "color": "#222",
       "bgcolor": "#000"

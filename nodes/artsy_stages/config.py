@@ -11,6 +11,7 @@ import yaml
 PACK_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = PACK_ROOT / "config.yaml"
 ILLUSTRIOUS_TEMPLATE_DIR = PACK_ROOT / "templates" / "illustrious"
+CHECKPOINT_TEMPLATE_DIR = PACK_ROOT / "templates" / "checkpoints"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
@@ -27,7 +28,15 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "substrate_cards": "/cards/illustrious/substrates",
         "style_cards": "/cards/illustrious/styles",
         "upscale_prompt_cards": "/cards/upscale",
+        "checkpoint_cards": "/cards/checkpoints",
         "openpose": "",
+    },
+    "checkpoint_defaults": {
+        "krea_2": {
+            "loader": "krea2",
+            "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+            "vae": "qwen_image_vae.safetensors",
+        },
     },
     "save": {
         "gallery_root": "D:/ai_galleries3",
@@ -121,6 +130,11 @@ def get_card_template_path(filename: str) -> Path:
     return ILLUSTRIOUS_TEMPLATE_DIR / filename
 
 
+def get_checkpoint_template_path(filename: str = "checkpoint_card.yaml") -> Path:
+    """Return the path to a checkpoint card YAML template."""
+    return CHECKPOINT_TEMPLATE_DIR / filename
+
+
 def resolve_upscale_prompt_card_path(filename: str | Path) -> Path:
     """Resolve a YAML file under the configured upscale prompt card folder."""
     text = str(filename).replace("\\", "/").strip()
@@ -181,6 +195,18 @@ def save_mode_choices() -> list[str]:
     if default in names:
         names = [default] + [name for name in names if name != default]
     return names
+
+
+def get_checkpoint_family_defaults(family: str = "") -> dict[str, Any]:
+    """Return default loader, text encoder, and VAE paths for a checkpoint card family."""
+    config = load_config()
+    rows = config.get("checkpoint_defaults", {})
+    if not isinstance(rows, dict):
+        rows = DEFAULT_CONFIG.get("checkpoint_defaults", {})
+    wanted = (family or "").strip()
+    if wanted and wanted in rows and isinstance(rows[wanted], dict):
+        return copy.deepcopy(rows[wanted])
+    return {}
 
 
 def get_gallery_root(override: str = "") -> Path:

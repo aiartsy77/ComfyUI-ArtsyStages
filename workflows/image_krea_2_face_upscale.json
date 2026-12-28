@@ -1,0 +1,6695 @@
+{
+  "id": "e83cdba1-e5ac-4859-9b2a-8b3a1171610b",
+  "revision": 0,
+  "last_node_id": 115,
+  "last_link_id": 107,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1326.177597452844,
+        -1140.315441048824
+      ],
+      "size": [
+        340.00000000000006,
+        197.54521585338074
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Sampler Positive",
+      "widgets_values": [
+        "A waist-up digital illustration of a young woman standing in a sunlit studio, facing the camera with a calm expression. She has shoulder-length dark hair, warm brown eyes, and wears a simple cream blouse. Soft window light from the left, muted cream and slate colors, shallow depth of field."
+      ],
+      "widgets_values_named": {
+        "value": "A waist-up digital illustration of a young woman standing in a sunlit studio, facing the camera with a calm expression. She has shoulder-length dark hair, warm brown eyes, and wears a simple cream blouse. Soft window light from the left, muted cream and slate colors, shallow depth of field."
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1699.9999999999995,
+        -1082.7702251954431
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Sampler Negative",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1326.177597452844,
+        -873.4217472043556
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Face Positive",
+      "widgets_values": [
+        "Close-up portrait of a young woman looking toward the camera, with natural skin texture, warm brown eyes, and shoulder-length dark hair. Soft window light from the left on her face."
+      ],
+      "widgets_values_named": {
+        "value": "Close-up portrait of a young woman looking toward the camera, with natural skin texture, warm brown eyes, and shoulder-length dark hair. Soft window light from the left on her face."
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1693.088798726422,
+        -876.7013847966755
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Face Negative",
+      "widgets_values": [
+        "blurry face, distorted features, extra eyes, watermark, text"
+      ],
+      "widgets_values_named": {
+        "value": "blurry face, distorted features, extra eyes, watermark, text"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1326.177597452844,
+        -670.6325443979078
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Upscale Positive",
+      "widgets_values": [
+        "A digital illustration with sharper textures and cleaner edges, consistent lighting and colors."
+      ],
+      "widgets_values_named": {
+        "value": "A digital illustration with sharper textures and cleaner edges, consistent lighting and colors."
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1683.9658414417465,
+        -670.6325443979078
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Upscale Negative",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 7,
+      "type": "ArtsyStages_Seed",
+      "pos": [
+        1474.231826203509,
+        -448.9655717844162
+      ],
+      "size": [
+        240,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_Seed",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        430713972879390,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "seed": 430713972879390,
+        "control_after_generate": "randomize"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 9,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        448.10682663305073,
+        -1130.4217472043556
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            10,
+            12
+          ]
+        }
+      ],
+      "title": "Face Enabled",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 10,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        849.5005471283705,
+        -1130.4217472043556
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            11,
+            13
+          ]
+        }
+      ],
+      "title": "Upscale Enabled",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 11,
+      "type": "Group Controller",
+      "pos": [
+        1340,
+        -300
+      ],
+      "size": [
+        420,
+        350
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "properties": {
+        "controls": [
+          {
+            "key": "Face detailer",
+            "label": "Face detailer",
+            "enabled": true,
+            "disableMode": "bypass",
+            "invert": false
+          },
+          {
+            "key": "Pixel upscale",
+            "label": "Pixel upscale",
+            "enabled": true,
+            "disableMode": "bypass",
+            "invert": false
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "Face detailer",
+          "type": "BOOLEAN",
+          "link": 12
+        },
+        {
+          "name": "Pixel upscale",
+          "type": "BOOLEAN",
+          "link": 13
+        },
+        {
+          "name": "↦ patch",
+          "type": "SWITCHBOARD_PATCH",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 12,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -1140.315441048824
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 49,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "sampler_prompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_sampler_prompt",
+      "widgets_values": [
+        "sampler_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_prompt"
+      }
+    },
+    {
+      "id": 13,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -1080.315441048824
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "sampler_negative",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_sampler_negative",
+      "widgets_values": [
+        "sampler_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_negative"
+      }
+    },
+    {
+      "id": 14,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -1020.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 51,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "face_prompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_face_prompt",
+      "widgets_values": [
+        "face_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_prompt"
+      }
+    },
+    {
+      "id": 15,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -960.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 52,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "face_negative",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_face_negative",
+      "widgets_values": [
+        "face_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_negative"
+      }
+    },
+    {
+      "id": 16,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -900.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 53,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "upscale_prompt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_upscale_prompt",
+      "widgets_values": [
+        "upscale_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_prompt"
+      }
+    },
+    {
+      "id": 17,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -840.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 54,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "upscale_negative",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_upscale_negative",
+      "widgets_values": [
+        "upscale_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_negative"
+      }
+    },
+    {
+      "id": 18,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -780.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 55,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "seed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 19,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -720.3154410488239
+      ],
+      "size": [
+        213.9943750243207,
+        69.99700991530746
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 71,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "width",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Set_width",
+      "widgets_values": [
+        "width"
+      ],
+      "widgets_values_named": {
+        "Constant": "width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 20,
+      "type": "SetNode",
+      "pos": [
+        2159.224566040477,
+        -660.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 72,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "height",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 107
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Set_height",
+      "widgets_values": [
+        "height"
+      ],
+      "widgets_values_named": {
+        "Constant": "height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 21,
+      "type": "SetNode",
+      "pos": [
+        -352.85653842949,
+        -750.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 56,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "face_enabled",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_face_enabled",
+      "widgets_values": [
+        "face_enabled"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_enabled"
+      }
+    },
+    {
+      "id": 22,
+      "type": "SetNode",
+      "pos": [
+        -362.6315399553689,
+        -697.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 57,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "upscale_enabled",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_upscale_enabled",
+      "widgets_values": [
+        "upscale_enabled"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_enabled"
+      }
+    },
+    {
+      "id": 23,
+      "type": "ArtsyStages_LoadCheckpointCard",
+      "pos": [
+        2749.4252053890364,
+        -1153.9294973009723
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_LoadCheckpointCard",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "CHECKPOINT_CARD",
+          "link": 94
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "links": [
+            16,
+            17,
+            28
+          ]
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "links": [
+            26,
+            29
+          ]
+        },
+        {
+          "name": "checkpoint",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 24,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -1052.684558951176
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "Get_sampler_prompt",
+      "widgets_values": [
+        "sampler_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_prompt"
+      }
+    },
+    {
+      "id": 25,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -992.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "Get_sampler_negative",
+      "widgets_values": [
+        "sampler_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_negative"
+      }
+    },
+    {
+      "id": 26,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -932.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 27,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -872.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "title": "Get_width",
+      "widgets_values": [
+        "width"
+      ],
+      "widgets_values_named": {
+        "Constant": "width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 28,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -812.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Get_height",
+      "widgets_values": [
+        "height"
+      ],
+      "widgets_values_named": {
+        "Constant": "height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 29,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2788.5189882023597,
+        -962.9294973009723
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 86,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 18
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Sampler Positive Encode",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 30,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2790.310656140592,
+        -815.3154410488239
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 87,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 19
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "Sampler Negative Encode",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 31,
+      "type": "EmptyLatentImage",
+      "pos": [
+        2955.841526477493,
+        -667.7013847966755
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "EmptyLatentImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 22
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "widgets_values": [
+        832,
+        1216,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 832,
+        "height": 1216,
+        "batch_size": 1
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 32,
+      "type": "KSampler",
+      "pos": [
+        3302.388119391337,
+        -1114.315441048824
+      ],
+      "size": [
+        320,
+        474
+      ],
+      "flags": {},
+      "order": 92,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 15
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 95
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 96
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": 103
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": 105
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 21
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "Krea 2 Sampler",
+      "widgets_values": [
+        0,
+        "fixed",
+        8,
+        1,
+        "er_sde",
+        "beta",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "er_sde",
+        "scheduler": "beta",
+        "denoise": 1
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 33,
+      "type": "VAEDecode",
+      "pos": [
+        3662.388119391337,
+        -1074.315441048824
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {},
+      "order": 94,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 25
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 34,
+      "type": "SetNode",
+      "pos": [
+        3722.388119391337,
+        -940.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 85,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "model",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_model",
+      "widgets_values": [
+        "model"
+      ],
+      "widgets_values_named": {
+        "Constant": "model"
+      }
+    },
+    {
+      "id": 35,
+      "type": "SetNode",
+      "pos": [
+        3722.388119391337,
+        -880.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 88,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "clip",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_clip",
+      "widgets_values": [
+        "clip"
+      ],
+      "widgets_values_named": {
+        "Constant": "clip"
+      }
+    },
+    {
+      "id": 36,
+      "type": "SetNode",
+      "pos": [
+        3722.388119391337,
+        -820.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 89,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "vae",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_vae",
+      "widgets_values": [
+        "vae"
+      ],
+      "widgets_values_named": {
+        "Constant": "vae"
+      }
+    },
+    {
+      "id": 37,
+      "type": "SetNode",
+      "pos": [
+        3722.388119391337,
+        -760.3154410488239
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 96,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "sampler_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_sampler_image",
+      "widgets_values": [
+        "sampler_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_image"
+      }
+    },
+    {
+      "id": 38,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        -311.50044283465144
+      ],
+      "size": [
+        236.12727966308594,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "title": "Get_reviewed_sampler_image",
+      "widgets_values": [
+        "reviewed_sampler_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_sampler_image"
+      }
+    },
+    {
+      "id": 39,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        -251.5004428346515
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "title": "Get_model",
+      "widgets_values": [
+        "model"
+      ],
+      "widgets_values_named": {
+        "Constant": "model"
+      }
+    },
+    {
+      "id": 40,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        -191.5004428346515
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            35,
+            38,
+            39
+          ]
+        }
+      ],
+      "title": "Get_clip",
+      "widgets_values": [
+        "clip"
+      ],
+      "widgets_values_named": {
+        "Constant": "clip"
+      }
+    },
+    {
+      "id": 41,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        -131.5004428346515
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "Get_vae",
+      "widgets_values": [
+        "vae"
+      ],
+      "widgets_values_named": {
+        "Constant": "vae"
+      }
+    },
+    {
+      "id": 42,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        -71.5004428346515
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 43,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        -11.500442834651778
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "title": "Get_face_prompt",
+      "widgets_values": [
+        "face_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_prompt"
+      }
+    },
+    {
+      "id": 44,
+      "type": "GetNode",
+      "pos": [
+        2496.412977684304,
+        48.499557165348165
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "Get_face_negative",
+      "widgets_values": [
+        "face_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_negative"
+      }
+    },
+    {
+      "id": 45,
+      "type": "UltralyticsDetectorProvider",
+      "pos": [
+        2736.4129776843047,
+        -254.45017548451028
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "0.49.3",
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            44
+          ]
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "bbox/face_yolov8m.pt"
+      ],
+      "widgets_values_named": {
+        "model_name": "bbox/face_yolov8m.pt"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 46,
+      "type": "SAMLoader",
+      "pos": [
+        2738.7129807360625,
+        -122.45017548451028
+      ],
+      "size": [
+        320,
+        82
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "0.49.3",
+        "Node name for S&R": "SAMLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAM_MODEL",
+          "type": "SAM_MODEL",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "widgets_values": [
+        "sam_vit_b_01ec64.pth",
+        "AUTO"
+      ],
+      "widgets_values_named": {
+        "model_name": "sam_vit_b_01ec64.pth",
+        "device_mode": "AUTO"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 47,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2718.7129807360625,
+        17.549824515489206
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 40
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "title": "Face Positive Encode",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 48,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2718.7129807360625,
+        167.54982451548938
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 41
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "title": "Face Negative Encode",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 49,
+      "type": "FaceDetailer",
+      "pos": [
+        3116.4129776843038,
+        -311.50044283465144
+      ],
+      "size": [
+        340,
+        960
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "0.49.3",
+        "Node name for S&R": "FaceDetailer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 34
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 35
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 36
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 37
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 42
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 43
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 44
+        },
+        {
+          "name": "sam_model_opt",
+          "shape": 7,
+          "type": "SAM_MODEL",
+          "link": 45
+        },
+        {
+          "name": "segm_detector_opt",
+          "shape": 7,
+          "type": "SEGM_DETECTOR",
+          "link": null
+        },
+        {
+          "name": "detailer_hook",
+          "shape": 7,
+          "type": "DETAILER_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "shape": 7,
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            46
+          ]
+        },
+        {
+          "name": "cropped_refined",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "cropped_enhanced_alpha",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "detailer_pipe",
+          "type": "DETAILER_PIPE",
+          "links": null
+        },
+        {
+          "name": "cnet_images",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        1024,
+        true,
+        1024,
+        1,
+        "fixed",
+        8,
+        3,
+        "euler",
+        "normal",
+        0.2,
+        5,
+        true,
+        true,
+        0.5,
+        10,
+        3,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        "",
+        1,
+        false,
+        20,
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "guide_size": 1024,
+        "guide_size_for": true,
+        "max_size": 1024,
+        "seed": 1,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 3,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 0.2,
+        "feather": 5,
+        "noise_mask": true,
+        "force_inpaint": true,
+        "bbox_threshold": 0.5,
+        "bbox_dilation": 10,
+        "bbox_crop_factor": 3,
+        "sam_detection_hint": "center-1",
+        "sam_dilation": 0,
+        "sam_threshold": 0.93,
+        "sam_bbox_expansion": 0,
+        "sam_mask_hint_threshold": 0.7,
+        "sam_mask_hint_use_negative": "False",
+        "drop_size": 10,
+        "wildcard": "",
+        "cycle": 1,
+        "inpaint_model": false,
+        "noise_mask_feather": 20,
+        "tiled_encode": false,
+        "tiled_decode": false
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 50,
+      "type": "SetNode",
+      "pos": [
+        3661.764330515508,
+        -283.50044283465144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 90,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "face_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_face_image",
+      "widgets_values": [
+        "face_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_image"
+      }
+    },
+    {
+      "id": 51,
+      "type": "GetNode",
+      "pos": [
+        2516.15398209953,
+        1124.2489242577137
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "title": "Get_reviewed_face_image",
+      "widgets_values": [
+        "reviewed_face_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_face_image"
+      }
+    },
+    {
+      "id": 52,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        2516.15398209953,
+        1204.2489242577137
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "UpscaleModelLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "widgets_values": [
+        "4x_foolhardy_Remacri.pth"
+      ],
+      "widgets_values_named": {
+        "model_name": "4x_foolhardy_Remacri.pth"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 53,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        2876.153982099532,
+        1204.2489242577137
+      ],
+      "size": [
+        320,
+        78
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ImageUpscaleWithModel",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 49
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            51
+          ]
+        }
+      ],
+      "title": "Pixel Upscale",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 54,
+      "type": "SetNode",
+      "pos": [
+        3311.913357900782,
+        1232.2489242577137
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 74,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "final_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_final_image",
+      "widgets_values": [
+        "final_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "final_image"
+      }
+    },
+    {
+      "id": 55,
+      "type": "GetNode",
+      "pos": [
+        -358.4982086565409,
+        -1068.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "title": "Get_sampler_image",
+      "widgets_values": [
+        "sampler_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_image"
+      }
+    },
+    {
+      "id": 56,
+      "type": "ArtsyStages_ReviewImage",
+      "pos": [
+        48.10682663305067,
+        -1016.8945361674316
+      ],
+      "size": [
+        360,
+        720.451096498984
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ReviewImage",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "title": "Review Sampler",
+      "widgets_values": [
+        "pass",
+        "(from input)",
+        false,
+        "image",
+        ""
+      ],
+      "widgets_values_named": {
+        "mode": "pass",
+        "loaded_image": "(from input)",
+        "skip_pause": false,
+        "upload": "image",
+        "review_preview": ""
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 57,
+      "type": "SetNode",
+      "pos": [
+        -358.4982086565409,
+        -909.4217472043556
+      ],
+      "size": [
+        234.67272033691407,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 75,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "reviewed_sampler_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_reviewed_sampler_image",
+      "widgets_values": [
+        "reviewed_sampler_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_sampler_image"
+      }
+    },
+    {
+      "id": 58,
+      "type": "GetNode",
+      "pos": [
+        -359.2815338518536,
+        -1015.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "title": "Get_face_image",
+      "widgets_values": [
+        "face_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_image"
+      }
+    },
+    {
+      "id": 59,
+      "type": "ArtsyStages_ReviewImage",
+      "pos": [
+        448.10682663305073,
+        -1016.8945361674316
+      ],
+      "size": [
+        360.00000000000006,
+        720.451096498984
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ReviewImage",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "title": "Review Face",
+      "widgets_values": [
+        "pass",
+        "(from input)",
+        false,
+        "image",
+        ""
+      ],
+      "widgets_values_named": {
+        "mode": "pass",
+        "loaded_image": "(from input)",
+        "skip_pause": false,
+        "upload": "image",
+        "review_preview": ""
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 60,
+      "type": "SetNode",
+      "pos": [
+        -358.4982086565409,
+        -856.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 76,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "reviewed_face_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_reviewed_face_image",
+      "widgets_values": [
+        "reviewed_face_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_face_image"
+      }
+    },
+    {
+      "id": 61,
+      "type": "GetNode",
+      "pos": [
+        -358.4982086565409,
+        -962.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 27,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            52
+          ]
+        }
+      ],
+      "title": "Get_final_image",
+      "widgets_values": [
+        "final_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "final_image"
+      }
+    },
+    {
+      "id": 62,
+      "type": "ArtsyStages_ReviewImage",
+      "pos": [
+        848.1068266330506,
+        -1016.8945361674316
+      ],
+      "size": [
+        360,
+        720.451096498984
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ReviewImage",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            53
+          ]
+        }
+      ],
+      "title": "Review Final",
+      "widgets_values": [
+        "pass",
+        "(from input)",
+        false,
+        "image",
+        ""
+      ],
+      "widgets_values_named": {
+        "mode": "pass",
+        "loaded_image": "(from input)",
+        "skip_pause": false,
+        "upload": "image",
+        "review_preview": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 63,
+      "type": "SetNode",
+      "pos": [
+        -358.4982086565409,
+        -803.4217472043556
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 77,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "reviewed_final_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_reviewed_final_image",
+      "widgets_values": [
+        "reviewed_final_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_final_image"
+      }
+    },
+    {
+      "id": 64,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        722.2797082989564
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 28,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 65,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        622.3364569019641
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 29,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            56
+          ]
+        }
+      ],
+      "title": "Get_reviewed_final_image",
+      "widgets_values": [
+        "reviewed_final_image"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_final_image"
+      }
+    },
+    {
+      "id": 68,
+      "type": "ArtsyStages_SaveImage",
+      "pos": [
+        2003.3570348108117,
+        594.3364569019643
+      ],
+      "size": [
+        360,
+        220
+      ],
+      "flags": {},
+      "order": 106,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_SaveImage",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 56
+        },
+        {
+          "name": "full_path",
+          "type": "STRING",
+          "link": 85
+        },
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 86
+        },
+        {
+          "name": "scene",
+          "shape": 7,
+          "type": "SCENE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": [
+            59
+          ]
+        }
+      ],
+      "widgets_values": [
+        "increment"
+      ],
+      "widgets_values_named": {
+        "on_conflict": "increment"
+      }
+    },
+    {
+      "id": 69,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1630.7369202072182,
+        1706.2489242577144
+      ],
+      "size": [
+        732.6201146035928,
+        99.99999999999997
+      ],
+      "flags": {},
+      "order": 107,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "D:/ai_galleries3/krea_2/962367746244938.png"
+      ],
+      "widgets_values_named": {
+        "text_0": "D:/ai_galleries3/krea_2/962367746244938.png"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 70,
+      "type": "ArtsyStages_EmptySaveLabels",
+      "pos": [
+        963.0524472060181,
+        580.4239895462138
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 30,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_EmptySaveLabels",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        634.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 66,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 60
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            61
+          ]
+        }
+      ],
+      "title": "model",
+      "widgets_values": [
+        "model",
+        "krea_2"
+      ],
+      "widgets_values_named": {
+        "key": "model",
+        "value": "krea_2"
+      }
+    },
+    {
+      "id": 72,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        712.2489242577142
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 78,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 61
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 99
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "title": "checkpoint",
+      "widgets_values": [
+        "checkpoint",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "checkpoint",
+        "value": ""
+      }
+    },
+    {
+      "id": 73,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        790.2489242577142
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 91,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 62
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": 63
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "title": "seed",
+      "widgets_values": [
+        "seed",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "seed",
+        "value": ""
+      }
+    },
+    {
+      "id": 74,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        782.2489242577142
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 31,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            65
+          ]
+        }
+      ],
+      "title": "Get_width",
+      "widgets_values": [
+        "width"
+      ],
+      "widgets_values_named": {
+        "Constant": "width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 75,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        868.2489242577142
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 93,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 64
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": 65
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "title": "width",
+      "widgets_values": [
+        "width",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "width",
+        "value": ""
+      }
+    },
+    {
+      "id": 76,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        850.2489242577142
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 32,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            67
+          ]
+        }
+      ],
+      "title": "Get_height",
+      "widgets_values": [
+        "height"
+      ],
+      "widgets_values_named": {
+        "Constant": "height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 77,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        946.2489242577142
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 95,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 66
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": 67
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            68
+          ]
+        }
+      ],
+      "title": "height",
+      "widgets_values": [
+        "height",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "height",
+        "value": ""
+      }
+    },
+    {
+      "id": 78,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        918.2489242577142
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 33,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            69
+          ]
+        }
+      ],
+      "title": "Get_sampler_prompt",
+      "widgets_values": [
+        "sampler_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_prompt"
+      }
+    },
+    {
+      "id": 79,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1024.2489242577142
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 97,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 68
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 69
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            70
+          ]
+        }
+      ],
+      "title": "sampler_prompt",
+      "widgets_values": [
+        "sampler_prompt",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "sampler_prompt",
+        "value": ""
+      }
+    },
+    {
+      "id": 80,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        986.2489242577142
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 34,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            71
+          ]
+        }
+      ],
+      "title": "Get_sampler_negative",
+      "widgets_values": [
+        "sampler_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_negative"
+      }
+    },
+    {
+      "id": 81,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1102.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 98,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 70
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 71
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            72
+          ]
+        }
+      ],
+      "title": "sampler_negative",
+      "widgets_values": [
+        "sampler_negative",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "sampler_negative",
+        "value": ""
+      }
+    },
+    {
+      "id": 82,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        1054.2489242577142
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 35,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            73
+          ]
+        }
+      ],
+      "title": "Get_face_enabled",
+      "widgets_values": [
+        "face_enabled"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_enabled"
+      }
+    },
+    {
+      "id": 83,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1180.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 99,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 72
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            74
+          ]
+        }
+      ],
+      "title": "face_enabled",
+      "widgets_values": [
+        "face_enabled",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "face_enabled",
+        "value": ""
+      }
+    },
+    {
+      "id": 84,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        1122.2489242577144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 36,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            75
+          ]
+        }
+      ],
+      "title": "Get_face_prompt",
+      "widgets_values": [
+        "face_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_prompt"
+      }
+    },
+    {
+      "id": 85,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1258.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 100,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 74
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 75
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            76
+          ]
+        }
+      ],
+      "title": "face_prompt",
+      "widgets_values": [
+        "face_prompt",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "face_prompt",
+        "value": ""
+      }
+    },
+    {
+      "id": 86,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        1190.2489242577144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 37,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            77
+          ]
+        }
+      ],
+      "title": "Get_face_negative",
+      "widgets_values": [
+        "face_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "face_negative"
+      }
+    },
+    {
+      "id": 87,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1336.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 101,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 76
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 77
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "title": "face_negative",
+      "widgets_values": [
+        "face_negative",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "face_negative",
+        "value": ""
+      }
+    },
+    {
+      "id": 88,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        1258.2489242577144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 38,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "title": "Get_upscale_enabled",
+      "widgets_values": [
+        "upscale_enabled"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_enabled"
+      }
+    },
+    {
+      "id": 89,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1414.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 102,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 78
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": 79
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "title": "upscale_enabled",
+      "widgets_values": [
+        "upscale_enabled",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "upscale_enabled",
+        "value": ""
+      }
+    },
+    {
+      "id": 90,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        1326.2489242577144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 39,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "title": "Get_upscale_prompt",
+      "widgets_values": [
+        "upscale_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_prompt"
+      }
+    },
+    {
+      "id": 91,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1492.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 103,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 80
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 81
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "title": "upscale_prompt",
+      "widgets_values": [
+        "upscale_prompt",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "upscale_prompt",
+        "value": ""
+      }
+    },
+    {
+      "id": 92,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        1394.2489242577144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 40,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            83
+          ]
+        }
+      ],
+      "title": "Get_upscale_negative",
+      "widgets_values": [
+        "upscale_negative"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_negative"
+      }
+    },
+    {
+      "id": 93,
+      "type": "ArtsyStages_AddSaveProperty",
+      "pos": [
+        1207.3730324950773,
+        1570.2489242577144
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 104,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AddSaveProperty",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "shape": 7,
+          "type": "SAVE_LABELS",
+          "link": 82
+        },
+        {
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 83
+        },
+        {
+          "name": "integer",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "number",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "flag",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "links": [
+            84,
+            86
+          ]
+        }
+      ],
+      "title": "upscale_negative",
+      "widgets_values": [
+        "upscale_negative",
+        ""
+      ],
+      "widgets_values_named": {
+        "key": "upscale_negative",
+        "value": ""
+      }
+    },
+    {
+      "id": 94,
+      "type": "ArtsyStages_ResolveGenericSavePath",
+      "pos": [
+        1548,
+        554.2489242577146
+      ],
+      "size": [
+        320,
+        146
+      ],
+      "flags": {},
+      "order": 105,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ResolveGenericSavePath",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "labels",
+          "type": "SAVE_LABELS",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "name": "full_path",
+          "type": "STRING",
+          "links": [
+            85
+          ]
+        },
+        {
+          "name": "directory",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "{model}",
+        "{seed}",
+        ""
+      ],
+      "widgets_values_named": {
+        "path": "{model}",
+        "filename": "{seed}",
+        "root": ""
+      }
+    },
+    {
+      "id": 95,
+      "type": "ArtsyStages_SelectCheckpointCard",
+      "pos": [
+        1332.6740601177644,
+        -1688.5974098802849
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_SelectCheckpointCard",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHECKPOINT_CARD",
+          "links": [
+            87
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "krea_2",
+        "krea2/hyphoria_krea2.yaml",
+        ""
+      ],
+      "widgets_values_named": {
+        "family": "krea_2",
+        "card": "krea2/hyphoria_krea2.yaml",
+        "card_picker": ""
+      }
+    },
+    {
+      "id": 96,
+      "type": "ArtsyStages_OverrideCheckpointSettings",
+      "pos": [
+        1737.7482313324601,
+        -1688.5974098802849
+      ],
+      "size": [
+        340,
+        360
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_OverrideCheckpointSettings",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "card",
+          "type": "CHECKPOINT_CARD",
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card",
+          "type": "CHECKPOINT_CARD",
+          "links": [
+            88
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "links": [
+            89
+          ]
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "links": [
+            90
+          ]
+        },
+        {
+          "name": "sampler_name",
+          "type": "STRING",
+          "links": [
+            91
+          ]
+        },
+        {
+          "name": "scheduler",
+          "type": "STRING",
+          "links": [
+            92
+          ]
+        },
+        {
+          "name": "checkpoint",
+          "type": "STRING",
+          "links": [
+            93
+          ]
+        }
+      ],
+      "widgets_values": [
+        false,
+        "euler",
+        false,
+        "simple",
+        false,
+        1,
+        false,
+        8
+      ],
+      "widgets_values_named": {
+        "override_sampler": false,
+        "sampler": "euler",
+        "override_scheduler": false,
+        "scheduler": "simple",
+        "override_cfg": false,
+        "cfg": 1,
+        "override_steps": false,
+        "steps": 8
+      }
+    },
+    {
+      "id": 97,
+      "type": "SetNode",
+      "pos": [
+        2142.822402547156,
+        -1804.5974098802849
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 79,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "previousName": "checkpoint_card"
+      },
+      "inputs": [
+        {
+          "name": "CHECKPOINT_CARD",
+          "type": "CHECKPOINT_CARD",
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_checkpoint_card",
+      "widgets_values": [
+        "checkpoint_card"
+      ],
+      "widgets_values_named": {
+        "Constant": "checkpoint_card"
+      }
+    },
+    {
+      "id": 98,
+      "type": "SetNode",
+      "pos": [
+        2142.822402547156,
+        -1736.5974098802849
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 80,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "previousName": "steps"
+      },
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 89
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_steps",
+      "widgets_values": [
+        "steps"
+      ],
+      "widgets_values_named": {
+        "Constant": "steps"
+      }
+    },
+    {
+      "id": 99,
+      "type": "SetNode",
+      "pos": [
+        2142.822402547156,
+        -1668.5974098802849
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 81,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "previousName": "cfg"
+      },
+      "inputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "link": 90
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_cfg",
+      "widgets_values": [
+        "cfg"
+      ],
+      "widgets_values_named": {
+        "Constant": "cfg"
+      }
+    },
+    {
+      "id": 100,
+      "type": "SetNode",
+      "pos": [
+        2142.822402547156,
+        -1600.5974098802849
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 82,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "previousName": "sampler_name"
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 91
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_sampler_name",
+      "widgets_values": [
+        "sampler_name"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_name"
+      }
+    },
+    {
+      "id": 101,
+      "type": "SetNode",
+      "pos": [
+        2142.822402547156,
+        -1532.5974098802849
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 83,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "previousName": "scheduler"
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 92
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_scheduler",
+      "widgets_values": [
+        "scheduler"
+      ],
+      "widgets_values_named": {
+        "Constant": "scheduler"
+      }
+    },
+    {
+      "id": 102,
+      "type": "SetNode",
+      "pos": [
+        2142.822402547156,
+        -1464.5974098802849
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 84,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "previousName": "checkpoint"
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 93
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_checkpoint",
+      "widgets_values": [
+        "checkpoint"
+      ],
+      "widgets_values_named": {
+        "Constant": "checkpoint"
+      }
+    },
+    {
+      "id": 103,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -1114.315441048824
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 42,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CHECKPOINT_CARD",
+          "type": "CHECKPOINT_CARD",
+          "links": [
+            94
+          ]
+        }
+      ],
+      "title": "Get_checkpoint_card",
+      "widgets_values": [
+        "checkpoint_card"
+      ],
+      "widgets_values_named": {
+        "Constant": "checkpoint_card"
+      }
+    },
+    {
+      "id": 104,
+      "type": "GetNode",
+      "pos": [
+        2508.545619633806,
+        -752.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 43,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            95
+          ]
+        }
+      ],
+      "title": "Get_steps",
+      "widgets_values": [
+        "steps"
+      ],
+      "widgets_values_named": {
+        "Constant": "steps"
+      }
+    },
+    {
+      "id": 105,
+      "type": "GetNode",
+      "pos": [
+        2508.545619633806,
+        -684.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 44,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            96
+          ]
+        }
+      ],
+      "title": "Get_cfg",
+      "widgets_values": [
+        "cfg"
+      ],
+      "widgets_values_named": {
+        "Constant": "cfg"
+      }
+    },
+    {
+      "id": 106,
+      "type": "GetNode",
+      "pos": [
+        2508.545619633806,
+        -616.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 45,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            102
+          ]
+        }
+      ],
+      "title": "Get_sampler_name",
+      "widgets_values": [
+        "sampler_name"
+      ],
+      "widgets_values_named": {
+        "Constant": "sampler_name"
+      }
+    },
+    {
+      "id": 107,
+      "type": "GetNode",
+      "pos": [
+        2499.8248562504423,
+        -548.6845589511761
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 46,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            104
+          ]
+        }
+      ],
+      "title": "Get_scheduler",
+      "widgets_values": [
+        "scheduler"
+      ],
+      "widgets_values_named": {
+        "Constant": "scheduler"
+      }
+    },
+    {
+      "id": 108,
+      "type": "GetNode",
+      "pos": [
+        963.0524472060181,
+        664.2489242577144
+      ],
+      "size": [
+        214,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 47,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            99
+          ]
+        }
+      ],
+      "title": "Get_checkpoint",
+      "widgets_values": [
+        "checkpoint"
+      ],
+      "widgets_values_named": {
+        "Constant": "checkpoint"
+      }
+    },
+    {
+      "id": 112,
+      "type": "ArtsyStages_StringToSamplerName",
+      "pos": [
+        2726.8915257145536,
+        -616.6845589511761
+      ],
+      "size": [
+        240,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 69,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_StringToSamplerName",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "STRING",
+          "link": 102
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "links": [
+            103
+          ]
+        }
+      ],
+      "title": "Sampler Name"
+    },
+    {
+      "id": 113,
+      "type": "ArtsyStages_StringToScheduler",
+      "pos": [
+        2739.8248562504423,
+        -548.6845589511761
+      ],
+      "size": [
+        240,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 70,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_StringToScheduler",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "scheduler",
+          "type": "STRING",
+          "link": 104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "links": [
+            105
+          ]
+        }
+      ],
+      "title": "Scheduler"
+    },
+    {
+      "id": 115,
+      "type": "ArtsyStages_BaseResolution",
+      "pos": [
+        1821.4129776843045,
+        -408.5004428346515
+      ],
+      "size": [
+        280,
+        298
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "2c861fe65bd280093e43600588e79289f639fd08",
+        "Node name for S&R": "ArtsyStages_BaseResolution"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            106
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            107
+          ]
+        },
+        {
+          "name": "upscale_by",
+          "type": "FLOAT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "pixels",
+        1360,
+        2048,
+        1,
+        1.01,
+        "2:3",
+        1.98,
+        "16"
+      ],
+      "widgets_values_named": {
+        "resolution_ui": "",
+        "mode": "pixels",
+        "width": 1360,
+        "height": 2048,
+        "upscale_by": 1,
+        "megapixels": 1.01,
+        "ratio": "2:3",
+        "upscale_megapixels": 1.98,
+        "multiple": "16"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      13,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      3,
+      0,
+      14,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      4,
+      0,
+      15,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      5,
+      0,
+      16,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      6,
+      0,
+      17,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      7,
+      0,
+      18,
+      0,
+      "INT"
+    ],
+    [
+      10,
+      9,
+      0,
+      21,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      11,
+      10,
+      0,
+      22,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      12,
+      9,
+      0,
+      11,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      13,
+      10,
+      0,
+      11,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      14,
+      23,
+      0,
+      32,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      26,
+      0,
+      32,
+      1,
+      "INT"
+    ],
+    [
+      16,
+      23,
+      1,
+      29,
+      1,
+      "CLIP"
+    ],
+    [
+      17,
+      23,
+      1,
+      30,
+      1,
+      "CLIP"
+    ],
+    [
+      18,
+      24,
+      0,
+      29,
+      0,
+      "STRING"
+    ],
+    [
+      19,
+      25,
+      0,
+      30,
+      0,
+      "STRING"
+    ],
+    [
+      22,
+      27,
+      0,
+      31,
+      0,
+      "INT"
+    ],
+    [
+      23,
+      28,
+      0,
+      31,
+      1,
+      "INT"
+    ],
+    [
+      25,
+      32,
+      0,
+      33,
+      0,
+      "LATENT"
+    ],
+    [
+      26,
+      23,
+      2,
+      33,
+      1,
+      "VAE"
+    ],
+    [
+      27,
+      23,
+      0,
+      34,
+      0,
+      "MODEL"
+    ],
+    [
+      28,
+      23,
+      1,
+      35,
+      0,
+      "CLIP"
+    ],
+    [
+      29,
+      23,
+      2,
+      36,
+      0,
+      "VAE"
+    ],
+    [
+      30,
+      33,
+      0,
+      37,
+      0,
+      "IMAGE"
+    ],
+    [
+      32,
+      56,
+      0,
+      57,
+      0,
+      "IMAGE"
+    ],
+    [
+      33,
+      38,
+      0,
+      49,
+      0,
+      "IMAGE"
+    ],
+    [
+      34,
+      39,
+      0,
+      49,
+      1,
+      "MODEL"
+    ],
+    [
+      35,
+      40,
+      0,
+      49,
+      2,
+      "CLIP"
+    ],
+    [
+      36,
+      41,
+      0,
+      49,
+      3,
+      "VAE"
+    ],
+    [
+      38,
+      40,
+      0,
+      47,
+      1,
+      "CLIP"
+    ],
+    [
+      39,
+      40,
+      0,
+      48,
+      1,
+      "CLIP"
+    ],
+    [
+      40,
+      43,
+      0,
+      47,
+      0,
+      "STRING"
+    ],
+    [
+      41,
+      44,
+      0,
+      48,
+      0,
+      "STRING"
+    ],
+    [
+      46,
+      49,
+      0,
+      50,
+      0,
+      "IMAGE"
+    ],
+    [
+      48,
+      59,
+      0,
+      60,
+      0,
+      "IMAGE"
+    ],
+    [
+      49,
+      52,
+      0,
+      53,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      50,
+      51,
+      0,
+      53,
+      1,
+      "IMAGE"
+    ],
+    [
+      51,
+      53,
+      0,
+      54,
+      0,
+      "IMAGE"
+    ],
+    [
+      53,
+      62,
+      0,
+      63,
+      0,
+      "IMAGE"
+    ],
+    [
+      56,
+      65,
+      0,
+      68,
+      0,
+      "IMAGE"
+    ],
+    [
+      59,
+      68,
+      1,
+      69,
+      0,
+      "STRING"
+    ],
+    [
+      84,
+      93,
+      0,
+      94,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      85,
+      94,
+      0,
+      68,
+      1,
+      "STRING"
+    ],
+    [
+      20,
+      29,
+      0,
+      32,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      30,
+      0,
+      32,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      24,
+      31,
+      0,
+      32,
+      8,
+      "LATENT"
+    ],
+    [
+      87,
+      95,
+      0,
+      96,
+      0,
+      "CHECKPOINT_CARD"
+    ],
+    [
+      88,
+      96,
+      0,
+      97,
+      0,
+      "CHECKPOINT_CARD"
+    ],
+    [
+      89,
+      96,
+      1,
+      98,
+      0,
+      "INT"
+    ],
+    [
+      90,
+      96,
+      2,
+      99,
+      0,
+      "FLOAT"
+    ],
+    [
+      91,
+      96,
+      3,
+      100,
+      0,
+      "STRING"
+    ],
+    [
+      92,
+      96,
+      4,
+      101,
+      0,
+      "STRING"
+    ],
+    [
+      93,
+      96,
+      5,
+      102,
+      0,
+      "STRING"
+    ],
+    [
+      94,
+      103,
+      0,
+      23,
+      0,
+      "CHECKPOINT_CARD"
+    ],
+    [
+      95,
+      104,
+      0,
+      32,
+      2,
+      "INT"
+    ],
+    [
+      96,
+      105,
+      0,
+      32,
+      3,
+      "FLOAT"
+    ],
+    [
+      102,
+      106,
+      0,
+      112,
+      0,
+      "STRING"
+    ],
+    [
+      103,
+      112,
+      0,
+      32,
+      4,
+      "COMBO"
+    ],
+    [
+      104,
+      107,
+      0,
+      113,
+      0,
+      "STRING"
+    ],
+    [
+      105,
+      113,
+      0,
+      32,
+      5,
+      "COMBO"
+    ],
+    [
+      106,
+      115,
+      0,
+      19,
+      0,
+      "INT"
+    ],
+    [
+      107,
+      115,
+      1,
+      20,
+      0,
+      "INT"
+    ],
+    [
+      37,
+      42,
+      0,
+      49,
+      4,
+      "INT"
+    ],
+    [
+      42,
+      47,
+      0,
+      49,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      43,
+      48,
+      0,
+      49,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      44,
+      45,
+      0,
+      49,
+      7,
+      "BBOX_DETECTOR"
+    ],
+    [
+      45,
+      46,
+      0,
+      49,
+      8,
+      "SAM_MODEL"
+    ],
+    [
+      31,
+      55,
+      0,
+      56,
+      0,
+      "IMAGE"
+    ],
+    [
+      47,
+      58,
+      0,
+      59,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      61,
+      0,
+      62,
+      0,
+      "IMAGE"
+    ],
+    [
+      86,
+      93,
+      0,
+      68,
+      2,
+      "SAVE_LABELS"
+    ],
+    [
+      60,
+      70,
+      0,
+      71,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      61,
+      71,
+      0,
+      72,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      99,
+      108,
+      0,
+      72,
+      1,
+      "STRING"
+    ],
+    [
+      62,
+      72,
+      0,
+      73,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      63,
+      64,
+      0,
+      73,
+      2,
+      "INT"
+    ],
+    [
+      64,
+      73,
+      0,
+      75,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      65,
+      74,
+      0,
+      75,
+      2,
+      "INT"
+    ],
+    [
+      66,
+      75,
+      0,
+      77,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      67,
+      76,
+      0,
+      77,
+      2,
+      "INT"
+    ],
+    [
+      68,
+      77,
+      0,
+      79,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      69,
+      78,
+      0,
+      79,
+      1,
+      "STRING"
+    ],
+    [
+      70,
+      79,
+      0,
+      81,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      71,
+      80,
+      0,
+      81,
+      1,
+      "STRING"
+    ],
+    [
+      72,
+      81,
+      0,
+      83,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      73,
+      82,
+      0,
+      83,
+      4,
+      "BOOLEAN"
+    ],
+    [
+      74,
+      83,
+      0,
+      85,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      75,
+      84,
+      0,
+      85,
+      1,
+      "STRING"
+    ],
+    [
+      76,
+      85,
+      0,
+      87,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      77,
+      86,
+      0,
+      87,
+      1,
+      "STRING"
+    ],
+    [
+      78,
+      87,
+      0,
+      89,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      79,
+      88,
+      0,
+      89,
+      4,
+      "BOOLEAN"
+    ],
+    [
+      80,
+      89,
+      0,
+      91,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      81,
+      90,
+      0,
+      91,
+      1,
+      "STRING"
+    ],
+    [
+      82,
+      91,
+      0,
+      93,
+      0,
+      "SAVE_LABELS"
+    ],
+    [
+      83,
+      92,
+      0,
+      93,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Prompts",
+      "bounding": [
+        1300,
+        -1240,
+        1107.931682883493,
+        1680
+      ],
+      "color": "#3f9e6d",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Sampler",
+      "bounding": [
+        2462.315800782126,
+        -1229.684558951176,
+        1504.5568517395968,
+        760
+      ],
+      "color": "#a13030",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Face detailer",
+      "bounding": [
+        2462.315800782126,
+        -432.45017548451017,
+        1381.6223377890474,
+        1409.7642961771635
+      ],
+      "color": "#8a6a2f",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Pixel upscale",
+      "bounding": [
+        2462.315800782126,
+        1024.2489242577142,
+        1040.0701563390812,
+        400
+      ],
+      "color": "#3f6f9e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Review",
+      "bounding": [
+        -388.2660897015952,
+        -1240,
+        1647.1254812248048,
+        973.1054638325684
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Save",
+      "bounding": [
+        903.3748311438962,
+        500.02101585314045,
+        1504.5568517395968,
+        1340
+      ],
+      "color": "#6a4c93",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Select checkpoint",
+      "bounding": [
+        1300,
+        -1874.5974098802849,
+        1107.931682883493,
+        604.3383544939466
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.762776844438547,
+      "offset": [
+        134.7209849577987,
+        1341.6606640920525
+      ]
+    },
+    "frontendVersion": "1.61.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "extensions": {
+    "seed_widgets": {
+      "7": 0,
+      "32": 0,
+      "49": 3
+    }
+  },
+  "version": 0.4
+}

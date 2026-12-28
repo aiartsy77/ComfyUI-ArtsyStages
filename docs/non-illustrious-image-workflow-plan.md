@@ -1,213 +1,233 @@
-# Non-Illustrious image workflows — plan
+# Non-Illustrious image workflows
 
-Reference when adding a **base sampler** workflow for checkpoints other than Illustrious (Krea 2, MOSS, Flux family, MiniMax H3 Image, etc.). This is separate from the main Illustrious character pipeline in `workflows/sampler_polish_upscale_face_eye.json`, which already embeds many of these models as **upscale branches** only.
+Use this when adding a base sampler workflow for a checkpoint other than Illustrious (Krea 2, MOSS, Flux, MiniMax H3 Image, and so on). Keep each model in its own workflow. Do not grow `sampler_polish_upscale_face_eye.json` into a universal generator.
 
-## Goals
+## Rules
 
-- One **workflow per base model family** (or per checkpoint when wiring differs), not another monolithic multi-backend graph.
-- Reuse ArtsyStages **cards and scene resolve** where helpful, but treat Illustrious card libraries as **fact donors**, not as the prompt dialect for the base model.
-- A **minimal stage line** to start with:
-  1. **Sampler** — txt2img (or model-specific equivalent) at chosen resolution.
-  2. **Face detailer** — optional, **disable** when the subject is not a character face (objects, scenery, props, wide shots).
-  3. **Upscaler** — **pixel / tile upscale without a generative checkpoint** (e.g. upscale model + Ultimate SD Upscale, or `ImageUpscaleWithModel`), not a second KSampler on another checkpoint.
+- **No scene composition.** No `ComposeScene`, `ResolveScene`, pose, perspective, or expression cards.
+- **No Illustrious cards.** No character, clothing, location, substrate, style, or base-prompt cards.
+- **Checkpoint cards are required.** Pick a YAML checkpoint card, optionally override sampler settings, then load MODEL/CLIP/VAE from the card.
+- **No LoRA handling.** No LoRA stacks, substrates, or `<lora:…>` tags.
+- **Prompts are plain text.** Multiline text widgets for positive and negative on sampler, face detailer, and upscaler. Match the model's prompt style: Krea 2 wants natural-language sentences, not Illustrious/Danbooru tags (`masterpiece`, `1girl`, `best quality`).
+- **Sampler is always on.** Do not add a sampler enable toggle.
+- **Face and upscale are optional.** Each uses a simple boolean. No stage strength yet.
+- **Groups talk through KJ `SetNode` / `GetNode`.** Do not wire long links across groups.
+- **Review group is required.** It holds the review nodes for sampler, face, and final image.
+- **Upscale has no extra generative checkpoint.** Pixel or tile upscale only.
 
-Polish, eye detailer, Illustrious LoRA stacks, substrates, and multi-backend upscale groups stay on Illustrious workflows unless a model-specific workflow proves it needs them.
+## Pipeline
 
-## Minimal pipeline (logical)
-
-```mermaid
-flowchart LR
-  assembly[Scene / cards / prompt resolve]
-  sampler[Base sampler]
-  face[Face detailer optional]
-  upscale[Upscaler no checkpoint]
-  save[Save / review]
-
-  assembly --> sampler --> face --> upscale --> save
+```text
+Prompts / settings
+    → Sampler
+    → Review sampler
+    → Face detailer (optional)
+    → Review face
+    → Pixel upscale (optional)
+    → Review final
+    → Save
 ```
 
-### Bypass rules
+Turn face off for objects, scenery, and shots with no face. Turn upscale off for previews.
 
-| Stage | When enabled | When disabled |
-|-------|----------------|---------------|
-| Face detailer | Character portraits; framing includes a detectable face; you accept SDXL-style face inpaint | Locations, objects, vehicles, full-body from far away, abstract, no face in frame |
-| Upscaler | Default on when you want print/large resolution | Quick previews, already at target size |
+## Groups
 
-Use `ArtsyStages_StageControl` / `StageToggle` plus ComfyUI **group bypass** (Fast Groups Bypasser or equivalent) so one boolean skips the face group without rewiring.
+| Group | Contents |
+|-------|----------|
+| Prompts | Text widgets, seed, resolution, face/upscale booleans, checkpoint card + override, Group Controller, `Set_*` for those values |
+| Sampler | `Get_checkpoint_card`, **Load Checkpoint Card**, encode, txt2img or model-specific sample, `Set_model` / `Set_clip` / `Set_vae` / `Set_sampler_image` |
+| Face detailer | `Get_*` model and prompts, detectors, `FaceDetailer`, `Set_face_image` |
+| Pixel upscale | `Get_reviewed_face_image`, upscale model, `ImageUpscaleWithModel`, `Set_final_image` |
+| Review | Review nodes only: sampler, face, final. Each writes `reviewed_*` |
+| Save | `Get_reviewed_final_image`, generic metadata chain, save path/image |
 
-Face output should **route through a switch**: when face is off, pass the sampler image directly to the upscaler input.
+`Set_face_image` and `Set_final_image` sit **outside** the bypassed groups so the bus stays valid when a stage is off. Group bypass on Face detailer / Pixel upscale must pass the incoming image through.
 
-## Shared front matter (cards)
+## Bus names
 
-Illustrious YAML under `cards/illustrious/` stays unchanged. For non-Illustrious base samplers:
+| Name | Type |
+|------|------|
+| `sampler_prompt` / `sampler_negative` | STRING |
+| `face_prompt` / `face_negative` | STRING |
+| `upscale_prompt` / `upscale_negative` | STRING |
+| `seed` | INT |
+| `width` / `height` | INT |
+| `face_enabled` / `upscale_enabled` | BOOLEAN |
+| `checkpoint_card` | CHECKPOINT_CARD |
+| `checkpoint` | STRING |
+| `steps` | INT |
+| `cfg` | FLOAT |
+| `sampler_name` / `scheduler` | STRING |
+| `model` / `clip` / `vae` | MODEL / CLIP / VAE |
+| `sampler_image` | IMAGE |
+| `reviewed_sampler_image` | IMAGE |
+| `face_image` | IMAGE |
+| `reviewed_face_image` | IMAGE |
+| `final_image` | IMAGE |
+| `reviewed_final_image` | IMAGE |
 
-1. **Scene** — `ComposeScene` → `ResolveScene` (pose, perspective, expression, visibility) when the shot is character-like.
-2. **Optional cards** — character, clothing, location for text extraction only.
-3. **Prompt parts** — Prefer the same stripping rules as upscale backends in `build_backend_upscale_prompt_parts()` / `strip_parts_for_backend_upscale()` in `nodes/artsy_stages/prompts.py`: no substrate, style LoRAs, character triggers, or `<lora:…>` / `embedding:…` in the string sent to CLIP.
-4. **Base prompt card** — Per-model YAML (new folder over time, e.g. `cards/<model_id>/` or reuse `cards/upscale/` templates as a starting point for **dialect**, not for “upscale only”). Upscale cards in `cards/upscale/` are a good prompt-style reference for Krea / MOSS / Flux / H3 **caption** wording.
+Pixel upscale currently ignores `upscale_prompt` / `upscale_negative`. Keep the widgets so a later tiled refine can use them without changing the Prompts group.
 
-OpenPose and Illustrious ControlNet are **out of scope** for the first Flux/Krea/MOSS base workflows unless a model-specific ControlNet exists.
+## Sampler wiring
 
-## Model profile (checklist per checkpoint)
+**Checkpoint models (Krea 2, MOSS):** `Get_checkpoint_card` → **Load Checkpoint Card** → encode ← `Get_sampler_prompt` / `Get_sampler_negative` → `EmptyLatentImage` → `KSampler` (steps/CFG/sampler/scheduler from the card bus) denoise 1.0 → `VAEDecode`.
 
-Before wiring ComfyUI, record a small profile (today partly duplicated in `nodes/artsy_stages/upscale_backends.py`; a dedicated `cards/profiles/` or doc table is fine until code catches up):
+Krea 2 sample prompts should read as one or two plain sentences: medium, subject, clothing, setting, light. At CFG 1 the sampler negative has little effect; leave it empty unless a later card raises CFG. FaceDetailer encodes its own prompt and does not see the sampler text, so the face prompt should restate the face details rather than say “the same person”. The first Krea workflow still uses CFG 3 on FaceDetailer, so a short face negative can stay.
 
-| Field | Example |
-|-------|---------|
-| `id` | `krea_2`, `flux_2_klein_9b`, `minimax_h3_image` |
-| Loader | `CheckpointLoaderSimple` vs `UNETLoader` + `CLIPLoader` / `DualCLIPLoader` |
-| VAE | From checkpoint vs separate `VAELoader` |
-| Default resolution / snap | Multiple of 32; model-specific preferred aspect |
-| CFG / steps / scheduler | From smoke tests; upscale branch defaults in `scripts/patch_sampler_upscale_backends.py` are **img2img** hints, not always valid for txt2img |
-| Negative prompt | CLIP negative vs `ConditioningZeroOut` (common on Flux distilled) |
-| Prompt dialect | Tags vs natural language (`cards/upscale/UPSCALE_*.yaml`) |
-| LoRA on base | Usually none from Illustrious cards; optional model-native LoRA picker later |
-| Face detailer MODEL/CLIP | See below — often **not** the same loader chain as the base sampler |
+**Flux:** `UNETLoader` + CLIP loader. Distilled models often use `ConditioningZeroOut` instead of a literal negative.
 
-## Sampler stage — wiring patterns
+**MiniMax H3 Image:** own template. Use `MiniMaxH3ImageConditioning`, not plain CLIP txt2img. Do not feed the H3 chain into `FaceDetailer`.
 
-### A. Single-checkpoint models (Krea 2, MOSS, Krea Turbo)
+## Face detailer
 
-Pattern (txt2img):
+Impact `FaceDetailer` plus a face detector and SAM. Wire MODEL/CLIP/VAE from the bus.
 
-- `CheckpointLoaderSimple` → MODEL, CLIP, VAE  
-- Positive: `CLIPTextEncode` ← resolved prompt string  
-- Negative: `CLIPTextEncode` or empty / short generic negative  
-- `EmptyLatentImage` → `KSampler` (denoise 1.0) → `VAEDecode`  
+| Base model | Face pass |
+|------------|-----------|
+| Krea 2 / MOSS | Same checkpoint is fine for a first workflow |
+| Flux | Prefer an SDXL/Illustrious sidecar on FaceDetailer |
+| MiniMax H3 Image | Off, or SDXL/Illustrious sidecar only |
 
-Pattern matches what the repo already uses for Illustrious sampler groups; only checkpoint, CFG, and prompt text change.
+## Save (generic metadata chain)
 
-**Good first workflow candidates:** Krea 2, MOSS — same graph shape, different widgets.
+Illustrious workflows use **Resolve Save Labels** and **Resolve Save Path**: they derive folder tokens from character, wardrobe, style, stage settings, and recipe tags in `config.yaml`. Non-Illustrious workflows do **not** use those nodes.
 
-### B. Flux family (Dev, Flux 2 Klein variants)
+Instead, build a **SAVE_LABELS** payload by chaining ArtsyStages save nodes. Each **Add Save Property** adds or replaces one metadata field. **Save Image** writes those fields as PNG text chunks (plus a full `artsy_labels` JSON blob for round-trip).
 
-Pattern (txt2img):
+### Node chain
 
-- `UNETLoader` + `DualCLIPLoader` or `CLIPLoader` (per your install)  
-- Often `FluxGuidance` or equivalent on conditioning  
-- Negative: `ConditioningZeroOut` instead of a literal negative prompt on distilled models (CFG ≈ 1)  
-- `EmptyLatentImage` → `KSampler` → `VAEDecode`  
+```text
+Empty Save Labels
+    → Add Save Property (model)
+    → Add Save Property (checkpoint)
+    → Add Save Property (seed)        ← integer from Get_seed
+    → … more properties …
+    → Resolve Generic Save Path       ← path / filename templates
+    → Save Image                      ← image + full_path + labels
+```
 
-Reuse prompt style from `cards/upscale/UPSCALE_FLUX_*.yaml` (natural language + scene slots).
+Wire the **last** `labels` output to both **Resolve Generic Save Path** and **Save Image** (`labels` input). Wire **Get_reviewed_final_image** to **Save Image** `images`.
 
-**Good first workflow candidates:** checkpoints you already use in upscale groups (`flux_2_klein_9b`, `flux_2_klein_base_9b`, etc.).
+### Payload shape
 
-### C. MiniMax H3 Image
+Generic labels are a dict with a `properties` map: lowercase snake_case keys → string values (bools become `true` / `false`). Example keys:
 
-In `sampler_polish_upscale_face_eye.json`, H3 is wired as an **img2img / edit** branch: `ImageScale` → `MiniMaxH3ImageConditioning` + `MiniMaxH3SigmaShift` → `KSampler` with latent from the conditioning node, not plain `EmptyLatentImage` + `CLIPTextEncode`.
+| Property | Typical source | Used for |
+|----------|----------------|----------|
+| `model` | widget on **Add Save Property** | Path segment (`krea_2`, `moss`, `flux_…`) |
+| `checkpoint` | `Get_checkpoint` from the resolved card | Metadata only |
+| `seed` | `Get_seed` → **integer** input | Path + metadata |
+| `width` / `height` | `Get_width` / `Get_height` | Metadata |
+| `sampler_prompt` / `sampler_negative` | `Get_*` → **text** input | Metadata |
+| `face_enabled` | `Get_face_enabled` → **flag** input | Metadata |
+| `face_prompt` / `face_negative` | `Get_*` → **text** | Metadata |
+| `upscale_enabled` | `Get_upscale_enabled` → **flag** | Metadata |
+| `upscale_prompt` / `upscale_negative` | `Get_*` → **text** | Metadata (upscale may not use prompts yet) |
 
-Implications for a **base** workflow:
+Add more **Add Save Property** nodes anywhere in the chain for anything you want in the file (e.g. `steps`, `cfg`, `workflow_id`). Keys must match `^[a-z][a-z0-9_]*$`.
 
-- H3 Image is strongest when a **reference image** defines layout (edit, refine, or upscale-from-polish). Pure txt2img may require a blank or generic reference image through `MiniMaxH3ImageConditioning`; behavior is model-specific and must be smoke-tested before treating H3 as a default “empty canvas” sampler.
-- Loader chain: `UNETLoader`, `CLIPLoader` (MiniMax / Qwen CLIP), dedicated VAE, sigma shift — do not copy the Krea checkpoint branch verbatim.
+**Add Save Property** value sources (first connected input wins over the widget): `text` (STRING), `integer` (INT), `number` (FLOAT), `flag` (BOOLEAN), else the multiline **value** widget.
 
-Treat H3 as its **own workflow template** (pattern C), not the same JSON as Krea/Flux pattern A/B.
+### Path templates
 
-## Face detailer stage
+**Resolve Generic Save Path** fills `{token}` from `properties` only (not Illustrious `config.yaml` modes). Defaults:
 
-### What we use today
+- **path:** `{model}`
+- **filename:** `{seed}`
+- **root:** empty → `save.gallery_root` in `config.yaml`
 
-Illustrious pipelines use **ComfyUI Impact Pack** `FaceDetailer`: face detector (Ultralytics) + SAM + crop + `KSampler` inpaint with **externally wired** MODEL, CLIP, VAE, and a small face prompt (`FEMALE_FACE.yaml` / `ArtsyStages_EyeDetailSettings` patterns).
+Resolved example: `D:/ai_galleries3/krea_2/12345.png`. Unknown `{tokens}` in a template raise an error at run time.
 
-That is **not** tied to Illustrious semantically; it is tied to **SDXL-shaped** inpaint on detected face regions.
+### Illustrious pipelines
 
-### Does face detail work with Krea / MOSS / Flux base?
+Keep **Resolve Save Labels** / **Resolve Save Path** on `sampler_polish_upscale_face_eye.json` and other card-driven workflows. **Save Image** supports both payload styles.
 
-| Base model | Practical approach |
-|------------|-------------------|
-| **Krea 2 / MOSS** | Reasonable to try FaceDetailer with the **same** checkpoint as the sampler, or a dedicated SDXL/Illustrious checkpoint for faces only. Same CKPT is simpler; quality may vary — compare in review. |
-| **Flux** | Common pattern: base render on Flux, face pass with **SDXL or Illustrious** MODEL/CLIP on the FaceDetailer node (detectors still find faces on the Flux image). Using Flux inside FaceDetailer is less standard; prefer subsidiary SDXL for v1 workflows. |
-| **MiniMax H3 Image** | **Do not** feed the H3 UNET/conditioning chain into FaceDetailer. H3 expects `MiniMaxH3ImageConditioning`; Impact FaceDetailer expects ordinary CLIP conditioning. For H3 base workflows, either **skip** face detail, or run FaceDetailer with a **fixed SDXL/Illustrious** face checkpoint while the image content came from H3. |
+### Krea template
 
-### Disable face detail (required)
+`workflows/image_krea_2_face_upscale.json` is patched with the full property chain above. Re-apply after manual edits if needed:
 
-- Expose **enabled** on the face group (widget + optional `ArtsyStages_ReviewImage` gate).
-- When disabled: `sampler_image` → upscaler input unchanged.
-- Document in workflow title: “Face off for locations / objects.”
+```bash
+python scripts/patch_image_krea_2_generic_save.py
+```
 
-Optional later: auto-disable when scene framing excludes face (`scene.framing.face` false) — not required for v1; manual toggle is enough.
+Hand-tuned layout: prefer the patch script over rebuilding from `scripts/build_image_krea_2_workflow.py` unless you intend to replace positions.
 
-## Upscaler stage (no checkpoint)
+## Checkpoint cards
 
-Means: **no second generative checkpoint** in this stage — only resolution increase / tile enhancement.
+Use this for every non-Illustrious workflow that loads a checkpoint (Krea 2, MOSS, and later Flux cards with the same schema). Cards live under `cards/checkpoints/<family>/`. The picker is the same compact card UI as Illustrious cards.
 
-Typical building blocks already present in the main workflow:
+### Card YAML
 
-- `UpscaleModelLoader` + `ImageUpscaleWithModel` and/or  
-- `UltimateSDUpscale` / `UltimateSDUpscaleNoUpscale` with tile size from `ArtsyStages_ResolveTileSize`  
+```yaml
+id: "hyphoria_krea2"
+name: "Hyphoria Krea2"
+family: "krea_2"
+loader: "checkpoint"
+checkpoint: "krea2/hyphoria_krea2_int8_convrot.safetensors"
+sampler: "er_sde"
+scheduler: "beta"
+cfg: 1.0
+steps: 8
+tags: []
+notes: ""
+```
 
-Inputs: image from sampler or face branch; target width/height from `ArtsyStages_BaseResolution` / `ResolveUpscaleTargetSize`.
+- `family` filters the picker (`krea_2`, later `moss`, `flux_2_klein_9b`, …).
+- `loader: checkpoint` means **Load Checkpoint Card** uses ComfyUI `CheckpointLoaderSimple` for all-in-one SDXL-style files.
+- `loader: krea2` means the card points at a **DiT-only** file under `models/checkpoints` plus shared `text_encoder` (`models/text_encoders`, CLIP type `krea2`) and `vae` (`models/vae`, usually `qwen_image_vae.safetensors`). Civitai “Krea 2 checkpoint” downloads are often DiT-only; they do not include CLIP.
+- `checkpoint` is the path under ComfyUI `models/checkpoints`.
+- `text_encoder` and `vae` are optional when `family: krea_2`; defaults come from `config.yaml` → `checkpoint_defaults.krea_2`.
+- `sampler`, `scheduler`, `cfg`, and `steps` are the ideal defaults for that file.
 
-Do **not** duplicate `UpscaleBackendControl` alternate checkpoints here; that belongs to Illustrious “generative upscale” or to a separate advanced workflow if needed later.
+Template: `templates/checkpoints/checkpoint_card.yaml`. Config path: `paths.checkpoint_cards` (default `/cards/checkpoints`).
 
-## Prompt resolution in the graph
+### Nodes (reusable)
 
-Recommended bus names (KJ `Set`/`Get` or equivalent), aligned with the Illustrious workflow doc:
+| Node | Group | Role |
+|------|--------|------|
+| **Select Checkpoint Card** | Prompts | Picker. Set `family` on the node (`krea_2` on the Krea workflow). Outputs `CHECKPOINT_CARD`. |
+| **Override Checkpoint Settings** | Prompts | One boolean + input each for sampler, scheduler, CFG, and steps. Off = use the card. Outputs resolved card plus `steps`, `cfg`, `sampler_name`, `scheduler`, `checkpoint`. |
+| **Load Checkpoint Card** | Sampler | `Get_checkpoint_card` → MODEL / CLIP / VAE. Reuse for MOSS and other all-in-one checkpoints. |
 
-| Bus | Content |
-|-----|---------|
-| `scene` | Resolved `SCENE` |
-| `base_parts` | Stripped `PROMPT_PARTS` |
-| `sampler_prompt` | Filled string for base sampler encode |
-| `sampler_image` | Base output |
-| `face_image` | Face output (or copy of sampler when skipped) |
-| `final_image` | After pixel upscale |
-| `seed` | Shared seed |
+### Bus wiring
 
-Filling: model-specific base prompt YAML + `FillBasePrompt` with parts from `build_backend_upscale_prompt_parts()` (or a sibling helper if you add `include_trigger` flags later).
+```text
+Select Checkpoint Card
+    → Override Checkpoint Settings
+        → Set_checkpoint_card
+        → Set_steps / Set_cfg / Set_sampler_name / Set_scheduler
+        → Set_checkpoint
+Sampler: Get_checkpoint_card → Load Checkpoint Card
+KSampler: Get_steps / Get_cfg / Get_sampler_name / Get_scheduler → **String to Sampler Name** / **String to Scheduler** (bus is STRING; KSampler widget inputs are COMBO)
+Save: Get_checkpoint → Add Save Property (checkpoint)
+```
 
-## Review and save
+Do not hard-code `CheckpointLoaderSimple` filenames on these workflows. Put new checkpoints in a card so the override node and loader stay shared.
 
-- Optional `ArtsyStages_ReviewImage` after sampler and/or after upscale.
-- `ResolveSaveLabels` / `ResolveSavePath` / `SaveImage` with metadata: base `checkpoint` id, `face_enabled`, upscale recipe token without generative backend id.
+Krea 2 cards currently in `cards/checkpoints/krea2/`: Hyphoria, official Turbo, Krexplicit, Luxurious cartoon, Moody Mix V8.
 
-## Suggested rollout order
+## Checklist
 
-1. **Template workflow** `workflows/image_<model_id>_face_upscale.json` — assembly + sampler + bypassable face + pixel upscale + save. (**Krea 2:** `workflows/image_krea_2_face_upscale.json`, built via `scripts/build_image_krea_2_workflow.py`.)  
-2. **Smoke test** with stripped parts from one character + location; face on vs off.  
-3. **Prompt card** under `cards/upscale/` or new `cards/<model>/sampler_prompt.yaml` if dialect differs from existing upscale YAML.  
-4. **Companion `.md`** next to the JSON (like `sampler_polish_upscale_face_eye.md`) with node ids, bypass flags, and bus names — only after the graph stabilizes.
+Copy this when adding a model.
 
-Priority checkpoints (your note):
+- [ ] File: `workflows/image_<id>_face_upscale.json`
+- [ ] Groups: Prompts, Sampler, Face detailer, Pixel upscale, Review, Save
+- [ ] No Illustrious cards, scene compose, or LoRAs
+- [ ] Checkpoint card picker + override in Prompts; family set for this model
+- [ ] Sampler loads MODEL/CLIP/VAE with **Load Checkpoint Card** from `Get_checkpoint_card`
+- [ ] KSampler steps/CFG/sampler/scheduler come from the override outputs on the bus
+- [ ] Plain pos/neg text for sampler, face, and upscale, written in that model's style (Krea 2: natural-language sentences, not Danbooru tags)
+- [ ] Sampler always on
+- [ ] Face and upscale: boolean only
+- [ ] All cross-group data on `Set` / `Get`
+- [ ] Review group with sampler, face, and final review nodes
+- [ ] Save: metadata chain per [Save (generic metadata chain)](#save-generic-metadata-chain); set `model` widget for gallery folder; path `{model}`, filename `{seed}` unless you need more tokens
+- [ ] Upscale uses no extra generative checkpoint
+- [ ] Companion `.md` with bus names and defaults
+- [ ] README workflow table entry
 
-| Model | Minimal 3-stage template | Notes |
-|-------|---------------------------|--------|
-| Krea 2 | Yes | Pattern A; face detail with same or SDXL ckpt |
-| MOSS | Yes | Pattern A |
-| Flux 2 Klein (9B / Base / 4B) | Yes | Pattern B; face via SDXL subsidiary recommended |
-| MiniMax H3 Image | Separate template | Pattern C; face detail only via SDXL sidecar or off |
+## Current template
 
-## Checklist: new base model workflow
-
-Copy this section when adding another checkpoint.
-
-- [ ] Profile row: loader types, VAE, CFG/steps, resolution, negative strategy  
-- [ ] Prompt card YAML + fill path (strip Illustrious LoRAs/embeddings)  
-- [ ] Workflow file name: `workflows/image_<id>_face_upscale.json`  
-- [ ] Groups: `Assembly`, `Sampler`, `Face detail` (bypass), `Upscale`, `Save`, `Review`  
-- [ ] Face bypass routes sampler → upscale  
-- [ ] Face MODEL/CLIP documented (same ckpt vs Illustrious sidecar)  
-- [ ] Upscale uses **no** generative checkpoint  
-- [ ] Metadata tokens on save  
-- [ ] Short `workflows/image_<id>_face_upscale.md` with buses and anchor node titles  
-- [ ] Entry in root `README.md` workflow table  
-
-## Relationship to existing code
-
-| Piece | Reuse |
-|-------|--------|
-| `upscale_backends.py` | Checkpoint filenames, CFG defaults, prompt file map — **reference only** for profiles; base txt2img may differ from upscale img2img |
-| `cards/upscale/*.yaml` | Prompt dialect for non-Illustrious text |
-| `cards/illustrious/*` | Unchanged; facts for parts extraction |
-| `scripts/patch_sampler_upscale_backends.py` | Reference for **img2img** upscale branches, not for new base workflow JSON |
-
-## Open decisions (later)
-
-- Per-model prompt cards under `cards/krea_2/` vs reusing upscale YAML for both sampler and img2img refine.  
-- ArtsyStages node: `ResolveBaseSamplerPrompt(model_id, parts, scene)` to centralize strip + fill.  
-- Auto face bypass from `scene.framing.face`.  
-- Whether Krea Turbo gets its own minimal workflow or shares Krea 2 graph with a checkpoint widget.
-
----
-
-**MiniMax H3 Image — direct answer:** A **FaceDetailer** step does not plug into H3 the same way as Krea or Flux. Use Impact face fix with an **SDXL/Illustrious subsidiary** checkpoint, or turn face detail off. H3 is still viable in a 3-stage workflow (sampler → optional SDXL face → pixel upscale), but the sampler group must follow the **H3 conditioning** pattern, not the standard `CheckpointLoaderSimple` txt2img pattern.
+Krea 2: `workflows/image_krea_2_face_upscale.json`  
+Rebuild: `python scripts/build_image_krea_2_workflow.py`  
+Notes: `workflows/image_krea_2_face_upscale.md`

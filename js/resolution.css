@@ -4,6 +4,7 @@
   gap: 6px;
   box-sizing: border-box;
   width: 100%;
+  min-height: 120px;
   padding: 2px 0 4px;
   color: var(--fg-color, #ddd);
   font: 12px/1.35 sans-serif;

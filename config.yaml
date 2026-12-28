@@ -16,10 +16,19 @@ paths:
   substrate_cards: /cards/illustrious/substrates
   style_cards: /cards/illustrious/styles
   upscale_prompt_cards: /cards/upscale
+  checkpoint_cards: /cards/checkpoints
   openpose: "D:/ai/ai-data/controlnet_poses"
+
+# Sidecar models for split checkpoint cards (Krea 2 DiT files in models/checkpoints).
+checkpoint_defaults:
+  krea_2:
+    loader: krea2
+    text_encoder: qwen3vl_4b_fp8_scaled.safetensors
+    vae: qwen_image_vae.safetensors
 
 # Output naming. The workflow Resolve Save Path node can override gallery_root.
 # path/filename templates use {tokens}. Empty path segments are dropped.
+# Non-Illustrious workflows use Resolve Generic Save Path with any property tokens instead.
 save:
   gallery_root: "D:/ai_galleries3"
   default_mode: collection

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .stages import resolution_table
+from .stages import PIXEL_MULTIPLE, resolution_table
 
 _ROUTES_REGISTERED = False
 
@@ -24,7 +24,8 @@ def register_resolution_routes() -> None:
         return
 
     @instance.routes.get("/artsy_stages/resolution_table")
-    async def get_resolution_table(_request: Any) -> Any:
-        return web.json_response(resolution_table())
+    async def get_resolution_table(request: Any) -> Any:
+        multiple = request.rel_url.query.get("multiple", PIXEL_MULTIPLE)
+        return web.json_response(resolution_table(multiple))
 
     _ROUTES_REGISTERED = True

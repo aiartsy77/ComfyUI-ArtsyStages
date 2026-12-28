@@ -32,6 +32,7 @@ DEFAULT_MEGAPIXELS = 1.0
 DEFAULT_RATIO = "2:3"
 DEFAULT_UPSCALE_MEGAPIXELS = 2.0
 PIXEL_MULTIPLE = 32
+PIXEL_MULTIPLE_CHOICES = ("1", "16", "32", "64")
 MP_PIXELS = 1_000_000
 DEFAULT_EYE_PROMPT = (
     "<eyecolor>, (detailed eyes:1.2), (detailed irises:1.1), perfect smooth skin, <skin>, "
@@ -195,9 +196,18 @@ def image_pixel_size(image: Any) -> tuple[int, int] | None:
     return int(shape[2]), int(shape[1])
 
 
+def normalize_pixel_multiple(value: Any, default: int = PIXEL_MULTIPLE) -> int:
+    """Coerce a widget value to one of the supported pixel multiples."""
+    multiple = _as_int(value, default)
+    if str(multiple) in PIXEL_MULTIPLE_CHOICES:
+        return multiple
+    return default
+
+
 def snap_multiple(value: float, multiple: int = PIXEL_MULTIPLE, minimum: int = 64) -> int:
     """Snap a pixel size to a multiple, keeping a usable minimum."""
-    snapped = int(math.floor(float(value) / multiple + 0.5) * multiple)
+    pixel_multiple = max(1, int(multiple) or PIXEL_MULTIPLE)
+    snapped = int(math.floor(float(value) / pixel_multiple + 0.5) * pixel_multiple)
     return max(minimum, snapped)
 
 
@@ -240,14 +250,19 @@ def closest_ratio(width: int, height: int) -> str:
     return best
 
 
-def resolve_mp_size(megapixels: float, ratio: str) -> tuple[int, int, bool]:
-    """Return a 32-multiple size near the requested megapixels and ratio."""
+def resolve_mp_size(
+    megapixels: float,
+    ratio: str,
+    multiple: Any = PIXEL_MULTIPLE,
+) -> tuple[int, int, bool]:
+    """Return a snapped size near the requested megapixels and ratio."""
+    pixel_multiple = normalize_pixel_multiple(multiple)
     ratio_w, ratio_h = parse_ratio(ratio)
     target = max(0.05, _as_float(megapixels, DEFAULT_MEGAPIXELS)) * MP_PIXELS
     ideal_w = math.sqrt(target * ratio_w / ratio_h)
     ideal_h = math.sqrt(target * ratio_h / ratio_w)
-    width = snap_multiple(ideal_w)
-    height = snap_multiple(ideal_h)
+    width = snap_multiple(ideal_w, pixel_multiple)
+    height = snap_multiple(ideal_h, pixel_multiple)
     return width, height, ratio_is_exact(width, height, ratio)
 
 
@@ -259,31 +274,34 @@ def resolve_generation_size(
     megapixels: float = DEFAULT_MEGAPIXELS,
     ratio: str = DEFAULT_RATIO,
     upscale_megapixels: float = DEFAULT_UPSCALE_MEGAPIXELS,
+    multiple: Any = PIXEL_MULTIPLE,
 ) -> tuple[int, int, float]:
     """Resolve base width, base height, and upscale factor from either input mode."""
+    pixel_multiple = normalize_pixel_multiple(multiple)
     chosen_mode = _as_text(mode).lower() or "pixels"
     if chosen_mode == "megapixels":
-        base_width, base_height, _exact = resolve_mp_size(megapixels, ratio)
-        up_width, up_height, _up_exact = resolve_mp_size(upscale_megapixels, ratio)
+        base_width, base_height, _exact = resolve_mp_size(megapixels, ratio, pixel_multiple)
+        up_width, up_height, _up_exact = resolve_mp_size(upscale_megapixels, ratio, pixel_multiple)
         scale = math.sqrt((up_width * up_height) / max(1, base_width * base_height))
         if scale <= 0:
             scale = DEFAULT_UPSCALE_BY
         return base_width, base_height, scale
-    base_width = snap_multiple(_as_int(width, DEFAULT_BASE_WIDTH))
-    base_height = snap_multiple(_as_int(height, DEFAULT_BASE_HEIGHT))
+    base_width = snap_multiple(_as_int(width, DEFAULT_BASE_WIDTH), pixel_multiple)
+    base_height = snap_multiple(_as_int(height, DEFAULT_BASE_HEIGHT), pixel_multiple)
     scale = _as_float(upscale_by, DEFAULT_UPSCALE_BY)
     if scale <= 0:
         scale = DEFAULT_UPSCALE_BY
     return base_width, base_height, scale
 
 
-def resolution_table() -> dict[str, Any]:
+def resolution_table(multiple: Any = PIXEL_MULTIPLE) -> dict[str, Any]:
     """Build the megapixel-by-ratio reference table used by the frontend."""
+    pixel_multiple = normalize_pixel_multiple(multiple)
     rows = []
     for megapixels in TABLE_MEGAPIXELS:
         cells = []
         for ratio in RATIO_CHOICES:
-            width, height, exact = resolve_mp_size(megapixels, ratio)
+            width, height, exact = resolve_mp_size(megapixels, ratio, pixel_multiple)
             cells.append(
                 {
                     "ratio": ratio,
@@ -295,7 +313,7 @@ def resolution_table() -> dict[str, Any]:
             )
         rows.append({"megapixels": megapixels, "cells": cells})
     return {
-        "multiple": PIXEL_MULTIPLE,
+        "multiple": pixel_multiple,
         "mp_pixels": MP_PIXELS,
         "megapixels": list(TABLE_MEGAPIXELS),
         "ratios": list(RATIO_CHOICES),
@@ -509,6 +527,7 @@ class BaseResolution:
                     "FLOAT",
                     {"default": DEFAULT_UPSCALE_MEGAPIXELS, "min": 0.05, "max": 32.0, "step": 0.05},
                 ),
+                "multiple": (list(PIXEL_MULTIPLE_CHOICES), {"default": str(PIXEL_MULTIPLE)}),
             },
         }
 
@@ -526,6 +545,7 @@ class BaseResolution:
         megapixels: float = DEFAULT_MEGAPIXELS,
         ratio: str = DEFAULT_RATIO,
         upscale_megapixels: float = DEFAULT_UPSCALE_MEGAPIXELS,
+        multiple: str = str(PIXEL_MULTIPLE),
     ) -> tuple[int, int, float]:
         return resolve_generation_size(
             mode=mode,
@@ -535,6 +555,7 @@ class BaseResolution:
             megapixels=megapixels,
             ratio=ratio,
             upscale_megapixels=upscale_megapixels,
+            multiple=multiple,
         )
 
 
@@ -846,6 +867,44 @@ class StageToggle:
         return (_as_bool(enabled, True),)
 
 
+class PickImage:
+    """Choose between two images, for example face output versus sampler output."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "use_primary": ("BOOLEAN", {"default": True}),
+            },
+            "optional": {
+                "primary": ("IMAGE",),
+                "fallback": ("IMAGE",),
+            },
+        }
+
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("image",)
+    FUNCTION = "pick"
+    CATEGORY = "ArtsyStages/Stages"
+
+    def pick(
+        self,
+        use_primary: bool = True,
+        primary: Any = None,
+        fallback: Any = None,
+    ) -> tuple[Any]:
+        if _as_bool(use_primary, True):
+            if primary is not None:
+                return (primary,)
+            if fallback is not None:
+                return (fallback,)
+        elif fallback is not None:
+            return (fallback,)
+        elif primary is not None:
+            return (primary,)
+        raise ValueError("Pick Image needs at least one connected image input.")
+
+
 class EyeDetailSettings:
     """Eye-detailer settings: checkpoint, optional LoRAs, and an eye-color prompt."""
 
@@ -914,6 +973,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_ApplyStageStrength": ApplyStageStrength,
     "ArtsyStages_ResolveStage": ResolveStage,
     "ArtsyStages_StageToggle": StageToggle,
+    "ArtsyStages_PickImage": PickImage,
     "ArtsyStages_EyeDetailSettings": EyeDetailSettings,
 }
 
@@ -927,5 +987,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_ApplyStageStrength": "Apply Stage Strength",
     "ArtsyStages_ResolveStage": "Resolve Stage",
     "ArtsyStages_StageToggle": "Stage Toggle",
+    "ArtsyStages_PickImage": "Pick Image",
     "ArtsyStages_EyeDetailSettings": "Eye Detail Settings",
 }

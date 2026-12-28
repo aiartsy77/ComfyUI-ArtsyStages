@@ -22,6 +22,7 @@ from .upscale_backends import (
 )
 
 TOKEN_RE = re.compile(r"\{([a-z][a-z0-9_]*)\}")
+PROPERTY_KEY_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 UNSAFE_SEGMENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
 STRENGTH_NUM = {
     "light": "1",
@@ -411,6 +412,108 @@ def labels_hash(payload: dict[str, Any]) -> str:
     """Return a short deterministic hash for a label payload."""
     encoded = json.dumps(payload, sort_keys=True, default=str).encode("utf-8")
     return hashlib.sha1(encoded).hexdigest()[:6]
+
+
+def empty_save_labels() -> dict[str, Any]:
+    """Return an empty generic save-label payload."""
+    return {"properties": {}}
+
+
+def normalize_property_key(key: str) -> str:
+    """Return a lowercase metadata key, or raise when the key is invalid."""
+    text = _as_text(key).lower().replace(" ", "_")
+    if not PROPERTY_KEY_RE.match(text):
+        raise ValueError(f"Save property key must be lowercase snake_case: {key}")
+    return text
+
+
+def format_property_value(value: Any) -> str:
+    """Convert a metadata value to a PNG-safe string."""
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, float):
+        text = f"{value:.6f}".rstrip("0").rstrip(".")
+        return text or "0"
+    return _as_text(value)
+
+
+def labels_properties(labels: dict[str, Any] | None) -> dict[str, str]:
+    """Return generic metadata properties from old or new SAVE_LABELS payloads."""
+    if not isinstance(labels, dict):
+        return {}
+    raw = labels.get("properties")
+    if isinstance(raw, dict):
+        return {str(key): format_property_value(value) for key, value in raw.items() if format_property_value(value)}
+    tokens = labels.get("tokens")
+    if isinstance(tokens, dict):
+        return {str(key): format_property_value(value) for key, value in tokens.items() if format_property_value(value)}
+    return {}
+
+
+def copy_save_labels(labels: dict[str, Any] | None) -> dict[str, Any]:
+    """Copy a SAVE_LABELS payload, creating an empty generic payload when missing."""
+    if not isinstance(labels, dict):
+        return empty_save_labels()
+    copied = dict(labels)
+    properties = labels_properties(labels)
+    copied["properties"] = dict(properties)
+    return copied
+
+
+def add_save_property(labels: dict[str, Any] | None, key: str, value: Any) -> dict[str, Any]:
+    """Return labels with one metadata property added or replaced."""
+    payload = copy_save_labels(labels)
+    name = normalize_property_key(key)
+    text = format_property_value(value)
+    properties = dict(payload.get("properties") or {})
+    if text:
+        properties[name] = text
+    else:
+        properties.pop(name, None)
+    payload["properties"] = properties
+    return payload
+
+
+def render_generic_template(template: str, properties: dict[str, str]) -> str:
+    """Fill `{token}` placeholders from generic save properties."""
+    unknown = [name for name in TOKEN_RE.findall(template or "") if name not in properties]
+    if unknown:
+        raise ValueError(f"Unknown save property token(s): {', '.join(unknown)}")
+
+    def replace(match: re.Match[str]) -> str:
+        return _as_text(properties.get(match.group(1)))
+
+    return TOKEN_RE.sub(replace, template or "")
+
+
+def resolve_generic_save_path(
+    labels: dict[str, Any] | None,
+    *,
+    path: str = "{model}",
+    filename: str = "{seed}",
+    root: str = "",
+) -> tuple[str, str, str]:
+    """Resolve a gallery path from generic save properties and templates."""
+    properties = labels_properties(labels)
+    gallery_root = get_gallery_root(root)
+    directory = gallery_root
+    rendered_path = render_generic_template(path, properties)
+    for raw in rendered_path.replace("\\", "/").split("/"):
+        cleaned = sanitize_segment(raw, "")
+        if cleaned:
+            directory = directory / cleaned
+    stem = sanitize_segment(render_generic_template(filename, properties), properties.get("seed") or "image")
+    file_name = stem if stem.lower().endswith(".png") else f"{stem}.png"
+    max_path = int(get_save_config().get("max_path") or 0)
+    directory, file_name = shorten_for_max_path(directory, file_name, max_path)
+    full_path = directory / file_name
+    return (
+        str(full_path).replace("\\", "/"),
+        str(directory).replace("\\", "/"),
+        file_name,
+    )
 
 
 def build_save_labels(
@@ -858,26 +961,33 @@ class SaveImage:
         metadata: dict[str, Any] = {}
         if isinstance(labels, dict):
             metadata["artsy_labels"] = labels
+            raw_properties = labels.get("properties")
+            if isinstance(raw_properties, dict):
+                for key, value in raw_properties.items():
+                    text = format_property_value(value)
+                    if text:
+                        metadata[str(key)] = text
             tokens = labels.get("tokens") if isinstance(labels.get("tokens"), dict) else {}
-            for key in ("character", "look", "clothing", "seed", "recipe"):
-                metadata[key] = _as_text(tokens.get(key))
-            metadata["upscale_backend"] = _as_text(labels.get("upscale_backend") or "illustrious")
-            metadata["upscale_backend_label"] = _as_text(
-                labels.get("upscale_backend_label") or backend_label(metadata["upscale_backend"])
-            )
-            runs = labels.get("runs")
-            if isinstance(runs, dict):
-                metadata["artsy_runs"] = runs
-                for run_key, run_payload in runs.items():
-                    if not isinstance(run_payload, dict):
-                        continue
-                    prefix = f"artsy_{run_key}"
-                    metadata[f"{prefix}_checkpoint"] = _as_text(run_payload.get("checkpoint"))
-                    substrate = run_payload.get("substrate") if isinstance(run_payload.get("substrate"), dict) else {}
-                    metadata[f"{prefix}_substrate"] = _as_text(substrate.get("id"))
-                    metadata[f"{prefix}_style_prompt"] = _as_text(run_payload.get("style_prompt"))
-                    metadata[f"{prefix}_style_loras"] = run_payload.get("style_loras") or []
-                    metadata[f"{prefix}_cfg"] = run_payload.get("cfg")
+            if tokens:
+                for key in ("character", "look", "clothing", "seed", "recipe"):
+                    metadata[key] = _as_text(tokens.get(key))
+                metadata["upscale_backend"] = _as_text(labels.get("upscale_backend") or "illustrious")
+                metadata["upscale_backend_label"] = _as_text(
+                    labels.get("upscale_backend_label") or backend_label(metadata["upscale_backend"])
+                )
+                runs = labels.get("runs")
+                if isinstance(runs, dict):
+                    metadata["artsy_runs"] = runs
+                    for run_key, run_payload in runs.items():
+                        if not isinstance(run_payload, dict):
+                            continue
+                        prefix = f"artsy_{run_key}"
+                        metadata[f"{prefix}_checkpoint"] = _as_text(run_payload.get("checkpoint"))
+                        substrate = run_payload.get("substrate") if isinstance(run_payload.get("substrate"), dict) else {}
+                        metadata[f"{prefix}_substrate"] = _as_text(substrate.get("id"))
+                        metadata[f"{prefix}_style_prompt"] = _as_text(run_payload.get("style_prompt"))
+                        metadata[f"{prefix}_style_loras"] = run_payload.get("style_loras") or []
+                        metadata[f"{prefix}_cfg"] = run_payload.get("cfg")
         metadata.update(scene_metadata(scene))
         saved: list[str] = []
         frames = list(images)
@@ -889,14 +999,122 @@ class SaveImage:
         return (images, saved[0] if saved else "")
 
 
+class EmptySaveLabels:
+    """Start a generic metadata chain for Save Image."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {"required": {}}
+
+    RETURN_TYPES = ("SAVE_LABELS",)
+    RETURN_NAMES = ("labels",)
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/Save"
+
+    def build(self) -> tuple[dict[str, Any]]:
+        return (empty_save_labels(),)
+
+
+class AddSaveProperty:
+    """Add or replace one metadata property on a SAVE_LABELS payload."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "key": ("STRING", {"default": "", "multiline": False}),
+                "value": ("STRING", {"default": "", "multiline": True}),
+            },
+            "optional": {
+                "labels": ("SAVE_LABELS",),
+                "text": ("STRING", {"forceInput": True}),
+                "integer": ("INT", {"forceInput": True}),
+                "number": ("FLOAT", {"forceInput": True}),
+                "flag": ("BOOLEAN", {"forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("SAVE_LABELS",)
+    RETURN_NAMES = ("labels",)
+    FUNCTION = "add"
+    CATEGORY = "ArtsyStages/Save"
+
+    def add(
+        self,
+        key: str,
+        value: str = "",
+        labels: dict[str, Any] | None = None,
+        text: str | None = None,
+        integer: int | None = None,
+        number: float | None = None,
+        flag: bool | None = None,
+    ) -> tuple[dict[str, Any]]:
+        chosen: Any = value
+        if text is not None:
+            chosen = text
+        elif integer is not None:
+            chosen = integer
+        elif number is not None:
+            chosen = number
+        elif flag is not None:
+            chosen = flag
+        if not _as_text(key):
+            raise ValueError("Add Save Property needs a property key.")
+        return (add_save_property(labels, key, chosen),)
+
+
+class ResolveGenericSavePath:
+    """Resolve gallery path and filename from generic save properties."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "labels": ("SAVE_LABELS",),
+                "path": ("STRING", {"default": "{model}", "multiline": False}),
+                "filename": ("STRING", {"default": "{seed}", "multiline": False}),
+                "root": ("STRING", {"default": "", "multiline": False}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING", "STRING")
+    RETURN_NAMES = ("full_path", "directory", "filename")
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Save"
+
+    def resolve(
+        self,
+        labels: dict[str, Any],
+        path: str = "{model}",
+        filename: str = "{seed}",
+        root: str = "",
+    ) -> tuple[str, str, str]:
+        return resolve_generic_save_path(labels, path=path, filename=filename, root=root)
+
+    @classmethod
+    def IS_CHANGED(cls, labels: dict[str, Any] | None = None, **_kwargs: Any) -> str:
+        try:
+            mtime = CONFIG_PATH.stat().st_mtime
+        except OSError:
+            mtime = 0.0
+        token = labels_hash(labels_properties(labels))
+        return f"{mtime}|{token}"
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_ResolveSaveLabels": ResolveSaveLabels,
     "ArtsyStages_ResolveSavePath": ResolveSavePath,
+    "ArtsyStages_EmptySaveLabels": EmptySaveLabels,
+    "ArtsyStages_AddSaveProperty": AddSaveProperty,
+    "ArtsyStages_ResolveGenericSavePath": ResolveGenericSavePath,
     "ArtsyStages_SaveImage": SaveImage,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_ResolveSaveLabels": "Resolve Save Labels",
     "ArtsyStages_ResolveSavePath": "Resolve Save Path",
+    "ArtsyStages_EmptySaveLabels": "Empty Save Labels",
+    "ArtsyStages_AddSaveProperty": "Add Save Property",
+    "ArtsyStages_ResolveGenericSavePath": "Resolve Generic Save Path",
     "ArtsyStages_SaveImage": "Save Image",
 }

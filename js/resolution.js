@@ -7,11 +7,15 @@ import { stopNodeDrag } from "./picker_ui.js";
 const RESOLUTION_NODE = "ArtsyStages_BaseResolution";
 const STYLE_ID = "artsy-stages-resolution-css";
 const PIXEL_MULTIPLE = 32;
+const PIXEL_MULTIPLE_CHOICES = [1, 16, 32, 64];
 const MP_PIXELS = 1_000_000;
 const RATIO_CHOICES = ["1:1", "5:4", "4:5", "4:3", "3:4", "3:2", "2:3", "16:9", "9:16", "2:1", "1:2"];
 const TABLE_MEGAPIXELS = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
 const PIXEL_WIDGETS = ["width", "height", "upscale_by"];
 const MP_WIDGETS = ["megapixels", "ratio", "upscale_megapixels"];
+const RESOLUTION_UI_MIN_HEIGHT = 124;
+const RESOLUTION_NODE_MIN_WIDTH = 280;
+const RESOLUTION_NODE_MIN_HEIGHT = 292;
 
 function loadStyles() {
   if (document.getElementById(STYLE_ID)) {
@@ -46,8 +50,18 @@ function setWidgetValue(node, name, value) {
   widget.callback?.(value);
 }
 
+function normalizePixelMultiple(value) {
+  const multiple = Number.parseInt(String(value ?? PIXEL_MULTIPLE), 10);
+  return PIXEL_MULTIPLE_CHOICES.includes(multiple) ? multiple : PIXEL_MULTIPLE;
+}
+
+function currentMultiple(node) {
+  return normalizePixelMultiple(widgetValue(node, "multiple", PIXEL_MULTIPLE));
+}
+
 function snapMultiple(value, multiple = PIXEL_MULTIPLE, minimum = 64) {
-  const snapped = Math.round(Number(value) / multiple) * multiple;
+  const pixelMultiple = Math.max(1, normalizePixelMultiple(multiple));
+  const snapped = Math.round(Number(value) / pixelMultiple) * pixelMultiple;
   return Math.max(minimum, snapped);
 }
 
@@ -82,11 +96,11 @@ function closestRatio(width, height) {
   return best;
 }
 
-function resolveMpSize(megapixels, ratio) {
+function resolveMpSize(megapixels, ratio, multiple = PIXEL_MULTIPLE) {
   const [ratioW, ratioH] = parseRatio(ratio);
   const target = Math.max(0.05, Number(megapixels) || 1) * MP_PIXELS;
-  const width = snapMultiple(Math.sqrt(target * ratioW / ratioH));
-  const height = snapMultiple(Math.sqrt(target * ratioH / ratioW));
+  const width = snapMultiple(Math.sqrt(target * ratioW / ratioH), multiple);
+  const height = snapMultiple(Math.sqrt(target * ratioH / ratioW), multiple);
   return {
     width,
     height,
@@ -96,10 +110,11 @@ function resolveMpSize(megapixels, ratio) {
 
 function resolveGenerationSize(node) {
   const mode = String(widgetValue(node, "mode", "pixels") || "pixels");
+  const multiple = currentMultiple(node);
   if (mode === "megapixels") {
     const ratio = String(widgetValue(node, "ratio", "2:3") || "2:3");
-    const base = resolveMpSize(widgetValue(node, "megapixels", 1), ratio);
-    const upscaled = resolveMpSize(widgetValue(node, "upscale_megapixels", 2), ratio);
+    const base = resolveMpSize(widgetValue(node, "megapixels", 1), ratio, multiple);
+    const upscaled = resolveMpSize(widgetValue(node, "upscale_megapixels", 2), ratio, multiple);
     const scale = Math.sqrt((upscaled.width * upscaled.height) / Math.max(1, base.width * base.height));
     return {
       width: base.width,
@@ -110,8 +125,8 @@ function resolveGenerationSize(node) {
       exact: base.exact,
     };
   }
-  const width = snapMultiple(widgetValue(node, "width", 832));
-  const height = snapMultiple(widgetValue(node, "height", 1216));
+  const width = snapMultiple(widgetValue(node, "width", 832), multiple);
+  const height = snapMultiple(widgetValue(node, "height", 1216), multiple);
   const upscaleBy = Number(widgetValue(node, "upscale_by", 1.4)) || 1.4;
   return {
     width,
@@ -123,16 +138,17 @@ function resolveGenerationSize(node) {
   };
 }
 
-function localResolutionTable() {
+function localResolutionTable(multiple = PIXEL_MULTIPLE) {
+  const pixelMultiple = normalizePixelMultiple(multiple);
   return {
-    multiple: PIXEL_MULTIPLE,
+    multiple: pixelMultiple,
     mp_pixels: MP_PIXELS,
     megapixels: TABLE_MEGAPIXELS,
     ratios: RATIO_CHOICES,
     rows: TABLE_MEGAPIXELS.map((megapixels) => ({
       megapixels,
       cells: RATIO_CHOICES.map((ratio) => {
-        const size = resolveMpSize(megapixels, ratio);
+        const size = resolveMpSize(megapixels, ratio, pixelMultiple);
         return {
           ratio,
           width: size.width,
@@ -145,16 +161,17 @@ function localResolutionTable() {
   };
 }
 
-async function loadResolutionTable() {
+async function loadResolutionTable(multiple = PIXEL_MULTIPLE) {
+  const pixelMultiple = normalizePixelMultiple(multiple);
   try {
-    const response = await api.fetchApi("/artsy_stages/resolution_table");
+    const response = await api.fetchApi(`/artsy_stages/resolution_table?multiple=${pixelMultiple}`);
     if (response.ok) {
       return await response.json();
     }
   } catch (_error) {
     // Fall back to the local table when the route is unavailable.
   }
-  return localResolutionTable();
+  return localResolutionTable(pixelMultiple);
 }
 
 function rememberWidget(widget) {
@@ -203,12 +220,32 @@ function currentMode(node) {
 
 function applyModeVisibility(node) {
   setWidgetHidden(widgetByName(node, "mode"), true);
+  setWidgetHidden(widgetByName(node, "multiple"), false);
   const megapixelMode = currentMode(node) === "megapixels";
   for (const name of PIXEL_WIDGETS) {
     setWidgetHidden(widgetByName(node, name), megapixelMode);
   }
   for (const name of MP_WIDGETS) {
     setWidgetHidden(widgetByName(node, name), !megapixelMode);
+  }
+}
+
+function applyPixelStep(node) {
+  const multiple = currentMultiple(node);
+  for (const name of ["width", "height"]) {
+    const widget = widgetByName(node, name);
+    if (!widget) {
+      continue;
+    }
+    for (const options of [widget.options, widget._options, widget._rawOptions]) {
+      if (!options) {
+        continue;
+      }
+      options.step = multiple;
+      if ("step2" in options) {
+        options.step2 = multiple;
+      }
+    }
   }
 }
 
@@ -226,11 +263,15 @@ function updateModeButtons(node) {
 
 function refreshResolutionNode(node) {
   applyModeVisibility(node);
+  applyPixelStep(node);
   updateModeButtons(node);
   renderPreview(node);
   const computed = node.computeSize?.() || node.size;
   if (computed) {
-    node.setSize([Math.max(node.size?.[0] || 0, computed[0], 280), Math.max(computed[1], 220)]);
+    node.setSize([
+      Math.max(node.size?.[0] || 0, computed[0], RESOLUTION_NODE_MIN_WIDTH),
+      Math.max(node.size?.[1] || 0, computed[1], RESOLUTION_NODE_MIN_HEIGHT),
+    ]);
   }
   node.setDirtyCanvas(true, true);
 }
@@ -249,9 +290,10 @@ function switchResolutionMode(node, nextMode) {
 }
 
 function syncModeValues(node, nextMode) {
+  const multiple = currentMultiple(node);
   if (nextMode === "megapixels") {
-    const width = snapMultiple(widgetValue(node, "width", 832));
-    const height = snapMultiple(widgetValue(node, "height", 1216));
+    const width = snapMultiple(widgetValue(node, "width", 832), multiple);
+    const height = snapMultiple(widgetValue(node, "height", 1216), multiple);
     const upscaleBy = Number(widgetValue(node, "upscale_by", 1.4)) || 1.4;
     setWidgetValue(node, "megapixels", Number(megapixelsOf(width, height).toFixed(2)));
     setWidgetValue(node, "ratio", closestRatio(width, height));
@@ -264,6 +306,7 @@ function syncModeValues(node, nextMode) {
       { name: "megapixels", value: widgetValue(node, "megapixels", 1) },
       { name: "ratio", value: widgetValue(node, "ratio", "2:3") },
       { name: "upscale_megapixels", value: widgetValue(node, "upscale_megapixels", 2) },
+      { name: "multiple", value: multiple },
     ],
   });
   setWidgetValue(node, "width", resolved.width);
@@ -288,7 +331,7 @@ function renderPreview(node) {
 }
 
 async function openResolutionTable(node) {
-  const table = await loadResolutionTable();
+  const table = await loadResolutionTable(currentMultiple(node));
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop";
   const dialog = document.createElement("div");
@@ -301,7 +344,7 @@ async function openResolutionTable(node) {
   note.textContent = `1 MP = ${table.mp_pixels.toLocaleString()} pixels. Width and height snap to multiples of ${table.multiple}.`;
   const legend = document.createElement("div");
   legend.className = "legend";
-  legend.textContent = "Gold cells marked with * are not an exact ratio after the 32-pixel constraint.";
+  legend.textContent = `Gold cells marked with * are not an exact ratio after the ${table.multiple}-pixel constraint.`;
   const wrap = document.createElement("div");
   wrap.className = "artsy-resolution-table-wrap";
   const tableEl = document.createElement("table");
@@ -409,7 +452,7 @@ function attachResolutionUi(node) {
   node.addDOMWidget("resolution_ui", "ARTSY_RESOLUTION_UI", root, {
     serialize: false,
     hideOnZoom: false,
-    getMinHeight: () => 96,
+    getMinHeight: () => RESOLUTION_UI_MIN_HEIGHT,
   });
   const uiWidget = widgetByName(node, "resolution_ui");
   if (uiWidget && node.widgets?.[0] !== uiWidget) {
@@ -417,7 +460,7 @@ function attachResolutionUi(node) {
     node.widgets.unshift(uiWidget);
   }
 
-  for (const name of [...PIXEL_WIDGETS, ...MP_WIDGETS]) {
+  for (const name of [...PIXEL_WIDGETS, ...MP_WIDGETS, "multiple"]) {
     const widget = widgetByName(node, name);
     if (!widget) {
       continue;
@@ -425,8 +468,12 @@ function attachResolutionUi(node) {
     const original = widget.callback;
     widget.callback = function (...args) {
       const result = original?.apply(this, args);
-      renderPreview(node);
-      node.setDirtyCanvas(true, true);
+      if (name === "multiple") {
+        refreshResolutionNode(node);
+      } else {
+        renderPreview(node);
+        node.setDirtyCanvas(true, true);
+      }
       return result;
     };
   }

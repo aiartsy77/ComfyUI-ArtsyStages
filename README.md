@@ -11,7 +11,7 @@ The pack is built to grow into a broader production workspace (video, audio, pro
 - **Prompt pipeline** — Named parts (`<character>`, `<hair>`, `<clothing>`, …), LoRA stack ordering, negatives with optional embeddings, stage-specific overrides.
 - **Stages** — Seed, resolution, checkpoint selection, per-stage strength, polish/upscale/face/eye toggles and settings.
 - **Upscale backends** — Illustrious SDXL upscale path plus alternate checkpoints (Krea, Flux, MOSS, MiniMax H3 Image, etc.) with separate prompt cards and backend-specific LoRA slots.
-- **Save** — Configurable gallery layout (`collection`, `character`, `catalog`, …), filename tokens, recipe tags, embedded run metadata.
+- **Save** — Illustrious gallery modes (`collection`, `character`, `catalog`, …) plus a generic chain (`Empty Save Labels` → `Add Save Property` → `Resolve Generic Save Path`) that writes any metadata properties onto the PNG.
 
 ## Installation
 
@@ -29,7 +29,7 @@ Paths in `config.yaml` may be absolute or **pack-relative** (a leading `/` is re
 
 ## Configuration
 
-`config.yaml` controls where cards and galleries live. Illustrious card libraries default to `cards/illustrious/…`; non-Illustrious upscale prompt templates default to `cards/upscale/`.
+`config.yaml` controls where cards and galleries live. Illustrious card libraries default to `cards/illustrious/…`; non-Illustrious upscale prompt templates default to `cards/upscale/`; checkpoint cards default to `cards/checkpoints/`.
 
 Empty schemas for new cards are in `templates/illustrious/` (for example `character_card.yaml`). They are not used as generation data—your libraries under `cards/` are.
 
@@ -47,7 +47,9 @@ scripts/                Patch helpers for large workflow graphs (prefer over han
 cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
   upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
+  checkpoints/          Non-Illustrious checkpoint cards (Krea 2, later MOSS/Flux)
 templates/illustrious/ Empty card templates for the editor
+templates/checkpoints/ Empty checkpoint card template
 prompts/                Reusable prompt books (e.g. MiniMax H3 video templates)
 docs/                   Design notes (e.g. scene cards plan)
 config.yaml             Pack paths and save naming
@@ -61,7 +63,7 @@ config.yaml             Pack paths and save naming
 | `workflows/prompt_and_loras.json` | Prompt and LoRA assembly |
 | `workflows/review_image.json` | Stage review node |
 | `workflows/sampler_upscale_face.json` | Shorter upscale + face path |
-| `workflows/image_krea_2_face_upscale.json` | Krea 2 txt2img + optional face + pixel upscale ([notes](workflows/image_krea_2_face_upscale.md)) |
+| `workflows/image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image_krea_2_face_upscale.md)) |
 | `workflows/sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
 
 The main graph is very large (~30k lines). Before editing it, read **`workflows/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
@@ -88,7 +90,7 @@ Exact versions depend on how you built your ComfyUI install; open the workflow i
 ## Related docs
 
 - [Scene cards plan](docs/scene-cards-plan.md) — poses, expressions, perspectives as individual YAML cards  
-- [Non-Illustrious image workflows](docs/non-illustrious-image-workflow-plan.md) — minimal sampler + face + pixel-upscale templates per checkpoint  
+- [Non-Illustrious image workflows](docs/non-illustrious-image-workflow-plan.md) — basic sampler + face + pixel-upscale templates, no cards or LoRAs  
 - [Prompt book](prompts/README.md) — layout for ComfyUI and LLM prompt templates  
 - [Main workflow reference](workflows/sampler_polish_upscale_face_eye.md) — graph structure and upscale invariants  
 

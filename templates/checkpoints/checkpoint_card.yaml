@@ -1,0 +1,13 @@
+id: ""
+name: ""
+family: ""
+loader: "checkpoint"
+checkpoint: ""
+text_encoder: ""
+vae: ""
+sampler: "euler"
+scheduler: "simple"
+cfg: 1.0
+steps: 8
+tags: []
+notes: ""
