@@ -115,6 +115,29 @@ def card_type_info(card_type: str) -> dict[str, Any]:
     return CARD_TYPES[card_type]
 
 
+def is_style_lora_card_type(card_type: str) -> bool:
+    """Return True for single-LoRA style card libraries (Illustrious or Krea 2)."""
+    return card_type in {"style", "krea2_style"}
+
+
+def resolve_style_card_preview_image(card_type: str, relative_path: str) -> Path:
+    """Return a preview image path from the card YAML or the referenced LoRA."""
+    from .lora_library import resolve_lora_preview
+
+    card = load_style_card(card_type, relative_path)
+    if not is_style_lora_card_type(card_type):
+        raise ValueError("Preview images are only supported for style LoRA cards.")
+    preview = _as_text(card.get("preview"))
+    if preview:
+        path = Path(preview).expanduser()
+        if path.is_file():
+            return path.resolve()
+    lora = _as_text(card.get("path"))
+    if lora:
+        return resolve_lora_preview(lora)
+    raise FileNotFoundError(f"No preview image for style card: {relative_path}")
+
+
 def get_style_cards_dir(card_type: str) -> Path:
     """Return the configured directory for a substrate or style card type."""
     return get_configured_dir(card_type_info(card_type)["path_key"])
@@ -129,7 +152,7 @@ def empty_style_card(card_type: str) -> dict[str, Any]:
     """Return an empty substrate or style card."""
     if card_type == "substrate":
         return copy.deepcopy(SUBSTRATE_TEMPLATE)
-    if card_type == "style":
+    if is_style_lora_card_type(card_type):
         return copy.deepcopy(STYLE_TEMPLATE)
     raise ValueError(f"Unknown card type: {card_type}")
 
@@ -195,7 +218,7 @@ def normalize_style_card(card_type: str, loaded: dict[str, Any], *, fallback_id:
     card["name"] = _as_text(source.get("name")) or card_id
     card["tags"] = _as_str_list(source.get("tags"))
     card["notes"] = _as_text(source.get("notes"))
-    if card_type == "style":
+    if is_style_lora_card_type(card_type):
         raw_lora = source.get("lora") or source.get("tag") or source.get("path") or ""
         name, parsed_weight = parse_lora_identity(raw_lora, 1.0)
         card["lora"] = name
@@ -260,7 +283,7 @@ def dump_style_card(card_type: str, card: dict[str, Any]) -> str:
         f"id: {_yaml_scalar(normalized['id'])}",
         f"name: {_yaml_scalar(normalized['name'])}",
     ]
-    if card_type == "style":
+    if is_style_lora_card_type(card_type):
         lines.extend(
             [
                 f"lora: {_yaml_scalar(normalized['lora'])}",
@@ -475,7 +498,7 @@ def validate_style_card(
             raise ValueError(
                 f"{card_type.capitalize()} id '{normalized['id']}' is already used by {existing.get('_path')}."
             )
-    if card_type == "style":
+    if is_style_lora_card_type(card_type):
         if not normalized["lora"]:
             raise ValueError("Style cards need a LoRA name or tag.")
         return normalized
@@ -619,7 +642,7 @@ def summarize_style_card(card_type: str, relative_path: str) -> dict[str, Any]:
         summary["id"] = str(card.get("id") or summary["id"])
         summary["name"] = str(card.get("name") or summary["name"])
         summary["tags"] = list(card.get("tags") or [])
-        if card_type == "style":
+        if is_style_lora_card_type(card_type):
             summary["lora"] = str(card.get("lora") or "")
             summary["creator"] = str(card.get("creator") or "")
             summary["lora_path"] = str(card.get("path") or "")

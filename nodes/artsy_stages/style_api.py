@@ -16,6 +16,7 @@ from .style_cards import (
     normalize_style_card,
     parse_style_card_yaml,
     read_style_card_text,
+    resolve_style_card_preview_image,
     sanitize_style_card_relative_path,
     save_style_card,
     save_style_card_yaml,
@@ -190,6 +191,18 @@ def register_style_routes() -> None:
         except (OSError, ValueError) as exc:
             return _json_error(web, str(exc), 400)
         return web.json_response({"lora": info, "card": card})
+
+    @routes.get("/artsy_stages/style_cards/{card_type}/image")
+    async def get_style_card_image(request: Any) -> Any:
+        relative_path = str(request.rel_url.query.get("path", "")).strip()
+        try:
+            card_type = _require_card_type(str(request.match_info.get("card_type", "")))
+            image_path = resolve_style_card_preview_image(card_type, relative_path)
+        except FileNotFoundError as exc:
+            return _json_error(web, str(exc), 404)
+        except (OSError, ValueError) as exc:
+            return _json_error(web, str(exc), 400)
+        return web.FileResponse(image_path)
 
     @routes.get("/artsy_stages/loras/preview")
     async def get_lora_preview(request: Any) -> Any:

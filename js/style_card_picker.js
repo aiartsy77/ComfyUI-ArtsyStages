@@ -59,6 +59,10 @@ async function apiJson(path, options) {
   return data;
 }
 
+function isStyleLoraCardType(cardType) {
+  return cardType === "style" || cardType === "krea2_style";
+}
+
 function cardTypeLabel(cardType) {
   if (cardType === "krea2_style") {
     return "Krea 2 style";
@@ -113,7 +117,7 @@ function folderOptions(folders) {
 }
 
 function emptyCard(cardType) {
-  if (cardType === "style") {
+  if (isStyleLoraCardType(cardType)) {
     return {
     id: "",
     name: "",
@@ -169,7 +173,7 @@ function collectForm(editor, cardType) {
     .map((item) => item.trim())
     .filter(Boolean);
   card.notes = editor.querySelector('[name="notes"]').value;
-  if (cardType === "style") {
+  if (isStyleLoraCardType(cardType)) {
     card.lora = editor.querySelector('[name="lora"]').value.trim();
     card.creator = editor.querySelector('[name="creator"]').value.trim();
     card.path = editor.querySelector('[name="path"]').value.trim();
@@ -187,7 +191,7 @@ function collectForm(editor, cardType) {
 }
 
 function renderFormFields(cardType, card) {
-  if (cardType === "style") {
+  if (isStyleLoraCardType(cardType)) {
     return `
       <div class="artsy-form-grid">
         <label>Id<input name="id" /></label>
@@ -249,6 +253,19 @@ function loraPreviewUrl(loraPath) {
     return "";
   }
   return api.apiURL(`/artsy_stages/loras/preview?path=${encodeURIComponent(loraPath)}`);
+}
+
+function styleCardThumbUrl(cardType, card) {
+  if (!card?.path) {
+    return "";
+  }
+  return api.apiURL(
+    `/artsy_stages/style_cards/${encodeURIComponent(cardType)}/image?path=${encodeURIComponent(card.path)}`,
+  );
+}
+
+function styleCardRowDetail(card, weight) {
+  return `${card.creator ? `${card.creator} · ` : ""}${card.lora || card.lora_path || card.path} @ ${weight}`;
 }
 
 function updateStylePreview(editor, card) {
@@ -656,7 +673,7 @@ function attachCardPicker(node, cardType, options = {}) {
     pickerOpen = true;
     const { picker, close: closeModal } = openPickerDialog({
       title: multi ? "Select style LoRAs" : `Select ${cardType} card`,
-      dialogClass: cardType === "style" ? "artsy-picker-dialog-large" : "",
+      dialogClass: isStyleLoraCardType(cardType) ? "artsy-picker-dialog-large" : "",
       onClose: () => {
         pickerOpen = false;
       },
@@ -664,11 +681,11 @@ function attachCardPicker(node, cardType, options = {}) {
     picker.innerHTML = `
       <div class="artsy-card-toolbar">
         <input type="search" placeholder="Filter ${cardType} cards" />
-        ${cardType === "style" ? `<select class="artsy-filter-select" data-role="creator-filter"><option value="">All creators</option></select>` : ""}
+        ${isStyleLoraCardType(cardType) ? `<select class="artsy-filter-select" data-role="creator-filter"><option value="">All creators</option></select>` : ""}
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
-      ${cardType === "style" ? `
+      ${isStyleLoraCardType(cardType) ? `
       <div class="artsy-filter-chips" data-role="look-filters">
         <button type="button" data-filter="">All styles</button>
         <button type="button" data-filter="2d">2D</button>
@@ -693,7 +710,7 @@ function attachCardPicker(node, cardType, options = {}) {
     let favoritesOnly = false;
     let lookFilter = "";
     const modal = { render: () => render() };
-    if (cardType === "style") {
+    if (isStyleLoraCardType(cardType)) {
       bindFilterChips(picker.querySelector('[data-role="look-filters"]'), {
         value: lookFilter,
         onChange: (next) => {
@@ -812,14 +829,15 @@ function attachCardPicker(node, cardType, options = {}) {
             ? Number(selectedWeights.get(card.id))
             : Number(card.weight ?? 1);
           row.className = "artsy-card-row" + (selected ? " selected" : "");
-          const preview = cardType === "style"
-            ? `${card.creator ? card.creator + " · " : ""}${card.lora || card.lora_path || card.path} @ ${weight}`
+          const preview = isStyleLoraCardType(cardType)
+            ? styleCardRowDetail(card, weight)
             : `${(card.entries || []).length} LoRAs`;
-          const thumb = cardType === "style" && card.lora_path
-            ? `<img class="thumb" alt="" loading="lazy" src="${loraPreviewUrl(card.lora_path)}" />`
-            : cardType === "style"
-              ? `<div class="thumb empty"></div>`
-              : "";
+          const thumbUrl = isStyleLoraCardType(cardType) ? styleCardThumbUrl(cardType, card) : "";
+          const thumb = isStyleLoraCardType(cardType)
+            ? thumbUrl
+              ? `<img class="thumb" alt="" loading="lazy" src="${thumbUrl}" />`
+              : `<div class="thumb empty"></div>`
+            : "";
           row.innerHTML = `
             ${favoriteStarHtml(card.favorite)}
             ${thumb}
