@@ -23,6 +23,7 @@
 
 .artsy-review-modes {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -63,6 +64,33 @@
   border-color: #8d4545;
 }
 
+.artsy-review-compare-toggle {
+  flex: 1 1 100%;
+  min-height: 28px;
+  padding: 5px 8px;
+  color: #d7dee5;
+  font: 600 12px/1.2 sans-serif;
+  cursor: pointer;
+  background: #2a3138;
+  border: 1px solid #44505a;
+  border-radius: 6px;
+}
+
+.artsy-review-compare-toggle:hover:not(:disabled) {
+  background: #343d46;
+}
+
+.artsy-review-compare-toggle.is-active {
+  color: #f4f7fa;
+  background: #3d4f78;
+  border-color: #5b73b3;
+}
+
+.artsy-review-compare-toggle:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
 .artsy-review-preview {
   display: flex;
   flex: 1;
@@ -83,6 +111,82 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.artsy-review-preview.is-compare {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.artsy-review-compare {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.artsy-review-compare img {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.artsy-review-compare-old {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+
+.artsy-review-compare-new {
+  z-index: 1;
+}
+
+.artsy-review-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 2px;
+  margin-left: -1px;
+  pointer-events: none;
+  background: #f4f7fa;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%);
+}
+
+.artsy-review-compare-handle::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  content: "";
+  background: #f4f7fa;
+  border: 1px solid rgb(0 0 0 / 35%);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+}
+
+.artsy-review-compare-label {
+  position: absolute;
+  top: 8px;
+  z-index: 4;
+  padding: 2px 7px;
+  color: #f4f7fa;
+  font: 600 10px/1.2 sans-serif;
+  pointer-events: none;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 4px;
+}
+
+.artsy-review-compare-label-old {
+  left: 8px;
+}
+
+.artsy-review-compare-label-new {
+  right: 8px;
 }
 
 .artsy-review-empty {

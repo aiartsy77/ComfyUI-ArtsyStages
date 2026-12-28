@@ -12,6 +12,7 @@ from typing import Any
 _SAFE_NODE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 _HELD_PREFIX = "artsy_review_held_"
 _PREVIEW_PREFIX = "artsy_review_"
+_COMPARE_PREFIX = "artsy_review_compare_"
 FROM_INPUT = "(from input)"
 REVIEW_MODES = ("pass", "pause", "stop")
 DEFAULT_REVIEW_MODE = "stop"
@@ -160,17 +161,37 @@ def held_image_path(node_id: Any) -> Path:
     return _temp_directory() / f"{_HELD_PREFIX}{_safe_node_token(node_id)}.png"
 
 
-def save_review_preview(image: Any, node_id: Any) -> dict[str, str]:
+def _compare_preview_dict(node_id: Any) -> dict[str, str]:
+    """Write a compare-image PNG and return ComfyUI view metadata."""
+    token = _safe_node_token(node_id)
+    preview_name = f"{_COMPARE_PREFIX}{token}.png"
+    return {"filename": preview_name, "subfolder": "", "type": "temp"}, _temp_directory() / preview_name
+
+
+def save_review_preview(
+    image: Any,
+    node_id: Any,
+    compare_image: Any | None = None,
+) -> dict[str, str]:
     """Save a preview PNG and a held copy of the reviewed image."""
+    key = _node_key(node_id)
+    existing = STORE.previews.get(key) or {}
     token = _safe_node_token(node_id)
     preview_name = f"{_PREVIEW_PREFIX}{token}.png"
     preview_path = _temp_directory() / preview_name
     _save_png(image, preview_path)
     _save_png(image, held_image_path(node_id))
     preview = {"filename": preview_name, "subfolder": "", "type": "temp"}
-    STORE.held_images[_node_key(node_id)] = image
-    STORE.previews[_node_key(node_id)] = {
+    if compare_image is not None:
+        compare_meta, compare_path = _compare_preview_dict(node_id)
+        _save_png(compare_image, compare_path)
+        compare_images: list[dict[str, str]] = [compare_meta]
+    else:
+        compare_images = list(existing.get("compare_images") or [])
+    STORE.held_images[key] = image
+    STORE.previews[key] = {
         "images": [preview],
+        "compare_images": compare_images,
         "waiting": False,
         "paused": False,
         "stopped": False,
@@ -227,14 +248,18 @@ def _notify_frontend(
     stopped: bool = False,
 ) -> None:
     """Push preview state to the ComfyUI frontend."""
+    key = _node_key(node_id)
+    stored = STORE.previews.get(key) or {}
+    compare_images = list(stored.get("compare_images") or [])
     payload = {
-        "node_id": _node_key(node_id),
+        "node_id": key,
         "images": [preview],
+        "compare_images": compare_images,
         "waiting": waiting,
         "paused": paused,
         "stopped": stopped,
     }
-    STORE.previews[_node_key(node_id)] = payload
+    STORE.previews[key] = {**stored, **payload}
     try:
         from server import PromptServer
     except ImportError:
@@ -252,6 +277,7 @@ def review_status(node_id: Any) -> dict[str, Any]:
     preview["node_id"] = key
     preview["waiting"] = key in STORE.pauses
     preview.setdefault("images", [])
+    preview.setdefault("compare_images", [])
     preview.setdefault("paused", False)
     preview.setdefault("stopped", False)
     return preview
@@ -376,9 +402,11 @@ class ReviewImage:
                 "mode": (list(REVIEW_MODES), {"default": DEFAULT_REVIEW_MODE}),
                 "loaded_image": (list_input_images(), {"image_upload": True, "default": FROM_INPUT}),
                 "skip_pause": ("BOOLEAN", {"default": False}),
+                "compare": ("BOOLEAN", {"default": False}),
             },
             "optional": {
                 "image": ("IMAGE",),
+                "previous_image": ("IMAGE",),
             },
             "hidden": {
                 "unique_id": "UNIQUE_ID",
@@ -393,7 +421,8 @@ class ReviewImage:
     DESCRIPTION = (
         "Preview an image and choose pass, pause, or stop. Pass continues immediately. "
         "Pause keeps this job open until Continue or Stop. Stop ends the job after the "
-        "preview so later stages can be started with Continue from here."
+        "preview so later stages can be started with Continue from here. "
+        "Optionally wire previous_image and enable Compare to slide between previous and current."
     )
 
     async def review(
@@ -401,7 +430,9 @@ class ReviewImage:
         mode: Any = DEFAULT_REVIEW_MODE,
         loaded_image: str = "",
         skip_pause: bool = False,
+        compare: bool = False,
         image: Any = None,
+        previous_image: Any = None,
         unique_id: Any = None,
     ) -> dict[str, Any]:
         node_id = _node_key(unique_id)
@@ -412,7 +443,7 @@ class ReviewImage:
             loaded_image=loaded_image,
             prefer_held=bool(skip_pause),
         )
-        preview = save_review_preview(resolved, node_id)
+        preview = save_review_preview(resolved, node_id, compare_image=previous_image)
         hold_job = review_mode == "pause" and not bool(skip_pause)
         stop_job = review_mode == "stop" and not bool(skip_pause)
         _notify_frontend(
@@ -439,7 +470,9 @@ class ReviewImage:
         mode: Any = DEFAULT_REVIEW_MODE,
         loaded_image: str = "",
         skip_pause: bool = False,
+        compare: bool = False,
         image: Any = None,
+        previous_image: Any = None,
         unique_id: Any = None,
     ) -> float | str:
         review_mode = normalize_review_mode(mode)

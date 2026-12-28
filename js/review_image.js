@@ -25,7 +25,8 @@ function clearLoadedImage(node, { clearHeld = true } = {}) {
   }
   if (ui) {
     ui.hasPreview = false;
-    setPreview(ui, "");
+    setPreview(ui, node, "");
+    setComparePreview(ui, node, "");
     setStatus(ui, "Using the connected image input.", false, false);
   }
   node.setDirtyCanvas?.(true, true);
@@ -255,28 +256,166 @@ function updatePreviewActions(ui) {
   }
 }
 
-function setPreview(ui, url) {
-  const frame = ui.root.querySelector(".artsy-review-preview");
-  ui.previewUrl = url || "";
-  updatePreviewActions(ui);
-  if (!url) {
+function compareEnabled(node) {
+  return Boolean(widgetByName(node, "compare")?.value);
+}
+
+function setCompareEnabled(node, enabled) {
+  const widget = widgetByName(node, "compare");
+  if (widget) {
+    widget.value = Boolean(enabled);
+    widget.callback?.(widget.value);
+  }
+  syncCompareButton(node);
+  node.setDirtyCanvas?.(true, true);
+}
+
+function syncCompareButton(node) {
+  const ui = node._artsyReview;
+  if (!ui?.compareButton) {
+    return;
+  }
+  const active = compareEnabled(node);
+  ui.compareButton.classList.toggle("is-active", active);
+  ui.compareButton.setAttribute("aria-pressed", String(active));
+  ui.compareButton.disabled = !ui.compareUrl;
+  renderPreview(ui, node);
+}
+
+function setSplitRatio(ui, ratio) {
+  const clamped = Math.min(1, Math.max(0, ratio));
+  ui.splitRatio = clamped;
+  const percent = `${clamped * 100}%`;
+  if (ui.compareRoot) {
+    ui.compareRoot.style.setProperty("--split", percent);
+  }
+  if (ui.compareHandle) {
+    ui.compareHandle.style.left = percent;
+  }
+}
+
+function updateSplitFromPointer(ui, frame, event) {
+  const rect = frame.getBoundingClientRect();
+  if (!rect.width) {
+    return;
+  }
+  setSplitRatio(ui, (event.clientX - rect.left) / rect.width);
+}
+
+function bindCompareDrag(ui) {
+  if (ui.compareDragBound) {
+    return;
+  }
+  ui.compareDragBound = true;
+  const frame = ui.previewFrame;
+  stopNodeDrag(frame);
+  const swallow = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  const onPointerMove = (event) => {
+    if (!ui.compareActive) {
+      return;
+    }
+    swallow(event);
+    updateSplitFromPointer(ui, frame, event);
+  };
+  const endPointerDrag = (event) => {
+    if (ui.comparePointerId == null || event.pointerId !== ui.comparePointerId) {
+      return;
+    }
+    swallow(event);
+    if (frame.hasPointerCapture?.(event.pointerId)) {
+      frame.releasePointerCapture(event.pointerId);
+    }
+    ui.comparePointerId = null;
+  };
+  const onPointerDown = (event) => {
+    if (!ui.compareActive || event.button > 0) {
+      return;
+    }
+    swallow(event);
+    ui.comparePointerId = event.pointerId;
+    frame.setPointerCapture?.(event.pointerId);
+    updateSplitFromPointer(ui, frame, event);
+  };
+  frame.addEventListener("pointerdown", onPointerDown, true);
+  frame.addEventListener("pointermove", onPointerMove, true);
+  frame.addEventListener("pointerup", endPointerDrag, true);
+  frame.addEventListener("pointercancel", endPointerDrag, true);
+}
+
+function renderPreview(ui, node) {
+  const frame = ui.previewFrame;
+  const useCompare = compareEnabled(node) && ui.previewUrl && ui.compareUrl;
+  ui.compareActive = Boolean(useCompare);
+  frame.classList.toggle("is-compare", ui.compareActive);
+  frame.classList.toggle("is-compare-ready", Boolean(ui.compareUrl));
+  if (ui.compareButton) {
+    ui.compareButton.disabled = !ui.compareUrl;
+  }
+  if (!ui.previewUrl && !ui.compareUrl) {
     frame.innerHTML = `<div class="artsy-review-empty">Queue the workflow or load an image file.</div>`;
     setResolution(ui, 0, 0);
     return;
   }
-  frame.innerHTML = "";
-  const image = document.createElement("img");
-  image.alt = "Review preview";
+  if (!useCompare) {
+    frame.innerHTML = "";
+    const image = document.createElement("img");
+    image.className = "artsy-review-single";
+    image.alt = "Review preview";
+    const updateResolution = () => {
+      setResolution(ui, image.naturalWidth, image.naturalHeight);
+    };
+    image.addEventListener("load", updateResolution);
+    image.addEventListener("error", () => setResolution(ui, 0, 0));
+    image.src = ui.previewUrl || ui.compareUrl;
+    frame.appendChild(image);
+    if (image.complete) {
+      updateResolution();
+    }
+    return;
+  }
+  frame.innerHTML = `
+    <div class="artsy-review-compare" aria-label="Compare previous and current image">
+      <img class="artsy-review-compare-new" alt="Current image" src="" />
+      <img class="artsy-review-compare-old" alt="Previous image" src="" />
+      <div class="artsy-review-compare-handle" role="separator" aria-orientation="vertical" title="Drag to compare"></div>
+      <div class="artsy-review-compare-label artsy-review-compare-label-old">Previous</div>
+      <div class="artsy-review-compare-label artsy-review-compare-label-new">Current</div>
+    </div>
+  `;
+  ui.compareRoot = frame.querySelector(".artsy-review-compare");
+  ui.compareHandle = frame.querySelector(".artsy-review-compare-handle");
+  const newImage = frame.querySelector(".artsy-review-compare-new");
+  const oldImage = frame.querySelector(".artsy-review-compare-old");
   const updateResolution = () => {
-    setResolution(ui, image.naturalWidth, image.naturalHeight);
+    const width = newImage.naturalWidth || oldImage.naturalWidth;
+    const height = newImage.naturalHeight || oldImage.naturalHeight;
+    setResolution(ui, width, height);
   };
-  image.addEventListener("load", updateResolution);
-  image.addEventListener("error", () => setResolution(ui, 0, 0));
-  image.src = url;
-  frame.appendChild(image);
-  if (image.complete) {
+  newImage.addEventListener("load", updateResolution);
+  oldImage.addEventListener("load", updateResolution);
+  newImage.addEventListener("error", () => setResolution(ui, 0, 0));
+  oldImage.addEventListener("error", () => setResolution(ui, 0, 0));
+  newImage.src = ui.previewUrl;
+  oldImage.src = ui.compareUrl;
+  setSplitRatio(ui, ui.splitRatio ?? 0.5);
+  bindCompareDrag(ui);
+  if (newImage.complete && oldImage.complete) {
     updateResolution();
   }
+}
+
+function setPreview(ui, node, url) {
+  ui.previewUrl = url || "";
+  updatePreviewActions(ui);
+  renderPreview(ui, node);
+}
+
+function setComparePreview(ui, node, url) {
+  ui.compareUrl = url || "";
+  syncCompareButton(node);
 }
 
 function setBusy(ui, busy) {
@@ -301,8 +440,14 @@ function applyReviewState(node, payload) {
     return;
   }
   const images = payload?.images || [];
+  const compareImages = payload?.compare_images || [];
   if (images[0]) {
-    setPreview(ui, viewUrl(images[0]));
+    setPreview(ui, node, viewUrl(images[0]));
+  }
+  if (compareImages[0]) {
+    setComparePreview(ui, node, viewUrl(compareImages[0]));
+  } else if (payload && Object.prototype.hasOwnProperty.call(payload, "compare_images")) {
+    setComparePreview(ui, node, "");
   }
   if (payload?.waiting) {
     setStatus(ui, "Paused. Continue this job, or Stop to end it.", true, false);
@@ -430,7 +575,9 @@ function attachReview(node) {
   if (node._artsyReviewAttached) {
     migrateModeWidget(node);
     hideWidget(modeWidget(node));
+    hideWidget(widgetByName(node, "compare"));
     syncModeButtons(node);
+    syncCompareButton(node);
     return;
   }
   node._artsyReviewAttached = true;
@@ -438,6 +585,7 @@ function attachReview(node) {
   migrateModeWidget(node);
 
   hideWidget(widgetByName(node, "skip_pause"));
+  hideWidget(widgetByName(node, "compare"));
   hideWidget(modeWidget(node));
 
   const loadedWidget = widgetByName(node, "loaded_image");
@@ -454,6 +602,7 @@ function attachReview(node) {
         <button type="button" class="artsy-review-mode" data-mode="pass">Pass</button>
         <button type="button" class="artsy-review-mode" data-mode="pause">Pause</button>
         <button type="button" class="artsy-review-mode" data-mode="stop">Stop</button>
+        <button type="button" class="artsy-review-compare-toggle" aria-pressed="false" title="Slide to compare with previous image">Compare</button>
       </div>
       <div class="artsy-review-preview">
         <div class="artsy-review-empty">Queue the workflow or load an image file.</div>
@@ -474,6 +623,8 @@ function attachReview(node) {
     status: root.querySelector(".artsy-review-status"),
     resolution: root.querySelector(".artsy-review-resolution"),
     modeButtons: [...root.querySelectorAll(".artsy-review-mode")],
+    compareButton: root.querySelector(".artsy-review-compare-toggle"),
+    previewFrame: root.querySelector(".artsy-review-preview"),
     openButton: root.querySelector(".artsy-review-open"),
     clearButton: root.querySelector(".artsy-review-clear"),
     continueButton: root.querySelector(".artsy-review-continue"),
@@ -483,6 +634,10 @@ function attachReview(node) {
     busy: false,
     hasPreview: false,
     previewUrl: "",
+    compareUrl: "",
+    splitRatio: 0.5,
+    compareActive: false,
+    comparePointerId: null,
   };
   node._artsyReview = ui;
   attachedNodes.set(String(node.id), node);
@@ -499,6 +654,14 @@ function attachReview(node) {
       setNodeMode(node, button.dataset.mode);
     });
   }
+  ui.compareButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!ui.compareUrl) {
+      return;
+    }
+    setCompareEnabled(node, !compareEnabled(node));
+  });
   ui.openButton.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -528,7 +691,7 @@ function attachReview(node) {
       previousCallback?.apply(this, arguments);
       const filename = loadedImageName(node);
       if (filename) {
-        setPreview(ui, inputViewUrl(filename));
+        setPreview(ui, node, inputViewUrl(filename));
         ui.hasPreview = true;
         if (!ui.waiting) {
           setStatus(ui, "Loaded image file. Continue to run later stages.", false, false);
@@ -540,9 +703,19 @@ function attachReview(node) {
     };
     const initialFile = loadedImageName(node);
     if (initialFile) {
-      setPreview(ui, inputViewUrl(initialFile));
+      setPreview(ui, node, inputViewUrl(initialFile));
       ui.hasPreview = true;
     }
+  }
+
+  const compareWidget = widgetByName(node, "compare");
+  if (compareWidget) {
+    const previousCompareCallback = compareWidget.callback;
+    compareWidget.callback = function onCompareChanged(value) {
+      previousCompareCallback?.apply(this, arguments);
+      syncCompareButton(node);
+    };
+    syncCompareButton(node);
   }
 
   node.addDOMWidget("review_preview", "ARTSY_REVIEW_IMAGE", root, {
@@ -570,7 +743,9 @@ function attachReview(node) {
     migrateModeWidget(this, info);
     hideWidget(modeWidget(this));
     hideWidget(widgetByName(this, "skip_pause"));
+    hideWidget(widgetByName(this, "compare"));
     syncModeButtons(this);
+    syncCompareButton(this);
   };
 
   node.onExecuted = function onReviewExecuted(message) {

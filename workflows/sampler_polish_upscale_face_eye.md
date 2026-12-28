@@ -175,13 +175,10 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 | Script | Use when |
 |--------|----------|
 | `scripts/patch_sampler_upscale_backends.py` | Add/repair **alternate upscale backend** groups, checkpoints, encodes |
-| `scripts/patch_upscale_backend_loras.py` | Bootstrap shared backend LoRA apply nodes (superseded by per-group pickers) |
 | `scripts/patch_per_backend_upscale_loras.py` | Add a **`UpscaleBackendLoras`** picker in each non-Illustrious upscale group |
 | `scripts/patch_upscale_backend_lora_triggers.py` | Append each group’s LoRA **extra** text to the backend positive prompt |
 | `scripts/patch_backend_upscale_prompt_cards.py` | Wire **460** to backend control, scene, character, **image_base_prompt**, upscale parts |
-| `scripts/fix_upscale_backend_prompts.py` | Introduce backend resolver + `Set_upscale_prompt` / Illustrious rename (bootstrap) |
-| `scripts/fix_upscale_backend_workflow.py` | Backend flags + control widget sync |
-| `scripts/fix_user_upscale_backend_prompts.py` | Same as fixes for user’s ComfyUI copy path |
+| `scripts/patch_apply_lora_stack_remove_stage_weights.py` | Insert **Scale LoRA Stack Weights** and drop stage weights from **Apply LoRA Stack** inputs |
 
 **Editing playbook:**
 

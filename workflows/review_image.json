@@ -80,6 +80,7 @@
       "widgets_values": [
         "stop",
         "(from input)",
+        false,
         false
       ],
       "color": "#323",
