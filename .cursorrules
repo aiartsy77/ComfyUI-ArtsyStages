@@ -37,3 +37,7 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
   - `nodes/util/` — generic utilities
 - Workflows go in the `workflows/` folder.
 - Prefer starting with fewer files and splitting later once interfaces stabilize.
+
+## Large workflow reference
+- The main pipeline `workflows/sampler_polish_upscale_face_eye.json` is very large (~30k lines). **Before editing that JSON**, read `workflows/sampler_polish_upscale_face_eye.md` for group layout, KJ `Set`/`Get` bus names, upscale Illustrious vs backend prompt paths, anchor node ids, and `scripts/patch_*.py` playbooks.
+- Prefer **patch scripts** under `scripts/` over hand-editing links and `last_link_id` in the workflow file.
