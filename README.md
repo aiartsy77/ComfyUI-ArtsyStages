@@ -1,0 +1,95 @@
+# ComfyUI-ArtsyStages
+
+ComfyUI custom nodes and workflows for multi-stage **Illustrious / SDXL character image** generation: YAML **cards** for characters, wardrobe, locations, and scene composition; per-stage settings; optional **review** gates; gallery paths and metadata on save; and an advanced pipeline with polish, **multi-backend upscale**, face/eye detail, and final upscale.
+
+The pack is built to grow into a broader production workspace (video, audio, projects). Today the nodes and main workflows focus on image generation; prompt books for other media live under `prompts/`.
+
+## Features
+
+- **Card libraries** — One YAML file per character, clothing look, location, pose, expression, perspective, style LoRA, substrate, and base prompt template. Pickers in the ComfyUI UI support browse, favorites, inspect, and edit.
+- **Scene compose / resolve** — Structured pose + perspective + expression selection, OpenPose paths, visibility and framing metadata for prompt assembly.
+- **Prompt pipeline** — Named parts (`<character>`, `<hair>`, `<clothing>`, …), LoRA stack ordering, negatives with optional embeddings, stage-specific overrides.
+- **Stages** — Seed, resolution, checkpoint selection, per-stage strength, polish/upscale/face/eye toggles and settings.
+- **Upscale backends** — Illustrious SDXL upscale path plus alternate checkpoints (Krea, Flux, MOSS, MiniMax H3 Image, etc.) with separate prompt cards and backend-specific LoRA slots.
+- **Save** — Configurable gallery layout (`collection`, `character`, `catalog`, …), filename tokens, recipe tags, embedded run metadata.
+
+## Installation
+
+1. Clone or copy this folder into ComfyUI’s `custom_nodes` directory (for example `ComfyUI/custom_nodes/ComfyUI-ArtsyStages`).
+2. Install Python dependencies from the pack root:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Restart ComfyUI so nodes under **ArtsyStages/** appear in the menu.
+4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, and `save.gallery_root`.
+
+Paths in `config.yaml` may be absolute or **pack-relative** (a leading `/` is resolved under this repository, not the filesystem root).
+
+## Configuration
+
+`config.yaml` controls where cards and galleries live. Illustrious card libraries default to `cards/illustrious/…`; non-Illustrious upscale prompt templates default to `cards/upscale/`.
+
+Empty schemas for new cards are in `templates/illustrious/` (for example `character_card.yaml`). They are not used as generation data—your libraries under `cards/` are.
+
+User-specific data (favorites, etc.) is stored under `data/` when present.
+
+> **Note:** `cards/` is listed in `.gitignore` so large local card libraries are not forced into git. Track them separately or adjust `.gitignore` if you want card YAML in the repository.
+
+## Repository layout
+
+```text
+nodes/artsy_stages/     Python nodes and HTTP APIs for card pickers
+js/                     ComfyUI frontend extensions (pickers, stage UI)
+workflows/              Example and production ComfyUI workflow JSON
+scripts/                Patch helpers for large workflow graphs (prefer over hand-editing links)
+cards/
+  illustrious/          Illustrious tag-style cards and image-stage base prompts
+  upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
+templates/illustrious/ Empty card templates for the editor
+prompts/                Reusable prompt books (e.g. MiniMax H3 video templates)
+docs/                   Design notes (e.g. scene cards plan)
+config.yaml             Pack paths and save naming
+```
+
+## Workflows
+
+| File | Purpose |
+|------|---------|
+| `workflows/basic_example.json` | Cards → prompt parts → sampler → review/save |
+| `workflows/prompt_and_loras.json` | Prompt and LoRA assembly |
+| `workflows/review_image.json` | Stage review node |
+| `workflows/sampler_upscale_face.json` | Shorter upscale + face path |
+| `workflows/sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
+
+The main graph is very large (~30k lines). Before editing it, read **`workflows/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
+
+### Typical external nodes
+
+Full pipelines rely on standard ComfyUI nodes plus community packs, for example:
+
+- **KJNodes** — `SetNode` / `GetNode` variable busses  
+- **ComfyUI-Impact-Pack** (or equivalent) — face detailer, detectors  
+- **Ultimate SD Upscale** — tiled upscale stages  
+- **MiniMax / Flux / other loaders** — as wired in the upscale backend groups  
+- **pysssss** — `ShowText` (optional debugging)
+
+Exact versions depend on how you built your ComfyUI install; open the workflow in ComfyUI once and install anything reported missing.
+
+## Development
+
+- Node mappings: `nodes/artsy_stages/__init__.py`  
+- Card APIs: `nodes/artsy_stages/*_api.py` and matching `js/*_picker.js`  
+- When adding nodes that affect the pipeline, update the relevant workflow under `workflows/`  
+- Python style: type hints, focused nodes, minimal diff; see `.cursorrules` for project conventions  
+
+## Related docs
+
+- [Scene cards plan](docs/scene-cards-plan.md) — poses, expressions, perspectives as individual YAML cards  
+- [Prompt book](prompts/README.md) — layout for ComfyUI and LLM prompt templates  
+- [Main workflow reference](workflows/sampler_polish_upscale_face_eye.md) — graph structure and upscale invariants  
+
+## License
+
+No license file is included yet. Add one if you publish or share this pack.
