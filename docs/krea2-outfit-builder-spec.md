@@ -35,6 +35,16 @@ headwear:
 hosiery:
   type: ankle_warmers
   color: match_outfit
+jewelry:
+  earrings:
+    type: none
+    color: none
+  necklace:
+    type: none
+    color: none
+  wrist:
+    type: none
+    color: none
 # mode-specific blocks below (one of one_piece | separates | set)
 ```
 
@@ -50,9 +60,11 @@ color: black            # color key; none when N/A
 fabric: none            # fabric key; none = not selected
 ```
 
-Footwear and headwear use `type` instead of `garment` (same idea).
+Footwear, headwear, and jewelry slots use `type` instead of `garment` (same idea).
 
 Hosiery uses `type` + `color` (no fabric in v1).
+
+Jewelry uses a fixed parent object with three child slots (see [Jewelry](#jewelry-proposed-for-v1)).
 
 ### `mode: one_piece`
 
@@ -143,6 +155,16 @@ bottoms:
   garment: mini_skirt
   color: pink
   fabric: none
+jewelry:
+  earrings:
+    type: hoop_earrings
+    color: gold
+  necklace:
+    type: pendant_necklace
+    color: silver
+  wrist:
+    type: wristband
+    color: match_outfit
 ```
 
 ## Top-level controls
@@ -155,7 +177,7 @@ bottoms:
 
 ## UI visibility and YAML
 
-**Agreed behavior:** inactive mode inputs are **hidden in the ComfyUI node** (not merely disabled). The user only sees widgets for the current `mode`, plus shared widgets (footwear, headwear, hosiery, extra).
+**Agreed behavior:** inactive mode inputs are **hidden in the ComfyUI node** (not merely disabled). The user only sees widgets for the current `mode`, plus shared widgets (footwear, headwear, hosiery, jewelry, extra).
 
 When serializing:
 
@@ -184,15 +206,15 @@ Mode determines which garment widgets are shown. The builder serializes **visibl
 
 ### `one_piece`
 
-Widgets: one-piece garment, color, fabric; outerwear garment, color, fabric; hosiery; footwear; headwear; extra.
+Widgets: one-piece garment, color, fabric; outerwear garment, color, fabric; hosiery; footwear; headwear; jewelry; extra.
 
 ### `separates`
 
-Widgets: jacket, top, bottoms (each garment/color/fabric); hosiery; footwear; headwear; extra.
+Widgets: jacket, top, bottoms (each garment/color/fabric); hosiery; footwear; headwear; jewelry; extra.
 
 ### `set`
 
-Widgets: set kind; shared color; piece-level controls per kind (see set block above); hosiery; footwear; headwear; extra.
+Widgets: set kind; shared color; piece-level controls per kind (see set block above); hosiery; footwear; headwear; jewelry; extra.
 
 Mixing a bikini top with jeans is a **separates** workflow, not set.
 
@@ -212,13 +234,69 @@ headwear:
 
 `color`: color key or `none` / `match_outfit` when the UI offers it.
 
+**Overlap with jewelry:** `tiara` and `crown` stay on **headwear** only. Ear/neck/wrist adornment uses **jewelry** slots below.
+
+## Jewelry (proposed for v1)
+
+Treat jewelry like headwear: **shared across all modes**, always visible, always serialized under one parent key. No fabric dropdown. Each slot is `type` + `color` (metal / stone tone via color keys, same list as garments).
+
+```yaml
+jewelry:
+  earrings:
+    type: hoop_earrings
+    color: gold
+  necklace:
+    type: choker
+    color: black
+  wrist:
+    type: bracelet
+    color: silver
+```
+
+Default for each slot: `type: none`, `color: none`.
+
+### UI layout suggestion
+
+Group widgets under a visual **Jewelry** section in the node (order after headwear, before `extra`):
+
+| Slot | Widget prefix (example) | Role |
+| --- | --- | --- |
+| Earrings | `earrings_type`, `earrings_color` | Ear adornment |
+| Necklace | `necklace_type`, `necklace_color` | Neck line |
+| Wrist | `wrist_type`, `wrist_color` | Bracelets, bangles, wristbands (not gloves) |
+
+Optional v1.1: collapse to three type dropdowns only and default `color` to `match_outfit` when type ≠ `none` — **v1 recommendation:** expose color on every slot for control.
+
+### Catalog keys — earrings
+
+`none`, `stud_earrings`, `hoop_earrings`, `small_hoops`, `drop_earrings`, `dangle_earrings`, `pearl_earrings`, `chandelier_earrings`, `ear_cuff`
+
+### Catalog keys — necklace
+
+`none`, `choker`, `pendant_necklace`, `chain_necklace`, `pearl_necklace`, `layered_necklace`, `statement_necklace`, `lariat_necklace`
+
+### Catalog keys — wrist
+
+`none`, `bracelet`, `bangle`, `wristband`, `cuff_bracelet`, `beaded_bracelet`, `tennis_bracelet`, `leather_wristband`
+
+(`watch` deferred — reads as prop/timepiece; use `extra` or a later accessories pass if needed.)
+
+### Gender
+
+- **Female:** full catalogs above.
+- **Male:** allow `none` on all slots; useful wrist/neck options such as `chain_necklace`, `leather_wristband`, `bracelet`; keep earring catalog minimal (`none`, `stud_earrings` only) or hide earring widgets in JS when `gender` is `male` (retain values, omit `earrings` from YAML only if hidden entirely — **prefer emit `earrings: { type: none }` always** for a stable shape).
+
+### Serializer
+
+Always emit the full `jewelry` object with three children when jewelry is in scope for v1. Assembler decides whether `type: none` slots appear in prompt text.
+
 ## Fabric (per piece)
 
 Optional per garment piece block (`fabric: none` when skipped).
 
 **Catalog keys:** `none`, `cotton`, `silk`, `satin`, `lace`, `leather`, `denim`, `wool`, `knit`, `velvet`, `mesh`, `latex`, `sheer`, `sequin`.
 
-**Slots:** one-piece garment, outerwear, jacket, top, bottoms, each set piece garment block. Not on footwear, headwear, or hosiery in v1.
+**Slots:** one-piece garment, outerwear, jacket, top, bottoms, each set piece garment block. Not on footwear, headwear, hosiery, or jewelry in v1.
 
 ## Hosiery
 
@@ -304,10 +382,12 @@ Use stable **keys** in implementation (column shows human label).
 | Assembler | **Out of scope** for this spec; implement Build Outfit only. |
 | Show/hide widgets | **ComfyUI JS extension** (`hideWidget` / show helpers in `js/picker_ui.js`); backend keeps a stable full widget list. |
 | Hidden widget values | **Retain** when mode/gender hides controls; YAML still omits inactive mode blocks. |
+| Jewelry | **Proposed for v1:** `jewelry.earrings`, `jewelry.necklace`, `jewelry.wrist` (`type` + `color` each); shared widgets like headwear. |
 
 ## Open questions (edit before coding)
 
-*(none — ready to implement Build Outfit + `js/` extension per above.)*
+- [ ] Confirm jewelry in v1 scope (spec recommends **yes**)
+- [ ] Male earrings: minimal combo vs hide earrings widgets in JS (spec recommends **minimal combo**, stable YAML shape)
 
 ## Changelog
 
@@ -317,3 +397,4 @@ Use stable **keys** in implementation (column shows human label).
 | 2025-12-29 | Output is input-shaped YAML (catalog keys); no upper_body/lower_body compilation in builder |
 | 2025-12-29 | Locked: hidden inactive mode UI + omit YAML blocks; no male sets, no schema version, assembler out of scope |
 | 2025-12-29 | Locked: JS visibility toggle; retain hidden widget values across mode/gender changes |
+| 2025-12-29 | Proposed jewelry block: earrings, necklace, wrist (`type` + `color`) |
