@@ -120,14 +120,9 @@ def build_eye_lora_stack(
     weight_2: float = 1.0,
 ) -> dict[str, Any]:
     """Build a LoRA stack from the optional eye-detailer LoRA slots."""
-    from .loras import empty_lora_stack, make_lora_entry
+    from .loras import build_manual_lora_stack
 
-    stack = empty_lora_stack()
-    for name, weight in ((lora_1, weight_1), (lora_2, weight_2)):
-        clean = _as_text(name)
-        if clean:
-            stack["entries"].append(make_lora_entry("extra", clean, _as_float(weight, 1.0)))
-    return stack
+    return build_manual_lora_stack((lora_1, weight_1), (lora_2, weight_2))
 
 
 def _join_prompt(*parts: str) -> str:

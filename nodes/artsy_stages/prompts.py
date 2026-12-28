@@ -57,6 +57,12 @@ def _join_prompt(*parts: str) -> str:
     return ", ".join(cleaned)
 
 
+def _join_extra(*parts: str) -> str:
+    """Join extra fragments while keeping LoRA tags for later stages."""
+    cleaned = [_as_text(part).strip().strip(",") for part in parts if _as_text(part).strip()]
+    return "\n".join(cleaned)
+
+
 def empty_prompt_parts() -> dict[str, str]:
     """Return an empty prompt-parts mapping."""
     return {key: "" for key in PROMPT_PART_KEYS}
@@ -71,7 +77,7 @@ def parts_from_scene(scene: dict[str, Any] | None) -> dict[str, str]:
     parts["pose"] = strip_lora_tags(_as_text(prompts.get("pose")))
     parts["perspective"] = strip_lora_tags(_as_text(prompts.get("perspective")))
     parts["expression"] = strip_lora_tags(_as_text(prompts.get("expression")))
-    parts["extra"] = strip_lora_tags(_as_text(prompts.get("extra")))
+    parts["extra"] = _as_text(prompts.get("extra"))
     return parts
 
 
@@ -82,7 +88,9 @@ def merge_prompt_parts(*sources: dict[str, Any] | None) -> dict[str, str]:
         if not isinstance(source, dict):
             continue
         for key in PROMPT_PART_KEYS:
-            value = strip_lora_tags(_as_text(source.get(key)))
+            raw = _as_text(source.get(key))
+            # Keep LoRA tags in extra so later stages can still load them.
+            value = raw if key == "extra" else strip_lora_tags(raw)
             if value:
                 merged[key] = value
     return merged
@@ -267,10 +275,20 @@ def build_prompt_parts(
         pose_stack = empty_lora_stack()
         add_lora_text(pose_stack, "pose", _as_text(scene.get("lora")))
         stacks.append(pose_stack)
+    if scene_parts.get("extra"):
+        scene_extra_stack = empty_lora_stack()
+        add_lora_text(scene_extra_stack, "extra", scene_parts["extra"])
+        if scene_extra_stack.get("entries"):
+            stacks.append(scene_extra_stack)
 
     character_parts = parts_from_character(character_card, scene)
     built = merge_prompt_parts(built, character_parts)
-    built["extra"] = _join_prompt(scene_parts.get("extra", ""), character_parts.get("extra", ""))
+    built["extra"] = _join_extra(scene_parts.get("extra", ""), character_parts.get("extra", ""))
+    if character_parts.get("extra"):
+        character_extra_stack = empty_lora_stack()
+        add_lora_text(character_extra_stack, "extra", character_parts["extra"])
+        if character_extra_stack.get("entries"):
+            stacks.append(character_extra_stack)
     card_clothing_lora = ""
     if isinstance(character_card, dict):
         character_stack = empty_lora_stack()
@@ -299,6 +317,10 @@ def build_prompt_parts(
             value = _as_text(parts.get(key))
             if not value:
                 continue
+            # Stage-resolved extra already carries the extra LoRA tags.
+            if key == "extra" and resolved_extra is not None:
+                overlay[key] = value
+                continue
             source = {
                 "style_context": "style",
                 "substrate": "substrate",
@@ -312,10 +334,12 @@ def build_prompt_parts(
             leftover = add_lora_text(overlay_stack, source, value)
             if leftover:
                 overlay[key] = leftover
+            elif key == "extra":
+                overlay[key] = value
     overlay_extra = overlay.get("extra", "")
     card_extra = built.get("extra", "")
     built = merge_prompt_parts(built, overlay)
-    built["extra"] = _join_prompt(card_extra, overlay_extra) if overlay_extra else card_extra
+    built["extra"] = _join_extra(card_extra, overlay_extra) if overlay_extra else card_extra
     stacks.append(overlay_stack)
 
     extras = empty_prompt_parts()
@@ -333,11 +357,11 @@ def build_prompt_parts(
         extras["clothing"] = _join_prompt(clothing_trigger, built.get("clothing", ""))
     assembled_extra = built.get("extra", "")
     if resolved_extra is not None:
-        leftover = add_lora_text(extra_stack, "extra", resolved_extra)
-        assembled_extra = leftover
+        add_lora_text(extra_stack, "extra", resolved_extra)
+        assembled_extra = _as_text(resolved_extra)
     if _as_text(extra):
-        leftover = add_lora_text(extra_stack, "extra", extra)
-        assembled_extra = _join_prompt(assembled_extra, leftover)
+        add_lora_text(extra_stack, "extra", extra)
+        assembled_extra = _join_extra(assembled_extra, extra)
     extras["extra"] = assembled_extra
     built = merge_prompt_parts(built, extras)
     if resolved_extra is not None or _as_text(extra):

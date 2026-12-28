@@ -270,6 +270,37 @@ def resolve_lora_file(
     return None
 
 
+def extra_prompt_text(extra: str) -> str:
+    """Return extra prompt words with LoRA tags removed."""
+    return strip_lora_tags(extra).strip()
+
+
+def append_prompt_line(prompt: str, extra: str) -> str:
+    """Append extra text to a prompt on a new line when extra is present."""
+    base = _as_text(prompt)
+    add = _as_text(extra)
+    if not add:
+        return prompt or ""
+    if not base:
+        return add
+    return f"{base}\n{add}"
+
+
+def build_manual_lora_stack(
+    *slot_pairs: tuple[str, float],
+    extra_text: str = "",
+) -> dict[str, Any]:
+    """Build a LoRA stack from optional filename slots and extra `<lora:…>` text."""
+    stack = empty_lora_stack()
+    for name, weight in slot_pairs:
+        clean = _as_text(name)
+        if clean:
+            stack["entries"].append(make_lora_entry("extra", clean, float(weight)))
+    if _as_text(extra_text):
+        add_lora_text(stack, "extra", extra_text)
+    return stack
+
+
 def apply_lora_stack(model: Any, clip: Any, stack: dict[str, Any] | None) -> tuple[Any, Any, list[str], list[str]]:
     """Apply each stack entry to MODEL/CLIP. Missing files are skipped."""
     import comfy.sd
@@ -307,6 +338,60 @@ def apply_lora_stack(model: Any, clip: Any, stack: dict[str, Any] | None) -> tup
         applied.append(f"{entry.get('source')}:{resolved}@{_format_weight(model_weight)}")
 
     return model_lora, clip_lora, applied, missing
+
+
+class UpscaleBackendLoras:
+    """Optional LoRA slots for non-Illustrious upscale backends, plus extra trigger text."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        from .stages import lora_choices
+
+        loras = lora_choices()
+        return {
+            "required": {
+                "lora_1": (loras, {"default": loras[0]}),
+                "weight_1": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_2": (loras, {"default": loras[0]}),
+                "weight_2": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_3": (loras, {"default": loras[0]}),
+                "weight_3": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_4": (loras, {"default": loras[0]}),
+                "weight_4": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "extra": ("STRING", {"default": "", "multiline": True}),
+            },
+            "optional": {
+                "prompt": ("STRING", {"forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("LORA_STACK", "STRING", "STRING", "STRING")
+    RETURN_NAMES = ("loras", "extra", "prompt", "summary")
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/LoRAs"
+
+    def build(
+        self,
+        lora_1: str = "",
+        weight_1: float = 1.0,
+        lora_2: str = "",
+        weight_2: float = 1.0,
+        lora_3: str = "",
+        weight_3: float = 1.0,
+        lora_4: str = "",
+        weight_4: float = 1.0,
+        extra: str = "",
+        prompt: str = "",
+    ) -> tuple[dict[str, Any], str, str, str]:
+        stack = build_manual_lora_stack(
+            (lora_1, weight_1),
+            (lora_2, weight_2),
+            (lora_3, weight_3),
+            (lora_4, weight_4),
+            extra_text=extra,
+        )
+        extra_text = extra_prompt_text(extra)
+        return stack, extra_text, append_prompt_line(prompt, extra_text), format_lora_stack(stack)
 
 
 class ApplyLoraStack:
@@ -354,9 +439,11 @@ class ApplyLoraStack:
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
+    "ArtsyStages_UpscaleBackendLoras": UpscaleBackendLoras,
     "ArtsyStages_ApplyLoraStack": ApplyLoraStack,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
+    "ArtsyStages_UpscaleBackendLoras": "Upscale Backend LoRAs",
     "ArtsyStages_ApplyLoraStack": "Apply LoRA Stack",
 }

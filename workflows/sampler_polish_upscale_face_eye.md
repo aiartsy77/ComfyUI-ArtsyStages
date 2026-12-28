@@ -51,7 +51,7 @@ Cross-group wiring uses **named constants** (not long link chains across the can
 |----------|------|
 | `image_base_prompt` | `BASE_PROMPT_CARD` for image-stage templates (e.g. `FEMALE_IMAGE.yaml`) |
 | `face_base_prompt` | Face detailer base card |
-| `base_parts` | Merged `PROMPT_PARTS` from main prompt assembly (used in several stages) |
+| `base_parts` | Merged `PROMPT_PARTS` from main prompt assembly (used in several stages). `extra` keeps `<lora:…>` tags so later stages can load them; fill/encode still strips tags from prompt text |
 | `sampler_parts` / `sampler_prompt` | Sampler-specific parts and filled prompt |
 | `upscale_parts` | Published upscale-stage parts (setter exists; Illustrious path also builds parts locally in-group) |
 | **`upscale_prompt`** | **Filled upscale positive string** for backends that read prompt via `Get_upscale_prompt` |
@@ -127,7 +127,8 @@ LoRAs are applied on the **model/CLIP**, not left as `<lora:…>` tags in the en
 
 Each backend group typically:
 
-- `Get_upscale_prompt` → CLIP encode (text-only; no Illustrious LoRA stack)  
+- `Get_upscale_prompt` → per-group **`Upscale LoRAs …`** → CLIP encode  
+- **`UpscaleBackendLoras`** applies LoRAs on MODEL/CLIP, outputs leftover **`extra`** trigger text, and appends that text to the positive prompt on a new line  
 - Checkpoint/VAE/sampler tuned in `scripts/patch_sampler_upscale_backends.py`  
 - Base prompt YAML under `cards/base_prompts/UPSCALE_*.yaml`
 
@@ -174,6 +175,9 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 | Script | Use when |
 |--------|----------|
 | `scripts/patch_sampler_upscale_backends.py` | Add/repair **alternate upscale backend** groups, checkpoints, encodes |
+| `scripts/patch_upscale_backend_loras.py` | Bootstrap shared backend LoRA apply nodes (superseded by per-group pickers) |
+| `scripts/patch_per_backend_upscale_loras.py` | Add a **`UpscaleBackendLoras`** picker in each non-Illustrious upscale group |
+| `scripts/patch_upscale_backend_lora_triggers.py` | Append each group’s LoRA **extra** text to the backend positive prompt |
 | `scripts/patch_backend_upscale_prompt_cards.py` | Wire **460** to backend control, scene, character, **image_base_prompt**, upscale parts |
 | `scripts/fix_upscale_backend_prompts.py` | Introduce backend resolver + `Set_upscale_prompt` / Illustrious rename (bootstrap) |
 | `scripts/fix_upscale_backend_workflow.py` | Backend flags + control widget sync |
