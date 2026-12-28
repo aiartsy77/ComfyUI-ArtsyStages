@@ -6,7 +6,7 @@ Temporary working document. Edit here before implementation. When stable, fold k
 
 A ComfyUI node (**Build Outfit** or similar) that composes a wearable outfit from dropdowns and colors for Krea 2 and other non-Illustrious workflows. It does **not** load YAML clothing cards, apply LoRAs, or save files.
 
-**Output:** one YAML string that **mirrors the node’s inputs** (stable catalog keys + colors + fabrics). This node does **not** compile phrases, merge slots (`upper_body` / `lower_body`), or derive coverage extras. A **separate** downstream node owns all prompt formatting.
+**Output:** one YAML string that **mirrors the node’s inputs** (stable catalog keys + colors + fabrics). This node does **not** compile phrases, merge slots (`upper_body` / `lower_body`), or derive coverage extras. Turning YAML into sampler prompt text is **out of scope** for this spec (a future assembler node or manual wiring).
 
 ## Output contract
 
@@ -17,8 +17,8 @@ Single `STRING` output: YAML document reflecting **what was selected**, not how 
 1. **Structurally close to the UI** — one YAML object per logical control group (footwear, jacket, set pieces, …).
 2. **Catalog keys, not prose** — values are widget option ids (e.g. `light_blue`, `high_leg_leotard`, `match_outfit`), not sentences like “a light blue silk mini dress”.
 3. **No Illustrious clothing-card layout** — do not emit `upper_body`, `lower_body`, `extra_front`, `extra_rear` from this node.
-4. **Mode-aware shape** — include blocks only for the active `mode`; omit or leave inactive mode branches out of the YAML (prefer **omit** for clarity).
-5. **Explicit empties** — use `none` for skipped optional garments (jacket, top, headwear, …). Omitted optional blocks mean “not applicable for this mode”.
+4. **Mode-aware shape** — YAML includes only blocks for the active `mode` (see [UI visibility and YAML](#ui-visibility-and-yaml)).
+5. **Explicit empties** — use `none` for skipped optional garments within the active mode (jacket, top, headwear, …). Keys for **other modes** are not emitted at all.
 
 ### Top-level shape
 
@@ -149,13 +149,38 @@ bottoms:
 
 | Control | Values | In YAML |
 | --- | --- | --- |
-| **Gender** | `female` (default), `male` | `gender` — filters UI catalogs only; still emitted for the assembler. |
+| **Gender** | `female` (default), `male` | `gender` — filters UI catalogs; still emitted in YAML. |
 | **Outfit mode** | `one_piece`, `separates`, `set` | `mode` |
 | **Extra text** | multiline string | `extra` |
 
-## Outfit modes (UI only)
+## UI visibility and YAML
 
-Mode determines which widgets are shown. The builder serializes **all widgets in the active mode** to YAML; it does not reinterpret them.
+**Agreed behavior:** inactive mode inputs are **hidden in the ComfyUI node** (not merely disabled). The user only sees widgets for the current `mode`, plus shared widgets (footwear, headwear, hosiery, extra).
+
+When serializing:
+
+- Emit YAML only for **visible** controls (active mode + shared).
+- **Do not** emit `one_piece`, `jacket`/`top`/`bottoms`, or `set` blocks for modes that are not selected.
+- Within the active mode, optional garments set to skip still appear in YAML as `garment: none` (and matching `color` / `fabric` `none` where applicable).
+
+Changing `mode` or `gender` hides garment widgets; **widget values are retained** when hidden so switching back restores the previous selection. Hidden mode data is **not** written to the output YAML.
+
+### Frontend (ComfyUI JS)
+
+**Agreed:** show/hide is done in a **frontend extension**, not by changing backend `INPUT_TYPES` per execution.
+
+- Register a node extension for Build Outfit (same pattern as `js/character_traits.js`, `js/review_image.js`).
+- Expose **all** garment widgets from Python `INPUT_TYPES` in a fixed order; the extension toggles visibility from `mode` and `gender`.
+- Use shared helpers from `js/picker_ui.js` (`hideWidget`, and the inverse show/restore pattern used elsewhere) so hidden widgets take no layout space.
+- On `mode` / `gender` / `set.kind` widget change: recompute visible widget set, hide the rest, optionally `fitCompactNode` after visibility changes.
+- **Do not** clear hidden widget values when hiding (retain for UX).
+- When `gender` is `male`, hide `set` mode from the `mode` widget if it is a combo (or force `mode` away from `set` when switching to male — pick one behavior in implementation; prefer hiding `set` from the combo and coercing invalid stored `set` to `separates` on gender change).
+
+Backend `build_outfit` (or equivalent) receives the full widget bag every run but **serializes only the active mode** (+ shared fields), ignoring hidden-mode values for YAML output.
+
+## Outfit modes
+
+Mode determines which garment widgets are shown. The builder serializes **visible widgets only**; it does not reinterpret them.
 
 ### `one_piece`
 
@@ -215,38 +240,36 @@ footwear:
 
 **Catalog keys:** `none`, `heels`, `high_heels`, `boots`, `knee_boots`, `sneakers`, `sandals`, `flats`, `loafers`, `dress_shoes`, … (gender-filtered).
 
-`none` = barefoot / omit in assembler.
+`none` = barefoot / no footwear called out in later prompt use.
 
 ## Colors
 
 Per-slot color widgets emit **color keys**: `black`, `white`, `red`, `pink`, `blue`, `light_blue`, `navy`, `green`, `purple`, `gold`, `silver`, `brown`, `beige`, `grey`, `orange`, `yellow`, `none`, `match_outfit`.
 
-No phrase compilation here. The assembler resolves `match_outfit` against `shared_color` or a defined precedence (document in assembler spec).
+No phrase compilation here. `match_outfit` is stored as the literal key; resolution happens outside this node (not specified here).
 
 ## Gender-specific catalogs
 
-**Female:** full one-piece, separates, sets, heels, hosiery, extended headwear.
+**Female:** all three modes (`one_piece`, `separates`, `set`); full garment catalogs; heels; hosiery; extended headwear.
 
-**Male:** shirts/tops/trousers/jeans/shorts; limited one-piece; sets (suit, tux, sports kit) later; reduced headwear/footwear lists.
+**Male:** `one_piece` and `separates` only — **no `set` mode** in v1 (no suit/tux/sports-kit sets). Garment lists: shirts/tops/trousers/jeans/shorts; limited one-piece; reduced headwear/footwear lists.
 
-Only changes **which options appear in dropdowns**; YAML shape is unchanged.
+Gender changes **which mode options and dropdown entries exist**; the YAML shape for a given mode is unchanged.
 
 ## What this node does not do
 
 - Build natural-language prompts or Danbooru tags
 - Map to `upper_body` / `lower_body` / `extra_front` / `extra_rear`
-- Derive coverage extras (bare midriff, backless, cleavage hints) — assembler uses garment metadata tables
+- Derive coverage extras (bare midriff, backless, cleavage hints)
 - Join jacket + top, or bottoms + hosiery, into one string
 - Apply LoRAs or load clothing file cards
-
-## Downstream assembler (separate node)
-
-- **Input:** YAML string from Build Outfit (shape above)
-- **Output:** prompt-ready text (and optionally Illustrious-style `clothing` blocks if something in the pipeline still needs them)
-- **Owns:** phrase templates per catalog key, color adjectives, fabric adjectives, join rules (jacket over top, skirt + hosiery), `match_outfit` resolution, derived front/rear extras, SCENE-aware rear hiding (future)
+- Prompt / assembler nodes (YAML → natural language, `PROMPT_PARTS`, scene bus)
 
 ## Out of scope (v1)
 
+- **Assembler** — any node that turns this YAML into prompt text or Illustrious-style `clothing` blocks
+- **Male sets** — suit, tuxedo, sports kit, or other male `set` mode
+- **Schema versioning** — no `schema_version` (or similar) in output YAML yet
 - YAML file cards / Illustrious clothing picker
 - Clothing LoRAs
 - Saving outfit as reusable card
@@ -255,7 +278,7 @@ Only changes **which options appear in dropdowns**; YAML shape is unchanged.
 ## Workflow placement
 
 - Group: **Scene composition** on `image_krea_2_face_upscale.json` (with character / pose nodes when present)
-- Build Outfit → assembler → prompt parts / scene detail bus
+- Wire Build Outfit YAML output as needed when an assembler exists; until then, output is standalone for inspection or custom nodes
 
 ## Starter garment lists (abbreviated)
 
@@ -271,12 +294,20 @@ Use stable **keys** in implementation (column shows human label).
 
 **Sets:** `bikini`, `lingerie`, `cheerleader` (piece-level as in set block)
 
+## Decisions (locked for v1)
+
+| Topic | Decision |
+| --- | --- |
+| Inactive mode blocks | **Omit from YAML.** Inactive mode widgets are **hidden** in the node (not shown, not serialized). |
+| Male sets | **Not in v1.** Male has no `set` mode. |
+| Schema versioning | **None** for now. |
+| Assembler | **Out of scope** for this spec; implement Build Outfit only. |
+| Show/hide widgets | **ComfyUI JS extension** (`hideWidget` / show helpers in `js/picker_ui.js`); backend keeps a stable full widget list. |
+| Hidden widget values | **Retain** when mode/gender hides controls; YAML still omits inactive mode blocks. |
+
 ## Open questions (edit before coding)
 
-- [ ] Omit inactive mode blocks vs emit empty stubs (recommend **omit**)
-- [ ] Male sets (suit/tux) in v1 or v2
-- [ ] Single global `schema_version: 1` key for forward-compatible assembler
-- [ ] Whether assembler outputs one sentence or structured `PROMPT_PARTS.clothing`
+*(none — ready to implement Build Outfit + `js/` extension per above.)*
 
 ## Changelog
 
@@ -284,3 +315,5 @@ Use stable **keys** in implementation (column shows human label).
 | --- | --- |
 | 2025-12-28 | Initial draft from chat; mode/piece-level/hosiery+ankle warmers/headwear/fabric agreed |
 | 2025-12-29 | Output is input-shaped YAML (catalog keys); no upper_body/lower_body compilation in builder |
+| 2025-12-29 | Locked: hidden inactive mode UI + omit YAML blocks; no male sets, no schema version, assembler out of scope |
+| 2025-12-29 | Locked: JS visibility toggle; retain hidden widget values across mode/gender changes |

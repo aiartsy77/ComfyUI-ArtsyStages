@@ -15,7 +15,11 @@ UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable":
 KREA_CKPT = "krea2/hyphoria_krea2_int8_convrot.safetensors"
 KREA_CARD = "hyphoria_krea2.yaml"
 KREA_NEGATIVE = ""
-FACE_NEGATIVE = "blurry face, distorted features, extra eyes, watermark, text"
+FACE_NEGATIVE = (
+    "freckles, moles, blemishes, acne, pimples, spots, skin pores, rough skin, textured skin, "
+    "wrinkles, scars, oily skin, indentations, "
+    "blurry face, distorted features, extra eyes, watermark, text"
+)
 UPSCALE_MODEL = "4x_foolhardy_Remacri.pth"
 SAMPLER_PROMPT = (
     "A waist-up digital illustration of a young woman standing in a sunlit studio, "
@@ -32,19 +36,19 @@ UPSCALE_PROMPT = (
     "A digital illustration with sharper textures and cleaner edges, consistent lighting and colors."
 )
 FACE_DETAILER_WIDGETS = [
-    1024,
+    768,
     True,
-    1024,
+    768,
     1,
     "fixed",
     8,
     3,
     "euler",
     "normal",
-    0.2,
+    0.12,
     5,
     True,
-    True,
+    False,
     0.5,
     10,
     3,

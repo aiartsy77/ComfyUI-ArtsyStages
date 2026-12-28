@@ -14,6 +14,8 @@ Patches (re-apply after manual link surgery):
 python scripts/patch_image_krea_2_generic_save.py
 python scripts/patch_image_krea_2_checkpoint_cards.py
 python scripts/patch_image_krea_2_sampler_combo_bridge.py
+python scripts/patch_image_krea_2_face_detailer_scheduler.py
+python scripts/patch_image_krea_2_face_detailer_skin_tune.py
 python scripts/patch_image_krea_2_prompt_assembly.py
 ```
 
@@ -65,7 +67,8 @@ The sampler has no enable switch.
 | Upscale model | `4x_foolhardy_Remacri.pth` |
 | Scene detail | Multiline widget feeding `<extra>` in the base prompt template |
 | Sampler negative | Empty (CFG 1 ignores negatives) |
-| Face prompt | Short natural-language close-up; FaceDetailer does not see the sampler text. CFG 3. |
+| Face prompt | Short natural-language close-up; FaceDetailer does not see the sampler text. Face negative should list skin artifacts to avoid (freckles, pores, etc.). |
+| Face detailer | **Not** the main sampler: use `euler` / `normal`, denoise ~0.12, guide/max 768, `force_inpaint` off. Main pass can stay `er_sde` / `beta`. CFG follows the checkpoint bus (1.0 for Hyphoria). |
 
 Pixel upscale does not read the upscale prompt widgets yet.
 

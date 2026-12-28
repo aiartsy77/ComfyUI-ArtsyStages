@@ -31,6 +31,17 @@ FALLBACK_SAMPLERS = (
     "res_multistep",
 )
 FALLBACK_SCHEDULERS = ("simple", "normal", "karras", "beta", "sgm_uniform", "exponential")
+IMPACT_ADDITIONAL_SCHEDULERS = (
+    "AYS SDXL",
+    "AYS SD1",
+    "AYS SVD",
+    "GITS[coeff=1.2]",
+    "LTXV[default]",
+    "OSS FLUX",
+    "OSS Wan",
+    "OSS Chroma",
+)
+FALLBACK_DETAILER_SCHEDULERS: tuple[str, ...] = FALLBACK_SCHEDULERS + IMPACT_ADDITIONAL_SCHEDULERS
 
 CHECKPOINT_CARD_TEMPLATE: dict[str, Any] = {
     "id": "",
@@ -136,6 +147,37 @@ def scheduler_choices() -> tuple[str, ...]:
     return FALLBACK_SCHEDULERS
 
 
+def detailer_scheduler_choices() -> tuple[str, ...]:
+    """Return Impact FaceDetailer scheduler names (wider than KSampler COMBO typing)."""
+    try:
+        from modules.impact import core as impact_core
+
+        names = tuple(str(name) for name in impact_core.get_schedulers())
+        if names:
+            return names
+    except ImportError:
+        pass
+    try:
+        from comfy.samplers import SCHEDULER_HANDLERS
+
+        names = tuple(str(name) for name in SCHEDULER_HANDLERS) + IMPACT_ADDITIONAL_SCHEDULERS
+        if names:
+            return names
+    except ImportError:
+        pass
+    return FALLBACK_DETAILER_SCHEDULERS
+
+
+def detailer_scheduler_combo_for_validation() -> list[str]:
+    """Scheduler COMBO list for FaceDetailer links (must match Impact at validation time)."""
+    try:
+        from modules.impact import core as impact_core
+
+        return list(impact_core.get_schedulers())
+    except ImportError:
+        return list(detailer_scheduler_choices())
+
+
 def _ksampler_combo_types() -> tuple[Any, Any]:
     """Return KSampler combo types so outputs plug into sampler_name / scheduler inputs."""
     try:
@@ -147,6 +189,13 @@ def _ksampler_combo_types() -> tuple[Any, Any]:
 
 
 _KSAMPLER_COMBO, _KSCHEDULER_COMBO = _ksampler_combo_types()
+
+try:
+    from comfy_api.internal import classproperty
+except ImportError:
+
+    def classproperty(method):  # type: ignore[misc]
+        return property(method)
 
 
 def _pick_named_choice(value: str, choices: tuple[str, ...], *, fallback: str) -> str:
@@ -772,6 +821,31 @@ class StringToScheduler:
         return (_pick_named_choice(scheduler, choices, fallback="simple"),)
 
 
+class StringToFaceDetailerScheduler:
+    """Convert a STRING bus value to a FaceDetailer scheduler combo input."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "scheduler": ("STRING", {"forceInput": True, "default": "normal"}),
+            },
+        }
+
+    # Resolved at prompt validation (same pattern as ImpactSchedulerAdapter).
+    @classproperty
+    def RETURN_TYPES(cls) -> tuple[list[str]]:
+        return (detailer_scheduler_combo_for_validation(),)
+
+    RETURN_NAMES = ("scheduler",)
+    FUNCTION = "convert"
+    CATEGORY = "ArtsyStages/Cards"
+
+    def convert(self, scheduler: str = "normal") -> tuple[str]:
+        choices = detailer_scheduler_choices()
+        return (_pick_named_choice(scheduler, choices, fallback="normal"),)
+
+
 class LoadCheckpointCard:
     """Load MODEL, CLIP, and VAE from a checkpoint card."""
 
@@ -797,6 +871,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_OverrideCheckpointSettings": OverrideCheckpointSettings,
     "ArtsyStages_StringToSamplerName": StringToSamplerName,
     "ArtsyStages_StringToScheduler": StringToScheduler,
+    "ArtsyStages_StringToFaceDetailerScheduler": StringToFaceDetailerScheduler,
     "ArtsyStages_LoadCheckpointCard": LoadCheckpointCard,
 }
 
@@ -805,5 +880,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_OverrideCheckpointSettings": "Override Checkpoint Settings",
     "ArtsyStages_StringToSamplerName": "String to Sampler Name",
     "ArtsyStages_StringToScheduler": "String to Scheduler",
+    "ArtsyStages_StringToFaceDetailerScheduler": "String to FaceDetailer Scheduler",
     "ArtsyStages_LoadCheckpointCard": "Load Checkpoint Card",
 }
