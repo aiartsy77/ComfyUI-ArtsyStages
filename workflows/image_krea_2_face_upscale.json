@@ -453,7 +453,7 @@
           "link": 13
         },
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         }
@@ -6147,15 +6147,11 @@
       ],
       "widgets_values": [
         "image",
-        true,
-        -1,
-        -1
+        true
       ],
       "widgets_values_named": {
         "stage": "image",
-        "enabled": true,
-        "character_weight": -1,
-        "clothing_weight": -1
+        "enabled": true
       },
       "color": "#322",
       "bgcolor": "#533"

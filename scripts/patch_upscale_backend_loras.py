@@ -311,12 +311,10 @@ def patch_workflow(path: Path) -> None:
                     {"name": "missing", "type": "STRING", "slot_index": 3, "links": []},
                 ],
                 "title": apply_lora_title_for_ksampler(ksampler_id),
-                "widgets_values": ["upscale", True, -1, -1],
+                "widgets_values": ["upscale", True],
                 "widgets_values_named": {
                     "stage": "upscale",
                     "enabled": True,
-                    "character_weight": -1,
-                    "clothing_weight": -1,
                 },
             }
         )

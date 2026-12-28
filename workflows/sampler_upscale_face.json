@@ -1,8 +1,8 @@
 {
   "id": "7f6bb9be-09c4-4c56-8446-5bc4b13d6e6e",
   "revision": 0,
-  "last_node_id": 88,
-  "last_link_id": 153,
+  "last_node_id": 91,
+  "last_link_id": 156,
   "nodes": [
     {
       "id": 1,
@@ -1516,25 +1516,7 @@
         {
           "name": "loras",
           "type": "LORA_STACK",
-          "link": 28
-        },
-        {
-          "name": "character_weight",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "character_weight"
-          },
-          "link": 29
-        },
-        {
-          "name": "clothing_weight",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "clothing_weight"
-          },
-          "link": 30
+          "link": 154
         }
       ],
       "outputs": [
@@ -1571,15 +1553,11 @@
       "title": "Image LoRAs",
       "widgets_values": [
         "image",
-        true,
-        -1,
-        -1
+        true
       ],
       "widgets_values_named": {
         "stage": "image",
-        "enabled": true,
-        "character_weight": -1,
-        "clothing_weight": -1
+        "enabled": true
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -2336,25 +2314,7 @@
         {
           "name": "loras",
           "type": "LORA_STACK",
-          "link": 62
-        },
-        {
-          "name": "character_weight",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "character_weight"
-          },
-          "link": 63
-        },
-        {
-          "name": "clothing_weight",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "clothing_weight"
-          },
-          "link": 64
+          "link": 155
         }
       ],
       "outputs": [
@@ -2391,15 +2351,11 @@
       "title": "Upscale LoRAs",
       "widgets_values": [
         "upscale",
-        true,
-        -1,
-        -1
+        true
       ],
       "widgets_values_named": {
         "stage": "upscale",
-        "enabled": true,
-        "character_weight": -1,
-        "clothing_weight": -1
+        "enabled": true
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -3141,25 +3097,7 @@
         {
           "name": "loras",
           "type": "LORA_STACK",
-          "link": 96
-        },
-        {
-          "name": "character_weight",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "character_weight"
-          },
-          "link": 97
-        },
-        {
-          "name": "clothing_weight",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "clothing_weight"
-          },
-          "link": 98
+          "link": 156
         }
       ],
       "outputs": [
@@ -3197,15 +3135,11 @@
       "title": "Face LoRAs",
       "widgets_values": [
         "face",
-        true,
-        -1,
-        -1
+        true
       ],
       "widgets_values_named": {
         "stage": "face",
-        "enabled": true,
-        "character_weight": -1,
-        "clothing_weight": -1
+        "enabled": true
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -3934,7 +3868,7 @@
       },
       "inputs": [
         {
-          "name": "↦ patch",
+          "name": "\u21a6 patch",
           "type": "SWITCHBOARD_PATCH",
           "link": null
         },
@@ -4789,6 +4723,195 @@
       },
       "color": "#232",
       "bgcolor": "#353"
+    },
+    {
+      "id": 89,
+      "type": "ArtsyStages_ScaleLoraStackWeights",
+      "pos": [
+        3159.2256420161325,
+        333.78455436285924
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 29,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ScaleLoraStackWeights",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "loras",
+          "type": "LORA_STACK",
+          "link": 28
+        },
+        {
+          "name": "character_weight",
+          "type": "FLOAT",
+          "link": 29
+        },
+        {
+          "name": "clothing_weight",
+          "type": "FLOAT",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "loras",
+          "type": "LORA_STACK",
+          "links": [
+            154
+          ]
+        }
+      ],
+      "widgets_values": [
+        -1,
+        -1
+      ],
+      "widgets_values_named": {
+        "character_weight": -1,
+        "clothing_weight": -1
+      },
+      "title": "Scale weights (Image LoRAs)"
+    },
+    {
+      "id": 90,
+      "type": "ArtsyStages_ScaleLoraStackWeights",
+      "pos": [
+        3160.216785775901,
+        1173.116171255765
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 31,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ScaleLoraStackWeights",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "loras",
+          "type": "LORA_STACK",
+          "link": 62
+        },
+        {
+          "name": "character_weight",
+          "type": "FLOAT",
+          "link": 63
+        },
+        {
+          "name": "clothing_weight",
+          "type": "FLOAT",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "loras",
+          "type": "LORA_STACK",
+          "links": [
+            155
+          ]
+        }
+      ],
+      "widgets_values": [
+        -1,
+        -1
+      ],
+      "widgets_values_named": {
+        "character_weight": -1,
+        "clothing_weight": -1
+      },
+      "title": "Scale weights (Upscale LoRAs)"
+    },
+    {
+      "id": 91,
+      "type": "ArtsyStages_ScaleLoraStackWeights",
+      "pos": [
+        3167.983179534751,
+        2027.9314245429457
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 33,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_ScaleLoraStackWeights",
+        "cnr_id": "",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "loras",
+          "type": "LORA_STACK",
+          "link": 96
+        },
+        {
+          "name": "character_weight",
+          "type": "FLOAT",
+          "link": 97
+        },
+        {
+          "name": "clothing_weight",
+          "type": "FLOAT",
+          "link": 98
+        }
+      ],
+      "outputs": [
+        {
+          "name": "loras",
+          "type": "LORA_STACK",
+          "links": [
+            156
+          ]
+        }
+      ],
+      "widgets_values": [
+        -1,
+        -1
+      ],
+      "widgets_values_named": {
+        "character_weight": -1,
+        "clothing_weight": -1
+      },
+      "title": "Scale weights (Face LoRAs)"
     }
   ],
   "links": [
@@ -5004,24 +5127,24 @@
       28,
       51,
       1,
-      11,
-      2,
+      89,
+      0,
       "LORA_STACK"
     ],
     [
       29,
       50,
       4,
-      11,
-      3,
+      89,
+      1,
       "FLOAT"
     ],
     [
       30,
       50,
       5,
-      11,
-      4,
+      89,
+      2,
       "FLOAT"
     ],
     [
@@ -5268,24 +5391,24 @@
       62,
       61,
       1,
-      23,
-      2,
+      90,
+      0,
       "LORA_STACK"
     ],
     [
       63,
       60,
       4,
-      23,
-      3,
+      90,
+      1,
       "FLOAT"
     ],
     [
       64,
       60,
       5,
-      23,
-      4,
+      90,
+      2,
       "FLOAT"
     ],
     [
@@ -5532,24 +5655,24 @@
       96,
       71,
       1,
-      24,
-      2,
+      91,
+      0,
       "LORA_STACK"
     ],
     [
       97,
       70,
       4,
-      24,
-      3,
+      91,
+      1,
       "FLOAT"
     ],
     [
       98,
       70,
       5,
-      24,
-      4,
+      91,
+      2,
       "FLOAT"
     ],
     [
@@ -5991,6 +6114,30 @@
       88,
       1,
       "CHARACTER_CARD"
+    ],
+    [
+      154,
+      89,
+      0,
+      11,
+      2,
+      "LORA_STACK"
+    ],
+    [
+      155,
+      90,
+      0,
+      23,
+      2,
+      "LORA_STACK"
+    ],
+    [
+      156,
+      91,
+      0,
+      24,
+      2,
+      "LORA_STACK"
     ]
   ],
   "groups": [

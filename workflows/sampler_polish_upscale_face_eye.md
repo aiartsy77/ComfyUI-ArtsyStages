@@ -102,7 +102,7 @@ Each stage uses the usual ArtsyStages pattern where applicable:
 1. `ResolveStage` — combine controls + settings  
 2. `BuildPromptParts` — parts + `LORA_STACK` + negative snippet  
 3. `FillBasePrompt` / encoders — positive text  
-4. `ApplyLoraStack` — load LoRAs on model/CLIP  
+4. `ScaleLoraStackWeights` (when stage char/clothing overrides are wired) → `ApplyLoraStack` — load LoRAs on model/CLIP  
 5. KSampler + VAE → `Set_*_image` → optional `ReviewImage`
 
 ---

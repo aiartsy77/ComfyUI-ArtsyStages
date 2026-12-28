@@ -394,6 +394,37 @@ class UpscaleBackendLoras:
         return stack, extra_text, append_prompt_line(prompt, extra_text), format_lora_stack(stack)
 
 
+class ScaleLoraStackWeights:
+    """Override character and clothing LoRA weights on an existing stack (stage settings)."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "loras": ("LORA_STACK",),
+            },
+            "optional": {
+                "character_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
+                "clothing_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
+            },
+        }
+
+    RETURN_TYPES = ("LORA_STACK",)
+    RETURN_NAMES = ("loras",)
+    FUNCTION = "scale"
+    CATEGORY = "ArtsyStages/LoRAs"
+
+    def scale(
+        self,
+        loras: dict[str, Any],
+        character_weight: float = -1.0,
+        clothing_weight: float = -1.0,
+    ) -> tuple[dict[str, Any]]:
+        from .stages import scale_lora_weights
+
+        return (scale_lora_weights(loras, character_weight, clothing_weight),)
+
+
 class ApplyLoraStack:
     """Apply an ArtsyStages LoRA stack to MODEL and CLIP."""
 
@@ -406,10 +437,6 @@ class ApplyLoraStack:
                 "loras": ("LORA_STACK",),
                 "stage": (list(STAGE_CHOICES), {"default": "image"}),
                 "enabled": ("BOOLEAN", {"default": True}),
-            },
-            "optional": {
-                "character_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
-                "clothing_weight": ("FLOAT", {"default": -1.0, "min": -1.0, "max": 2.0, "step": 0.05}),
             },
         }
 
@@ -425,25 +452,22 @@ class ApplyLoraStack:
         loras: dict[str, Any],
         stage: str = "image",
         enabled: bool = True,
-        character_weight: float = -1.0,
-        clothing_weight: float = -1.0,
     ) -> tuple[Any, Any, str, str]:
         if not enabled:
             return (model, clip, "", "")
         filtered = filter_lora_stack(loras, stage=stage)
-        from .stages import scale_lora_weights
-
-        weighted = scale_lora_weights(filtered, character_weight, clothing_weight)
-        model_lora, clip_lora, applied, missing = apply_lora_stack(model, clip, weighted)
+        model_lora, clip_lora, applied, missing = apply_lora_stack(model, clip, filtered)
         return (model_lora, clip_lora, "; ".join(applied), ", ".join(missing))
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_UpscaleBackendLoras": UpscaleBackendLoras,
+    "ArtsyStages_ScaleLoraStackWeights": ScaleLoraStackWeights,
     "ArtsyStages_ApplyLoraStack": ApplyLoraStack,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_UpscaleBackendLoras": "Upscale Backend LoRAs",
+    "ArtsyStages_ScaleLoraStackWeights": "Scale LoRA Stack Weights",
     "ArtsyStages_ApplyLoraStack": "Apply LoRA Stack",
 }
