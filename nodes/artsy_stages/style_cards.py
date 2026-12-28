@@ -59,6 +59,12 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "label": "style",
         "favorites_file": "style_card_favorites.json",
     },
+    "krea2_style": {
+        "path_key": "krea2_style_cards",
+        "template_file": "style_card.yaml",
+        "label": "Krea 2 style",
+        "favorites_file": "krea2_style_card_favorites.json",
+    },
 }
 
 
@@ -733,16 +739,23 @@ def parse_style_selection(raw: str | dict[str, Any] | list[Any] | None) -> list[
     return parsed
 
 
-def resolve_style_selection(raw: str | dict[str, Any] | list[Any] | None) -> dict[str, Any]:
+def resolve_style_selection(
+    raw: str | dict[str, Any] | list[Any] | None,
+    *,
+    card_type: str = "style",
+) -> dict[str, Any]:
     """Resolve selected style cards and per-item weights into a STYLE_SELECTION object."""
     entries: list[dict[str, Any]] = []
     for item in parse_style_selection(raw):
         card_id = item["id"]
         try:
-            card = find_style_card_by_id("style", card_id)
+            card = find_style_card_by_id(card_type, card_id)
         except (FileNotFoundError, ValueError):
             # Allow a stored relative path when the id lookup misses.
-            card = load_style_card("style", card_id if card_id.endswith((".yaml", ".yml")) else f"{card_id}.yaml")
+            card = load_style_card(
+                card_type,
+                card_id if card_id.endswith((".yaml", ".yml")) else f"{card_id}.yaml",
+            )
         weight = card["weight"] if item["weight"] is None else float(item["weight"])
         lora_name = _as_text(card.get("path")) or _as_text(card.get("lora"))
         entries.append(
@@ -782,7 +795,7 @@ def apply_style_selection(stack: dict[str, Any], selection: dict[str, Any] | Non
     return ", ".join(leftovers)
 
 
-def style_cards_mtime_token(selection: str = "") -> float:
+def style_cards_mtime_token(selection: str = "", *, card_type: str = "style") -> float:
     """Return a combined mtime token for style cards used by a selection."""
     total = 0.0
     try:
@@ -790,15 +803,15 @@ def style_cards_mtime_token(selection: str = "") -> float:
     except ValueError:
         chosen = []
     ids = {item["id"] for item in chosen}
-    for relative_path in list_style_card_files("style"):
+    for relative_path in list_style_card_files(card_type):
         try:
-            card = load_style_card("style", relative_path)
+            card = load_style_card(card_type, relative_path)
         except (OSError, ValueError, yaml.YAMLError):
             continue
         if ids and _as_text(card.get("id")) not in ids and relative_path not in ids:
             continue
         try:
-            total += resolve_style_card_path("style", relative_path).stat().st_mtime
+            total += resolve_style_card_path(card_type, relative_path).stat().st_mtime
         except OSError:
             continue
     return total
@@ -851,50 +864,73 @@ class LoadSubstrateCard:
         return True
 
 
-class SelectStyleLoras:
-    """Select one or more style LoRA cards and override weights per selection."""
+def _make_select_style_loras_node(card_type: str, class_name: str, display_name: str) -> type:
+    """Create a style LoRA selector node for one card library."""
 
-    @classmethod
-    def INPUT_TYPES(cls) -> dict[str, Any]:
-        return {
-            "required": {
-                "selection": ("STRING", {"default": "[]", "multiline": False}),
-            },
-        }
+    class SelectStyleLorasNode:
+        """Select one or more style LoRA cards and override weights per selection."""
 
-    RETURN_TYPES = ("STYLE_SELECTION", "LORA_STACK", "STRING")
-    RETURN_NAMES = ("selection", "loras", "summary")
-    FUNCTION = "select"
-    CATEGORY = "ArtsyStages/LoRAs"
+        _card_type = card_type
 
-    def select(self, selection: str = "[]") -> tuple[dict[str, Any], dict[str, Any], str]:
-        resolved = resolve_style_selection(selection)
-        stack = empty_lora_stack()
-        apply_style_selection(stack, resolved)
-        summary = "; ".join(
-            f"{item['name']}@{item['weight']}" for item in resolved.get("entries") or []
-        )
-        return (resolved, stack, summary)
+        @classmethod
+        def INPUT_TYPES(cls) -> dict[str, Any]:
+            return {
+                "required": {
+                    "selection": ("STRING", {"default": "[]", "multiline": False}),
+                },
+            }
 
-    @classmethod
-    def IS_CHANGED(cls, selection: str = "[]") -> str:
-        return f"{selection}|{style_cards_mtime_token(selection)}"
+        RETURN_TYPES = ("STYLE_SELECTION", "LORA_STACK", "STRING")
+        RETURN_NAMES = ("selection", "loras", "summary")
+        FUNCTION = "select"
+        CATEGORY = "ArtsyStages/LoRAs"
 
-    @classmethod
-    def VALIDATE_INPUTS(cls, selection: str = "[]") -> bool | str:
-        try:
-            resolve_style_selection(selection)
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
-            return str(exc)
-        return True
+        def select(self, selection: str = "[]") -> tuple[dict[str, Any], dict[str, Any], str]:
+            resolved = resolve_style_selection(selection, card_type=self._card_type)
+            stack = empty_lora_stack()
+            apply_style_selection(stack, resolved)
+            summary = "; ".join(
+                f"{item['name']}@{item['weight']}" for item in resolved.get("entries") or []
+            )
+            return (resolved, stack, summary)
+
+        @classmethod
+        def IS_CHANGED(cls, selection: str = "[]") -> str:
+            return f"{selection}|{style_cards_mtime_token(selection, card_type=card_type)}"
+
+        @classmethod
+        def VALIDATE_INPUTS(cls, selection: str = "[]") -> bool | str:
+            try:
+                resolve_style_selection(selection, card_type=card_type)
+            except (OSError, ValueError, json.JSONDecodeError) as exc:
+                return str(exc)
+            return True
+
+    SelectStyleLorasNode.__name__ = class_name
+    SelectStyleLorasNode.__qualname__ = class_name
+    return SelectStyleLorasNode
+
+
+SelectStyleLoras = _make_select_style_loras_node(
+    "style",
+    "ArtsyStages_SelectStyleLoras",
+    "Select Style LoRAs",
+)
+SelectKrea2StyleLoras = _make_select_style_loras_node(
+    "krea2_style",
+    "ArtsyStages_SelectKrea2StyleLoras",
+    "Select Krea 2 Style LoRAs",
+)
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadSubstrateCard": LoadSubstrateCard,
     "ArtsyStages_SelectStyleLoras": SelectStyleLoras,
+    "ArtsyStages_SelectKrea2StyleLoras": SelectKrea2StyleLoras,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadSubstrateCard": "Load Substrate Card",
     "ArtsyStages_SelectStyleLoras": "Select Style LoRAs",
+    "ArtsyStages_SelectKrea2StyleLoras": "Select Krea 2 Style LoRAs",
 }

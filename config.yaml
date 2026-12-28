@@ -16,7 +16,10 @@ paths:
   substrate_cards: /cards/illustrious/substrates
   style_cards: /cards/illustrious/styles
   upscale_prompt_cards: /cards/upscale
-  checkpoint_cards: /cards/checkpoints
+  checkpoint_cards: /cards/krea2/checkpoints
+  krea2_base_prompt_cards: /cards/krea2/base_prompts
+  krea2_style_prompt_cards: /cards/krea2/style_prompts
+  krea2_style_cards: /cards/krea2/styles
   openpose: "D:/ai/ai-data/controlnet_poses"
 
 # Sidecar models for split checkpoint cards (Krea 2 DiT files in models/checkpoints).

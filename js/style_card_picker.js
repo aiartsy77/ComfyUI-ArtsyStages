@@ -23,6 +23,7 @@ const STYLE_IDS = {
 
 const SUBSTRATE_NODE = "ArtsyStages_LoadSubstrateCard";
 const STYLE_NODE = "ArtsyStages_SelectStyleLoras";
+const KREA2_STYLE_NODE = "ArtsyStages_SelectKrea2StyleLoras";
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 
 function loadStyles() {
@@ -59,6 +60,9 @@ async function apiJson(path, options) {
 }
 
 function cardTypeLabel(cardType) {
+  if (cardType === "krea2_style") {
+    return "Krea 2 style";
+  }
   return cardType === "style" ? "Style" : "Substrate";
 }
 
@@ -1063,7 +1067,7 @@ function attachCardPicker(node, cardType, options = {}) {
   return picker;
 }
 
-function attachStyleSelector(node, widgetName = "selection") {
+function attachStyleSelector(node, widgetName = "selection", cardType = "style") {
   if (node.__artsyStyleSelector) {
     return;
   }
@@ -1144,7 +1148,7 @@ function attachStyleSelector(node, widgetName = "selection") {
     resizeStyleNode(node, items.length);
   };
 
-  const picker = attachCardPicker(node, "style", {
+  const picker = attachCardPicker(node, cardType, {
     widgetName,
     multi: true,
     root,
@@ -1241,6 +1245,9 @@ app.registerExtension({
     if (className === STYLE_NODE) {
       attachStyleSelector(node);
     }
+    if (className === KREA2_STYLE_NODE) {
+      attachStyleSelector(node, "selection", "krea2_style");
+    }
     if (className === STAGE_SETTINGS_NODE) {
       attachStageSettingsPickers(node);
     }
@@ -1252,6 +1259,9 @@ app.registerExtension({
     }
     if (className === STYLE_NODE) {
       attachStyleSelector(node);
+    }
+    if (className === KREA2_STYLE_NODE) {
+      attachStyleSelector(node, "selection", "krea2_style");
     }
     if (className === STAGE_SETTINGS_NODE) {
       attachStageSettingsPickers(node);

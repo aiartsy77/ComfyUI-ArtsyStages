@@ -19,6 +19,7 @@ from .scene_cards import style_prompt_card_text
 from .style_cards import apply_style_selection, apply_substrate_card
 
 PROMPT_PART_KEYS = (
+    "style_prompt",
     "style_context",
     "substrate",
     "bonus",
@@ -510,6 +511,35 @@ class BuildPromptParts:
         return (built, loras, format_lora_stack(loras), negative_text, format_prompt_parts(built))
 
 
+class AssembleSimplePromptParts:
+    """Build PROMPT_PARTS for card-driven workflows without scene compose."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {},
+            "optional": {
+                "style_prompt_card": ("STYLE_PROMPT_CARD",),
+                "extra": ("STRING", {"default": "", "multiline": True}),
+            },
+        }
+
+    RETURN_TYPES = ("PROMPT_PARTS", "STRING")
+    RETURN_NAMES = ("parts", "preview")
+    FUNCTION = "assemble"
+    CATEGORY = "ArtsyStages/Prompts"
+
+    def assemble(
+        self,
+        style_prompt_card: dict[str, Any] | None = None,
+        extra: str = "",
+    ) -> tuple[dict[str, str], str]:
+        parts = empty_prompt_parts()
+        parts["style_prompt"] = style_prompt_card_text(style_prompt_card)
+        parts["extra"] = _as_text(extra)
+        return parts, format_prompt_parts(parts)
+
+
 class FillBasePrompt:
     """Replace base-prompt placeholders with prompt parts."""
 
@@ -645,6 +675,7 @@ class FillNegativePrompt:
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_BuildPromptParts": BuildPromptParts,
+    "ArtsyStages_AssembleSimplePromptParts": AssembleSimplePromptParts,
     "ArtsyStages_FillBasePrompt": FillBasePrompt,
     "ArtsyStages_FillStagePrompts": FillStagePrompts,
     "ArtsyStages_FillNegativePrompt": FillNegativePrompt,
@@ -653,6 +684,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_BuildPromptParts": "Build Prompt Parts",
+    "ArtsyStages_AssembleSimplePromptParts": "Assemble Simple Prompt Parts",
     "ArtsyStages_FillBasePrompt": "Fill Base Prompt",
     "ArtsyStages_FillStagePrompts": "Fill Stage Prompts",
     "ArtsyStages_FillNegativePrompt": "Fill Negative Prompt",

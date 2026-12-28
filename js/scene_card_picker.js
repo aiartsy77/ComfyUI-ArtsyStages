@@ -26,6 +26,8 @@ const LOAD_NODES = {
   ArtsyStages_LoadPoseCard: "pose",
   ArtsyStages_LoadBasePromptCard: "base_prompt",
   ArtsyStages_LoadStylePromptCard: "style_prompt",
+  ArtsyStages_LoadKrea2BasePromptCard: "krea2_base_prompt",
+  ArtsyStages_LoadKrea2StylePromptCard: "krea2_style_prompt",
 };
 
 const COMPOSE_NODE = "ArtsyStages_ComposeScene";
@@ -68,11 +70,11 @@ function groupsUsingCard(catalog, card) {
 }
 
 function cardTypeLabel(cardType) {
-  if (cardType === "base_prompt") {
-    return "Base prompt";
+  if (cardType === "base_prompt" || cardType === "krea2_base_prompt") {
+    return cardType === "krea2_base_prompt" ? "Krea 2 base prompt" : "Base prompt";
   }
-  if (cardType === "style_prompt") {
-    return "Style prompt";
+  if (cardType === "style_prompt" || cardType === "krea2_style_prompt") {
+    return cardType === "krea2_style_prompt" ? "Krea 2 style prompt" : "Style prompt";
   }
   return cardType.charAt(0).toUpperCase() + cardType.slice(1);
 }

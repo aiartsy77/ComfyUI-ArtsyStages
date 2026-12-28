@@ -28,7 +28,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "substrate_cards": "/cards/illustrious/substrates",
         "style_cards": "/cards/illustrious/styles",
         "upscale_prompt_cards": "/cards/upscale",
-        "checkpoint_cards": "/cards/checkpoints",
+        "checkpoint_cards": "/cards/krea2/checkpoints",
+        "krea2_base_prompt_cards": "/cards/krea2/base_prompts",
+        "krea2_style_prompt_cards": "/cards/krea2/style_prompts",
+        "krea2_style_cards": "/cards/krea2/styles",
         "openpose": "",
     },
     "checkpoint_defaults": {

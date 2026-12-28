@@ -47,7 +47,7 @@ scripts/                Patch helpers for large workflow graphs (prefer over han
 cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
   upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
-  checkpoints/          Non-Illustrious checkpoint cards (Krea 2, later MOSS/Flux)
+  krea2/                Krea 2 checkpoints, base prompts, style prompts, style LoRAs
 templates/illustrious/ Empty card templates for the editor
 templates/checkpoints/ Empty checkpoint card template
 prompts/                Reusable prompt books (e.g. MiniMax H3 video templates)

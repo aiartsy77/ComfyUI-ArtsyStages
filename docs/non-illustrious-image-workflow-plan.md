@@ -5,10 +5,10 @@ Use this when adding a base sampler workflow for a checkpoint other than Illustr
 ## Rules
 
 - **No scene composition.** No `ComposeScene`, `ResolveScene`, pose, perspective, or expression cards.
-- **No Illustrious cards.** No character, clothing, location, substrate, style, or base-prompt cards.
+- **No Illustrious scene compose.** No character, clothing, location, pose, perspective, or expression cards.
 - **Checkpoint cards are required.** Pick a YAML checkpoint card, optionally override sampler settings, then load MODEL/CLIP/VAE from the card.
-- **No LoRA handling.** No LoRA stacks, substrates, or `<lora:…>` tags.
-- **Prompts are plain text.** Multiline text widgets for positive and negative on sampler, face detailer, and upscaler. Match the model's prompt style: Krea 2 wants natural-language sentences, not Illustrious/Danbooru tags (`masterpiece`, `1girl`, `best quality`).
+- **Model-native cards only.** Krea 2 workflows use YAML under `cards/krea2/` (checkpoints, base prompts, style prompts, style LoRAs)—not `cards/illustrious/…`.
+- **Prompts are natural language.** Krea 2 wants sentences, not Danbooru tags (`masterpiece`, `1girl`, `best quality`). Prefer base + style prompt cards and a scene-detail widget over one giant multiline sampler prompt.
 - **Sampler is always on.** Do not add a sampler enable toggle.
 - **Face and upscale are optional.** Each uses a simple boolean. No stage strength yet.
 - **Groups talk through KJ `SetNode` / `GetNode`.** Do not wire long links across groups.
@@ -18,8 +18,8 @@ Use this when adding a base sampler workflow for a checkpoint other than Illustr
 ## Pipeline
 
 ```text
-Prompts / settings
-    → Sampler
+Prompt assembly + Prompts / settings
+    → Sampler (+ optional style LoRAs on MODEL/CLIP)
     → Review sampler
     → Face detailer (optional)
     → Review face
@@ -34,8 +34,9 @@ Turn face off for objects, scenery, and shots with no face. Turn upscale off for
 
 | Group | Contents |
 |-------|----------|
-| Prompts | Text widgets, seed, resolution, face/upscale booleans, checkpoint card + override, Group Controller, `Set_*` for those values |
-| Sampler | `Get_checkpoint_card`, **Load Checkpoint Card**, encode, txt2img or model-specific sample, `Set_model` / `Set_clip` / `Set_vae` / `Set_sampler_image` |
+| Prompt assembly | Krea 2 base + style prompt card pickers, scene-detail text, **Assemble Simple Prompt Parts**, **Fill Base Prompt**, `Set_sampler_prompt` |
+| Prompts | Face/upscale text, negatives, seed, resolution, face/upscale booleans, checkpoint card + override, Group Controller, remaining `Set_*` buses |
+| Sampler | `Get_checkpoint_card`, **Load Checkpoint Card**, optional **Select Krea 2 Style LoRAs** + **Apply LoRA Stack**, encode, sample, `Set_sampler_image` |
 | Face detailer | `Get_*` model and prompts, detectors, `FaceDetailer`, `Set_face_image` |
 | Pixel upscale | `Get_reviewed_face_image`, upscale model, `ImageUpscaleWithModel`, `Set_final_image` |
 | Review | Review nodes only: sampler, face, final. Each writes `reviewed_*` |
@@ -148,13 +149,27 @@ Keep **Resolve Save Labels** / **Resolve Save Path** on `sampler_polish_upscale_
 
 ```bash
 python scripts/patch_image_krea_2_generic_save.py
+python scripts/patch_image_krea_2_prompt_assembly.py
 ```
 
-Hand-tuned layout: prefer the patch script over rebuilding from `scripts/build_image_krea_2_workflow.py` unless you intend to replace positions.
+Hand-tuned layout: prefer the patch scripts over rebuilding from `scripts/build_image_krea_2_workflow.py` unless you intend to replace positions.
+
+### Krea 2 prompt assembly (shared nodes)
+
+These nodes are **not** Krea-specific; wire them for any simple card-driven natural-language workflow:
+
+| Node | Role |
+|------|------|
+| **Load Krea 2 Base Prompt Card** / **Load Krea 2 Style Prompt Card** | Read YAML from `cards/krea2/base_prompts` and `cards/krea2/style_prompts` (separate path keys from Illustrious loaders). |
+| **Assemble Simple Prompt Parts** | Maps style prompt card → `<style_prompt>` and scene text → `<extra>` without scene compose. |
+| **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
+| **Select Krea 2 Style LoRAs** + **Apply LoRA Stack** | Style LoRA cards from `cards/krea2/styles`; applied on MODEL/CLIP before encode. |
+
+Base templates use markers such as `<style_prompt>` and `<extra>`. Style triggers stay in LoRA cards, not in CLIP text.
 
 ## Checkpoint cards
 
-Use this for every non-Illustrious workflow that loads a checkpoint (Krea 2, MOSS, and later Flux cards with the same schema). Cards live under `cards/checkpoints/<family>/`. The picker is the same compact card UI as Illustrious cards.
+Use this for every non-Illustrious workflow that loads a checkpoint (Krea 2, MOSS, and later Flux cards with the same schema). **Krea 2** checkpoint YAML lives under `cards/krea2/checkpoints/` (`paths.checkpoint_cards` in `config.yaml`). Later families can use `cards/<family>/checkpoints/`. The picker is the same compact card UI as Illustrious cards.
 
 ### Card YAML
 
@@ -204,19 +219,21 @@ Save: Get_checkpoint → Add Save Property (checkpoint)
 
 Do not hard-code `CheckpointLoaderSimple` filenames on these workflows. Put new checkpoints in a card so the override node and loader stay shared.
 
-Krea 2 cards currently in `cards/checkpoints/krea2/`: Hyphoria, official Turbo, Krexplicit, Luxurious cartoon, Moody Mix V8.
+Krea 2 checkpoint cards in `cards/krea2/checkpoints/`: Hyphoria, official Turbo, Krexplicit, Luxurious cartoon, Moody Mix V8.
+
+Krea 2 style LoRA cards mirror files under ComfyUI `models/loras/krea2/style/` (Pixar, Pure Pixar 3D, 3D Fairytales, 3D Render, General Butch, Hentai Studio Quality).
 
 ## Checklist
 
 Copy this when adding a model.
 
 - [ ] File: `workflows/image_<id>_face_upscale.json`
-- [ ] Groups: Prompts, Sampler, Face detailer, Pixel upscale, Review, Save
-- [ ] No Illustrious cards, scene compose, or LoRAs
+- [ ] Groups: Prompt assembly, Prompts, Sampler, Face detailer, Pixel upscale, Review, Save
+- [ ] No Illustrious scene compose; use model-native card folders under `cards/<family>/`
 - [ ] Checkpoint card picker + override in Prompts; family set for this model
 - [ ] Sampler loads MODEL/CLIP/VAE with **Load Checkpoint Card** from `Get_checkpoint_card`
 - [ ] KSampler steps/CFG/sampler/scheduler come from the override outputs on the bus
-- [ ] Plain pos/neg text for sampler, face, and upscale, written in that model's style (Krea 2: natural-language sentences, not Danbooru tags)
+- [ ] Sampler positive from cards + scene text (Krea 2: base/style prompt cards + Fill Base Prompt); face/upscale text widgets as needed
 - [ ] Sampler always on
 - [ ] Face and upscale: boolean only
 - [ ] All cross-group data on `Set` / `Get`
