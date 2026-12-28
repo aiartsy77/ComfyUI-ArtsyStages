@@ -11,8 +11,10 @@ const BACKENDS = [
   "minimax_h3_image",
   "moss",
   "flux_dev",
-  "flux_2_dev",
   "flux_2_klein_9b",
+  "flux_2_klein_base_9b",
+  "flux_2_klein_4b",
+  "flux_2_klein_base_4b",
 ];
 const LABEL_TO_ID = {
   Illustrious: "illustrious",
@@ -21,8 +23,11 @@ const LABEL_TO_ID = {
   "MiniMax H3 Image": "minimax_h3_image",
   MOSS: "moss",
   "Flux Dev": "flux_dev",
-  "Flux 2 Dev": "flux_2_dev",
   "Flux 2 Klein 9B": "flux_2_klein_9b",
+  "Flux 2 Klein Base 9B": "flux_2_klein_base_9b",
+  "Flux 2 Klein 4B": "flux_2_klein_4b",
+  "Flux 2 Klein Base 4B": "flux_2_klein_base_4b",
+  "Flux 2 Klein 4B Base": "flux_2_klein_base_4b",
 };
 
 function nodeClassName(node) {

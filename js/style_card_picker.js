@@ -650,7 +650,7 @@ function attachCardPicker(node, cardType, options = {}) {
       return;
     }
     pickerOpen = true;
-    const { picker } = openPickerDialog({
+    const { picker, close: closeModal } = openPickerDialog({
       title: multi ? "Select style LoRAs" : `Select ${cardType} card`,
       dialogClass: cardType === "style" ? "artsy-picker-dialog-large" : "",
       onClose: () => {
@@ -738,6 +738,11 @@ function attachCardPicker(node, cardType, options = {}) {
       row.addEventListener("click", () => {
         focusedId = "";
         setSelectedPath("None", modal);
+      });
+      row.addEventListener("dblclick", () => {
+        focusedId = "";
+        setSelectedPath("None", modal);
+        closeModal();
       });
       listEl.appendChild(row);
     };
@@ -837,6 +842,19 @@ function attachCardPicker(node, cardType, options = {}) {
             modal.render();
           };
           row.addEventListener("click", toggle);
+          row.addEventListener("dblclick", () => {
+            focusedId = card.id;
+            if (!multi) {
+              setSelectedPath(card.path, modal);
+              closeModal();
+              return;
+            }
+            const items = selectedItems();
+            if (!items.find((item) => item.id === card.id)) {
+              writeSelection([...items, { id: card.id, weight: Number(weight) }]);
+            }
+            closeModal();
+          });
           bindFavoriteStar(row.querySelector(".star"), card, {
             toggle: (_card, favorite) => apiJson(`/artsy_stages/style_cards/${cardType}/favorite`, {
               method: "POST",

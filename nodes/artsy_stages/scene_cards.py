@@ -417,6 +417,7 @@ def normalize_scene_card(card_type: str, loaded: dict[str, Any], *, fallback_id:
         return card
     card["prompt"] = _as_text(source.get("prompt"))
     if card_type == "base_prompt":
+        card["upscale_backend"] = _as_text(source.get("upscale_backend"))
         return card
     if card_type == "perspective":
         facing = _as_text(source.get("facing")).lower() or "front"

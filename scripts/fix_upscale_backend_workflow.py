@@ -15,8 +15,10 @@ GROUP_TITLES = [
     "Upscale Krea 2 Turbo",
     "Upscale MOSS",
     "Upscale Flux Dev",
-    "Upscale Flux 2 Dev",
     "Upscale Flux 2 Klein",
+    "Upscale Flux 2 Klein Base 9B",
+    "Upscale Flux 2 Klein 4B",
+    "Upscale Flux 2 Klein Base 4B",
     "Upscale MiniMax H3 Image",
 ]
 
@@ -49,8 +51,10 @@ FLAG_OUTPUTS = [
     "group_h3_image",
     "group_moss",
     "group_flux_dev",
-    "group_flux_2_dev",
     "group_flux_2_klein",
+    "group_flux_2_klein_base_9b",
+    "group_flux_2_klein_4b",
+    "group_flux_2_klein_base_4b",
 ]
 
 
@@ -159,7 +163,7 @@ def main() -> None:
 
     add_link(data, 282, 0, flags_id, 0, "BOOLEAN")
     add_link(data, 282, 2, flags_id, 1, "STRING")
-    for slot in range(8):
+    for slot in range(10):
         add_link(data, flags_id, slot, 349, slot + 1, "BOOLEAN")
     add_link(data, flags_id, 0, 58, 3, "BOOLEAN")
 

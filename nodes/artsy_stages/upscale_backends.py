@@ -6,7 +6,13 @@ import re
 from typing import Any
 
 from .loras import strip_lora_tags
-from .prompts import _card_prompt, _cleanup_prompt, build_prompt_parts, fill_base_prompt
+from .prompts import (
+    _card_prompt,
+    _cleanup_prompt,
+    build_backend_upscale_prompt_parts,
+    fill_base_prompt,
+)
+from .scene_cards import load_scene_card, resolve_scene_card_path
 from .stages import (
     DEFAULT_UPSCALE_BY,
     PIXEL_MULTIPLE,
@@ -27,8 +33,10 @@ UPSCALE_BACKEND_CHOICES: tuple[str, ...] = (
     "minimax_h3_image",
     "moss",
     "flux_dev",
-    "flux_2_dev",
     "flux_2_klein_9b",
+    "flux_2_klein_base_9b",
+    "flux_2_klein_4b",
+    "flux_2_klein_base_4b",
 )
 
 UPSCALE_BACKEND_LABELS: dict[str, str] = {
@@ -38,8 +46,10 @@ UPSCALE_BACKEND_LABELS: dict[str, str] = {
     "minimax_h3_image": "MiniMax H3 Image",
     "moss": "MOSS",
     "flux_dev": "Flux Dev",
-    "flux_2_dev": "Flux 2 Dev",
     "flux_2_klein_9b": "Flux 2 Klein 9B",
+    "flux_2_klein_base_9b": "Flux 2 Klein Base 9B",
+    "flux_2_klein_4b": "Flux 2 Klein 4B",
+    "flux_2_klein_base_4b": "Flux 2 Klein Base 4B",
 }
 
 UPSCALE_BACKEND_RECIPE: dict[str, str] = {
@@ -48,12 +58,32 @@ UPSCALE_BACKEND_RECIPE: dict[str, str] = {
     "minimax_h3_image": "uh3",
     "moss": "umoss",
     "flux_dev": "uflux",
-    "flux_2_dev": "uflux2",
     "flux_2_klein_9b": "uklein",
+    "flux_2_klein_base_9b": "ukleinb",
+    "flux_2_klein_4b": "uklein4",
+    "flux_2_klein_base_4b": "uklein4b",
+}
+
+UPSCALE_BACKEND_PROMPT_FILES: dict[str, str] = {
+    "krea_2": "UPSCALE_KREA_2.yaml",
+    "krea_2_turbo": "UPSCALE_KREA_2_TURBO.yaml",
+    "minimax_h3_image": "UPSCALE_MINIMAX_H3_IMAGE.yaml",
+    "moss": "UPSCALE_MOSS.yaml",
+    "flux_dev": "UPSCALE_FLUX_DEV.yaml",
+    "flux_2_klein_9b": "UPSCALE_FLUX_2_KLEIN_9B.yaml",
+    "flux_2_klein_base_9b": "UPSCALE_FLUX_2_KLEIN_BASE_9B.yaml",
+    "flux_2_klein_4b": "UPSCALE_FLUX_2_KLEIN_4B.yaml",
+    "flux_2_klein_base_4b": "UPSCALE_FLUX_2_KLEIN_BASE_4B.yaml",
 }
 
 BACKEND_COMBO = tuple(UPSCALE_BACKEND_LABELS[b] for b in UPSCALE_BACKEND_CHOICES)
+NON_ILLUSTRIOUS_BACKEND_COMBO = tuple(
+    UPSCALE_BACKEND_LABELS[b] for b in UPSCALE_BACKEND_CHOICES if b != "illustrious"
+)
 _LABEL_TO_ID = {label: key for key, label in UPSCALE_BACKEND_LABELS.items()}
+_BACKEND_ALIASES = {
+    "Flux 2 Klein 4B Base": "flux_2_klein_base_4b",
+}
 
 FLAG_NAMES = (
     "group_illustrious",
@@ -62,8 +92,10 @@ FLAG_NAMES = (
     "group_h3_image",
     "group_moss",
     "group_flux_dev",
-    "group_flux_2_dev",
     "group_flux_2_klein",
+    "group_flux_2_klein_base_9b",
+    "group_flux_2_klein_4b",
+    "group_flux_2_klein_base_4b",
 )
 
 
@@ -74,6 +106,8 @@ def normalize_backend(value: Any) -> str:
         return text
     if text in _LABEL_TO_ID:
         return _LABEL_TO_ID[text]
+    if text in _BACKEND_ALIASES:
+        return _BACKEND_ALIASES[text]
     return "illustrious"
 
 
@@ -193,8 +227,10 @@ class PickUpscaleImage:
                 "minimax_h3_image": ("IMAGE",),
                 "moss": ("IMAGE",),
                 "flux_dev": ("IMAGE",),
-                "flux_2_dev": ("IMAGE",),
                 "flux_2_klein_9b": ("IMAGE",),
+                "flux_2_klein_base_9b": ("IMAGE",),
+                "flux_2_klein_4b": ("IMAGE",),
+                "flux_2_klein_base_4b": ("IMAGE",),
             },
         }
 
@@ -219,53 +255,107 @@ def sanitize_backend_upscale_prompt(text: str) -> str:
     return _cleanup_prompt(cleaned)
 
 
-class ResolveBackendUpscalePrompt:
-    """Fill the image base prompt for non-Illustrious upscale backends."""
+def load_backend_upscale_prompt_card(backend: Any) -> dict[str, Any]:
+    """Load the base prompt card YAML mapped to a non-Illustrious upscale backend."""
+    key = normalize_backend(backend)
+    if key == "illustrious":
+        raise ValueError("Illustrious upscale uses the main image base prompt, not backend upscale cards.")
+    filename = UPSCALE_BACKEND_PROMPT_FILES.get(key)
+    if not filename:
+        raise ValueError(f"No upscale prompt card mapped for backend: {backend_label(key)}")
+    return load_scene_card("base_prompt", filename)
+
+
+def resolve_backend_upscale_prompt_card(backend: Any, card: dict[str, Any] | None) -> dict[str, Any]:
+    """Pick an override card or the default YAML for this backend."""
+    if isinstance(card, dict) and _as_text(card.get("prompt")):
+        card_backend = _as_text(card.get("upscale_backend"))
+        if not card_backend or normalize_backend(card_backend) == normalize_backend(backend):
+            return card
+    return load_backend_upscale_prompt_card(backend)
+
+
+class LoadBackendUpscaleBasePromptCard:
+    """Load the default base prompt card for a non-Illustrious upscale backend."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "card": ("BASE_PROMPT_CARD",),
-            },
-            "optional": {
-                "scene": ("SCENE",),
-                "character_card": ("CHARACTER_CARD",),
-                "substrate_card": ("SUBSTRATE_CARD",),
-                "style_selection": ("STYLE_SELECTION",),
-                "parts": ("PROMPT_PARTS",),
-                "extra": ("STRING", {"forceInput": True}),
-                "style_prompt_card": ("STYLE_PROMPT_CARD",),
+                "backend": (list(NON_ILLUSTRIOUS_BACKEND_COMBO), {"default": UPSCALE_BACKEND_LABELS["flux_2_klein_9b"]}),
             },
         }
 
-    RETURN_TYPES = ("STRING", "STRING")
-    RETURN_NAMES = ("prompt", "missing")
+    RETURN_TYPES = ("BASE_PROMPT_CARD", "STRING")
+    RETURN_NAMES = ("card", "filename")
+    FUNCTION = "load"
+    CATEGORY = "ArtsyStages/Cards"
+
+    def load(self, backend: str = UPSCALE_BACKEND_LABELS["flux_2_klein_9b"]) -> tuple[dict[str, Any], str]:
+        key = normalize_backend(backend)
+        filename = UPSCALE_BACKEND_PROMPT_FILES[key]
+        return (load_backend_upscale_prompt_card(key), filename)
+
+    @classmethod
+    def IS_CHANGED(cls, backend: str) -> float:
+        try:
+            filename = UPSCALE_BACKEND_PROMPT_FILES[normalize_backend(backend)]
+            return resolve_scene_card_path("base_prompt", filename).stat().st_mtime
+        except (OSError, ValueError, KeyError):
+            return 0.0
+
+    @classmethod
+    def VALIDATE_INPUTS(cls, backend: str) -> bool | str:
+        key = normalize_backend(backend)
+        if key == "illustrious":
+            return "Pick a non-Illustrious upscale backend."
+        if key not in UPSCALE_BACKEND_PROMPT_FILES:
+            return f"No upscale prompt card mapped for backend: {backend_label(key)}"
+        return True
+
+
+class ResolveBackendUpscalePrompt:
+    """Fill a backend-specific upscale prompt without Illustrious LoRA slots."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "backend": ("STRING", {"forceInput": True}),
+            },
+            "optional": {
+                "card": ("BASE_PROMPT_CARD",),
+                "scene": ("SCENE",),
+                "character_card": ("CHARACTER_CARD",),
+                "parts": ("PROMPT_PARTS",),
+                "extra": ("STRING", {"forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING", "STRING")
+    RETURN_NAMES = ("prompt", "missing", "template_id")
     FUNCTION = "resolve"
     CATEGORY = "ArtsyStages/Stages"
 
     def resolve(
         self,
-        card: dict[str, Any],
+        backend: str,
+        card: dict[str, Any] | None = None,
         scene: dict[str, Any] | None = None,
         character_card: dict[str, Any] | None = None,
-        substrate_card: dict[str, Any] | None = None,
-        style_selection: dict[str, Any] | None = None,
         parts: dict[str, Any] | None = None,
         extra: str = "",
-        style_prompt_card: dict[str, Any] | None = None,
-    ) -> tuple[str, str]:
-        built, _loras, _negative = build_prompt_parts(
+    ) -> tuple[str, str, str]:
+        prompt_card = resolve_backend_upscale_prompt_card(backend, card)
+        built = build_backend_upscale_prompt_parts(
             scene=scene,
             character_card=character_card,
             parts=parts,
             extra=extra or "",
-            substrate_card=substrate_card,
-            style_selection=style_selection,
-            style_prompt_card=style_prompt_card,
         )
-        prompt, missing = fill_base_prompt(_card_prompt(card, "Image"), built)
-        return (sanitize_backend_upscale_prompt(prompt), ", ".join(missing))
+        prompt, missing = fill_base_prompt(_card_prompt(prompt_card, "Image"), built)
+        template_id = _as_text(prompt_card.get("id")) or _as_text(prompt_card.get("name"))
+        return (sanitize_backend_upscale_prompt(prompt), ", ".join(missing), template_id)
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
@@ -273,6 +363,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_UpscaleBackendFlags": UpscaleBackendFlags,
     "ArtsyStages_ResolveUpscaleTargetSize": ResolveUpscaleTargetSize,
     "ArtsyStages_PickUpscaleImage": PickUpscaleImage,
+    "ArtsyStages_LoadBackendUpscaleBasePromptCard": LoadBackendUpscaleBasePromptCard,
     "ArtsyStages_ResolveBackendUpscalePrompt": ResolveBackendUpscalePrompt,
 }
 
@@ -281,5 +372,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_UpscaleBackendFlags": "Upscale Backend Flags",
     "ArtsyStages_ResolveUpscaleTargetSize": "Resolve Upscale Target Size",
     "ArtsyStages_PickUpscaleImage": "Pick Upscale Image",
+    "ArtsyStages_LoadBackendUpscaleBasePromptCard": "Load Backend Upscale Base Prompt",
     "ArtsyStages_ResolveBackendUpscalePrompt": "Resolve Backend Upscale Prompt",
 }

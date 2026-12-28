@@ -182,20 +182,28 @@ def _first_location(card: dict[str, Any]) -> str:
     return ""
 
 
-def parts_from_character(card: dict[str, Any] | None, scene: dict[str, Any] | None = None) -> dict[str, str]:
+def parts_from_character(
+    card: dict[str, Any] | None,
+    scene: dict[str, Any] | None = None,
+    *,
+    include_trigger: bool = True,
+) -> dict[str, str]:
     """Build text-only prompt parts from a character card and scene visibility."""
     parts = empty_prompt_parts()
     if not isinstance(card, dict):
         return parts
 
     front, rear = _scene_visibility(scene)
-    prefix = _as_text(card.get("prefix"))
-    trigger = _as_text(card.get("trigger"))
-    if prefix and trigger and prefix.lower() == trigger.lower():
-        parts["character"] = trigger
+    if include_trigger:
+        prefix = _as_text(card.get("prefix"))
+        trigger = _as_text(card.get("trigger"))
+        if prefix and trigger and prefix.lower() == trigger.lower():
+            parts["character"] = trigger
+        else:
+            parts["character"] = _join_prompt(prefix, trigger)
+        if not parts["character"]:
+            parts["character"] = _as_text(card.get("name")) or _as_text(card.get("id"))
     else:
-        parts["character"] = _join_prompt(prefix, trigger)
-    if not parts["character"]:
         parts["character"] = _as_text(card.get("name")) or _as_text(card.get("id"))
     parts["eyecolor"] = _nested_text(card, "traits", "eyes")
     parts["skin"] = _nested_text(card, "traits", "skin")
@@ -340,6 +348,40 @@ def build_prompt_parts(
     incoming_negative = strip_lora_tags(_as_text(negative))
     negative_text = incoming_negative or card_negative
     return built, merge_lora_stacks(*stacks), negative_text
+
+
+BACKEND_UPSCALE_STRIP_PART_KEYS = frozenset(
+    {"style_context", "substrate", "bonus", "clothing_lora_tag", "character"},
+)
+
+
+def strip_parts_for_backend_upscale(parts: dict[str, Any] | None) -> dict[str, str]:
+    """Drop Illustrious-oriented slots from prebuilt prompt parts."""
+    built = merge_prompt_parts(parts)
+    for key in BACKEND_UPSCALE_STRIP_PART_KEYS:
+        built[key] = ""
+    for key in PROMPT_PART_KEYS:
+        built[key] = strip_lora_tags(_as_text(built.get(key)))
+    return built
+
+
+def build_backend_upscale_prompt_parts(
+    scene: dict[str, Any] | None = None,
+    character_card: dict[str, Any] | None = None,
+    parts: dict[str, Any] | None = None,
+    extra: str = "",
+) -> dict[str, str]:
+    """Assemble text-only prompt parts for non-Illustrious upscale backends (no LoRA cards)."""
+    built = merge_prompt_parts(
+        parts_from_scene(scene),
+        parts_from_character(character_card, scene, include_trigger=False),
+    )
+    overlay = strip_parts_for_backend_upscale(parts)
+    built = merge_prompt_parts(built, overlay)
+    extra_text = strip_lora_tags(_as_text(extra))
+    if extra_text:
+        built["extra"] = _join_prompt(built.get("extra", ""), extra_text)
+    return built
 
 
 def format_prompt_parts(parts: dict[str, str]) -> str:

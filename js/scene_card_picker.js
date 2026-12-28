@@ -700,6 +700,10 @@ function attachScenePicker(node, cardType, options = {}) {
             <div class="path">none</div>
           `;
           noneRow.addEventListener("click", () => setSelected(null, modal));
+          noneRow.addEventListener("dblclick", () => {
+            setSelected(null, modal);
+            closeModal();
+          });
           listEl.prepend(noneRow);
         }
       } else if (!cards.length && !showNone) {
@@ -719,6 +723,10 @@ function attachScenePicker(node, cardType, options = {}) {
             <div class="path">none</div>
           `;
           noneRow.addEventListener("click", () => setSelected(null, modal));
+          noneRow.addEventListener("dblclick", () => {
+            setSelected(null, modal);
+            closeModal();
+          });
           listEl.appendChild(noneRow);
         }
         for (const card of cards) {

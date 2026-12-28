@@ -1,8 +1,8 @@
 {
   "id": "7a80415a-105b-4002-9432-d3610c881141",
   "revision": 0,
-  "last_node_id": 446,
-  "last_link_id": 599,
+  "last_node_id": 502,
+  "last_link_id": 685,
   "nodes": [
     {
       "id": 1,
@@ -74,7 +74,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 209,
+      "order": 238,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveScene",
@@ -177,7 +177,7 @@
       "id": 3,
       "type": "ArtsyStages_LoadCharacterCard",
       "pos": [
-        1172.3543556978036,
+        1194.7791216521866,
         -1250.399752081436
       ],
       "size": [
@@ -207,16 +207,16 @@
         }
       ],
       "widgets_values": [
-        "moai/idolmaster_iori.yaml",
+        "Flintmongoose/princess_knight_sigalda.yaml",
         "",
-        false,
-        1
+        true,
+        0.5
       ],
       "widgets_values_named": {
-        "card": "moai/idolmaster_iori.yaml",
+        "card": "Flintmongoose/princess_knight_sigalda.yaml",
         "card_picker": "",
-        "override_weight": false,
-        "weight": 1
+        "override_weight": true,
+        "weight": 0.5
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -233,7 +233,7 @@
         340
       ],
       "flags": {},
-      "order": 271,
+      "order": 307,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_OverrideCharacterTraits",
@@ -262,23 +262,23 @@
       ],
       "widgets_values": [
         "passthrough",
-        "skip",
+        "passthrough",
         "passthrough",
         "long",
         "ponytail",
         "passthrough",
-        false,
+        true,
         "passthrough",
         ""
       ],
       "widgets_values_named": {
         "eyes": "passthrough",
-        "skin": "skip",
+        "skin": "passthrough",
         "hair_color": "passthrough",
         "hair_length": "long",
         "hair_style": "ponytail",
         "bangs": "passthrough",
-        "beautifully_styled_hair": false,
+        "beautifully_styled_hair": true,
         "breast_size": "passthrough",
         "trait_reset": ""
       },
@@ -297,7 +297,7 @@
         220
       ],
       "flags": {},
-      "order": 335,
+      "order": 374,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_SelectClothing",
@@ -334,16 +334,16 @@
         }
       ],
       "widgets_values": [
-        "prompts/wedding_guest_satin_dress.yaml",
+        "prompts/office_girl_1_skirt_lace_top_HollowOutCroptopV4.yaml",
         "",
-        true,
+        false,
         0.7,
         ""
       ],
       "widgets_values_named": {
-        "card": "prompts/wedding_guest_satin_dress.yaml",
+        "card": "prompts/office_girl_1_skirt_lace_top_HollowOutCroptopV4.yaml",
         "card_picker": "",
-        "override_weight": true,
+        "override_weight": false,
         "weight": 0.7,
         "color_override": ""
       },
@@ -409,7 +409,7 @@
       ],
       "size": [
         360,
-        120
+        162
       ],
       "flags": {},
       "order": 3,
@@ -468,7 +468,7 @@
         320
       ],
       "flags": {},
-      "order": 232,
+      "order": 261,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_BuildPromptParts",
@@ -638,7 +638,7 @@
         150
       ],
       "flags": {},
-      "order": 316,
+      "order": 352,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillStagePrompts",
@@ -721,7 +721,7 @@
         262
       ],
       "flags": {},
-      "order": 342,
+      "order": 381,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
@@ -825,7 +825,7 @@
         160
       ],
       "flags": {},
-      "order": 364,
+      "order": 405,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -886,7 +886,7 @@
         140
       ],
       "flags": {},
-      "order": 365,
+      "order": 406,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -947,7 +947,7 @@
         110
       ],
       "flags": {},
-      "order": 243,
+      "order": 272,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1013,7 +1013,7 @@
         262
       ],
       "flags": {},
-      "order": 391,
+      "order": 433,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1114,7 +1114,7 @@
         50
       ],
       "flags": {},
-      "order": 396,
+      "order": 438,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1379,7 +1379,7 @@
         210
       ],
       "flags": {},
-      "order": 226,
+      "order": 255,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveStage",
@@ -1503,7 +1503,7 @@
         300
       ],
       "flags": {},
-      "order": 304,
+      "order": 340,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_BuildPromptParts",
@@ -1630,7 +1630,7 @@
         120
       ],
       "flags": {},
-      "order": 340,
+      "order": 379,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillBasePrompt",
@@ -1704,7 +1704,7 @@
         100
       ],
       "flags": {},
-      "order": 300,
+      "order": 336,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2107,7 +2107,7 @@
         380
       ],
       "flags": {},
-      "order": 239,
+      "order": 268,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_EyeDetailSettings",
@@ -2216,8 +2216,8 @@
       "id": 57,
       "type": "ArtsyStages_StageToggle",
       "pos": [
-        1393.22220338086,
-        213
+        1396.731523144095,
+        259.194693312686
       ],
       "size": [
         280,
@@ -2269,7 +2269,7 @@
         210
       ],
       "flags": {},
-      "order": 227,
+      "order": 256,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveStage",
@@ -2390,7 +2390,7 @@
         300
       ],
       "flags": {},
-      "order": 306,
+      "order": 342,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_BuildPromptParts",
@@ -2516,7 +2516,7 @@
         120
       ],
       "flags": {},
-      "order": 343,
+      "order": 382,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillBasePrompt",
@@ -2589,7 +2589,7 @@
         100
       ],
       "flags": {},
-      "order": 305,
+      "order": 341,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2659,7 +2659,7 @@
         262
       ],
       "flags": {},
-      "order": 344,
+      "order": 383,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
@@ -2763,7 +2763,7 @@
         160
       ],
       "flags": {},
-      "order": 366,
+      "order": 407,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2824,7 +2824,7 @@
         140
       ],
       "flags": {},
-      "order": 367,
+      "order": 408,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2885,7 +2885,7 @@
         594
       ],
       "flags": {},
-      "order": 386,
+      "order": 428,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -3034,8 +3034,8 @@
         210
       ],
       "flags": {},
-      "order": 228,
-      "mode": 0,
+      "order": 257,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveStage",
         "ue_properties": {
@@ -3158,8 +3158,8 @@
         300
       ],
       "flags": {},
-      "order": 311,
-      "mode": 0,
+      "order": 347,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_BuildPromptParts",
         "ue_properties": {
@@ -3227,7 +3227,7 @@
           "slot_index": 0,
           "links": [
             158,
-            595
+            626
           ]
         },
         {
@@ -3285,8 +3285,8 @@
         100
       ],
       "flags": {},
-      "order": 307,
-      "mode": 0,
+      "order": 343,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -3355,8 +3355,8 @@
         262
       ],
       "flags": {},
-      "order": 347,
-      "mode": 0,
+      "order": 386,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
         "ue_properties": {
@@ -3459,8 +3459,8 @@
         160
       ],
       "flags": {},
-      "order": 369,
-      "mode": 0,
+      "order": 409,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -3480,7 +3480,7 @@
           "widget": {
             "name": "text"
           },
-          "link": 596
+          "link": 627
         },
         {
           "name": "clip",
@@ -3520,8 +3520,8 @@
         140
       ],
       "flags": {},
-      "order": 370,
-      "mode": 0,
+      "order": 410,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -3582,7 +3582,7 @@
       ],
       "flags": {},
       "order": 14,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -3626,8 +3626,8 @@
         638
       ],
       "flags": {},
-      "order": 387,
-      "mode": 0,
+      "order": 429,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
         "ver": "1.7.2",
@@ -3789,8 +3789,8 @@
         210
       ],
       "flags": {},
-      "order": 229,
-      "mode": 0,
+      "order": 258,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveStage",
         "ue_properties": {
@@ -3910,8 +3910,8 @@
         300
       ],
       "flags": {},
-      "order": 313,
-      "mode": 0,
+      "order": 349,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_BuildPromptParts",
         "ue_properties": {
@@ -4036,8 +4036,8 @@
         120
       ],
       "flags": {},
-      "order": 348,
-      "mode": 0,
+      "order": 387,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillBasePrompt",
         "ue_properties": {
@@ -4109,8 +4109,8 @@
         100
       ],
       "flags": {},
-      "order": 312,
-      "mode": 0,
+      "order": 348,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -4179,8 +4179,8 @@
         262
       ],
       "flags": {},
-      "order": 349,
-      "mode": 0,
+      "order": 388,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
         "ue_properties": {
@@ -4283,8 +4283,8 @@
         160
       ],
       "flags": {},
-      "order": 371,
-      "mode": 0,
+      "order": 411,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -4344,8 +4344,8 @@
         140
       ],
       "flags": {},
-      "order": 372,
-      "mode": 0,
+      "order": 412,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -4405,8 +4405,8 @@
         594
       ],
       "flags": {},
-      "order": 388,
-      "mode": 0,
+      "order": 430,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
         "ver": "1.7.2",
@@ -4554,7 +4554,7 @@
         210
       ],
       "flags": {},
-      "order": 230,
+      "order": 259,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveStage",
@@ -4675,7 +4675,7 @@
         300
       ],
       "flags": {},
-      "order": 315,
+      "order": 351,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_BuildPromptParts",
@@ -4801,7 +4801,7 @@
         120
       ],
       "flags": {},
-      "order": 350,
+      "order": 389,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillBasePrompt",
@@ -4875,7 +4875,7 @@
         100
       ],
       "flags": {},
-      "order": 314,
+      "order": 350,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4945,7 +4945,7 @@
         262
       ],
       "flags": {},
-      "order": 351,
+      "order": 390,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
@@ -5050,7 +5050,7 @@
         160
       ],
       "flags": {},
-      "order": 374,
+      "order": 414,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5111,7 +5111,7 @@
         140
       ],
       "flags": {},
-      "order": 375,
+      "order": 415,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5270,7 +5270,7 @@
         960
       ],
       "flags": {},
-      "order": 389,
+      "order": 431,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-impact-pack",
@@ -5487,7 +5487,7 @@
         100
       ],
       "flags": {},
-      "order": 210,
+      "order": 239,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5557,7 +5557,7 @@
         262
       ],
       "flags": {},
-      "order": 274,
+      "order": 310,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
@@ -5644,7 +5644,7 @@
         160
       ],
       "flags": {},
-      "order": 336,
+      "order": 375,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5705,7 +5705,7 @@
         140
       ],
       "flags": {},
-      "order": 337,
+      "order": 376,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5758,8 +5758,8 @@
       "id": 98,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        4870,
-        5434.703764518139
+        5710,
+        5630.161886188774
       ],
       "size": [
         320,
@@ -5809,8 +5809,8 @@
       "id": 99,
       "type": "SAMLoader",
       "pos": [
-        4870,
-        5600.407529036278
+        5710,
+        5774.111293554417
       ],
       "size": [
         320,
@@ -5864,7 +5864,7 @@
         960
       ],
       "flags": {},
-      "order": 362,
+      "order": 403,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-impact-pack",
@@ -6127,7 +6127,7 @@
         60
       ],
       "flags": {},
-      "order": 211,
+      "order": 240,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -6177,7 +6177,7 @@
         140
       ],
       "flags": {},
-      "order": 275,
+      "order": 311,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -6226,15 +6226,15 @@
       "id": 104,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        193.2222033808583,
-        360.6600189701621
+        175.59641470986935,
+        414.1946933126857
       ],
       "size": [
         360.0000000000005,
         708.9999999999998
       ],
       "flags": {},
-      "order": 212,
+      "order": 241,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
@@ -6284,15 +6284,15 @@
       "id": 105,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        193.22220338086,
-        1265.6600189701626
+        175.59641470987106,
+        1319.194693312686
       ],
       "size": [
         360,
         709.0000000000001
       ],
       "flags": {},
-      "order": 213,
+      "order": 242,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
@@ -6307,7 +6307,7 @@
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
-          "link": 376
+          "link": 682
         }
       ],
       "outputs": [
@@ -6342,15 +6342,15 @@
       "id": 106,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        593.2222033808589,
-        360.6600189701621
+        575.5964147098699,
+        414.1946933126857
       ],
       "size": [
         360.0000000000011,
         709
       ],
       "flags": {},
-      "order": 214,
+      "order": 243,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
@@ -6365,7 +6365,7 @@
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
-          "link": 390
+          "link": 604
         }
       ],
       "outputs": [
@@ -6400,16 +6400,16 @@
       "id": 107,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        593.2222033808598,
-        1265.6600189701626
+        575.5964147098708,
+        1319.194693312686
       ],
       "size": [
         360.00000000000006,
         709
       ],
       "flags": {},
-      "order": 215,
-      "mode": 0,
+      "order": 244,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
         "ue_properties": {
@@ -6458,15 +6458,15 @@
       "id": 108,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        993.2222033808594,
-        360.6600189701621
+        975.5964147098704,
+        414.1946933126857
       ],
       "size": [
         360.00000000000097,
         709
       ],
       "flags": {},
-      "order": 216,
+      "order": 245,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
@@ -6481,7 +6481,7 @@
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
-          "link": 407
+          "link": 605
         }
       ],
       "outputs": [
@@ -6496,14 +6496,14 @@
       ],
       "title": "Review Face Detailer",
       "widgets_values": [
-        "pass",
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "mode": "pass",
+        "mode": "stop",
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
@@ -6516,15 +6516,15 @@
       "id": 109,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        993.2222033808596,
-        1268.6600189701626
+        975.5964147098706,
+        1322.194693312686
       ],
       "size": [
         360.00000000000006,
         705.9999999999999
       ],
       "flags": {},
-      "order": 217,
+      "order": 246,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
@@ -6554,14 +6554,14 @@
       ],
       "title": "Review Eye Detailer",
       "widgets_values": [
-        "pass",
+        "stop",
         "(from input)",
         false,
         "image",
         ""
       ],
       "widgets_values_named": {
-        "mode": "pass",
+        "mode": "stop",
         "loaded_image": "(from input)",
         "skip_pause": false,
         "upload": "image",
@@ -6574,15 +6574,15 @@
       "id": 110,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        1393.22220338086,
-        360.6600189701621
+        1375.5964147098712,
+        414.1946933126857
       ],
       "size": [
         360.00000000000114,
         709.0000000000001
       ],
       "flags": {},
-      "order": 218,
+      "order": 247,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ReviewImage",
@@ -6640,7 +6640,7 @@
         220
       ],
       "flags": {},
-      "order": 339,
+      "order": 378,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_SaveImage",
@@ -6711,7 +6711,7 @@
         870
       ],
       "flags": {},
-      "order": 291,
+      "order": 327,
       "mode": 0,
       "properties": {
         "controls": [
@@ -6732,14 +6732,14 @@
           {
             "key": "Upscale Illustrious",
             "label": "Upscale Illustrious",
-            "enabled": true,
+            "enabled": false,
             "disableMode": "bypass",
             "invert": false
           },
           {
             "key": "Upscale polish",
             "label": "Upscale polish",
-            "enabled": true,
+            "enabled": false,
             "disableMode": "bypass",
             "invert": false
           },
@@ -6837,7 +6837,7 @@
         280
       ],
       "flags": {},
-      "order": 385,
+      "order": 427,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyOpenPoseControlNet",
@@ -6927,7 +6927,7 @@
         520
       ],
       "flags": {},
-      "order": 223,
+      "order": 252,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveSaveLabels",
@@ -7084,7 +7084,7 @@
         180
       ],
       "flags": {},
-      "order": 293,
+      "order": 329,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveSavePath",
@@ -7150,7 +7150,7 @@
         870
       ],
       "flags": {},
-      "order": 236,
+      "order": 265,
       "mode": 0,
       "properties": {
         "controls": [
@@ -7178,7 +7178,7 @@
           {
             "key": "107",
             "label": "107: Review Upscale Polish",
-            "enabled": true,
+            "enabled": false,
             "disableMode": "bypass",
             "invert": false
           },
@@ -7279,7 +7279,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 206,
+      "order": 235,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7327,7 +7327,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 204,
+      "order": 233,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7375,7 +7375,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 205,
+      "order": 234,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7423,7 +7423,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 282,
+      "order": 318,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7471,7 +7471,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 207,
+      "order": 236,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7519,7 +7519,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 202,
+      "order": 231,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7567,7 +7567,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 203,
+      "order": 232,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7615,7 +7615,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 317,
+      "order": 353,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7663,7 +7663,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 318,
+      "order": 354,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7711,7 +7711,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 272,
+      "order": 308,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7759,7 +7759,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 383,
+      "order": 425,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7807,7 +7807,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 283,
+      "order": 319,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7855,7 +7855,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 285,
+      "order": 321,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7903,7 +7903,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 301,
+      "order": 337,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7951,7 +7951,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 302,
+      "order": 338,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7999,7 +7999,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 303,
+      "order": 339,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8047,7 +8047,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 341,
+      "order": 380,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8095,7 +8095,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 286,
+      "order": 322,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8143,7 +8143,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 288,
+      "order": 324,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8191,7 +8191,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 297,
+      "order": 333,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8239,8 +8239,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 308,
-      "mode": 0,
+      "order": 344,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -8287,8 +8287,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 309,
-      "mode": 0,
+      "order": 345,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -8335,8 +8335,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 310,
-      "mode": 0,
+      "order": 346,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -8383,8 +8383,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 346,
-      "mode": 0,
+      "order": 384,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -8431,7 +8431,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 298,
+      "order": 334,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8479,7 +8479,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 294,
+      "order": 330,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8527,7 +8527,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 321,
+      "order": 357,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8575,7 +8575,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 322,
+      "order": 358,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8623,7 +8623,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 323,
+      "order": 359,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8671,7 +8671,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 276,
+      "order": 312,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8719,7 +8719,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 277,
+      "order": 313,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8767,7 +8767,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 278,
+      "order": 314,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8815,7 +8815,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 279,
+      "order": 315,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8863,7 +8863,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 280,
+      "order": 316,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8911,7 +8911,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 281,
+      "order": 317,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8959,7 +8959,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 273,
+      "order": 309,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9007,7 +9007,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 361,
+      "order": 402,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9055,7 +9055,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 237,
+      "order": 266,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9103,7 +9103,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 208,
+      "order": 237,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9151,7 +9151,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 238,
+      "order": 267,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9199,7 +9199,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 284,
+      "order": 320,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9247,7 +9247,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 287,
+      "order": 323,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9295,7 +9295,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 289,
+      "order": 325,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9343,7 +9343,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 290,
+      "order": 326,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9391,7 +9391,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 299,
+      "order": 335,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9439,7 +9439,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 295,
+      "order": 331,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9487,7 +9487,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 296,
+      "order": 332,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9535,7 +9535,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 319,
+      "order": 355,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9583,7 +9583,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 320,
+      "order": 356,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9631,7 +9631,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 398,
+      "order": 440,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9679,7 +9679,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 392,
+      "order": 434,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9717,8 +9717,8 @@
       "id": 168,
       "type": "SetNode",
       "pos": [
-        8180.530014198116,
-        1062.2338901274215
+        7703.526973293033,
+        1283.0597925562745
       ],
       "size": [
         214,
@@ -9727,7 +9727,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 397,
+      "order": 439,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9775,8 +9775,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 393,
-      "mode": 0,
+      "order": 435,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -9823,7 +9823,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 394,
+      "order": 436,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9871,7 +9871,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 384,
+      "order": 426,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9910,7 +9910,7 @@
       "type": "SetNode",
       "pos": [
         6666,
-        6322
+        6349
       ],
       "size": [
         214,
@@ -9919,7 +9919,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 338,
+      "order": 377,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -11043,7 +11043,7 @@
         "collapsed": true
       },
       "order": 45,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11086,7 +11086,7 @@
         "collapsed": true
       },
       "order": 46,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11129,7 +11129,7 @@
         "collapsed": true
       },
       "order": 47,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11172,7 +11172,7 @@
         "collapsed": true
       },
       "order": 48,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11215,7 +11215,7 @@
         "collapsed": true
       },
       "order": 49,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11258,7 +11258,7 @@
         "collapsed": true
       },
       "order": 50,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11301,7 +11301,7 @@
         "collapsed": true
       },
       "order": 51,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11317,7 +11317,8 @@
           "name": "SCENE",
           "type": "SCENE",
           "links": [
-            222
+            222,
+            684
           ]
         }
       ],
@@ -11344,7 +11345,7 @@
         "collapsed": true
       },
       "order": 52,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11360,7 +11361,8 @@
           "name": "CHARACTER_CARD",
           "type": "CHARACTER_CARD",
           "links": [
-            223
+            223,
+            685
           ]
         }
       ],
@@ -11376,8 +11378,8 @@
       "id": 206,
       "type": "GetNode",
       "pos": [
-        7572,
-        1394
+        7094.975164321177,
+        1615.1946933126862
       ],
       "size": [
         214,
@@ -11402,9 +11404,7 @@
         {
           "name": "BASE_PROMPT_CARD",
           "type": "BASE_PROMPT_CARD",
-          "links": [
-            597
-          ]
+          "links": null
         }
       ],
       "title": "Get_image_base_prompt",
@@ -11430,7 +11430,7 @@
         "collapsed": true
       },
       "order": 54,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11473,7 +11473,7 @@
         "collapsed": true
       },
       "order": 55,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11516,7 +11516,7 @@
         "collapsed": true
       },
       "order": 56,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11559,7 +11559,7 @@
         "collapsed": true
       },
       "order": 57,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11602,7 +11602,7 @@
         "collapsed": true
       },
       "order": 58,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11645,7 +11645,7 @@
         "collapsed": true
       },
       "order": 59,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11688,7 +11688,7 @@
         "collapsed": true
       },
       "order": 60,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11731,7 +11731,7 @@
         "collapsed": true
       },
       "order": 61,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11774,7 +11774,7 @@
         "collapsed": true
       },
       "order": 62,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11817,7 +11817,7 @@
         "collapsed": true
       },
       "order": 63,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -11860,7 +11860,7 @@
         "collapsed": true
       },
       "order": 64,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -12279,7 +12279,7 @@
       "id": 227,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
+        4599.833335876465,
         5150
       ],
       "size": [
@@ -12322,7 +12322,7 @@
       "id": 228,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
+        4599.833335876465,
         5192
       ],
       "size": [
@@ -12365,7 +12365,7 @@
       "id": 229,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
+        4599.833335876465,
         5234
       ],
       "size": [
@@ -12462,7 +12462,7 @@
         "collapsed": true
       },
       "order": 78,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -12507,7 +12507,7 @@
         "collapsed": true
       },
       "order": 79,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -12583,7 +12583,7 @@
       "id": 234,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
+        4599.833335876465,
         5108
       ],
       "size": [
@@ -13755,7 +13755,7 @@
         "collapsed": true
       },
       "order": 108,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -13798,7 +13798,7 @@
         "collapsed": true
       },
       "order": 109,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -13841,7 +13841,7 @@
         "collapsed": true
       },
       "order": 110,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -13884,7 +13884,7 @@
         "collapsed": true
       },
       "order": 111,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -14045,8 +14045,8 @@
       "id": 268,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
-        5066
+        5916.966667175293,
+        5591
       ],
       "size": [
         214,
@@ -14088,7 +14088,7 @@
       "id": 269,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
+        4599.833335876465,
         5276
       ],
       "size": [
@@ -14131,7 +14131,7 @@
       "id": 270,
       "type": "GetNode",
       "pos": [
-        4598.508331298828,
+        4599.833335876465,
         5318
       ],
       "size": [
@@ -14244,7 +14244,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            376
+            682
           ]
         }
       ],
@@ -14287,7 +14287,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            390
+            604
           ]
         }
       ],
@@ -14373,7 +14373,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            407
+            605
           ]
         }
       ],
@@ -14483,7 +14483,7 @@
         280
       ],
       "flags": {},
-      "order": 360,
+      "order": 401,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_SelectLocation",
@@ -14532,7 +14532,7 @@
         }
       ],
       "widgets_values": [
-        "modern_house.yaml",
+        "office.yaml",
         "",
         "auto",
         "first",
@@ -14542,7 +14542,7 @@
         ""
       ],
       "widgets_values_named": {
-        "card": "modern_house.yaml",
+        "card": "office.yaml",
         "card_picker": "",
         "source": "auto",
         "pick": "first",
@@ -14558,8 +14558,8 @@
       "id": 280,
       "type": "ArtsyStages_StageControl",
       "pos": [
-        193.2222033808591,
-        207.66001897016213
+        190.60950117267132,
+        261.1946933126852
       ],
       "size": [
         240,
@@ -14613,8 +14613,8 @@
       "id": 281,
       "type": "ArtsyStages_StageControl",
       "pos": [
-        193.22220338086024,
-        1112.6600189701626
+        175.59641470987128,
+        1166.194693312686
       ],
       "size": [
         240,
@@ -14713,7 +14713,8 @@
           "links": [
             412,
             540,
-            550
+            550,
+            683
           ]
         }
       ],
@@ -14721,12 +14722,12 @@
       "widgets_values": [
         true,
         "medium",
-        "Illustrious"
+        "Flux 2 Klein Base 4B"
       ],
       "widgets_values_named": {
         "enabled": true,
         "strength": "medium",
-        "backend": "Illustrious"
+        "backend": "Flux 2 Klein Base 4B"
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -14735,8 +14736,8 @@
       "id": 283,
       "type": "ArtsyStages_StageControl",
       "pos": [
-        993.2222033808594,
-        207.66001897016213
+        989.292125556592,
+        258.1946933126852
       ],
       "size": [
         240,
@@ -14790,8 +14791,8 @@
       "id": 284,
       "type": "ArtsyStages_StageControl",
       "pos": [
-        593.22220338086,
-        1112.6600189701626
+        575.596414709871,
+        1166.194693312686
       ],
       "size": [
         240,
@@ -14831,11 +14832,11 @@
       ],
       "title": "Upscale Polish Control",
       "widgets_values": [
-        true,
+        false,
         "medium"
       ],
       "widgets_values_named": {
-        "enabled": true,
+        "enabled": false,
         "strength": "medium"
       },
       "color": "#2a363b",
@@ -14853,7 +14854,7 @@
         110
       ],
       "flags": {},
-      "order": 219,
+      "order": 248,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyStageStrength",
@@ -14922,7 +14923,7 @@
         110
       ],
       "flags": {},
-      "order": 220,
+      "order": 249,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyStageStrength",
@@ -14991,7 +14992,7 @@
         110
       ],
       "flags": {},
-      "order": 221,
+      "order": 250,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyStageStrength",
@@ -15060,7 +15061,7 @@
         110
       ],
       "flags": {},
-      "order": 224,
+      "order": 253,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyStageStrength",
@@ -15129,7 +15130,7 @@
         110
       ],
       "flags": {},
-      "order": 225,
+      "order": 254,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ApplyStageStrength",
@@ -15251,7 +15252,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 231,
+      "order": 260,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15380,8 +15381,8 @@
       "id": 297,
       "type": "ArtsyStages_LoadBasePromptCard",
       "pos": [
-        4850,
-        5774.111293554417
+        4870,
+        5417
       ],
       "size": [
         360,
@@ -15478,7 +15479,7 @@
         150
       ],
       "flags": {},
-      "order": 235,
+      "order": 264,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillNegativePrompt",
@@ -15534,7 +15535,7 @@
       "type": "GetNode",
       "pos": [
         5059.699996948242,
-        5192
+        5573
       ],
       "size": [
         214,
@@ -15584,7 +15585,7 @@
         150
       ],
       "flags": {},
-      "order": 234,
+      "order": 263,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillNegativePrompt",
@@ -15649,7 +15650,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 233,
+      "order": 262,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15730,8 +15731,8 @@
       "id": 308,
       "type": "ArtsyStages_StageControl",
       "pos": [
-        993.2222033808596,
-        1115.6600189701626
+        975.5964147098706,
+        1169.194693312686
       ],
       "size": [
         240,
@@ -15871,7 +15872,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 240,
+      "order": 269,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15919,7 +15920,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 241,
+      "order": 270,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16140,7 +16141,7 @@
         "collapsed": true
       },
       "order": 143,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -16183,7 +16184,7 @@
         "collapsed": true
       },
       "order": 144,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -16223,8 +16224,8 @@
         150
       ],
       "flags": {},
-      "order": 244,
-      "mode": 0,
+      "order": 273,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveTileSize",
         "ue_properties": {
@@ -16310,7 +16311,7 @@
         "collapsed": true
       },
       "order": 145,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -16353,7 +16354,7 @@
         "collapsed": true
       },
       "order": 146,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -16393,8 +16394,8 @@
         150
       ],
       "flags": {},
-      "order": 352,
-      "mode": 0,
+      "order": 391,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveTileSize",
         "ue_properties": {
@@ -16471,7 +16472,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 242,
+      "order": 271,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16522,7 +16523,7 @@
         "collapsed": true
       },
       "order": 147,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -16568,7 +16569,7 @@
         "collapsed": true
       },
       "order": 148,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -16611,8 +16612,8 @@
         46
       ],
       "flags": {},
-      "order": 245,
-      "mode": 0,
+      "order": 274,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
         "ver": "1.8.0",
@@ -16669,8 +16670,8 @@
         26
       ],
       "flags": {},
-      "order": 324,
-      "mode": 0,
+      "order": 360,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
         "ver": "1.8.0",
@@ -16722,8 +16723,8 @@
         26
       ],
       "flags": {},
-      "order": 325,
-      "mode": 0,
+      "order": 361,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
         "ver": "1.8.0",
@@ -16775,8 +16776,8 @@
         46
       ],
       "flags": {},
-      "order": 246,
-      "mode": 0,
+      "order": 275,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
         "ver": "1.8.0",
@@ -16825,15 +16826,15 @@
       "id": 335,
       "type": "ShowText|pysssss",
       "pos": [
-        582.8255557998402,
-        -323.70729317421956
+        573.2222033808594,
+        -323.7133680713538
       ],
       "size": [
-        360,
-        427.6942664610035
+        378.60460396750955,
+        461.193937309897
       ],
       "flags": {},
-      "order": 248,
+      "order": 277,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -16874,10 +16875,10 @@
       ],
       "title": "Show Prompt Upscale",
       "widgets_values": [
-        "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nlong hair, ponytail, black hair, beautifully styled hair, large hoop earrings\nwhite satin dress, tight bodice, bare shoulder, strapless, silver necklace, silver earrings, silver wrist band, white satin skirt, short skirt, loose skirt, flared skirt, wavy skirt, cleavage, covered nipples\nwhite heels, high heels\nmedium breasts\nstanding\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "CGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nff__tifa, Tifa Lockhart, Tifamb2\nfrontal shot, from the front, cowboy shot, hips and upper body\nred eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nlong hair, ponytail, beautifully styled hair, black hair, low tied long hair, earrings, jewelry\ncross-laced_top, dm0p_crop_top, dark blue shirt, lace shirt, cross-laced shirt, long sleeves, lace-up, wide cuffs, wide sleeves, hands inside sleeves, black skirt, short skirt, cotton miniskirt, side slit, covered nipples\nhigh heels\nlarge breasts\nstanding\ninside, modern open-plan office, rows of sleek desks, dual monitors, minimalist chairs, large windows, bright daylight"
       ],
       "widgets_values_named": {
-        "text_0": "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nlong hair, ponytail, black hair, beautifully styled hair, large hoop earrings\nwhite satin dress, tight bodice, bare shoulder, strapless, silver necklace, silver earrings, silver wrist band, white satin skirt, short skirt, loose skirt, flared skirt, wavy skirt, cleavage, covered nipples\nwhite heels, high heels\nmedium breasts\nstanding\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "text_0": "CGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nff__tifa, Tifa Lockhart, Tifamb2\nfrontal shot, from the front, cowboy shot, hips and upper body\nred eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nlong hair, ponytail, beautifully styled hair, black hair, low tied long hair, earrings, jewelry\ncross-laced_top, dm0p_crop_top, dark blue shirt, lace shirt, cross-laced shirt, long sleeves, lace-up, wide cuffs, wide sleeves, hands inside sleeves, black skirt, short skirt, cotton miniskirt, side slit, covered nipples\nhigh heels\nlarge breasts\nstanding\ninside, modern open-plan office, rows of sleek desks, dual monitors, minimalist chairs, large windows, bright daylight"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -16896,7 +16897,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 363,
+      "order": 404,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16979,8 +16980,8 @@
       "id": 338,
       "type": "SetNode",
       "pos": [
-        8186,
-        1366
+        7708.818186218613,
+        1615.1946933126862
       ],
       "size": [
         210,
@@ -16989,7 +16990,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 368,
+      "order": 370,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17005,7 +17006,7 @@
         {
           "name": "STRING",
           "type": "STRING",
-          "link": 599
+          "link": 630
         }
       ],
       "outputs": [
@@ -17076,11 +17077,11 @@
         -320.89668716315066
       ],
       "size": [
-        379.20670483796187,
-        424.88940619596235
+        378.6046039675096,
+        458.3776156696508
       ],
       "flags": {},
-      "order": 247,
+      "order": 276,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17121,10 +17122,10 @@
       ],
       "title": "Show Prompt Base",
       "widgets_values": [
-        "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nblack hair, long hair, straight hair, hoop earrings\nlight blue top, bare shoulder, sleeveless, midriff, dark blue skirt, short skirt, pencil skirt, cleavage, covered nipples, navel\nhigh heels\nlarge breasts\nstanding\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nff__tifa, Tifa Lockhart, Tifamb2\nfrontal shot, from the front, cowboy shot, hips and upper body\nred eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nlong hair, ponytail, beautifully styled hair, black hair, low tied long hair, earrings, jewelry\ncross-laced_top, dm0p_crop_top, dark blue shirt, lace shirt, cross-laced shirt, long sleeves, lace-up, wide cuffs, wide sleeves, hands inside sleeves, black skirt, short skirt, cotton miniskirt, side slit, covered nipples\nhigh heels\nlarge breasts\nstanding\ninside, modern open-plan office, rows of sleek desks, dual monitors, minimalist chairs, large windows, bright daylight"
       ],
       "widgets_values_named": {
-        "text_0": "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nblack hair, long hair, straight hair, hoop earrings\nlight blue top, bare shoulder, sleeveless, midriff, dark blue skirt, short skirt, pencil skirt, cleavage, covered nipples, navel\nhigh heels\nlarge breasts\nstanding\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "text_0": "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality, indigosfmworks_style, Blender\nDisneyStudioXL\nyoung girl, 18yo, gorgeous, extremely beautiful face, 1girl, solo\nff__tifa, Tifa Lockhart, Tifamb2\nfrontal shot, from the front, cowboy shot, hips and upper body\nred eyes\nperfect smooth skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, parted lips\nlong hair, ponytail, beautifully styled hair, black hair, low tied long hair, earrings, jewelry\ncross-laced_top, dm0p_crop_top, dark blue shirt, lace shirt, cross-laced shirt, long sleeves, lace-up, wide cuffs, wide sleeves, hands inside sleeves, black skirt, short skirt, cotton miniskirt, side slit, covered nipples\nhigh heels\nlarge breasts\nstanding\ninside, modern open-plan office, rows of sleek desks, dual monitors, minimalist chairs, large windows, bright daylight"
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -17186,8 +17187,8 @@
         120
       ],
       "flags": {},
-      "order": 201,
-      "mode": 0,
+      "order": 230,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_SelectArchetype",
         "ue_properties": {
@@ -17255,7 +17256,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 373,
+      "order": 413,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17342,11 +17343,11 @@
         -326.6166687011719
       ],
       "size": [
-        320.00000000000006,
-        430.60938773398357
+        359.99999999999994,
+        464.10938773398357
       ],
       "flags": {},
-      "order": 249,
+      "order": 278,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17387,10 +17388,10 @@
       ],
       "title": "Show Prompt FD",
       "widgets_values": [
-        "indigosfmworks_style, Blender\nDisneyStudioXL\nface of Iori, brown eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin\nsmile, parted lips\nextremely beautiful"
+        "indigosfmworks_style, Blender\nDisneyStudioXL\nface of ff__tifa, Tifa Lockhart, Tifamb2, red eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin\nsmile, parted lips\nextremely beautiful"
       ],
       "widgets_values_named": {
-        "text_0": "indigosfmworks_style, Blender\nDisneyStudioXL\nface of Iori, brown eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin\nsmile, parted lips\nextremely beautiful"
+        "text_0": "indigosfmworks_style, Blender\nDisneyStudioXL\nface of ff__tifa, Tifa Lockhart, Tifamb2, red eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin\nsmile, parted lips\nextremely beautiful"
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -17399,15 +17400,15 @@
       "id": 347,
       "type": "ArtsyStages_ResolveUpscaleTargetSize",
       "pos": [
-        7816.41638640203,
-        880.3115547444864
+        7339.413345496946,
+        1101.1374571733393
       ],
       "size": [
         300,
         90
       ],
       "flags": {},
-      "order": 257,
+      "order": 281,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveUpscaleTargetSize",
@@ -17467,15 +17468,15 @@
       "id": 348,
       "type": "ArtsyStages_PickUpscaleImage",
       "pos": [
-        7820.530014198117,
-        1034.2338901274215
+        7343.526973293033,
+        1255.0597925562745
       ],
       "size": [
         320,
-        260
+        360
       ],
       "flags": {},
-      "order": 395,
+      "order": 437,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_PickUpscaleImage",
@@ -17528,16 +17529,28 @@
           "link": 478
         },
         {
-          "name": "flux_2_dev",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 494
-        },
-        {
           "name": "flux_2_klein_9b",
           "shape": 7,
           "type": "IMAGE",
           "link": 510
+        },
+        {
+          "name": "flux_2_klein_base_9b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 646
+        },
+        {
+          "name": "flux_2_klein_4b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 663
+        },
+        {
+          "name": "flux_2_klein_base_4b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 680
         }
       ],
       "outputs": [
@@ -17560,17 +17573,17 @@
       ],
       "size": [
         520,
-        974
+        1182
       ],
       "flags": {},
-      "order": 292,
+      "order": 328,
       "mode": 0,
       "properties": {
         "controls": [
           {
             "key": "Upscale Illustrious",
             "label": "Upscale Illustrious",
-            "enabled": true,
+            "enabled": false,
             "disableMode": "bypass",
             "invert": false
           },
@@ -17610,16 +17623,30 @@
             "invert": false
           },
           {
-            "key": "Upscale Flux 2 Dev",
-            "label": "Upscale Flux 2 Dev",
+            "key": "Upscale Flux 2 Klein 9B",
+            "label": "Upscale Flux 2 Klein 9B",
             "enabled": false,
             "disableMode": "bypass",
             "invert": false
           },
           {
-            "key": "Upscale Flux 2 Klein",
-            "label": "Upscale Flux 2 Klein",
+            "key": "Upscale Flux 2 Klein Base 9B",
+            "label": "Upscale Flux 2 Klein Base 9B",
             "enabled": false,
+            "disableMode": "bypass",
+            "invert": false
+          },
+          {
+            "key": "Upscale Flux 2 Klein 4B",
+            "label": "Upscale Flux 2 Klein 4B",
+            "enabled": false,
+            "disableMode": "bypass",
+            "invert": false
+          },
+          {
+            "key": "Upscale Flux 2 Klein Base 4B",
+            "label": "Upscale Flux 2 Klein Base 4B",
+            "enabled": true,
             "disableMode": "bypass",
             "invert": false
           }
@@ -17667,14 +17694,24 @@
           "link": 546
         },
         {
-          "name": "Upscale Flux 2 Dev",
+          "name": "Upscale Flux 2 Klein 9B",
           "type": "BOOLEAN",
           "link": 547
         },
         {
-          "name": "Upscale Flux 2 Klein",
+          "name": "Upscale Flux 2 Klein Base 9B",
           "type": "BOOLEAN",
-          "link": 548
+          "link": 647
+        },
+        {
+          "name": "Upscale Flux 2 Klein 4B",
+          "type": "BOOLEAN",
+          "link": 664
+        },
+        {
+          "name": "Upscale Flux 2 Klein Base 4B",
+          "type": "BOOLEAN",
+          "link": 681
         }
       ],
       "outputs": [],
@@ -17684,15 +17721,15 @@
       "id": 350,
       "type": "ImageScale",
       "pos": [
-        7299.413345496945,
-        1985.9486931870188
+        7303.913345496946,
+        1988.442492356806
       ],
       "size": [
         280,
         140
       ],
       "flags": {},
-      "order": 258,
+      "order": 282,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -17755,8 +17792,8 @@
       "id": 351,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        7299.413345496945,
-        2165.9486931870174
+        7253.913345496946,
+        2200.1864611195897
       ],
       "size": [
         380,
@@ -17789,19 +17826,13 @@
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
-          "links": [
-            418,
-            419
-          ]
+          "links": []
         },
         {
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
-          "links": [
-            422,
-            429
-          ]
+          "links": []
         }
       ],
       "title": "Krea 2 Upscale",
@@ -17816,15 +17847,15 @@
       "id": 352,
       "type": "CLIPTextEncode",
       "pos": [
-        7719.413345496945,
-        1985.9486931870188
+        7683.565139343879,
+        2122.680260289376
       ],
       "size": [
         360,
         140
       ],
       "flags": {},
-      "order": 265,
+      "order": 289,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -17848,7 +17879,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 418
+          "link": 601
         }
       ],
       "outputs": [
@@ -17873,15 +17904,15 @@
       "id": 353,
       "type": "CLIPTextEncode",
       "pos": [
-        7719.413345496945,
-        2165.9486931870174
+        7698.913345496944,
+        2366.017879254008
       ],
       "size": [
         360,
         130
       ],
       "flags": {},
-      "order": 250,
+      "order": 288,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -17897,7 +17928,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 419
+          "link": 600
         }
       ],
       "outputs": [
@@ -17922,15 +17953,15 @@
       "id": 354,
       "type": "VAEEncode",
       "pos": [
-        8119.413345496945,
-        1985.9486931870188
+        8123.913345496942,
+        1988.442492356806
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 328,
+      "order": 364,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -17951,7 +17982,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 422
+          "link": 596
         }
       ],
       "outputs": [
@@ -17969,15 +18000,15 @@
       "id": 355,
       "type": "KSampler",
       "pos": [
-        8119.413345496945,
-        2105.9486931870174
+        8123.913345496942,
+        2128.442492356806
       ],
       "size": [
         330,
         490
       ],
       "flags": {},
-      "order": 353,
+      "order": 392,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18052,15 +18083,15 @@
       "id": 356,
       "type": "VAEDecode",
       "pos": [
-        8489.41334549695,
-        2005.9486931870188
+        8493.913345496952,
+        2008.442492356806
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 376,
+      "order": 416,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18081,7 +18112,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 429
+          "link": 598
         }
       ],
       "outputs": [
@@ -18107,7 +18138,7 @@
         140
       ],
       "flags": {},
-      "order": 259,
+      "order": 283,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18204,19 +18235,13 @@
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
-          "links": [
-            434,
-            435
-          ]
+          "links": []
         },
         {
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
-          "links": [
-            438,
-            445
-          ]
+          "links": []
         }
       ],
       "title": "Krea 2 Turbo Upscale",
@@ -18239,7 +18264,7 @@
         140
       ],
       "flags": {},
-      "order": 266,
+      "order": 291,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18263,7 +18288,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 434
+          "link": 607
         }
       ],
       "outputs": [
@@ -18296,7 +18321,7 @@
         130
       ],
       "flags": {},
-      "order": 251,
+      "order": 290,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18312,7 +18337,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 435
+          "link": 606
         }
       ],
       "outputs": [
@@ -18345,7 +18370,7 @@
         70
       ],
       "flags": {},
-      "order": 329,
+      "order": 365,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18366,7 +18391,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 438
+          "link": 609
         }
       ],
       "outputs": [
@@ -18392,7 +18417,7 @@
         490
       ],
       "flags": {},
-      "order": 354,
+      "order": 393,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18475,7 +18500,7 @@
         70
       ],
       "flags": {},
-      "order": 377,
+      "order": 417,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18496,7 +18521,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 445
+          "link": 608
         }
       ],
       "outputs": [
@@ -18514,15 +18539,15 @@
       "id": 364,
       "type": "ImageScale",
       "pos": [
-        11269.129686401331,
-        2004.6856495120949
+        11034.548818717116,
+        1992.1864611195888
       ],
       "size": [
         280,
         140
       ],
       "flags": {},
-      "order": 260,
+      "order": 284,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18585,8 +18610,8 @@
       "id": 365,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        11269.129686401331,
-        2184.6856495120946
+        11034.548818717116,
+        2172.186461119589
       ],
       "size": [
         380,
@@ -18619,19 +18644,13 @@
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
-          "links": [
-            450,
-            451
-          ]
+          "links": []
         },
         {
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
-          "links": [
-            454,
-            461
-          ]
+          "links": []
         }
       ],
       "title": "MOSS Upscale",
@@ -18646,15 +18665,15 @@
       "id": 366,
       "type": "CLIPTextEncode",
       "pos": [
-        11689.129686401331,
-        2004.6856495120949
+        11454.548818717116,
+        1992.1864611195888
       ],
       "size": [
         360,
         140
       ],
       "flags": {},
-      "order": 267,
+      "order": 293,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18678,7 +18697,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 450
+          "link": 611
         }
       ],
       "outputs": [
@@ -18703,15 +18722,15 @@
       "id": 367,
       "type": "CLIPTextEncode",
       "pos": [
-        11689.129686401331,
-        2184.6856495120946
+        11454.548818717116,
+        2172.186461119589
       ],
       "size": [
         360,
         130
       ],
       "flags": {},
-      "order": 252,
+      "order": 292,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18727,7 +18746,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 451
+          "link": 610
         }
       ],
       "outputs": [
@@ -18752,15 +18771,15 @@
       "id": 368,
       "type": "VAEEncode",
       "pos": [
-        12089.129686401331,
-        2004.6856495120949
+        11854.548818717116,
+        1992.1864611195888
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 330,
+      "order": 366,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18781,7 +18800,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 454
+          "link": 612
         }
       ],
       "outputs": [
@@ -18799,15 +18818,15 @@
       "id": 369,
       "type": "KSampler",
       "pos": [
-        12089.129686401331,
-        2124.6856495120946
+        11854.548818717116,
+        2112.186461119589
       ],
       "size": [
         330,
         490
       ],
       "flags": {},
-      "order": 355,
+      "order": 394,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18882,15 +18901,15 @@
       "id": 370,
       "type": "VAEDecode",
       "pos": [
-        12459.129686401331,
-        2024.6856495120949
+        12224.548818717116,
+        2012.1864611195888
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 378,
+      "order": 418,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18911,7 +18930,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 461
+          "link": 613
         }
       ],
       "outputs": [
@@ -18929,7 +18948,7 @@
       "id": 371,
       "type": "ImageScale",
       "pos": [
-        13201.99796189194,
+        12925.641383440234,
         2024.6856495120949
       ],
       "size": [
@@ -18937,7 +18956,7 @@
         140
       ],
       "flags": {},
-      "order": 261,
+      "order": 285,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19000,7 +19019,7 @@
       "id": 372,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        13201.99796189194,
+        12925.641383440234,
         2204.6856495120946
       ],
       "size": [
@@ -19035,7 +19054,6 @@
           "type": "CLIP",
           "slot_index": 1,
           "links": [
-            466,
             467
           ]
         },
@@ -19043,10 +19061,7 @@
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
-          "links": [
-            470,
-            477
-          ]
+          "links": []
         }
       ],
       "title": "Flux Dev Upscale",
@@ -19061,7 +19076,7 @@
       "id": 373,
       "type": "CLIPTextEncode",
       "pos": [
-        13621.997961891942,
+        13345.641383440236,
         2024.6856495120949
       ],
       "size": [
@@ -19069,7 +19084,7 @@
         140
       ],
       "flags": {},
-      "order": 268,
+      "order": 294,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19093,7 +19108,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 466
+          "link": 616
         }
       ],
       "outputs": [
@@ -19118,7 +19133,7 @@
       "id": 374,
       "type": "CLIPTextEncode",
       "pos": [
-        13621.997961891942,
+        13345.641383440236,
         2204.6856495120946
       ],
       "size": [
@@ -19126,7 +19141,7 @@
         130
       ],
       "flags": {},
-      "order": 253,
+      "order": 279,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19167,7 +19182,7 @@
       "id": 375,
       "type": "VAEEncode",
       "pos": [
-        14021.997961891942,
+        13745.641383440236,
         2024.6856495120949
       ],
       "size": [
@@ -19175,7 +19190,7 @@
         70
       ],
       "flags": {},
-      "order": 331,
+      "order": 367,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19196,7 +19211,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 470
+          "link": 614
         }
       ],
       "outputs": [
@@ -19214,7 +19229,7 @@
       "id": 376,
       "type": "KSampler",
       "pos": [
-        14021.997961891942,
+        13745.641383440236,
         2144.6856495120946
       ],
       "size": [
@@ -19222,7 +19237,7 @@
         490
       ],
       "flags": {},
-      "order": 356,
+      "order": 395,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19297,15 +19312,15 @@
       "id": 377,
       "type": "VAEDecode",
       "pos": [
-        14391.997961891942,
-        2044.6856495120949
+        14115.641383440236,
+        2044.6856495120946
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 379,
+      "order": 419,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19326,7 +19341,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 477
+          "link": 615
         }
       ],
       "outputs": [
@@ -19341,433 +19356,18 @@
       ]
     },
     {
-      "id": 378,
-      "type": "ImageScale",
-      "pos": [
-        15177.688263261834,
-        2012.0000000000002
-      ],
-      "size": [
-        280,
-        140
-      ],
-      "flags": {},
-      "order": 262,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "ImageScale",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "image",
-          "type": "IMAGE",
-          "link": 583
-        },
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": 564
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": 565
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": [
-            485
-          ]
-        }
-      ],
-      "title": "Scale Flux 2 Dev Upscale",
-      "widgets_values": [
-        "lanczos",
-        0,
-        0,
-        "disabled"
-      ],
-      "widgets_values_named": {
-        "upscale_method": "lanczos",
-        "width": 0,
-        "height": 0,
-        "crop": "disabled"
-      }
-    },
-    {
-      "id": 379,
-      "type": "CheckpointLoaderSimple",
-      "pos": [
-        15177.688263261834,
-        2192.000000000001
-      ],
-      "size": [
-        380,
-        110
-      ],
-      "flags": {},
-      "order": 157,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "CheckpointLoaderSimple",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "slot_index": 0,
-          "links": [
-            487
-          ]
-        },
-        {
-          "name": "CLIP",
-          "type": "CLIP",
-          "slot_index": 1,
-          "links": [
-            482,
-            483
-          ]
-        },
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "slot_index": 2,
-          "links": [
-            486,
-            493
-          ]
-        }
-      ],
-      "title": "Flux 2 Dev Upscale",
-      "widgets_values": [
-        "flux\\flux2-dev.safetensors"
-      ],
-      "widgets_values_named": {
-        "ckpt_name": "flux\\flux2-dev.safetensors"
-      }
-    },
-    {
-      "id": 380,
-      "type": "CLIPTextEncode",
-      "pos": [
-        15597.688263261833,
-        2012.0000000000002
-      ],
-      "size": [
-        360,
-        140
-      ],
-      "flags": {},
-      "order": 269,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "CLIPTextEncode",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": 590
-        },
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 482
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "slot_index": 0,
-          "links": [
-            488
-          ]
-        }
-      ],
-      "title": "Flux 2 Dev Upscale Positive",
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "text": ""
-      }
-    },
-    {
-      "id": 381,
-      "type": "CLIPTextEncode",
-      "pos": [
-        15597.688263261833,
-        2192.000000000001
-      ],
-      "size": [
-        360,
-        130
-      ],
-      "flags": {},
-      "order": 254,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "CLIPTextEncode",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 483
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "slot_index": 0,
-          "links": [
-            489
-          ]
-        }
-      ],
-      "title": "Flux 2 Dev Upscale Negative",
-      "widgets_values": [
-        "low quality, blurry, watermark, text"
-      ],
-      "widgets_values_named": {
-        "text": "low quality, blurry, watermark, text"
-      }
-    },
-    {
-      "id": 382,
-      "type": "VAEEncode",
-      "pos": [
-        15997.688263261833,
-        2012.0000000000002
-      ],
-      "size": [
-        230,
-        70
-      ],
-      "flags": {},
-      "order": 332,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "VAEEncode",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "pixels",
-          "type": "IMAGE",
-          "link": 485
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 486
-        }
-      ],
-      "outputs": [
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "slot_index": 0,
-          "links": [
-            490
-          ]
-        }
-      ]
-    },
-    {
-      "id": 383,
-      "type": "KSampler",
-      "pos": [
-        15997.688263261833,
-        2132
-      ],
-      "size": [
-        330,
-        490
-      ],
-      "flags": {},
-      "order": 357,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "KSampler",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 487
-        },
-        {
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": 577
-        },
-        {
-          "name": "positive",
-          "type": "CONDITIONING",
-          "link": 488
-        },
-        {
-          "name": "negative",
-          "type": "CONDITIONING",
-          "link": 489
-        },
-        {
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 490
-        }
-      ],
-      "outputs": [
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "slot_index": 0,
-          "links": [
-            492
-          ]
-        }
-      ],
-      "widgets_values": [
-        0,
-        "fixed",
-        20,
-        3.5,
-        "euler",
-        "simple",
-        0.35
-      ],
-      "widgets_values_named": {
-        "seed": 0,
-        "control_after_generate": "fixed",
-        "steps": 20,
-        "cfg": 3.5,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "denoise": 0.35
-      }
-    },
-    {
-      "id": 384,
-      "type": "VAEDecode",
-      "pos": [
-        16367.688263261824,
-        2032.0000000000002
-      ],
-      "size": [
-        230,
-        70
-      ],
-      "flags": {},
-      "order": 380,
-      "mode": 4,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "VAEDecode",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 492
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 493
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": [
-            494
-          ]
-        }
-      ]
-    },
-    {
       "id": 385,
       "type": "ImageScale",
       "pos": [
-        17171.552806633106,
-        1995.9999999999995
+        14916.16519130852,
+        1996
       ],
       "size": [
         280,
         140
       ],
       "flags": {},
-      "order": 263,
+      "order": 286,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19830,15 +19430,15 @@
       "id": 386,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        17171.552806633106,
-        2175.9999999999986
+        14916.16519130852,
+        2175.999999999998
       ],
       "size": [
         380,
         110
       ],
       "flags": {},
-      "order": 158,
+      "order": 157,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19864,19 +19464,13 @@
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 1,
-          "links": [
-            498,
-            499
-          ]
+          "links": []
         },
         {
           "name": "VAE",
           "type": "VAE",
           "slot_index": 2,
-          "links": [
-            502,
-            509
-          ]
+          "links": []
         }
       ],
       "title": "Flux 2 Klein Upscale",
@@ -19891,15 +19485,15 @@
       "id": 387,
       "type": "CLIPTextEncode",
       "pos": [
-        17591.552806633106,
-        1995.9999999999995
+        15336.165191308522,
+        1996
       ],
       "size": [
         360,
         140
       ],
       "flags": {},
-      "order": 270,
+      "order": 296,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19923,7 +19517,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 498
+          "link": 622
         }
       ],
       "outputs": [
@@ -19948,15 +19542,15 @@
       "id": 388,
       "type": "CLIPTextEncode",
       "pos": [
-        17591.552806633106,
-        2175.9999999999986
+        15336.165191308522,
+        2175.999999999998
       ],
       "size": [
         360,
         130
       ],
       "flags": {},
-      "order": 255,
+      "order": 295,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19972,7 +19566,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 499
+          "link": 621
         }
       ],
       "outputs": [
@@ -19997,15 +19591,15 @@
       "id": 389,
       "type": "VAEEncode",
       "pos": [
-        17991.552806633106,
-        1995.9999999999995
+        15736.165191308528,
+        1996
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 333,
+      "order": 368,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20026,7 +19620,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 502
+          "link": 623
         }
       ],
       "outputs": [
@@ -20044,15 +19638,15 @@
       "id": 390,
       "type": "KSampler",
       "pos": [
-        17991.552806633106,
-        2115.9999999999995
+        15736.165191308528,
+        2115.999999999999
       ],
       "size": [
         330,
         490
       ],
       "flags": {},
-      "order": 358,
+      "order": 396,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20127,15 +19721,15 @@
       "id": 391,
       "type": "VAEDecode",
       "pos": [
-        18361.5528066331,
-        2015.9999999999995
+        16106.16519130852,
+        2016
       ],
       "size": [
         230,
         70
       ],
       "flags": {},
-      "order": 381,
+      "order": 420,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20156,7 +19750,7 @@
         {
           "name": "vae",
           "type": "VAE",
-          "link": 509
+          "link": 624
         }
       ],
       "outputs": [
@@ -20174,15 +19768,15 @@
       "id": 392,
       "type": "ImageScale",
       "pos": [
-        19103.818926625725,
-        1991.9999999999993
+        22525.87617012317,
+        1991.9999999999982
       ],
       "size": [
         280,
         130
       ],
       "flags": {},
-      "order": 264,
+      "order": 287,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20245,7 +19839,7 @@
       "id": 393,
       "type": "UNETLoader",
       "pos": [
-        19103.818926625725,
+        22525.87617012317,
         2171.999999999999
       ],
       "size": [
@@ -20253,7 +19847,7 @@
         90
       ],
       "flags": {},
-      "order": 159,
+      "order": 158,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20288,7 +19882,7 @@
       "id": 394,
       "type": "MiniMaxH3SigmaShift",
       "pos": [
-        19543.818926625725,
+        22965.87617012317,
         2171.999999999999
       ],
       "size": [
@@ -20296,7 +19890,7 @@
         90
       ],
       "flags": {},
-      "order": 256,
+      "order": 280,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20337,15 +19931,15 @@
       "id": 395,
       "type": "CLIPLoader",
       "pos": [
-        19103.818926625725,
-        2311.999999999999
+        22525.87617012317,
+        2311.999999999998
       ],
       "size": [
         400,
         110
       ],
       "flags": {},
-      "order": 160,
+      "order": 159,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20382,15 +19976,15 @@
       "id": 396,
       "type": "VAELoader",
       "pos": [
-        19543.818926625725,
-        2311.999999999999
+        22965.87617012317,
+        2311.999999999998
       ],
       "size": [
         320,
         70
       ],
       "flags": {},
-      "order": 161,
+      "order": 160,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20424,15 +20018,15 @@
       "id": 397,
       "type": "MiniMaxH3ImageConditioning",
       "pos": [
-        19923.818926625725,
-        1991.9999999999993
+        23345.87617012317,
+        1991.9999999999982
       ],
       "size": [
         360,
         220
       ],
       "flags": {},
-      "order": 334,
+      "order": 369,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20530,15 +20124,15 @@
       "id": 398,
       "type": "ConditioningZeroOut",
       "pos": [
-        19923.818926625725,
-        2241.999999999999
+        23345.87617012317,
+        2241.999999999998
       ],
       "size": [
         260,
         40
       ],
       "flags": {},
-      "order": 359,
+      "order": 397,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20571,15 +20165,15 @@
       "id": 399,
       "type": "KSampler",
       "pos": [
-        20323.818926625725,
-        1991.9999999999993
+        23745.87617012317,
+        1991.9999999999982
       ],
       "size": [
         330,
         490
       ],
       "flags": {},
-      "order": 382,
+      "order": 421,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20653,15 +20247,15 @@
       "id": 400,
       "type": "VAEDecode",
       "pos": [
-        20693.818926625732,
-        2021.9999999999993
+        24115.876170123178,
+        2021.9999999999982
       ],
       "size": [
         210,
         60
       ],
       "flags": {},
-      "order": 390,
+      "order": 432,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20704,11 +20298,11 @@
         3400.837815578892
       ],
       "size": [
-        280,
-        220
+        300,
+        280
       ],
       "flags": {},
-      "order": 222,
+      "order": 251,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_UpscaleBackendFlags",
@@ -20781,7 +20375,7 @@
           ]
         },
         {
-          "name": "group_flux_2_dev",
+          "name": "group_flux_2_klein",
           "type": "BOOLEAN",
           "slot_index": 6,
           "links": [
@@ -20789,11 +20383,27 @@
           ]
         },
         {
-          "name": "group_flux_2_klein",
+          "name": "group_flux_2_klein_base_9b",
           "type": "BOOLEAN",
           "slot_index": 7,
           "links": [
-            548
+            647
+          ]
+        },
+        {
+          "name": "group_flux_2_klein_4b",
+          "type": "BOOLEAN",
+          "slot_index": 8,
+          "links": [
+            664
+          ]
+        },
+        {
+          "name": "group_flux_2_klein_base_4b",
+          "type": "BOOLEAN",
+          "slot_index": 9,
+          "links": [
+            681
           ]
         }
       ],
@@ -20804,8 +20414,8 @@
       "id": 402,
       "type": "GetNode",
       "pos": [
-        7584.6194242553565,
-        901.3115547444864
+        7107.616383350272,
+        1122.1374571733393
       ],
       "size": [
         210,
@@ -20814,7 +20424,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 162,
+      "order": 161,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20849,8 +20459,8 @@
       "id": 403,
       "type": "GetNode",
       "pos": [
-        7584.6194242553565,
-        943.3115547444864
+        7107.616383350272,
+        1164.1374571733393
       ],
       "size": [
         210,
@@ -20859,7 +20469,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 163,
+      "order": 162,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20894,8 +20504,8 @@
       "id": 404,
       "type": "GetNode",
       "pos": [
-        7584.6194242553565,
-        985.3115547444864
+        7107.616383350272,
+        1206.1374571733393
       ],
       "size": [
         210,
@@ -20904,7 +20514,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 164,
+      "order": 163,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20939,8 +20549,8 @@
       "id": 405,
       "type": "SetNode",
       "pos": [
-        8179.646682899289,
-        890.5283399102078
+        7702.643641994205,
+        1111.3542423390606
       ],
       "size": [
         210,
@@ -20949,7 +20559,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 326,
+      "order": 362,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -20984,8 +20594,8 @@
       "id": 406,
       "type": "SetNode",
       "pos": [
-        8179.646682899289,
-        928.3115547444864
+        7702.643641994205,
+        1149.1374571733393
       ],
       "size": [
         210,
@@ -20994,7 +20604,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 327,
+      "order": 363,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -21029,8 +20639,8 @@
       "id": 407,
       "type": "GetNode",
       "pos": [
-        7018.968747036844,
-        2076.5067474732136
+        7023.468747036845,
+        2066.442492356806
       ],
       "size": [
         210,
@@ -21039,7 +20649,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 165,
+      "order": 164,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21069,8 +20679,8 @@
       "id": 408,
       "type": "GetNode",
       "pos": [
-        7018.968747036844,
-        2125.9486931870183
+        7023.468747036845,
+        2128.442492356806
       ],
       "size": [
         210,
@@ -21079,7 +20689,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 166,
+      "order": 165,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21109,8 +20719,8 @@
       "id": 409,
       "type": "GetNode",
       "pos": [
-        8939.151725445368,
-        2124.6856495120946
+        8919.746053664261,
+        2070.1864611195892
       ],
       "size": [
         210,
@@ -21119,7 +20729,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 167,
+      "order": 166,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21149,8 +20759,8 @@
       "id": 410,
       "type": "GetNode",
       "pos": [
-        8939.151725445368,
-        2167.1848379046
+        8919.746053664261,
+        2112.1864611195892
       ],
       "size": [
         210,
@@ -21159,7 +20769,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 168,
+      "order": 167,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21189,8 +20799,8 @@
       "id": 411,
       "type": "GetNode",
       "pos": [
-        10958.987164637198,
-        2224.6856495120946
+        10757.238702770523,
+        2100.186461119589
       ],
       "size": [
         210,
@@ -21199,7 +20809,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 169,
+      "order": 168,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21229,8 +20839,8 @@
       "id": 412,
       "type": "GetNode",
       "pos": [
-        10958.987164637198,
-        2184.6856495120946
+        10757.238702770523,
+        2060.186461119589
       ],
       "size": [
         210,
@@ -21239,7 +20849,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 170,
+      "order": 169,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21269,7 +20879,7 @@
       "id": 413,
       "type": "GetNode",
       "pos": [
-        12895.320861527132,
+        12618.964283075426,
         2244.6856495120946
       ],
       "size": [
@@ -21279,7 +20889,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 171,
+      "order": 170,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21309,7 +20919,7 @@
       "id": 414,
       "type": "GetNode",
       "pos": [
-        12895.320861527132,
+        12618.964283075426,
         2204.6856495120946
       ],
       "size": [
@@ -21319,7 +20929,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 172,
+      "order": 171,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21346,91 +20956,11 @@
       "bgcolor": "#29699c"
     },
     {
-      "id": 415,
-      "type": "GetNode",
-      "pos": [
-        14873.924611476046,
-        2269.9999999999964
-      ],
-      "size": [
-        210,
-        58
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 173,
-      "mode": 4,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            565
-          ]
-        }
-      ],
-      "title": "Get_upscale_height",
-      "widgets_values": [
-        "upscale_height"
-      ],
-      "widgets_values_named": {
-        "Constant": "upscale_height"
-      },
-      "color": "#1b4669",
-      "bgcolor": "#29699c"
-    },
-    {
-      "id": 416,
-      "type": "GetNode",
-      "pos": [
-        14873.924611476046,
-        2230.9999999999986
-      ],
-      "size": [
-        210,
-        58
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 174,
-      "mode": 4,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            564
-          ]
-        }
-      ],
-      "title": "Get_upscale_width",
-      "widgets_values": [
-        "upscale_width"
-      ],
-      "widgets_values_named": {
-        "Constant": "upscale_width"
-      },
-      "color": "#1b4669",
-      "bgcolor": "#29699c"
-    },
-    {
       "id": 417,
       "type": "GetNode",
       "pos": [
-        16871.573714462604,
-        2219.999999999997
+        14616.186099138024,
+        2219.9999999999964
       ],
       "size": [
         210,
@@ -21439,7 +20969,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 175,
+      "order": 172,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21469,8 +20999,8 @@
       "id": 418,
       "type": "GetNode",
       "pos": [
-        16876.12371751436,
-        2175.9999999999986
+        14620.736102189783,
+        2175.999999999998
       ],
       "size": [
         210,
@@ -21479,7 +21009,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 176,
+      "order": 173,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21509,7 +21039,7 @@
       "id": 419,
       "type": "GetNode",
       "pos": [
-        18806.472026821244,
+        22228.529270318693,
         2261.999999999999
       ],
       "size": [
@@ -21519,7 +21049,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 177,
+      "order": 174,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21550,7 +21080,7 @@
       "id": 420,
       "type": "GetNode",
       "pos": [
-        18806.472026821244,
+        22228.529270318693,
         2216.999999999999
       ],
       "size": [
@@ -21560,7 +21090,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 178,
+      "order": 175,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21591,17 +21121,17 @@
       "id": 421,
       "type": "GetNode",
       "pos": [
-        6994.202076809794,
-        1965.0648017594085
+        7023.468747036845,
+        2016.442492356806
       ],
       "size": [
         215.01363220214844,
         58
       ],
       "flags": {
-        "collapsed": false
+        "collapsed": true
       },
-      "order": 179,
+      "order": 176,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21636,8 +21166,8 @@
       "id": 422,
       "type": "GetNode",
       "pos": [
-        7858.1610737320025,
-        2371.0218974937984
+        7049.61874093333,
+        2220.442492356805
       ],
       "size": [
         210,
@@ -21646,7 +21176,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 180,
+      "order": 177,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21676,8 +21206,8 @@
       "id": 423,
       "type": "GetNode",
       "pos": [
-        9749.541798230595,
-        2391.736956325075
+        8947.821050612503,
+        2196.1864611195883
       ],
       "size": [
         210,
@@ -21686,7 +21216,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 181,
+      "order": 178,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21716,8 +21246,8 @@
       "id": 424,
       "type": "GetNode",
       "pos": [
-        11830.261341347377,
-        2463.1864611195897
+        11595.680473663162,
+        2450.687272727084
       ],
       "size": [
         210,
@@ -21726,7 +21256,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 182,
+      "order": 179,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21756,7 +21286,7 @@
       "id": 425,
       "type": "GetNode",
       "pos": [
-        13756.694414176995,
+        13480.337835725288,
         2449.0318772271175
       ],
       "size": [
@@ -21766,7 +21296,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 183,
+      "order": 180,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21793,51 +21323,11 @@
       "bgcolor": "#29699c"
     },
     {
-      "id": 426,
-      "type": "GetNode",
-      "pos": [
-        15747.688263261833,
-        2471.3578978802825
-      ],
-      "size": [
-        210,
-        58
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 184,
-      "mode": 4,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            577
-          ]
-        }
-      ],
-      "title": "Get_seed",
-      "widgets_values": [
-        "seed"
-      ],
-      "widgets_values_named": {
-        "Constant": "seed"
-      },
-      "color": "#1b4669",
-      "bgcolor": "#29699c"
-    },
-    {
       "id": 427,
       "type": "GetNode",
       "pos": [
-        17838.5194738084,
-        2390.052760970006
+        15497.315185205014,
+        2360.999999999999
       ],
       "size": [
         210,
@@ -21846,7 +21336,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 185,
+      "order": 181,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21876,7 +21366,7 @@
       "id": 428,
       "type": "GetNode",
       "pos": [
-        20045.95325798761,
+        23468.010501485056,
         2465.538262391494
       ],
       "size": [
@@ -21886,7 +21376,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 186,
+      "order": 182,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21916,8 +21406,8 @@
       "id": 429,
       "type": "GetNode",
       "pos": [
-        8939.151725445368,
-        2082.1864611195892
+        8919.746053664261,
+        2020.1864611195901
       ],
       "size": [
         215.01363220214844,
@@ -21926,7 +21416,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 187,
+      "order": 183,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21961,8 +21451,8 @@
       "id": 430,
       "type": "GetNode",
       "pos": [
-        10958.987164637198,
-        2144.6856495120946
+        10757.238702770523,
+        2020.1864611195888
       ],
       "size": [
         215.01363220214844,
@@ -21971,7 +21461,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 188,
+      "order": 184,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22006,7 +21496,7 @@
       "id": 431,
       "type": "GetNode",
       "pos": [
-        12895.320861527132,
+        12618.964283075426,
         2164.6856495120946
       ],
       "size": [
@@ -22016,7 +21506,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 189,
+      "order": 185,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22048,56 +21538,11 @@
       "bgcolor": "#3f5159"
     },
     {
-      "id": 432,
-      "type": "GetNode",
-      "pos": [
-        14873.924611476046,
-        2192.000000000001
-      ],
-      "size": [
-        215.01363220214844,
-        58
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 190,
-      "mode": 4,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            583
-          ]
-        }
-      ],
-      "title": "Get_reviewed_base_polish",
-      "widgets_values": [
-        "reviewed_base_polish"
-      ],
-      "widgets_values_named": {
-        "Constant": "reviewed_base_polish"
-      },
-      "color": "#2a363b",
-      "bgcolor": "#3f5159"
-    },
-    {
       "id": 433,
       "type": "GetNode",
       "pos": [
-        16832.273711410846,
-        2132.0000000000005
+        14576.886096086268,
+        2132
       ],
       "size": [
         215.01363220214844,
@@ -22106,7 +21551,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 191,
+      "order": 186,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22141,7 +21586,7 @@
       "id": 434,
       "type": "GetNode",
       "pos": [
-        18806.472026821244,
+        22228.529270318693,
         2171.999999999999
       ],
       "size": [
@@ -22151,7 +21596,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 192,
+      "order": 187,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22186,8 +21631,8 @@
       "id": 435,
       "type": "GetNode",
       "pos": [
-        7503.130005042844,
-        2406.5932412548264
+        7023.468747036845,
+        2174.680260289376
       ],
       "size": [
         210,
@@ -22196,7 +21641,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 193,
+      "order": 188,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22224,8 +21669,8 @@
       "id": 436,
       "type": "GetNode",
       "pos": [
-        9402.786629074977,
-        2371.0218974937984
+        8921.671056716019,
+        2154.1864611195883
       ],
       "size": [
         210,
@@ -22234,7 +21679,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 194,
+      "order": 189,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22262,8 +21707,8 @@
       "id": 437,
       "type": "GetNode",
       "pos": [
-        11451.079683349573,
-        2357.186461119589
+        10757.238702770523,
+        2140.186461119589
       ],
       "size": [
         210,
@@ -22272,7 +21717,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 195,
+      "order": 190,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22300,8 +21745,8 @@
       "id": 438,
       "type": "GetNode",
       "pos": [
-        13371.99796189194,
-        2418.0318772271175
+        13080.641383440234,
+        2357.186461119589
       ],
       "size": [
         210,
@@ -22310,7 +21755,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 196,
+      "order": 191,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22335,49 +21780,11 @@
       }
     },
     {
-      "id": 439,
-      "type": "GetNode",
-      "pos": [
-        15331.550601988329,
-        2398.875233192858
-      ],
-      "size": [
-        210,
-        58
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 197,
-      "mode": 4,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            590
-          ]
-        }
-      ],
-      "title": "Get_upscale_prompt",
-      "widgets_values": [
-        "upscale_prompt"
-      ],
-      "widgets_values_named": {
-        "Constant": "upscale_prompt"
-      }
-    },
-    {
       "id": 440,
       "type": "GetNode",
       "pos": [
-        17341.552806633106,
-        2337.999999999999
+        15071.165191308522,
+        2346.999999999999
       ],
       "size": [
         210,
@@ -22386,7 +21793,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 198,
+      "order": 192,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22414,7 +21821,7 @@
       "id": 441,
       "type": "GetNode",
       "pos": [
-        19659.709989444353,
+        23081.7672329418,
         2431.999999999999
       ],
       "size": [
@@ -22424,7 +21831,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 199,
+      "order": 193,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22449,7 +21856,436 @@
       }
     },
     {
-      "id": 443,
+      "id": 442,
+      "type": "GetNode",
+      "pos": [
+        4610.522934980224,
+        2056
+      ],
+      "size": [
+        210,
+        34
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 194,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BASE_PROMPT_CARD",
+          "type": "BASE_PROMPT_CARD",
+          "links": [
+            625
+          ]
+        }
+      ],
+      "title": "Get_image_base_prompt",
+      "widgets_values": [
+        "image_base_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "image_base_prompt"
+      }
+    },
+    {
+      "id": 445,
+      "type": "VAELoader",
+      "pos": [
+        7318.545510686018,
+        2535.850756085308
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 195,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            596,
+            598
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    {
+      "id": 446,
+      "type": "CLIPLoader",
+      "pos": [
+        7310.180008094602,
+        2366.017879254008
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 196,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            600,
+            601
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 447,
+      "type": "VAELoader",
+      "pos": [
+        9263.70213471815,
+        2514.520149558383
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 197,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            608,
+            609
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    {
+      "id": 448,
+      "type": "CLIPLoader",
+      "pos": [
+        9255.336632126735,
+        2344.687272727083
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 198,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            606,
+            607
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 449,
+      "type": "VAELoader",
+      "pos": [
+        11099.180983906188,
+        2502.9483156427677
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 199,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            612,
+            613
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 450,
+      "type": "CLIPLoader",
+      "pos": [
+        11090.815481314772,
+        2333.115438811468
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 200,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            610,
+            611
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3.5_9b_int8_convrot.safetensors",
+        "moss_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+        "type": "moss_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 451,
+      "type": "VAELoader",
+      "pos": [
+        12990.273548629306,
+        2587.864754058418
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 201,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            614,
+            615
+          ]
+        }
+      ],
+      "widgets_values": [
+        "ae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    {
+      "id": 453,
+      "type": "DualCLIPLoader",
+      "pos": [
+        13035.641383440234,
+        2401.5256075890034
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 202,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "DualCLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            616
+          ]
+        }
+      ],
+      "widgets_values": [
+        "t5xxl_fp16.safetensors",
+        "clip_l.safetensors",
+        "flux",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "type": "flux",
+        "device": "default"
+      }
+    },
+    {
+      "id": 456,
+      "type": "VAELoader",
+      "pos": [
+        14980.797356497598,
+        2601.8328768312986
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 203,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            623,
+            624
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 457,
+      "type": "CLIPLoader",
+      "pos": [
+        14972.431853906177,
+        2431.999999999999
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 204,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            621,
+            622
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_3_8b_fp8mixed.safetensors",
+        "flux2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+        "type": "flux2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 458,
       "type": "ArtsyStages_FillBasePrompt",
       "pos": [
         5650,
@@ -22460,8 +22296,8 @@
         120
       ],
       "flags": {},
-      "order": 0,
-      "mode": 0,
+      "order": 385,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "ArtsyStages_FillBasePrompt",
         "ue_properties": {
@@ -22474,7 +22310,7 @@
         {
           "name": "card",
           "type": "BASE_PROMPT_CARD",
-          "link": 594
+          "link": 625
         },
         {
           "name": "scene",
@@ -22486,7 +22322,7 @@
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
-          "link": 595
+          "link": 626
         }
       ],
       "outputs": [
@@ -22495,7 +22331,7 @@
           "type": "STRING",
           "slot_index": 0,
           "links": [
-            596
+            627
           ]
         },
         {
@@ -22522,11 +22358,11 @@
       "bgcolor": "#335"
     },
     {
-      "id": 444,
+      "id": 459,
       "type": "GetNode",
       "pos": [
-        5434,
-        1972
+        7094.975164321177,
+        1547.1946933126862
       ],
       "size": [
         214,
@@ -22535,50 +22371,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 0,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "BASE_PROMPT_CARD",
-          "type": "BASE_PROMPT_CARD",
-          "links": [
-            594
-          ]
-        }
-      ],
-      "title": "Get_image_base_prompt",
-      "widgets_values": [
-        "image_base_prompt"
-      ],
-      "widgets_values_named": {
-        "Constant": "image_base_prompt"
-      }
-    },
-    {
-      "id": 445,
-      "type": "GetNode",
-      "pos": [
-        7572,
-        1320
-      ],
-      "size": [
-        214,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 0,
+      "order": 205,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22595,7 +22388,7 @@
           "name": "PROMPT_PARTS",
           "type": "PROMPT_PARTS",
           "links": [
-            598
+            629
           ]
         }
       ],
@@ -22608,18 +22401,18 @@
       }
     },
     {
-      "id": 446,
+      "id": 460,
       "type": "ArtsyStages_ResolveBackendUpscalePrompt",
       "pos": [
-        7842,
-        1328
+        7364.608797937018,
+        1587.1946933126862
       ],
       "size": [
         320,
-        110
+        180
       ],
       "flags": {},
-      "order": 0,
+      "order": 297,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ArtsyStages_ResolveBackendUpscalePrompt",
@@ -22631,50 +22424,37 @@
       },
       "inputs": [
         {
+          "name": "backend",
+          "type": "STRING",
+          "link": 683
+        },
+        {
           "name": "card",
           "type": "BASE_PROMPT_CARD",
-          "link": 597
+          "link": null
         },
         {
           "name": "scene",
           "shape": 7,
           "type": "SCENE",
-          "link": null
+          "link": 684
         },
         {
           "name": "character_card",
           "shape": 7,
           "type": "CHARACTER_CARD",
-          "link": null
-        },
-        {
-          "name": "substrate_card",
-          "shape": 7,
-          "type": "SUBSTRATE_CARD",
-          "link": null
-        },
-        {
-          "name": "style_selection",
-          "shape": 7,
-          "type": "STYLE_SELECTION",
-          "link": null
+          "link": 685
         },
         {
           "name": "parts",
           "shape": 7,
           "type": "PROMPT_PARTS",
-          "link": 598
+          "link": 629
         },
         {
           "name": "extra",
           "shape": 7,
           "type": "STRING",
-          "link": null
-        },
-        {
-          "name": "style_prompt_card",
-          "shape": 7,
-          "type": "STYLE_PROMPT_CARD",
           "link": null
         }
       ],
@@ -22684,7 +22464,7 @@
           "type": "STRING",
           "slot_index": 0,
           "links": [
-            599
+            630
           ]
         },
         {
@@ -22692,11 +22472,2087 @@
           "type": "STRING",
           "slot_index": 1,
           "links": []
+        },
+        {
+          "name": "template_id",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
         }
       ],
       "title": "Backend Upscale Prompt",
       "color": "#223",
       "bgcolor": "#335"
+    },
+    {
+      "id": 461,
+      "type": "ImageScale",
+      "pos": [
+        16824.47257293701,
+        1996.0000000000005
+      ],
+      "size": [
+        280,
+        140
+      ],
+      "flags": {},
+      "order": 298,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ImageScale",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 640
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 637
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 638
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            631
+          ]
+        }
+      ],
+      "title": "Scale Flux 2 Klein Base 9B Upscale",
+      "widgets_values": [
+        "lanczos",
+        0,
+        0,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 0,
+        "height": 0,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 462,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        16824.47257293701,
+        2175.9999999999995
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 206,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            632
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Flux 2 Klein Base 9B Upscale",
+      "widgets_values": [
+        "flux\\flux-2-klein-base-9b-fp8.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "flux\\flux-2-klein-base-9b-fp8.safetensors"
+      }
+    },
+    {
+      "id": 463,
+      "type": "CLIPTextEncode",
+      "pos": [
+        17244.47257293701,
+        1996.0000000000005
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 300,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 641
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 643
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            634
+          ]
+        }
+      ],
+      "title": "Flux 2 Klein Base 9B Upscale Positive",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 464,
+      "type": "CLIPTextEncode",
+      "pos": [
+        17244.47257293701,
+        2175.9999999999995
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 299,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 642
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            635
+          ]
+        }
+      ],
+      "title": "Flux 2 Klein Base 9B Upscale Negative",
+      "widgets_values": [
+        "low quality, blurry, watermark, text"
+      ],
+      "widgets_values_named": {
+        "text": "low quality, blurry, watermark, text"
+      }
+    },
+    {
+      "id": 465,
+      "type": "VAEEncode",
+      "pos": [
+        17644.47257293701,
+        1996.0000000000005
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "flags": {},
+      "order": 371,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 631
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 644
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            636
+          ]
+        }
+      ]
+    },
+    {
+      "id": 466,
+      "type": "KSampler",
+      "pos": [
+        17644.47257293701,
+        2116.0000000000005
+      ],
+      "size": [
+        330,
+        490
+      ],
+      "flags": {},
+      "order": 398,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 632
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 639
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 634
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 635
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 636
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            633
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        "fixed",
+        20,
+        4,
+        "euler",
+        "simple",
+        0.4
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 20,
+        "cfg": 4,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.4
+      }
+    },
+    {
+      "id": 467,
+      "type": "VAEDecode",
+      "pos": [
+        18014.472572937004,
+        2016.0000000000002
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "flags": {},
+      "order": 422,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 633
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 645
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            646
+          ]
+        }
+      ]
+    },
+    {
+      "id": 468,
+      "type": "GetNode",
+      "pos": [
+        16524.493480766512,
+        2219.9999999999977
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 207,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            638
+          ]
+        }
+      ],
+      "title": "Get_upscale_height",
+      "widgets_values": [
+        "upscale_height"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 469,
+      "type": "GetNode",
+      "pos": [
+        16529.04348381827,
+        2175.9999999999995
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 208,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            637
+          ]
+        }
+      ],
+      "title": "Get_upscale_width",
+      "widgets_values": [
+        "upscale_width"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 470,
+      "type": "GetNode",
+      "pos": [
+        17405.622566833503,
+        2361.0000000000005
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 209,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            639
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 471,
+      "type": "GetNode",
+      "pos": [
+        16485.193477714754,
+        2132.0000000000014
+      ],
+      "size": [
+        215.01363220214844,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 210,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            640
+          ]
+        }
+      ],
+      "title": "Get_reviewed_base_polish",
+      "widgets_values": [
+        "reviewed_base_polish"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_base_polish"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 472,
+      "type": "GetNode",
+      "pos": [
+        16979.47257293701,
+        2347.0000000000005
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 211,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            641
+          ]
+        }
+      ],
+      "title": "Get_upscale_prompt",
+      "widgets_values": [
+        "upscale_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_prompt"
+      }
+    },
+    {
+      "id": 473,
+      "type": "VAELoader",
+      "pos": [
+        16889.104738126087,
+        2601.8328768313
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 212,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            644,
+            645
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 474,
+      "type": "CLIPLoader",
+      "pos": [
+        16880.739235534667,
+        2432.0000000000005
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 213,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            642,
+            643
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_3_8b_fp8mixed.safetensors",
+        "flux2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+        "type": "flux2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 475,
+      "type": "ImageScale",
+      "pos": [
+        18732.7799545655,
+        1996
+      ],
+      "size": [
+        280,
+        140
+      ],
+      "flags": {},
+      "order": 301,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ImageScale",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 657
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 654
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 655
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            648
+          ]
+        }
+      ],
+      "title": "Scale Flux 2 Klein 4B Upscale",
+      "widgets_values": [
+        "lanczos",
+        0,
+        0,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 0,
+        "height": 0,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 476,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        18732.7799545655,
+        2175.999999999998
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 214,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            649
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Flux 2 Klein 4B Upscale",
+      "widgets_values": [
+        "flux\\flux-2-klein-4b-fp8.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "flux\\flux-2-klein-4b-fp8.safetensors"
+      }
+    },
+    {
+      "id": 477,
+      "type": "CLIPTextEncode",
+      "pos": [
+        19152.7799545655,
+        1996
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 303,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 658
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 660
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            651
+          ]
+        }
+      ],
+      "title": "Flux 2 Klein 4B Upscale Positive",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 478,
+      "type": "CLIPTextEncode",
+      "pos": [
+        19152.7799545655,
+        2175.999999999998
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 302,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 659
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            652
+          ]
+        }
+      ],
+      "title": "Flux 2 Klein 4B Upscale Negative",
+      "widgets_values": [
+        "low quality, blurry, watermark, text"
+      ],
+      "widgets_values_named": {
+        "text": "low quality, blurry, watermark, text"
+      }
+    },
+    {
+      "id": 479,
+      "type": "VAEEncode",
+      "pos": [
+        19552.7799545655,
+        1996
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "flags": {},
+      "order": 372,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 648
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 661
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            653
+          ]
+        }
+      ]
+    },
+    {
+      "id": 480,
+      "type": "KSampler",
+      "pos": [
+        19552.7799545655,
+        2115.999999999999
+      ],
+      "size": [
+        330,
+        490
+      ],
+      "flags": {},
+      "order": 399,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 649
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 656
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 651
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 652
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 653
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            650
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        "fixed",
+        4,
+        1,
+        "euler",
+        "simple",
+        0.4
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 4,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.4
+      }
+    },
+    {
+      "id": 481,
+      "type": "VAEDecode",
+      "pos": [
+        19922.779954565493,
+        2016
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "flags": {},
+      "order": 423,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 650
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 662
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            663
+          ]
+        }
+      ]
+    },
+    {
+      "id": 482,
+      "type": "GetNode",
+      "pos": [
+        18432.800862395,
+        2219.9999999999964
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 215,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            655
+          ]
+        }
+      ],
+      "title": "Get_upscale_height",
+      "widgets_values": [
+        "upscale_height"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 483,
+      "type": "GetNode",
+      "pos": [
+        18437.35086544676,
+        2175.999999999998
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 216,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            654
+          ]
+        }
+      ],
+      "title": "Get_upscale_width",
+      "widgets_values": [
+        "upscale_width"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 484,
+      "type": "GetNode",
+      "pos": [
+        19313.92994846199,
+        2360.999999999999
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 217,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            656
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 485,
+      "type": "GetNode",
+      "pos": [
+        18393.500859343243,
+        2132
+      ],
+      "size": [
+        215.01363220214844,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 218,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            657
+          ]
+        }
+      ],
+      "title": "Get_reviewed_base_polish",
+      "widgets_values": [
+        "reviewed_base_polish"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_base_polish"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 486,
+      "type": "GetNode",
+      "pos": [
+        18887.7799545655,
+        2346.999999999999
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 219,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            658
+          ]
+        }
+      ],
+      "title": "Get_upscale_prompt",
+      "widgets_values": [
+        "upscale_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_prompt"
+      }
+    },
+    {
+      "id": 487,
+      "type": "VAELoader",
+      "pos": [
+        18797.412119754576,
+        2601.8328768312986
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 220,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            661,
+            662
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 488,
+      "type": "CLIPLoader",
+      "pos": [
+        18789.046617163156,
+        2431.999999999999
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 221,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            659,
+            660
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_3_4b.safetensors",
+        "flux2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "flux2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 489,
+      "type": "ImageScale",
+      "pos": [
+        20641.08733619399,
+        1996
+      ],
+      "size": [
+        280,
+        140
+      ],
+      "flags": {},
+      "order": 304,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ImageScale",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 669
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 674
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 675
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            665
+          ]
+        }
+      ],
+      "title": "Scale Flux 2 Klein Base 4B Upscale",
+      "widgets_values": [
+        "lanczos",
+        0,
+        0,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 0,
+        "height": 0,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 490,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        20641.08733619399,
+        2175.999999999998
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 222,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            666
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Flux 2 Klein Base 4B Upscale",
+      "widgets_values": [
+        "flux\\flux-2-klein-base-4b.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "flux\\flux-2-klein-base-4b.safetensors"
+      }
+    },
+    {
+      "id": 491,
+      "type": "CLIPTextEncode",
+      "pos": [
+        21061.08733619399,
+        1996
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 305,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 670
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 671
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            677
+          ]
+        }
+      ],
+      "title": "Flux 2 Klein Base 4B Upscale Positive",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 492,
+      "type": "CLIPTextEncode",
+      "pos": [
+        21061.08733619399,
+        2175.999999999998
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 306,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 676
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            678
+          ]
+        }
+      ],
+      "title": "Flux 2 Klein Base 4B Upscale Negative",
+      "widgets_values": [
+        "low quality, blurry, watermark, text"
+      ],
+      "widgets_values_named": {
+        "text": "low quality, blurry, watermark, text"
+      }
+    },
+    {
+      "id": 493,
+      "type": "VAEEncode",
+      "pos": [
+        21461.08733619399,
+        1996
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "flags": {},
+      "order": 373,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 665
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 672
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            679
+          ]
+        }
+      ]
+    },
+    {
+      "id": 494,
+      "type": "KSampler",
+      "pos": [
+        21461.08733619399,
+        2115.999999999999
+      ],
+      "size": [
+        330,
+        490
+      ],
+      "flags": {},
+      "order": 400,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 666
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 668
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 677
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 678
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 679
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            667
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        "fixed",
+        20,
+        4,
+        "euler",
+        "simple",
+        0.4
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 20,
+        "cfg": 4,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.4
+      }
+    },
+    {
+      "id": 495,
+      "type": "VAEDecode",
+      "pos": [
+        21831.08733619398,
+        2016
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "flags": {},
+      "order": 424,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 667
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 673
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": 496,
+      "type": "GetNode",
+      "pos": [
+        20341.10824402349,
+        2219.9999999999964
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 223,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            675
+          ]
+        }
+      ],
+      "title": "Get_upscale_height",
+      "widgets_values": [
+        "upscale_height"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_height"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 497,
+      "type": "GetNode",
+      "pos": [
+        20345.658247075247,
+        2175.999999999998
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 224,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            674
+          ]
+        }
+      ],
+      "title": "Get_upscale_width",
+      "widgets_values": [
+        "upscale_width"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_width"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 498,
+      "type": "GetNode",
+      "pos": [
+        21222.23733009048,
+        2360.999999999999
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 225,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            668
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      },
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 499,
+      "type": "GetNode",
+      "pos": [
+        20301.80824097173,
+        2132
+      ],
+      "size": [
+        215.01363220214844,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 226,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            669
+          ]
+        }
+      ],
+      "title": "Get_reviewed_base_polish",
+      "widgets_values": [
+        "reviewed_base_polish"
+      ],
+      "widgets_values_named": {
+        "Constant": "reviewed_base_polish"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 500,
+      "type": "GetNode",
+      "pos": [
+        20796.08733619399,
+        2346.999999999999
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 227,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            670
+          ]
+        }
+      ],
+      "title": "Get_upscale_prompt",
+      "widgets_values": [
+        "upscale_prompt"
+      ],
+      "widgets_values_named": {
+        "Constant": "upscale_prompt"
+      }
+    },
+    {
+      "id": 501,
+      "type": "VAELoader",
+      "pos": [
+        20705.719501383064,
+        2601.8328768312986
+      ],
+      "size": [
+        315.36783481092823,
+        61.998670619734966
+      ],
+      "flags": {},
+      "order": 228,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            672,
+            673
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 502,
+      "type": "CLIPLoader",
+      "pos": [
+        20697.353998791645,
+        2431.999999999999
+      ],
+      "size": [
+        323.72523011998555,
+        114.00145869688154
+      ],
+      "flags": {},
+      "order": 229,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            671,
+            676
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_3_4b.safetensors",
+        "flux2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "flux2",
+        "device": "default"
+      }
     }
   ],
   "links": [
@@ -24789,14 +26645,6 @@
       "IMAGE"
     ],
     [
-      422,
-      351,
-      2,
-      354,
-      1,
-      "VAE"
-    ],
-    [
       423,
       351,
       0,
@@ -24811,14 +26659,6 @@
       356,
       0,
       "LATENT"
-    ],
-    [
-      429,
-      351,
-      2,
-      356,
-      1,
-      "VAE"
     ],
     [
       430,
@@ -24837,14 +26677,6 @@
       "IMAGE"
     ],
     [
-      438,
-      358,
-      2,
-      361,
-      1,
-      "VAE"
-    ],
-    [
       439,
       358,
       0,
@@ -24859,14 +26691,6 @@
       363,
       0,
       "LATENT"
-    ],
-    [
-      445,
-      358,
-      2,
-      363,
-      1,
-      "VAE"
     ],
     [
       446,
@@ -24885,14 +26709,6 @@
       "IMAGE"
     ],
     [
-      454,
-      365,
-      2,
-      368,
-      1,
-      "VAE"
-    ],
-    [
       455,
       365,
       0,
@@ -24907,14 +26723,6 @@
       370,
       0,
       "LATENT"
-    ],
-    [
-      461,
-      365,
-      2,
-      370,
-      1,
-      "VAE"
     ],
     [
       462,
@@ -24933,14 +26741,6 @@
       "IMAGE"
     ],
     [
-      470,
-      372,
-      2,
-      375,
-      1,
-      "VAE"
-    ],
-    [
       471,
       372,
       0,
@@ -24957,67 +26757,11 @@
       "LATENT"
     ],
     [
-      477,
-      372,
-      2,
-      377,
-      1,
-      "VAE"
-    ],
-    [
       478,
       377,
       0,
       348,
       6,
-      "IMAGE"
-    ],
-    [
-      485,
-      378,
-      0,
-      382,
-      0,
-      "IMAGE"
-    ],
-    [
-      486,
-      379,
-      2,
-      382,
-      1,
-      "VAE"
-    ],
-    [
-      487,
-      379,
-      0,
-      383,
-      0,
-      "MODEL"
-    ],
-    [
-      492,
-      383,
-      0,
-      384,
-      0,
-      "LATENT"
-    ],
-    [
-      493,
-      379,
-      2,
-      384,
-      1,
-      "VAE"
-    ],
-    [
-      494,
-      384,
-      0,
-      348,
-      7,
       "IMAGE"
     ],
     [
@@ -25027,14 +26771,6 @@
       389,
       0,
       "IMAGE"
-    ],
-    [
-      502,
-      386,
-      2,
-      389,
-      1,
-      "VAE"
     ],
     [
       503,
@@ -25053,19 +26789,11 @@
       "LATENT"
     ],
     [
-      509,
-      386,
-      2,
-      391,
-      1,
-      "VAE"
-    ],
-    [
       510,
       391,
       0,
       348,
-      8,
+      7,
       "IMAGE"
     ],
     [
@@ -25189,14 +26917,6 @@
       "BOOLEAN"
     ],
     [
-      548,
-      401,
-      7,
-      349,
-      8,
-      "BOOLEAN"
-    ],
-    [
       549,
       401,
       0,
@@ -25211,6 +26931,518 @@
       113,
       15,
       "STRING"
+    ],
+    [
+      551,
+      402,
+      0,
+      347,
+      0,
+      "INT"
+    ],
+    [
+      552,
+      403,
+      0,
+      347,
+      1,
+      "INT"
+    ],
+    [
+      553,
+      404,
+      0,
+      347,
+      2,
+      "FLOAT"
+    ],
+    [
+      556,
+      347,
+      0,
+      405,
+      0,
+      "INT"
+    ],
+    [
+      557,
+      347,
+      1,
+      406,
+      0,
+      "INT"
+    ],
+    [
+      572,
+      421,
+      0,
+      350,
+      0,
+      "IMAGE"
+    ],
+    [
+      573,
+      422,
+      0,
+      355,
+      1,
+      "INT"
+    ],
+    [
+      574,
+      423,
+      0,
+      362,
+      1,
+      "INT"
+    ],
+    [
+      575,
+      424,
+      0,
+      369,
+      1,
+      "INT"
+    ],
+    [
+      576,
+      425,
+      0,
+      376,
+      1,
+      "INT"
+    ],
+    [
+      578,
+      427,
+      0,
+      390,
+      1,
+      "INT"
+    ],
+    [
+      579,
+      428,
+      0,
+      399,
+      1,
+      "INT"
+    ],
+    [
+      580,
+      429,
+      0,
+      357,
+      0,
+      "IMAGE"
+    ],
+    [
+      581,
+      430,
+      0,
+      364,
+      0,
+      "IMAGE"
+    ],
+    [
+      582,
+      431,
+      0,
+      371,
+      0,
+      "IMAGE"
+    ],
+    [
+      584,
+      433,
+      0,
+      385,
+      0,
+      "IMAGE"
+    ],
+    [
+      585,
+      434,
+      0,
+      392,
+      0,
+      "IMAGE"
+    ],
+    [
+      586,
+      435,
+      0,
+      352,
+      0,
+      "STRING"
+    ],
+    [
+      587,
+      436,
+      0,
+      359,
+      0,
+      "STRING"
+    ],
+    [
+      588,
+      437,
+      0,
+      366,
+      0,
+      "STRING"
+    ],
+    [
+      589,
+      438,
+      0,
+      373,
+      0,
+      "STRING"
+    ],
+    [
+      591,
+      440,
+      0,
+      387,
+      0,
+      "STRING"
+    ],
+    [
+      596,
+      445,
+      0,
+      354,
+      1,
+      "VAE"
+    ],
+    [
+      598,
+      445,
+      0,
+      356,
+      1,
+      "VAE"
+    ],
+    [
+      601,
+      446,
+      0,
+      352,
+      1,
+      "CLIP"
+    ],
+    [
+      607,
+      448,
+      0,
+      359,
+      1,
+      "CLIP"
+    ],
+    [
+      608,
+      447,
+      0,
+      363,
+      1,
+      "VAE"
+    ],
+    [
+      609,
+      447,
+      0,
+      361,
+      1,
+      "VAE"
+    ],
+    [
+      611,
+      450,
+      0,
+      366,
+      1,
+      "CLIP"
+    ],
+    [
+      612,
+      449,
+      0,
+      368,
+      1,
+      "VAE"
+    ],
+    [
+      613,
+      449,
+      0,
+      370,
+      1,
+      "VAE"
+    ],
+    [
+      614,
+      451,
+      0,
+      375,
+      1,
+      "VAE"
+    ],
+    [
+      615,
+      451,
+      0,
+      377,
+      1,
+      "VAE"
+    ],
+    [
+      616,
+      453,
+      0,
+      373,
+      1,
+      "CLIP"
+    ],
+    [
+      622,
+      457,
+      0,
+      387,
+      1,
+      "CLIP"
+    ],
+    [
+      623,
+      456,
+      0,
+      389,
+      1,
+      "VAE"
+    ],
+    [
+      624,
+      456,
+      0,
+      391,
+      1,
+      "VAE"
+    ],
+    [
+      625,
+      442,
+      0,
+      458,
+      0,
+      "BASE_PROMPT_CARD"
+    ],
+    [
+      626,
+      68,
+      0,
+      458,
+      2,
+      "PROMPT_PARTS"
+    ],
+    [
+      627,
+      458,
+      0,
+      72,
+      0,
+      "STRING"
+    ],
+    [
+      629,
+      459,
+      0,
+      460,
+      5,
+      "PROMPT_PARTS"
+    ],
+    [
+      630,
+      460,
+      0,
+      338,
+      0,
+      "STRING"
+    ],
+    [
+      631,
+      461,
+      0,
+      465,
+      0,
+      "IMAGE"
+    ],
+    [
+      632,
+      462,
+      0,
+      466,
+      0,
+      "MODEL"
+    ],
+    [
+      633,
+      466,
+      0,
+      467,
+      0,
+      "LATENT"
+    ],
+    [
+      639,
+      470,
+      0,
+      466,
+      1,
+      "INT"
+    ],
+    [
+      640,
+      471,
+      0,
+      461,
+      0,
+      "IMAGE"
+    ],
+    [
+      641,
+      472,
+      0,
+      463,
+      0,
+      "STRING"
+    ],
+    [
+      643,
+      474,
+      0,
+      463,
+      1,
+      "CLIP"
+    ],
+    [
+      644,
+      473,
+      0,
+      465,
+      1,
+      "VAE"
+    ],
+    [
+      645,
+      473,
+      0,
+      467,
+      1,
+      "VAE"
+    ],
+    [
+      646,
+      467,
+      0,
+      348,
+      8,
+      "IMAGE"
+    ],
+    [
+      647,
+      401,
+      7,
+      349,
+      8,
+      "BOOLEAN"
+    ],
+    [
+      648,
+      475,
+      0,
+      479,
+      0,
+      "IMAGE"
+    ],
+    [
+      649,
+      476,
+      0,
+      480,
+      0,
+      "MODEL"
+    ],
+    [
+      650,
+      480,
+      0,
+      481,
+      0,
+      "LATENT"
+    ],
+    [
+      656,
+      484,
+      0,
+      480,
+      1,
+      "INT"
+    ],
+    [
+      657,
+      485,
+      0,
+      475,
+      0,
+      "IMAGE"
+    ],
+    [
+      658,
+      486,
+      0,
+      477,
+      0,
+      "STRING"
+    ],
+    [
+      660,
+      488,
+      0,
+      477,
+      1,
+      "CLIP"
+    ],
+    [
+      661,
+      487,
+      0,
+      479,
+      1,
+      "VAE"
+    ],
+    [
+      662,
+      487,
+      0,
+      481,
+      1,
+      "VAE"
+    ],
+    [
+      663,
+      481,
+      0,
+      348,
+      9,
+      "IMAGE"
+    ],
+    [
+      664,
+      401,
+      8,
+      349,
+      9,
+      "BOOLEAN"
     ],
     [
       111,
@@ -25869,15 +28101,7 @@
       "IMAGE"
     ],
     [
-      376,
-      272,
-      0,
-      105,
-      0,
-      "IMAGE"
-    ],
-    [
-      390,
+      604,
       273,
       0,
       106,
@@ -25893,7 +28117,7 @@
       "IMAGE"
     ],
     [
-      407,
+      605,
       275,
       0,
       108,
@@ -26029,17 +28253,25 @@
       "CHARACTER_CARD"
     ],
     [
-      418,
-      351,
+      554,
+      407,
+      0,
+      350,
       1,
-      352,
-      1,
-      "CLIP"
+      "INT"
     ],
     [
-      419,
-      351,
-      1,
+      555,
+      408,
+      0,
+      350,
+      2,
+      "INT"
+    ],
+    [
+      600,
+      446,
+      0,
       353,
       0,
       "CLIP"
@@ -26069,17 +28301,25 @@
       "LATENT"
     ],
     [
-      434,
-      358,
+      558,
+      409,
+      0,
+      357,
       1,
-      359,
-      1,
-      "CLIP"
+      "INT"
     ],
     [
-      435,
-      358,
-      1,
+      559,
+      410,
+      0,
+      357,
+      2,
+      "INT"
+    ],
+    [
+      606,
+      448,
+      0,
       360,
       0,
       "CLIP"
@@ -26109,17 +28349,25 @@
       "LATENT"
     ],
     [
-      450,
-      365,
+      560,
+      412,
+      0,
+      364,
       1,
-      366,
-      1,
-      "CLIP"
+      "INT"
     ],
     [
-      451,
-      365,
-      1,
+      561,
+      411,
+      0,
+      364,
+      2,
+      "INT"
+    ],
+    [
+      610,
+      450,
+      0,
       367,
       0,
       "CLIP"
@@ -26149,12 +28397,20 @@
       "LATENT"
     ],
     [
-      466,
-      372,
+      562,
+      414,
+      0,
+      371,
       1,
-      373,
-      1,
-      "CLIP"
+      "INT"
+    ],
+    [
+      563,
+      413,
+      0,
+      371,
+      2,
+      "INT"
     ],
     [
       467,
@@ -26189,57 +28445,25 @@
       "LATENT"
     ],
     [
-      482,
-      379,
+      566,
+      418,
+      0,
+      385,
       1,
-      380,
-      1,
-      "CLIP"
+      "INT"
     ],
     [
-      483,
-      379,
-      1,
-      381,
+      567,
+      417,
       0,
-      "CLIP"
-    ],
-    [
-      488,
-      380,
-      0,
-      383,
+      385,
       2,
-      "CONDITIONING"
+      "INT"
     ],
     [
-      489,
-      381,
+      621,
+      457,
       0,
-      383,
-      3,
-      "CONDITIONING"
-    ],
-    [
-      490,
-      382,
-      0,
-      383,
-      4,
-      "LATENT"
-    ],
-    [
-      498,
-      386,
-      1,
-      387,
-      1,
-      "CLIP"
-    ],
-    [
-      499,
-      386,
-      1,
       388,
       0,
       "CLIP"
@@ -26269,6 +28493,22 @@
       "LATENT"
     ],
     [
+      568,
+      420,
+      0,
+      392,
+      1,
+      "INT"
+    ],
+    [
+      569,
+      419,
+      0,
+      392,
+      2,
+      "INT"
+    ],
+    [
       523,
       397,
       0,
@@ -26293,284 +28533,236 @@
       "LATENT"
     ],
     [
-      551,
-      402,
+      637,
+      469,
       0,
-      347,
-      0,
-      "INT"
-    ],
-    [
-      552,
-      403,
-      0,
-      347,
+      461,
       1,
       "INT"
     ],
     [
-      553,
-      404,
+      638,
+      468,
       0,
-      347,
-      2,
-      "FLOAT"
-    ],
-    [
-      554,
-      407,
-      0,
-      350,
-      1,
-      "INT"
-    ],
-    [
-      555,
-      408,
-      0,
-      350,
+      461,
       2,
       "INT"
     ],
     [
-      556,
-      347,
+      642,
+      474,
       0,
-      405,
+      464,
       0,
-      "INT"
+      "CLIP"
     ],
     [
-      557,
-      347,
+      634,
+      463,
+      0,
+      466,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      635,
+      464,
+      0,
+      466,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      636,
+      465,
+      0,
+      466,
+      4,
+      "LATENT"
+    ],
+    [
+      654,
+      483,
+      0,
+      475,
       1,
-      406,
-      0,
       "INT"
     ],
     [
-      558,
-      409,
+      655,
+      482,
       0,
-      357,
-      1,
-      "INT"
-    ],
-    [
-      559,
-      410,
-      0,
-      357,
+      475,
       2,
       "INT"
     ],
     [
-      560,
-      412,
+      659,
+      488,
       0,
-      364,
-      1,
-      "INT"
+      478,
+      0,
+      "CLIP"
     ],
     [
-      561,
-      411,
+      651,
+      477,
       0,
-      364,
+      480,
       2,
-      "INT"
+      "CONDITIONING"
     ],
     [
-      562,
-      414,
+      652,
+      478,
       0,
-      371,
-      1,
-      "INT"
+      480,
+      3,
+      "CONDITIONING"
     ],
     [
-      563,
-      413,
+      653,
+      479,
       0,
-      371,
-      2,
-      "INT"
+      480,
+      4,
+      "LATENT"
     ],
     [
-      564,
-      416,
+      665,
+      489,
       0,
-      378,
-      1,
-      "INT"
-    ],
-    [
-      565,
-      415,
-      0,
-      378,
-      2,
-      "INT"
-    ],
-    [
-      566,
-      418,
-      0,
-      385,
-      1,
-      "INT"
-    ],
-    [
-      567,
-      417,
-      0,
-      385,
-      2,
-      "INT"
-    ],
-    [
-      568,
-      420,
-      0,
-      392,
-      1,
-      "INT"
-    ],
-    [
-      569,
-      419,
-      0,
-      392,
-      2,
-      "INT"
-    ],
-    [
-      572,
-      421,
-      0,
-      350,
+      493,
       0,
       "IMAGE"
     ],
     [
-      573,
-      422,
+      666,
+      490,
       0,
-      355,
+      494,
+      0,
+      "MODEL"
+    ],
+    [
+      667,
+      494,
+      0,
+      495,
+      0,
+      "LATENT"
+    ],
+    [
+      668,
+      498,
+      0,
+      494,
       1,
       "INT"
     ],
     [
-      574,
-      423,
+      669,
+      499,
       0,
-      362,
-      1,
-      "INT"
-    ],
-    [
-      575,
-      424,
-      0,
-      369,
-      1,
-      "INT"
-    ],
-    [
-      576,
-      425,
-      0,
-      376,
-      1,
-      "INT"
-    ],
-    [
-      577,
-      426,
-      0,
-      383,
-      1,
-      "INT"
-    ],
-    [
-      578,
-      427,
-      0,
-      390,
-      1,
-      "INT"
-    ],
-    [
-      579,
-      428,
-      0,
-      399,
-      1,
-      "INT"
-    ],
-    [
-      580,
-      429,
-      0,
-      357,
+      489,
       0,
       "IMAGE"
     ],
     [
-      581,
-      430,
+      670,
+      500,
       0,
-      364,
-      0,
-      "IMAGE"
-    ],
-    [
-      582,
-      431,
-      0,
-      371,
-      0,
-      "IMAGE"
-    ],
-    [
-      583,
-      432,
-      0,
-      378,
-      0,
-      "IMAGE"
-    ],
-    [
-      584,
-      433,
-      0,
-      385,
-      0,
-      "IMAGE"
-    ],
-    [
-      585,
-      434,
-      0,
-      392,
-      0,
-      "IMAGE"
-    ],
-    [
-      586,
-      435,
-      0,
-      352,
+      491,
       0,
       "STRING"
     ],
     [
-      587,
-      436,
+      671,
+      502,
       0,
-      359,
+      491,
+      1,
+      "CLIP"
+    ],
+    [
+      672,
+      501,
       0,
-      "STRING"
+      493,
+      1,
+      "VAE"
+    ],
+    [
+      673,
+      501,
+      0,
+      495,
+      1,
+      "VAE"
+    ],
+    [
+      674,
+      497,
+      0,
+      489,
+      1,
+      "INT"
+    ],
+    [
+      675,
+      496,
+      0,
+      489,
+      2,
+      "INT"
+    ],
+    [
+      676,
+      502,
+      0,
+      492,
+      0,
+      "CLIP"
+    ],
+    [
+      677,
+      491,
+      0,
+      494,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      678,
+      492,
+      0,
+      494,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      679,
+      493,
+      0,
+      494,
+      4,
+      "LATENT"
+    ],
+    [
+      680,
+      495,
+      0,
+      348,
+      10,
+      "IMAGE"
+    ],
+    [
+      681,
+      401,
+      9,
+      349,
+      10,
+      "BOOLEAN"
     ],
     [
       515,
@@ -26579,6 +28771,14 @@
       397,
       0,
       "CLIP"
+    ],
+    [
+      592,
+      441,
+      0,
+      397,
+      1,
+      "STRING"
     ],
     [
       570,
@@ -26613,92 +28813,36 @@
       "IMAGE"
     ],
     [
-      588,
-      437,
+      682,
+      272,
       0,
-      366,
+      105,
       0,
-      "STRING"
+      "IMAGE"
     ],
     [
-      589,
-      438,
-      0,
-      373,
-      0,
-      "STRING"
-    ],
-    [
-      590,
-      439,
-      0,
-      380,
-      0,
-      "STRING"
-    ],
-    [
-      591,
-      440,
-      0,
-      387,
-      0,
-      "STRING"
-    ],
-    [
-      592,
-      441,
-      0,
-      397,
-      1,
-      "STRING"
-    ],
-    [
-      594,
-      444,
-      0,
-      443,
-      0,
-      "BASE_PROMPT_CARD"
-    ],
-    [
-      595,
-      68,
-      0,
-      443,
+      683,
+      282,
       2,
-      "PROMPT_PARTS"
-    ],
-    [
-      596,
-      443,
-      0,
-      72,
+      460,
       0,
       "STRING"
     ],
     [
-      597,
-      206,
+      684,
+      204,
       0,
-      446,
-      0,
-      "BASE_PROMPT_CARD"
+      460,
+      2,
+      "SCENE"
     ],
     [
-      598,
-      445,
+      685,
+      205,
       0,
-      446,
-      5,
-      "PROMPT_PARTS"
-    ],
-    [
-      599,
-      446,
-      0,
-      338,
-      0,
-      "STRING"
+      460,
+      3,
+      "CHARACTER_CARD"
     ]
   ],
   "groups": [
@@ -26712,7 +28856,9 @@
         930.2497965308405
       ],
       "color": "#3f789e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 2,
@@ -26738,7 +28884,9 @@
         1918.8467285030515
       ],
       "color": "#5a4a8a",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 4,
@@ -26840,7 +28988,9 @@
         1918.8467285030515
       ],
       "color": "#6a4c93",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 12,
@@ -26864,7 +29014,9 @@
         538.9527968857697
       ],
       "color": "#3f789e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 14,
@@ -26876,19 +29028,23 @@
         1184
       ],
       "color": "#6a4c93",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 15,
       "title": "Upscale Krea 2",
       "bounding": [
-        6940.87302683213,
-        1882,
+        6945.373026832131,
+        1884.4937991697873,
         1920,
         860
       ],
       "color": "#3f6f9e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 16,
@@ -26896,55 +29052,49 @@
       "bounding": [
         8910.746053664261,
         1882,
-        1920,
+        1749.4788902628443,
         860
       ],
       "color": "#3f6f9e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 17,
       "title": "Upscale MOSS",
       "bounding": [
-        10883.987164637198,
+        10710.586278663952,
         1882,
-        1920,
+        1803.2018170264419,
         860
       ],
       "color": "#3f6f9e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 18,
       "title": "Upscale Flux Dev",
       "bounding": [
-        12840.506008878947,
+        12564.14943042724,
         1882,
         1920,
         860
       ],
       "color": "#3f6f9e",
-      "flags": {}
-    },
-    {
-      "id": 19,
-      "title": "Upscale Flux 2 Dev",
-      "bounding": [
-        14819.075628658082,
-        1882,
-        1920,
-        860
-      ],
-      "color": "#3f6f9e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 20,
-      "title": "Upscale Flux 2 Klein",
+      "title": "Upscale Flux 2 Klein 9B",
       "bounding": [
-        16789.898380488667,
-        1882,
-        1920,
+        14534.510765164086,
+        1882.0000000000005,
+        1857.946046891644,
         860
       ],
       "color": "#3f6f9e",
@@ -26954,7 +29104,7 @@
       "id": 21,
       "title": "Upscale MiniMax H3 Image",
       "bounding": [
-        18745.683048180592,
+        22167.74029167804,
         1882,
         2238.1358784451368,
         860
@@ -26972,28 +29122,66 @@
         2486.837815578891
       ],
       "color": "#3f789e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 23,
       "title": "Upscale handling",
       "bounding": [
-        7561.978205226261,
-        810.3115547444864,
-        850,
-        760
+        7084.975164321177,
+        1031.1374571733393,
+        808.876362351536,
+        726.057236139347
       ],
       "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 24,
+      "title": "Upscale Flux 2 Klein Base 9B",
+      "bounding": [
+        16442.818146792575,
+        1882.0000000000005,
+        1857.946046891644,
+        860
+      ],
+      "color": "#3f6f9e",
+      "flags": {}
+    },
+    {
+      "id": 25,
+      "title": "Upscale Flux 2 Klein 4B",
+      "bounding": [
+        18351.125528421064,
+        1882.0000000000005,
+        1857.946046891644,
+        860
+      ],
+      "color": "#3f6f9e",
+      "flags": {}
+    },
+    {
+      "id": 26,
+      "title": "Upscale Flux 2 Klein Base 4B",
+      "bounding": [
+        20259.432910049552,
+        1882.0000000000005,
+        1857.946046891644,
+        860
+      ],
+      "color": "#3f6f9e",
       "flags": {}
     }
   ],
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.6934334949441687,
+      "scale": 0.8390545288824127,
       "offset": [
-        -4543.438271719878,
-        -1375.7050062911874
+        315.2396864309065,
+        715.7866060201911
       ]
     },
     "frontendVersion": "1.61.21",
@@ -27115,8 +29303,10 @@
     "362": 0,
     "369": 0,
     "376": 0,
-    "383": 0,
     "390": 0,
-    "399": 0
+    "399": 0,
+    "466": 0,
+    "480": 0,
+    "494": 0
   }
 }
