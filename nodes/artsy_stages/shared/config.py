@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-PACK_ROOT = Path(__file__).resolve().parents[2]
+PACK_ROOT = Path(__file__).resolve().parents[3]
 CONFIG_PATH = PACK_ROOT / "config.yaml"
 ILLUSTRIOUS_TEMPLATE_DIR = PACK_ROOT / "templates" / "illustrious"
 CHECKPOINT_TEMPLATE_DIR = PACK_ROOT / "templates" / "checkpoints"

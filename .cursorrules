@@ -33,8 +33,13 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
 
 ## Structure
 - Custom nodes live under `nodes/`:
-  - `nodes/artsy_stages/` — domain-specific nodes
-  - `nodes/util/` — generic utilities
+  - `nodes/artsy_stages/` — domain-specific nodes, grouped by use case:
+    - `shared/` — pack config, favorites, catalog cache, LoRA library, HTTP API routes (`*_api.py`)
+    - `illustrious/` — Illustrious workflow (character/scene/location/clothing cards, compose scene, ControlNet, …)
+    - `krea2/` — non-Illustrious checkpoint cards (Krea 2, MOSS, etc.)
+    - `generic/` — cross-workflow pipeline (stages, prompts, LoRA stack, save, review, scene/style prompt cards, upscale backends)
+  - `nodes/util/` — generic utility nodes (e.g. **Resolution**), not tied to a single workflow backend
+- Put new nodes in the subfolder that matches their primary workflow; shared helpers stay in `shared/`.
 - Workflows go in the `workflows/` folder.
 - Prefer starting with fewer files and splitting later once interfaces stabilize.
 

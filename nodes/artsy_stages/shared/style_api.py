@@ -6,7 +6,7 @@ from typing import Any
 
 from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
 from .lora_library import card_from_lora, list_loras, resolve_lora_info, resolve_lora_preview
-from .style_cards import (
+from ..generic.style_cards import (
     CARD_TYPES,
     delete_style_card,
     dump_style_card,

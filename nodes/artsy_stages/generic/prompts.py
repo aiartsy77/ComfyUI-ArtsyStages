@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .clothing_cards import resolve_color_markers
+from ..illustrious.clothing_cards import resolve_color_markers
 from .loras import (
     add_lora_text,
     empty_lora_stack,

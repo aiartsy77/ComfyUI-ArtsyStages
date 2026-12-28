@@ -10,14 +10,14 @@ from typing import Any
 
 import yaml
 
-from .config import (
+from ..shared.config import (
     PACK_ROOT,
     get_card_template_path,
     get_configured_dir,
     get_openpose_dir,
     get_path_setting,
 )
-from .favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import path_is_favorite, update_favorite_paths
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
@@ -572,7 +572,7 @@ def load_scene_card(card_type: str, filename: str | Path) -> dict[str, Any]:
 
 def load_upscale_prompt_card(filename: str | Path) -> dict[str, Any]:
     """Load a non-Illustrious upscale prompt card from cards/upscale."""
-    from .config import resolve_upscale_prompt_card_path
+    from ..shared.config import resolve_upscale_prompt_card_path
 
     card_path = resolve_upscale_prompt_card_path(filename)
     loaded = _read_yaml_mapping(card_path)
@@ -887,7 +887,7 @@ def _build_scene_catalog(card_type: str, *, include_template: bool) -> dict[str,
 
 def list_scene_cards(card_type: str, *, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
-    from .card_catalog_cache import cached_catalog_list
+    from ..shared.card_catalog_cache import cached_catalog_list
 
     return cached_catalog_list(
         f"scene_cards:{card_type}",

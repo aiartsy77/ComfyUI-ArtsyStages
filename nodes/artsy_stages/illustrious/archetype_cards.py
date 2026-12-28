@@ -15,8 +15,8 @@ from .cards import (
     _apply_defaults,
     empty_character_card,
 )
-from .config import PACK_ROOT, get_archetype_cards_dir, get_archetype_cards_path_setting, get_card_template_path
-from .favorites import path_is_favorite, update_favorite_paths
+from ..shared.config import PACK_ROOT, get_archetype_cards_dir, get_archetype_cards_path_setting, get_card_template_path
+from ..shared.favorites import path_is_favorite, update_favorite_paths
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
 FAVORITES_PATH = PACK_ROOT / "data" / "archetype_card_favorites.json"
@@ -347,7 +347,7 @@ def _build_archetype_catalog(*, include_template: bool) -> dict[str, Any]:
 
 
 def list_archetype_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
-    from .card_catalog_cache import cached_catalog_list
+    from ..shared.card_catalog_cache import cached_catalog_list
 
     return cached_catalog_list(
         "archetype_cards",

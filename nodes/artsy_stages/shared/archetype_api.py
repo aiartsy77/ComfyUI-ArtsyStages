@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .archetype_cards import (
+from ..illustrious.archetype_cards import (
     delete_archetype_card,
     list_archetype_cards,
     load_archetype_card,

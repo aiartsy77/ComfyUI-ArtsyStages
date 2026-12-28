@@ -14,18 +14,10 @@ from .prompts import (
     merge_prompt_parts,
     parts_from_scene,
 )
-from .config import resolve_upscale_prompt_card_path
+from ..shared.config import resolve_upscale_prompt_card_path
 from .scene_cards import load_upscale_prompt_card
-from .stages import (
-    DEFAULT_UPSCALE_BY,
-    PIXEL_MULTIPLE,
-    STRENGTH_CHOICES,
-    _as_bool,
-    _as_float,
-    _as_int,
-    _as_text,
-    snap_multiple,
-)
+from .stages import STRENGTH_CHOICES, _as_bool, _as_float, _as_int, _as_text
+from ...util.resolution import DEFAULT_UPSCALE_BY, PIXEL_MULTIPLE, snap_multiple
 
 EMBEDDING_RE = re.compile(r"\bembedding:[^\s,]+", re.IGNORECASE)
 

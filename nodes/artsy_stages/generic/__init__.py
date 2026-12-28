@@ -1,0 +1,1 @@
+"""Cross-workflow pipeline nodes (stages, prompts, save, review, card loaders shared by backend)."""

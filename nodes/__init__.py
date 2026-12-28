@@ -1,5 +1,11 @@
 """Aggregate node mappings for the ArtsyStages custom node pack."""
 
-from .artsy_stages import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
+from .artsy_stages import NODE_CLASS_MAPPINGS as _ARTSY_MAPPINGS
+from .artsy_stages import NODE_DISPLAY_NAME_MAPPINGS as _ARTSY_DISPLAY
+from .util import NODE_CLASS_MAPPINGS as _UTIL_MAPPINGS
+from .util import NODE_DISPLAY_NAME_MAPPINGS as _UTIL_DISPLAY
+
+NODE_CLASS_MAPPINGS = {**_ARTSY_MAPPINGS, **_UTIL_MAPPINGS}
+NODE_DISPLAY_NAME_MAPPINGS = {**_ARTSY_DISPLAY, **_UTIL_DISPLAY}
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

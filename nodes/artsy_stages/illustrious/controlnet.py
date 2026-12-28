@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .scene_cards import resolve_openpose_file
+from ..generic.scene_cards import resolve_openpose_file
 
 PREFERRED_CONTROLNETS = (
     "SDXL\\IllustriousXL_openpose.safetensors",

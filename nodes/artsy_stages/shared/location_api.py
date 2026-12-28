@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
-from .location_cards import (
+from ..illustrious.location_cards import (
     delete_location_card,
     dump_location_card,
     list_location_cards,

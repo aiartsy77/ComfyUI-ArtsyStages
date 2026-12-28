@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_choices
+from ..shared.config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_choices
 from .loras import parse_lora_tags
 from .scene_cards import style_prompt_card_text
 from .stages import STRENGTH_CHOICES, default_stage_cfg, normalize_stage_settings, resolve_stage_values

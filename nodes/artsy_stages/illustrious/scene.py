@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from .scene_cards import (
+from ..generic.scene_cards import (
     find_scene_card_by_id,
     resolve_openpose_file,
     scene_cards_mtime_token,

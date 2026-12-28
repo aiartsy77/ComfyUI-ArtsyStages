@@ -10,9 +10,9 @@ from typing import Any
 
 import yaml
 
-from .config import PACK_ROOT, get_card_template_path, get_character_cards_dir, get_character_cards_path_setting
-from .favorites import path_is_favorite, update_favorite_paths
-from .loras import format_lora_tag, parse_lora_tags, strip_lora_tags
+from ..shared.config import PACK_ROOT, get_card_template_path, get_character_cards_dir, get_character_cards_path_setting
+from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..generic.loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
 # Empty defaults matching character_card.yaml.
 CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
@@ -375,7 +375,7 @@ def _build_character_catalog(*, include_template: bool) -> dict[str, Any]:
 
 def list_character_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
-    from .card_catalog_cache import cached_catalog_list
+    from ..shared.card_catalog_cache import cached_catalog_list
 
     return cached_catalog_list(
         "character_cards",

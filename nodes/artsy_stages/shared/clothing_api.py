@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .card_catalog_cache import invalidate_catalog, patch_catalog_favorites, request_refresh_flag
-from .clothing_cards import (
+from ..illustrious.clothing_cards import (
     card_from_clothing_lora,
     delete_clothing_card,
     dump_clothing_card,

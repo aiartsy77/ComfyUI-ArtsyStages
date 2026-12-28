@@ -11,9 +11,9 @@ from typing import Any
 import yaml
 
 from .cards import empty_character_card
-from .config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
-from .favorites import path_is_favorite, update_favorite_paths
-from .loras import (
+from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
+from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..generic.loras import (
     build_lora_file_index,
     build_lora_lookup,
     format_lora_tag,
@@ -601,7 +601,7 @@ def _build_clothing_catalog(*, include_template: bool) -> dict[str, Any]:
 
 def list_clothing_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
-    from .card_catalog_cache import cached_catalog_list
+    from ..shared.card_catalog_cache import cached_catalog_list
 
     return cached_catalog_list(
         "clothing_cards",
@@ -653,7 +653,7 @@ def apply_clothing_card(
 
 def card_from_clothing_lora(relative_path: str) -> dict[str, Any]:
     """Build a clothing-card mapping prefilled from an existing LoRA."""
-    from .lora_library import resolve_lora_info
+    from ..shared.lora_library import resolve_lora_info
 
     info = resolve_lora_info(relative_path)
     stem = _as_text(info.get("stem"))

@@ -10,8 +10,8 @@ from typing import Any
 
 import yaml
 
-from .config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
-from .favorites import path_is_favorite, update_favorite_paths
+from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
+from ..shared.favorites import path_is_favorite, update_favorite_paths
 from .loras import (
     empty_lora_stack,
     format_lora_tag,
@@ -122,7 +122,7 @@ def is_style_lora_card_type(card_type: str) -> bool:
 
 def resolve_style_card_preview_image(card_type: str, relative_path: str) -> Path:
     """Return a preview image path from the card YAML or the referenced LoRA."""
-    from .lora_library import resolve_lora_preview
+    from ..shared.lora_library import resolve_lora_preview
 
     card = load_style_card(card_type, relative_path)
     if not is_style_lora_card_type(card_type):
@@ -677,7 +677,7 @@ def _build_style_catalog(card_type: str, *, include_template: bool) -> dict[str,
 
 def list_style_cards(card_type: str, *, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
-    from .card_catalog_cache import cached_catalog_list
+    from ..shared.card_catalog_cache import cached_catalog_list
 
     return cached_catalog_list(
         f"style_cards:{card_type}",

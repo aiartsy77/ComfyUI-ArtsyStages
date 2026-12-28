@@ -1,0 +1,1 @@
+"""Krea 2 and other non-Illustrious checkpoint card nodes."""

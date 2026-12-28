@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .review import continue_review, review_status, stop_review
+from ..generic.review import continue_review, review_status, stop_review
 
 _ROUTES_REGISTERED = False
 

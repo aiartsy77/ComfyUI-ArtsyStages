@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .stages import PIXEL_MULTIPLE, resolution_table
+from ...util.resolution import PIXEL_MULTIPLE, resolution_table
 
 _ROUTES_REGISTERED = False
 

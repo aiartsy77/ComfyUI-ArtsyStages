@@ -9,14 +9,14 @@ from typing import Any
 
 import yaml
 
-from .config import (
+from ..shared.config import (
     PACK_ROOT,
     get_checkpoint_family_defaults,
     get_checkpoint_template_path,
     get_configured_dir,
     get_path_setting,
 )
-from .favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import path_is_favorite, update_favorite_paths
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
 FAVORITES_PATH = PACK_ROOT / "data" / "checkpoint_card_favorites.json"
@@ -511,7 +511,7 @@ def list_checkpoint_cards(
     family: str = "",
 ) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
-    from .card_catalog_cache import cached_catalog_list
+    from ..shared.card_catalog_cache import cached_catalog_list
 
     wanted = _as_text(family)
     return cached_catalog_list(
