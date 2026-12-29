@@ -37,6 +37,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "krea2_style_prompt_cards": "/cards/krea2/style_prompts",
         "krea2_style_cards": "/cards/krea2/styles",
         "openpose": "",
+        "source_root": "/sources",
     },
     "checkpoint_defaults": {
         "krea_2": {
@@ -222,3 +223,29 @@ def get_gallery_root(override: str = "") -> Path:
     if not raw:
         raw = str(DEFAULT_CONFIG["save"]["gallery_root"])
     return resolve_user_path(raw)
+
+
+def get_source_root(*, create: bool = True) -> Path:
+    """Return the configured production source folder (audio, video, references)."""
+    return get_configured_dir("source_root", create=create)
+
+
+def _sanitize_voice_name(value: str, fallback: str = "sample") -> str:
+    import re
+
+    unsafe = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
+    text = unsafe.sub("_", str(value or "").strip()).replace(" ", "_")
+    text = re.sub(r"_+", "_", text).strip(" ._")
+    return text or fallback
+
+
+def resolve_voice_sample_path(sample_name: str, *, format: str = "flac") -> tuple[Path, Path]:
+    """Resolve source_samples/<name> under paths.source_root."""
+    name = _sanitize_voice_name(sample_name)
+    fmt = (format or "flac").lower().lstrip(".")
+    root = get_source_root(create=True)
+    rel_dir = Path("source_samples") / name
+    directory = (root / rel_dir).resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    file_path = (directory / f"{name}.{fmt}").resolve()
+    return directory, file_path

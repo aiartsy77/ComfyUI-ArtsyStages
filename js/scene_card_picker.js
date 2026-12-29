@@ -86,6 +86,28 @@ function groupsUsingCard(catalog, card) {
     .map((item) => item.name || item.id);
 }
 
+function isGenericSceneCard(cardType) {
+  return (
+    cardType === "generic_pose"
+    || cardType === "generic_perspective"
+    || cardType === "generic_expression"
+  );
+}
+
+/** Map catalog type (generic_* or illustrious) to pose / perspective / expression role. */
+function sceneCardRole(cardType) {
+  if (cardType === "generic_pose" || cardType === "pose") {
+    return "pose";
+  }
+  if (cardType === "generic_perspective" || cardType === "perspective") {
+    return "perspective";
+  }
+  if (cardType === "generic_expression" || cardType === "expression") {
+    return "expression";
+  }
+  return cardType;
+}
+
 function cardTypeLabel(cardType) {
   if (cardType === "base_prompt" || cardType === "krea2_base_prompt") {
     return cardType === "krea2_base_prompt" ? "Krea 2 base prompt" : "Base prompt";
@@ -93,13 +115,13 @@ function cardTypeLabel(cardType) {
   if (cardType === "style_prompt" || cardType === "krea2_style_prompt") {
     return cardType === "krea2_style_prompt" ? "Krea 2 style prompt" : "Style prompt";
   }
-  if (cardType === "generic_pose") {
+  if (sceneCardRole(cardType) === "pose") {
     return "Pose";
   }
-  if (cardType === "generic_perspective") {
+  if (sceneCardRole(cardType) === "perspective") {
     return "Perspective";
   }
-  if (cardType === "generic_expression") {
+  if (sceneCardRole(cardType) === "expression") {
     return "Expression";
   }
   return cardType.charAt(0).toUpperCase() + cardType.slice(1);
@@ -134,7 +156,8 @@ function badgesFor(cardType, card) {
   if (card.kind === "group") {
     badges.push(`<span class="artsy-badge">${card.member_count || 0} members</span>`);
   }
-  if (cardType === "perspective" && card.kind !== "group") {
+  const role = sceneCardRole(cardType);
+  if (role === "perspective" && card.kind !== "group") {
     if (card.visible?.front) {
       badges.push(`<span class="artsy-badge">front</span>`);
     }
@@ -145,7 +168,7 @@ function badgesFor(cardType, card) {
       badges.push(`<span class="artsy-badge">zoom ${card.zoom}</span>`);
     }
   }
-  if (cardType === "pose" && card.override_perspective) {
+  if (role === "pose" && !isGenericSceneCard(cardType) && card.override_perspective) {
     badges.push(`<span class="artsy-badge override">overrides view</span>`);
   }
   return badges.join("");
@@ -167,10 +190,28 @@ function folderOptions(folders) {
 }
 
 function emptyCard(cardType, kind) {
+  const role = sceneCardRole(cardType);
   if (kind === "group") {
     return { id: "", name: "", kind: "group", members: [], tags: [], notes: "" };
   }
-  if (cardType === "perspective") {
+  if (isGenericSceneCard(cardType)) {
+    if (role === "perspective") {
+      return {
+        id: "",
+        name: "",
+        kind: "view",
+        prompt: "",
+        zoom: 4,
+        facing: "front",
+        visible: { front: true, rear: false },
+        framing: { face: false, torso: true, hips: true, thighs: false, legs: false, full_body: false },
+        tags: [],
+        notes: "",
+      };
+    }
+    return { id: "", name: "", kind: "prompt", prompt: "", tags: [], notes: "" };
+  }
+  if (role === "perspective") {
     return {
       id: "",
       name: "",
@@ -184,7 +225,7 @@ function emptyCard(cardType, kind) {
       notes: "",
     };
   }
-  if (cardType === "expression" || cardType === "style_prompt") {
+  if (role === "expression" || cardType === "style_prompt") {
     return { id: "", name: "", kind: "prompt", prompt: "", tags: [], notes: "" };
   }
   if (cardType === "base_prompt") {
@@ -208,10 +249,11 @@ function emptyCard(cardType, kind) {
 }
 
 function kindsFor(cardType) {
-  if (cardType === "perspective") {
+  const role = sceneCardRole(cardType);
+  if (role === "perspective") {
     return ["view", "group"];
   }
-  if (cardType === "expression") {
+  if (role === "expression") {
     return ["prompt", "group"];
   }
   if (cardType === "style_prompt") {
@@ -219,6 +261,9 @@ function kindsFor(cardType) {
   }
   if (cardType === "base_prompt") {
     return ["image", "face", "negative", "eye"];
+  }
+  if (role === "pose" && isGenericSceneCard(cardType)) {
+    return ["prompt", "group"];
   }
   return ["prompt", "lora", "openpose", "group"];
 }
@@ -240,7 +285,8 @@ function collectForm(editor, cardType) {
     return card;
   }
   card.prompt = editor.querySelector('[name="prompt"]').value;
-  if (cardType === "perspective") {
+  const role = sceneCardRole(cardType);
+  if (role === "perspective") {
     card.zoom = Number(editor.querySelector('[name="zoom"]').value || 4);
     card.facing = editor.querySelector('[name="facing"]').value;
     card.visible.front = editor.querySelector('[name="visible_front"]').checked;
@@ -249,7 +295,7 @@ function collectForm(editor, cardType) {
       card.framing[key] = editor.querySelector(`[name="framing_${key}"]`).checked;
     }
   }
-  if (cardType === "pose") {
+  if (role === "pose" && !isGenericSceneCard(cardType)) {
     card.lora = editor.querySelector('[name="lora"]').value;
     card.trigger = editor.querySelector('[name="trigger"]').value;
     card.openpose = editor.querySelector('[name="openpose"]').value;
@@ -290,13 +336,17 @@ function renderFormFields(cardType, card, catalog) {
     `;
   } else {
     const promptClass = cardType === "base_prompt" ? "artsy-base-prompt" : "artsy-notes";
-    extra = `<label>Prompt<textarea name="prompt" class="${promptClass}"></textarea></label>`;
+    const promptHint = isGenericSceneCard(cardType)
+      ? `<div class="hint">Natural-language phrase for ${cardTypeLabel(cardType).toLowerCase()} cards in Compose Scene (Natural Language).</div>`
+      : "";
+    extra = `<label>Prompt<textarea name="prompt" class="${promptClass}"></textarea></label>${promptHint}`;
     if (cardType === "base_prompt") {
       extra += kind === "negative" || kind === "eye"
         ? `<div class="hint">Use &lt;extra_neg&gt; where character and clothing extra negatives should be inserted. Eye cards should stay shorter than full-image negative cards.</div>`
         : `<div class="hint">Use placeholders such as &lt;character&gt;, &lt;expression&gt;, and &lt;pose&gt;. Face cards should use a shorter template than full-image cards. LoRA tags belong on cards and style strings, not in the CLIP prompt.</div>`;
     }
-    if (cardType === "perspective") {
+    const role = sceneCardRole(cardType);
+    if (role === "perspective") {
       extra += `
         <div class="artsy-form-grid">
           <label>Facing
@@ -318,7 +368,7 @@ function renderFormFields(cardType, card, catalog) {
         <div class="artsy-flag-grid">${framingBoxes}</div>
       `;
     }
-    if (cardType === "pose") {
+    if (role === "pose" && !isGenericSceneCard(cardType)) {
       extra += `
         <div class="artsy-form-grid">
           <label>LoRA<input name="lora" /></label>
@@ -370,7 +420,7 @@ function fillForm(editor, cardType, card) {
   setValue("lora", card.lora || "");
   setValue("trigger", card.trigger || "");
   setValue("openpose", card.openpose || "");
-  setValue("zoom", card.zoom ?? (cardType === "perspective" ? 4 : 0));
+  setValue("zoom", card.zoom ?? (sceneCardRole(cardType) === "perspective" ? 4 : 0));
   setValue("facing", card.facing || "front");
   setChecked("override_perspective", card.override_perspective);
   setChecked("visible_front", card.visible?.front);
@@ -654,6 +704,12 @@ function attachScenePicker(node, cardType, options = {}) {
         <button type="button" data-filter="lora">LoRA</button>
         <button type="button" data-filter="openpose">OpenPose</button>
       </div>` : ""}
+      ${cardType === "generic_pose" ? `
+      <div class="artsy-filter-chips" data-role="kind-filters">
+        <button type="button" data-filter="">All</button>
+        <button type="button" data-filter="prompt">Prompt</button>
+        <button type="button" data-filter="group">Group</button>
+      </div>` : ""}
       <div class="artsy-card-actions">
         <button type="button" class="primary" data-action="new">New card</button>
         <button type="button" data-action="edit">Edit selected</button>
@@ -663,7 +719,7 @@ function attachScenePicker(node, cardType, options = {}) {
       <div class="artsy-card-status">No card selected</div>
     `;
     picker.classList.add("artsy-scene-picker");
-    if (cardType === "pose") {
+    if (cardType === "pose" || cardType === "generic_pose") {
       picker.classList.add("artsy-pose-picker");
     }
 
@@ -674,7 +730,7 @@ function attachScenePicker(node, cardType, options = {}) {
     let favoritesOnly = false;
     let kindFilter = "";
     const modal = { render: () => render() };
-    if (cardType === "pose") {
+    if (cardType === "pose" || cardType === "generic_pose") {
       bindFilterChips(picker.querySelector('[data-role="kind-filters"]'), {
         value: kindFilter,
         onChange: (next) => {
@@ -794,6 +850,10 @@ function attachScenePicker(node, cardType, options = {}) {
             title: card.name || card.filename || "OpenPose preview",
           });
           listEl.appendChild(row);
+        }
+        const selectedRow = listEl.querySelector(".artsy-card-row.selected");
+        if (selectedRow) {
+          selectedRow.scrollIntoView({ block: "nearest" });
         }
       }
       const current = selectedCard();

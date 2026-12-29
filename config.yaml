@@ -24,6 +24,8 @@ paths:
   krea2_style_prompt_cards: /cards/krea2/style_prompts
   krea2_style_cards: /cards/krea2/styles
   openpose: "D:/ai/ai-data/controlnet_poses"
+  # Audio/video sources for voice sampling and other media workflows.
+  source_root: /sources
 
 # Sidecar models for split checkpoint cards (Krea 2 DiT files in models/checkpoints).
 checkpoint_defaults:

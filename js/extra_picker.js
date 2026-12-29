@@ -16,7 +16,10 @@ const STYLE_IDS = {
   extra: "artsy-stages-extra-card-css",
 };
 const EXTRA_NODE = "ArtsyStages_Extra";
-const COMPOSE_NODE = "ArtsyStages_ComposeScene";
+const COMPOSE_NODES = new Set([
+  "ArtsyStages_ComposeScene",
+  "ArtsyStages_ComposeNaturalScene",
+]);
 const BUILD_PROMPT_NODE = "ArtsyStages_BuildPromptParts";
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 const CARD_TYPE = "extra";
@@ -673,7 +676,7 @@ function attachForNode(node) {
   if (className === EXTRA_NODE) {
     attachExtraNode(node);
   }
-  if (className === COMPOSE_NODE) {
+  if (COMPOSE_NODES.has(className)) {
     attachComposeExtraFavorites(node);
   }
   if (className === BUILD_PROMPT_NODE || className === STAGE_SETTINGS_NODE) {

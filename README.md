@@ -23,7 +23,7 @@ The pack is built to grow into a broader production workspace (video, audio, pro
    ```
 
 3. Restart ComfyUI so nodes under **ArtsyStages/** appear in the menu.
-4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, and `save.gallery_root`.
+4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, `paths.source_root`, and `save.gallery_root`.
 
 Paths in `config.yaml` may be absolute or **pack-relative** (a leading `/` is resolved under this repository, not the filesystem root).
 
@@ -65,6 +65,7 @@ config.yaml             Pack paths and save naming
 | `workflows/sampler_upscale_face.json` | Shorter upscale + face path |
 | `workflows/image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image_krea_2_face_upscale.md)) |
 | `workflows/sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
+| `workflows/voice_sample.json` | Trim, denoise, master, and save voice clips from `paths.source_root` to `source_samples/<name>` |
 
 The main graph is very large (~30k lines). Before editing it, read **`workflows/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
 

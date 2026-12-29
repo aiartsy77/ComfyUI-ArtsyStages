@@ -1,1 +1,4 @@
 PyYAML>=6.0
+
+# Optional: AI noise removal for ArtsyStages_DenoiseAudio (DeepFilterNet).
+# deepfilternet>=0.5.6

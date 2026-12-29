@@ -7,9 +7,9 @@ from typing import Any
 
 from ..generic.scene_cards import find_scene_card_by_id, scene_cards_mtime_token
 from ..illustrious.scene import (
+    ComposeScene,
+    _resolve_group_or_card,
     format_combo,
-    make_selection,
-    parse_combo,
     selection_from_inputs,
 )
 from ..shared.character_assemble import _join_natural
@@ -25,21 +25,6 @@ def _as_text(value: Any) -> str:
     if value is None:
         return ""
     return str(value).strip()
-
-
-def _resolve_group_or_card(card_type: str, requested_id: str, rng: random.Random) -> tuple[dict[str, Any], str]:
-    """Load a card, expanding a group to one member with the given RNG."""
-    requested = find_scene_card_by_id(card_type, requested_id)
-    if requested.get("kind") != "group":
-        return requested, requested_id
-    members = [member for member in requested.get("members") or [] if _as_text(member)]
-    if not members:
-        raise ValueError(f"{card_type.capitalize()} group '{requested_id}' has no members.")
-    chosen_id = rng.choice(members)
-    chosen = find_scene_card_by_id(card_type, chosen_id)
-    if chosen.get("kind") == "group":
-        raise ValueError(f"Nested groups are not allowed: {chosen_id}")
-    return chosen, chosen_id
 
 
 def resolve_natural_scene_selection(selection: dict[str, str], seed: int) -> dict[str, Any]:
@@ -93,30 +78,8 @@ def resolve_natural_scene_selection(selection: dict[str, str], seed: int) -> dic
     }
 
 
-class ComposeNaturalScene:
-    """Pick generic pose, perspective, and expression cards into a structured selection."""
-
-    @classmethod
-    def INPUT_TYPES(cls) -> dict[str, Any]:
-        return {
-            "required": {
-                "pose": ("STRING", {"default": "", "multiline": False}),
-                "perspective": ("STRING", {"default": "", "multiline": False}),
-                "expression": ("STRING", {"default": "", "multiline": False}),
-                "extra": ("STRING", {"default": "", "multiline": False}),
-            },
-        }
-
-    RETURN_TYPES = ("SCENE_SELECTION", "STRING")
-    RETURN_NAMES = ("selection", "combo")
-    FUNCTION = "compose"
-    CATEGORY = "ArtsyStages/Scene"
-
-    def compose(self, pose: str, perspective: str, expression: str, extra: str = "") -> tuple[dict[str, str], str]:
-        selection = make_selection(pose, perspective, expression, extra)
-        if not selection["pose"] or not selection["perspective"] or not selection["expression"]:
-            raise ValueError("Select a pose, perspective, and expression.")
-        return (selection, selection["combo"])
+class ComposeNaturalScene(ComposeScene):
+    """Same as Compose Scene, but card pickers load from cards/generic/{poses,perspectives,expressions}."""
 
 
 class ResolveNaturalScene:
