@@ -16,6 +16,10 @@ COLORS: tuple[str, ...] = (
     "navy",
     "green",
     "purple",
+    "electric_purple",
+    "magenta",
+    "teal",
+    "cyan",
     "gold",
     "silver",
     "brown",
@@ -60,6 +64,7 @@ FOOTWEAR_FEMALE: tuple[str, ...] = (
     "none",
     "heels",
     "high_heels",
+    "platform_heels",
     "boots",
     "knee_boots",
     "sneakers",
@@ -337,14 +342,8 @@ def _build_input_widgets() -> dict[str, Any]:
     required: dict[str, Any] = {
         "gender": _combo(GENDERS, "female"),
         "mode": _combo(MODES_FEMALE, "separates"),
-        "extra": ("STRING", {"default": "", "multiline": True}),
     }
-    for prefix, types in ACCESSORY_PIECES:
-        _accessory_widgets(required, prefix, types)
-    _jewelry_widgets(required)
     _piece_widgets(required, "one_piece", ONE_PIECE_FEMALE, garment_default="dress", color_default="white")
-    _piece_widgets(required, "outerwear", JACKETS_FEMALE)
-    _piece_widgets(required, "jacket", JACKETS_FEMALE)
     _piece_widgets(required, "top", TOPS_FEMALE, garment_default="blouse", color_default="white")
     _piece_widgets(required, "bottoms", BOTTOMS_FEMALE, garment_default="pleated_skirt", color_default="navy")
     required["set_kind"] = _combo(SET_KINDS_FEMALE, "school_uniform")
@@ -352,27 +351,21 @@ def _build_input_widgets() -> dict[str, Any]:
     required["set_bikini_style"] = _combo(BIKINI_STYLES, "classic")
     _piece_widgets(required, "set_bikini_top", BIKINI_TOP, color_default="match_outfit")
     _piece_widgets(required, "set_bikini_bottom", BIKINI_BOTTOM, color_default="match_outfit")
-    _piece_widgets(required, "set_bikini_cover_up", BIKINI_COVER_UP)
     _piece_widgets(required, "set_lingerie_bra", LINGERIE_BRA, color_default="match_outfit")
     _piece_widgets(required, "set_lingerie_bottom", LINGERIE_BOTTOM, color_default="match_outfit")
-    _piece_widgets(required, "set_lingerie_robe", LINGERIE_ROBE)
     _piece_widgets(required, "set_cheerleader_top", CHEERLEADER_TOP, color_default="match_outfit")
     _piece_widgets(required, "set_cheerleader_skirt", CHEERLEADER_SKIRT, color_default="match_outfit")
-    _piece_widgets(required, "set_cheerleader_jacket", CHEERLEADER_JACKET)
     required["set_school_style"] = _combo(SCHOOL_STYLES, "serafuku")
     _piece_widgets(required, "set_school_top", TOPS_FEMALE, garment_default="sailor_collar_top", color_default="white")
     _piece_widgets(required, "set_school_bottoms", BOTTOMS_FEMALE, garment_default="pleated_skirt")
     _piece_widgets(required, "set_school_neckwear", NECKWEAR, garment_default="neckerchief", color_default="red")
-    _piece_widgets(required, "set_school_blazer", JACKETS_FEMALE, garment_default="blazer")
     required["set_service_style"] = _combo(SERVICE_STYLES, "military")
-    _piece_widgets(required, "set_service_jacket", JACKETS_FEMALE, garment_default="military_jacket")
     _piece_widgets(required, "set_service_top", TOPS_FEMALE, garment_default="shirt")
     _piece_widgets(required, "set_service_bottoms", BOTTOMS_FEMALE, garment_default="trousers")
     required["set_idol_layout"] = _combo(IDOL_LAYOUTS, "dress")
     _piece_widgets(required, "set_idol_dress", IDOL_DRESS, garment_default="idol_dress", color_default="match_outfit")
     _piece_widgets(required, "set_idol_top", IDOL_TOP, color_default="match_outfit")
     _piece_widgets(required, "set_idol_skirt", IDOL_SKIRT, color_default="match_outfit")
-    _piece_widgets(required, "set_idol_jacket", IDOL_JACKET)
     _piece_widgets(
         required,
         "set_magical_girl_dress",
@@ -380,6 +373,18 @@ def _build_input_widgets() -> dict[str, Any]:
         garment_default="magical_girl_dress",
         color_default="match_outfit",
     )
+    _piece_widgets(required, "jacket", JACKETS_FEMALE)
+    _piece_widgets(required, "outerwear", JACKETS_FEMALE)
+    _piece_widgets(required, "set_bikini_cover_up", BIKINI_COVER_UP)
+    _piece_widgets(required, "set_lingerie_robe", LINGERIE_ROBE)
+    _piece_widgets(required, "set_cheerleader_jacket", CHEERLEADER_JACKET)
+    _piece_widgets(required, "set_school_blazer", JACKETS_FEMALE, garment_default="blazer")
+    _piece_widgets(required, "set_service_jacket", JACKETS_FEMALE, garment_default="military_jacket")
+    _piece_widgets(required, "set_idol_jacket", IDOL_JACKET)
+    _accessory_widgets(required, "hosiery", HOSIERY_TYPES)
+    _accessory_widgets(required, "footwear", FOOTWEAR_FEMALE)
+    _accessory_widgets(required, "headwear", HEADWEAR_FEMALE)
+    _jewelry_widgets(required)
     return required
 
 
@@ -481,7 +486,6 @@ def serialize_outfit(values: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {
         "gender": gender,
         "mode": mode,
-        "extra": _as_text(values.get("extra")),
         "footwear": {
             "type": _choice(values.get("footwear_type"), footwear_types, "none"),
             "color": _choice(values.get("footwear_color"), COLORS, "none"),

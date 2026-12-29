@@ -1,4 +1,4 @@
-"""Character card loading, saving, listing, and the Load Character Card node."""
+"""Character card loading, saving, listing, and the Load Illustrious Character Card node."""
 
 from __future__ import annotations
 
@@ -470,5 +470,5 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_LoadCharacterCard": "Load Character Card",
+    "ArtsyStages_LoadCharacterCard": "Load Illustrious Character Card",
 }

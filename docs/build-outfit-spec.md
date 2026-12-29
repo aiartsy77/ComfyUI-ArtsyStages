@@ -26,9 +26,11 @@ Assembler (YAML → text), Illustrious `upper_body` slots, save/load cards, sche
 
 **Widget names:** snake_case aligned to YAML (e.g. `gender`, `mode`, `one_piece_garment`, `set_kind`, `set_shared_color`, `set_school_style`, `set_school_top_garment`, `footwear_type`, `earrings_type`). Serializer maps widgets → nested dict → `yaml.dump`.
 
+**UI order:** gender/mode, then main clothing (one piece, top+bottoms, or set pieces), then jacket/outerwear, hosiery, footwear, headwear, earrings, necklace, wrist. Hide color/fabric when the garment or accessory type is `none`.
+
 ## Output rules
 
-1. Emit **active `mode`** blocks + always: `gender`, `mode`, `extra`, `footwear`, `headwear`, `hosiery`, `jewelry`.
+1. Emit **active `mode`** blocks + always: `gender`, `mode`, `footwear`, `headwear`, `hosiery`, `jewelry`.
 2. **Omit** inactive mode data (`one_piece` vs `jacket`/`top`/`bottoms` vs `set`).
 3. Optional garments in active mode: `garment: none` (+ `color`/`fabric` `none`).
 4. Hidden set sub-pieces: **omit** key (e.g. no `blazer` when `school_uniform.style` is `serafuku`).
@@ -40,7 +42,6 @@ Assembler (YAML → text), Illustrious `upper_body` slots, save/load cards, sche
 # separates (illustrative)
 gender: female
 mode: separates
-extra: ""
 footwear: { type: heels, color: black }
 headwear: { type: none, color: none }
 hosiery: { type: knee_socks, color: white }
@@ -71,8 +72,10 @@ set:
 
 - Inactive **mode** widgets: **hidden** (not disabled); values **retained**.
 - Also hide by `set.kind`, `school_uniform.style`, `service_uniform.style`, `idol.layout`.
+- Hide color/fabric (and accessory color) when the garment or type is `none`.
 - **Male:** remove `set` from `mode` combo; if stored mode was `set`, coerce to `separates`.
 - Backend receives all widgets; serializes only visible/active paths.
+- Section icons and horizontal rules separate garment groups. Color widgets show a swatch.
 
 ## Controls
 
@@ -80,9 +83,8 @@ set:
 | --- | --- |
 | Gender | `female` (default) \| `male` — filters dropdowns, always emitted |
 | Mode | `one_piece` \| `separates` \| `set` (female only) |
-| Extra | `extra` multiline string |
 
-Shared on every mode: footwear, headwear, hosiery, jewelry (3× type+color), extra.
+Shared on every mode: jacket/outerwear, hosiery, footwear, headwear, jewelry (3× type+color).
 
 ## Set kinds — piece fields
 
@@ -118,13 +120,13 @@ Teddy → `one_piece`, not lingerie set.
 
 ## Catalog keys (v1)
 
-**Colors (all color widgets):** `black`, `white`, `red`, `pink`, `blue`, `light_blue`, `navy`, `green`, `purple`, `gold`, `silver`, `brown`, `beige`, `grey`, `orange`, `yellow`, `none`, `match_outfit`
+**Colors (all color widgets):** `black`, `white`, `red`, `pink`, `blue`, `light_blue`, `navy`, `green`, `purple`, `electric_purple`, `magenta`, `teal`, `cyan`, `gold`, `silver`, `brown`, `beige`, `grey`, `orange`, `yellow`, `none`, `match_outfit`
 
 **Fabric (garment pieces only):** `none`, `cotton`, `silk`, `satin`, `lace`, `leather`, `denim`, `wool`, `knit`, `velvet`, `mesh`, `latex`, `sheer`, `sequin`
 
 **Hosiery:** `none`, `pantyhose`, `sheer_pantyhose`, `thighhighs`, `stockings`, `knee_socks`, `ankle_socks`, `leggings`, `ankle_warmers`
 
-**Footwear:** `none`, `heels`, `high_heels`, `boots`, `knee_boots`, `sneakers`, `sandals`, `flats`, `loafers`, `dress_shoes` (gender-filter heels on male)
+**Footwear:** `none`, `heels`, `high_heels`, `platform_heels`, `boots`, `knee_boots`, `sneakers`, `sandals`, `flats`, `loafers`, `dress_shoes` (gender-filter heels on male)
 
 **Headwear:** `none`, `tiara`, `crown`, `cowboy_hat`, `baseball_cap`, `stewardess_cap`, `police_cap`, `military_cap`, `sailor_hat`, `beret`, `sun_hat`, `beanie`, `headband`, `hair_ribbon`, `maid_headband`, `hood_up`, `sunglasses_on_head` (male: no tiara/maid by default)
 
@@ -149,7 +151,7 @@ Teddy → `one_piece`, not lingerie set.
 | JK / blazer uniform | `set.school_uniform` + `style: blazer` or separates |
 | Military / police | `set.service_uniform` + matching headwear |
 
-Fine detail (insignia, sleeves): `extra`.
+Fine detail (insignia, sleeves) is out of this node.
 
 ## Locked decisions
 
@@ -167,3 +169,4 @@ Fine detail (insignia, sleeves): `extra`.
 
 - **2025-12-29:** v1 condensed; costume/uniform set kinds locked.
 - **2025-12-29:** Generic reusable node (`ArtsyStages/Scene`); doc renamed to `build-outfit-spec.md`.
+- **2026-12-29:** Removed `extra`; reordered UI; hide details when garment is `none`; added colors and `platform_heels`.
