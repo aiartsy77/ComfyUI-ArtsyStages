@@ -10,7 +10,15 @@ from typing import Any
 
 import yaml
 
-from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
+from ..shared.config import (
+    PACK_ROOT,
+    get_card_template_path,
+    get_character_card_quick_filter_tags,
+    get_configured_dir,
+    get_path_setting,
+)
+from ..shared.lora_library import folder_creator
+from .character_franchise_tags import normalize_tag_list
 from ..shared.favorites import path_is_favorite, update_favorite_paths
 from ..generic.loras import (
     build_lora_file_index,
@@ -28,6 +36,7 @@ CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
     "lora": "",
     "trigger": "",
     "prefix": "",
+    "tags": [],
     "traits": {
         "eyes": "",
         "hair": "",
@@ -442,7 +451,9 @@ def summarize_character_card(
         "error": "",
         "lora": "",
         "lora_path": "",
+        "lora_author": "",
         "trigger": "",
+        "tags": [],
     }
     try:
         card = load_character_card(relative_path, profile=profile)
@@ -455,7 +466,9 @@ def summarize_character_card(
             lora_index=lora_index,
             lora_lookup=lora_lookup,
         )
+        summary["lora_author"] = folder_creator(summary["lora_path"]) if summary["lora_path"] else ""
         summary["trigger"] = str(card.get("trigger") or "")
+        summary["tags"] = normalize_tag_list(card.get("tags"))
     except (OSError, ValueError, yaml.YAMLError) as exc:
         summary["error"] = str(exc)
     return summary
@@ -476,7 +489,7 @@ def _build_character_catalog(*, profile: str, include_template: bool) -> dict[st
         for path in list_character_card_files(profile)
     ]
     cards.sort(key=lambda item: (item["name"].lower(), item["path"].lower()))
-    return {
+    payload: dict[str, Any] = {
         "configured_path": get_character_cards_path_setting(profile),
         "directory": str(get_character_cards_dir(profile)),
         "config_file": str(PACK_ROOT / "config.yaml"),
@@ -490,6 +503,9 @@ def _build_character_catalog(*, profile: str, include_template: bool) -> dict[st
         "template": empty_character_card() if include_template else {},
         "template_yaml": get_template_yaml(profile) if include_template else "",
     }
+    if profile == DEFAULT_CHARACTER_PROFILE:
+        payload["quick_filter_tags"] = get_character_card_quick_filter_tags()
+    return payload
 
 
 def list_character_cards(

@@ -19,7 +19,12 @@ from ..shared.config import (
 from .loras import parse_lora_tags
 from .scene_cards import style_prompt_card_text
 from .stages import STRENGTH_CHOICES, default_stage_cfg, normalize_stage_settings, resolve_stage_values
-from .style_cards import is_none_substrate_choice, load_style_card, resolve_style_selection
+from .style_cards import (
+    is_none_substrate_choice,
+    load_style_card,
+    resolve_style_selection,
+    style_selection_with_weight_override,
+)
 from .upscale_backends import (
     backend_cfg,
     backend_checkpoint,
@@ -177,8 +182,14 @@ def stage_style_selection(
 ) -> dict[str, Any]:
     """Return the style selection used by one stage."""
     if settings.get("override_style"):
-        return resolve_style_selection(settings.get("style_selection") or "[]")
-    return base_selection if isinstance(base_selection, dict) else {"entries": []}
+        selection = resolve_style_selection(settings.get("style_selection") or "[]")
+    else:
+        selection = base_selection if isinstance(base_selection, dict) else {"entries": []}
+    return style_selection_with_weight_override(
+        selection,
+        override=bool(settings.get("override_style_weight")),
+        weight=float(settings.get("style_weight") or 1.0),
+    )
 
 
 def stage_substrate_id(settings: dict[str, Any], base_substrate: dict[str, Any] | None) -> str:
@@ -946,6 +957,60 @@ class ResolveSaveLabels:
         return (labels, summary)
 
 
+try:
+    from comfy_api.internal import classproperty
+except ImportError:
+
+    def classproperty(method):  # type: ignore[misc]
+        return property(method)
+
+
+def _pick_illustrious_save_mode(value: str) -> str:
+    """Match a mode string to configured Illustrious save modes."""
+    choices = save_mode_choices()
+    if not choices:
+        return _as_text(value) or "collection"
+    fallback = choices[0]
+    clean = _as_text(value)
+    if clean in choices:
+        return clean
+    by_lower = {name.lower(): name for name in choices}
+    return by_lower.get(clean.lower(), fallback)
+
+
+class SelectIllustriousSaveMode:
+    """Pick an Illustrious gallery save mode for Resolve Save Path."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        modes = save_mode_choices()
+        default = modes[0] if modes else "collection"
+        return {
+            "required": {
+                "mode": (modes, {"default": default}),
+            },
+        }
+
+    @classproperty
+    def RETURN_TYPES(cls) -> tuple[list[str]]:
+        return (save_mode_choices(),)
+
+    RETURN_NAMES = ("mode",)
+    FUNCTION = "select"
+    CATEGORY = "ArtsyStages/Save"
+
+    def select(self, mode: str) -> tuple[str]:
+        return (_pick_illustrious_save_mode(mode),)
+
+    @classmethod
+    def IS_CHANGED(cls, mode: str = "") -> str:
+        try:
+            mtime = CONFIG_PATH.stat().st_mtime
+        except OSError:
+            mtime = 0.0
+        return f"{mtime}|{_as_text(mode)}"
+
+
 class ResolveSavePath:
     """Resolve gallery directory and filename from save labels and config templates."""
 
@@ -1181,6 +1246,7 @@ class ResolveGenericSavePath:
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_ResolveSaveLabels": ResolveSaveLabels,
+    "ArtsyStages_SelectIllustriousSaveMode": SelectIllustriousSaveMode,
     "ArtsyStages_ResolveSavePath": ResolveSavePath,
     "ArtsyStages_EmptySaveLabels": EmptySaveLabels,
     "ArtsyStages_AddSaveProperty": AddSaveProperty,
@@ -1190,6 +1256,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_ResolveSaveLabels": "Resolve Save Labels",
+    "ArtsyStages_SelectIllustriousSaveMode": "Select Illustrious Save Mode",
     "ArtsyStages_ResolveSavePath": "Resolve Save Path",
     "ArtsyStages_EmptySaveLabels": "Empty Save Labels",
     "ArtsyStages_AddSaveProperty": "Add Save Property",

@@ -82,6 +82,18 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "style_lora_picker": {
         "quick_filter_tags": ["pit", "milkfactory", "murakami"],
     },
+    "character_card_picker": {
+        "quick_filter_tags": [
+            "resident_evil",
+            "final_fantasy",
+            "taimanin",
+            "tomb_raider",
+            "disney",
+            "kuroinu",
+            "street_fighter",
+            "kangoku",
+        ],
+    },
     "save_krea2": {
         "gallery_root": "D:/ai_galleries3/krea2",
         "default_mode": "character",
@@ -165,6 +177,26 @@ def get_style_lora_quick_filter_tags() -> list[str]:
     if tags:
         return tags
     return list(DEFAULT_CONFIG["style_lora_picker"]["quick_filter_tags"])
+
+
+def get_character_card_quick_filter_tags() -> list[str]:
+    """Return tag ids for Illustrious character card picker quick-filter chips from config."""
+    config = load_config()
+    section = config.get("character_card_picker")
+    raw = section.get("quick_filter_tags") if isinstance(section, dict) else []
+    if not isinstance(raw, list):
+        return list(DEFAULT_CONFIG["character_card_picker"]["quick_filter_tags"])
+    seen: set[str] = set()
+    tags: list[str] = []
+    for item in raw:
+        tag = str(item or "").strip().lower()
+        if not tag or tag in seen:
+            continue
+        seen.add(tag)
+        tags.append(tag)
+    if tags:
+        return tags
+    return list(DEFAULT_CONFIG["character_card_picker"]["quick_filter_tags"])
 
 
 def get_path_setting(key: str) -> str:

@@ -4,6 +4,7 @@ import { app } from "../../scripts/app.js";
 import { hideWidget, stopNodeDrag } from "./picker_ui.js";
 
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
+const ILLUSTRIOUS_STYLE_LORAS_NODE = "ArtsyStages_SelectIllustriousStyleLoras";
 const STAGE_CONTROL_NODE = "ArtsyStages_StageControl";
 const UPSCALE_BACKEND_CONTROL_NODE = "ArtsyStages_UpscaleBackendControl";
 const EYE_DETAIL_SETTINGS_NODE = "ArtsyStages_EyeDetailSettings";
@@ -188,22 +189,34 @@ function migrateEyeDetailSettingsWidgets(node) {
   }
 }
 
+function attachStyleWeightSlider(node) {
+  if (!widgetByName(node, "style_weight")) {
+    return;
+  }
+  loadStyles();
+  attachWeightSlider(node, "style_weight");
+}
+
 function attachStageSettingsUi(node) {
   migrateStageSettingsWidgets(node);
   if (node.__artsyStageSettingsUi) {
     attachWeightSlider(node, "char_weight");
     attachWeightSlider(node, "clothing_weight");
+    attachStyleWeightSlider(node);
     return;
   }
   node.__artsyStageSettingsUi = true;
   loadStyles();
   attachWeightSlider(node, "char_weight");
   attachWeightSlider(node, "clothing_weight");
+  attachStyleWeightSlider(node);
+  moveWidgetAfter(node, "style_weight_slider", "style_weight");
   const originalConfigure = node.onConfigure;
   node.onConfigure = function (...args) {
     const result = originalConfigure?.apply(this, args);
     this.__artsyWeightSlider_char_weight?.render?.();
     this.__artsyWeightSlider_clothing_weight?.render?.();
+    this.__artsyWeightSlider_style_weight?.render?.();
     return result;
   };
 }
@@ -213,6 +226,9 @@ app.registerExtension({
   async nodeCreated(node) {
     if (nodeClassName(node) === STAGE_SETTINGS_NODE) {
       attachStageSettingsUi(node);
+    }
+    if (nodeClassName(node) === ILLUSTRIOUS_STYLE_LORAS_NODE) {
+      attachStyleWeightSlider(node);
     }
     if (nodeClassName(node) === EYE_DETAIL_SETTINGS_NODE) {
       migrateEyeDetailSettingsWidgets(node);
@@ -227,6 +243,9 @@ app.registerExtension({
   async loadedGraphNode(node) {
     if (nodeClassName(node) === STAGE_SETTINGS_NODE) {
       attachStageSettingsUi(node);
+    }
+    if (nodeClassName(node) === ILLUSTRIOUS_STYLE_LORAS_NODE) {
+      attachStyleWeightSlider(node);
     }
     if (nodeClassName(node) === EYE_DETAIL_SETTINGS_NODE) {
       migrateEyeDetailSettingsWidgets(node);

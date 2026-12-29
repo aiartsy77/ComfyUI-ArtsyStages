@@ -243,6 +243,19 @@
   align-items: start;
 }
 
+.artsy-character-picker.artsy-character-queue-picker .artsy-card-row {
+  grid-template-columns: 28px 22px 42px 1fr auto;
+}
+
+.artsy-character-picker.artsy-character-queue-picker .artsy-card-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.artsy-character-picker .artsy-card-row.queued:not(.selected) {
+  background: #2a3440;
+}
+
 .artsy-character-picker .thumb {
   width: 36px;
   height: 36px;

@@ -16,6 +16,7 @@ from .style_cards import (
     load_substrate_card_choice,
     resolve_style_card_path,
     resolve_style_selection,
+    style_selection_with_weight_override,
 )
 
 STAGE_CHOICES = ("image", "polish", "upscale", "face")
@@ -236,6 +237,8 @@ def empty_stage_settings(stage: str = "image") -> dict[str, Any]:
         "extra": "",
         "override_style": False,
         "style_selection": "[]",
+        "override_style_weight": False,
+        "style_weight": 1.0,
         "override_style_prompt": False,
         "style_prompt": "",
         "override_cfg": False,
@@ -273,6 +276,8 @@ def normalize_stage_settings(settings: dict[str, Any] | None) -> dict[str, Any]:
             "extra": raw.get("extra") if isinstance(raw.get("extra"), str) else _as_text(raw.get("extra")),
             "override_style": _as_bool(raw.get("override_style")),
             "style_selection": _as_text(raw.get("style_selection")) or "[]",
+            "override_style_weight": _as_bool(raw.get("override_style_weight")),
+            "style_weight": _as_float(raw.get("style_weight"), 1.0),
             "override_style_prompt": _as_bool(raw.get("override_style_prompt")),
             "style_prompt": _as_text(raw.get("style_prompt")),
             "override_cfg": _as_bool(raw.get("override_cfg")),
@@ -330,6 +335,11 @@ def resolve_stage_values(
     style_selection = base_style_selection if isinstance(base_style_selection, dict) else {"entries": []}
     if resolved["override_style"]:
         style_selection = resolve_style_selection(resolved["style_selection"])
+    style_selection = style_selection_with_weight_override(
+        style_selection,
+        override=resolved["override_style_weight"],
+        weight=resolved["style_weight"],
+    )
     style_prompt_card = (
         base_style_prompt_card if isinstance(base_style_prompt_card, dict) else empty_style_prompt_card()
     )
@@ -458,6 +468,8 @@ class StageSettings:
                 "extra": ("STRING", {"default": "", "multiline": True}),
                 "override_style": ("BOOLEAN", {"default": False}),
                 "style_selection": ("STRING", {"default": "[]", "multiline": False}),
+                "override_style_weight": ("BOOLEAN", {"default": False}),
+                "style_weight": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
                 "override_style_prompt": ("BOOLEAN", {"default": False}),
                 "style_prompt": ("STRING", {"default": "", "multiline": False}),
                 "override_cfg": ("BOOLEAN", {"default": False}),
@@ -485,6 +497,8 @@ class StageSettings:
         extra: str = "",
         override_style: bool = False,
         style_selection: str = "[]",
+        override_style_weight: bool = False,
+        style_weight: float = 1.0,
         override_style_prompt: bool = False,
         style_prompt: str = "",
         override_cfg: bool = False,
@@ -505,6 +519,8 @@ class StageSettings:
                 "extra": extra,
                 "override_style": override_style,
                 "style_selection": style_selection,
+                "override_style_weight": override_style_weight,
+                "style_weight": style_weight,
                 "override_style_prompt": override_style_prompt,
                 "style_prompt": style_prompt,
                 "override_cfg": override_cfg,

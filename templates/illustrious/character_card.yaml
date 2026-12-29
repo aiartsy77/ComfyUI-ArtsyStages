@@ -3,6 +3,7 @@ name: ""
 lora: ""
 trigger: ""
 prefix: ""
+tags: []
 
 traits:
   eyes: ""

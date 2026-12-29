@@ -1548,9 +1548,13 @@ function moveWidgetToEnd(node, widgetName) {
 function orderStageSettingsPickers(node) {
   moveWidgetAfter(node, "substrate_picker", "substrate");
   moveWidgetAfter(node, "style_selection_selector", "style_selection");
+  moveWidgetAfter(node, "style_weight_slider", "style_weight");
   moveWidgetToEnd(node, "override_style");
   moveWidgetToEnd(node, "style_selection");
   moveWidgetToEnd(node, "style_selection_selector");
+  moveWidgetToEnd(node, "override_style_weight");
+  moveWidgetToEnd(node, "style_weight");
+  moveWidgetToEnd(node, "style_weight_slider");
   node.setDirtyCanvas(true, true);
 }
 

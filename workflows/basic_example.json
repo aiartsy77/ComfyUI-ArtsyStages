@@ -1,8 +1,8 @@
 {
   "id": "3f24edc5-bc82-4ec3-9cd7-b100a68807ef",
   "revision": 0,
-  "last_node_id": 29,
-  "last_link_id": 40,
+  "last_node_id": 30,
+  "last_link_id": 41,
   "nodes": [
     {
       "id": 1,
@@ -1431,6 +1431,41 @@
       "bgcolor": "#000"
     },
     {
+      "id": 30,
+      "type": "ArtsyStages_SelectIllustriousSaveMode",
+      "pos": [
+        -120.0,
+        -45.05898606026233
+      ],
+      "size": [
+        320,
+        58
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ArtsyStages_SelectIllustriousSaveMode"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "slot_index": 0,
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "Select Illustrious Save Mode",
+      "widgets_values": [
+        "collection"
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
       "id": 23,
       "type": "ArtsyStages_ResolveSavePath",
       "pos": [
@@ -1452,6 +1487,11 @@
           "name": "labels",
           "type": "SAVE_LABELS",
           "link": 30
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": 41
         }
       ],
       "outputs": [
@@ -1478,7 +1518,7 @@
       ],
       "title": "Resolve Save Path",
       "widgets_values": [
-        "collection",
+        "",
         "",
         "",
         ""
@@ -2073,6 +2113,14 @@
       13,
       0,
       "STRING"
+    ],
+    [
+      41,
+      30,
+      0,
+      23,
+      1,
+      "COMBO"
     ]
   ],
   "groups": [

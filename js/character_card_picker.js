@@ -3,9 +3,11 @@ import { api } from "../../scripts/api.js";
 import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
+  bindFilterChips,
   bindPreviewImage,
   bindSearchClear,
   confirmDelete,
+  confirmDialog,
   createChoiceButton,
   createLazyImageLoader,
   favoriteStarHtml,
@@ -27,7 +29,7 @@ const PICKER_CONFIGS = {
     dialogTitle: "Select character card",
     emptyDetail: "Click to choose, filter, or manage cards",
     configuredPathHint: "/cards/illustrious/characters",
-    templateHint: "from character_card.yaml: id, name, lora, trigger, traits, body, clothing, accessories, extra, and locations.",
+    templateHint: "from character_card.yaml: id, name, lora, trigger, tags, traits, body, clothing, accessories, extra, and locations.",
   },
   [KREA2_NODE_CLASS]: {
     nodeClass: KREA2_NODE_CLASS,
@@ -40,6 +42,8 @@ const PICKER_CONFIGS = {
 };
 
 const STYLE_ID = "artsy-stages-character-card-css";
+const QUEUE_SELECTION_WARN_COUNT = 10;
+const QUEUE_SELECTION_MAX_COUNT = 100;
 
 const characterPickerPrefsCache = {};
 
@@ -132,11 +136,65 @@ function bindCharacterThumb(image, { title } = {}) {
   bindPreviewImage(image, { title });
 }
 
+function characterQuickFilterTagList(catalog) {
+  return (catalog?.quick_filter_tags || [])
+    .map((tag) => String(tag || "").trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function characterLoraAuthors(cards) {
+  return [...new Set((cards || []).map((card) => String(card.lora_author || "").trim()).filter(Boolean))].sort(
+    (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }),
+  );
+}
+
+function mountCharacterQuickFilterChips(host, catalog) {
+  if (!host) {
+    return;
+  }
+  const tags = characterQuickFilterTagList(catalog);
+  const tagSet = new Set(tags);
+  for (const button of host.querySelectorAll("button[data-filter]")) {
+    const value = button.dataset.filter || "";
+    if (value && !tagSet.has(value)) {
+      button.remove();
+    }
+  }
+  for (const tag of tags) {
+    if (host.querySelector(`button[data-filter="${tag}"]`)) {
+      continue;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.filter = tag;
+    button.textContent = tag;
+    host.appendChild(button);
+  }
+}
+
+function matchesCharacterChipFilter(card, chipFilter) {
+  if (!chipFilter) {
+    return true;
+  }
+  const tags = (card.tags || []).map((tag) => String(tag).toLowerCase());
+  return tags.includes(chipFilter);
+}
+
 function matchesFilter(card, keyword) {
   if (!keyword) {
     return true;
   }
-  const haystack = [card.name, card.id, card.path, card.folder, card.filename, card.lora, card.trigger]
+  const haystack = [
+    card.name,
+    card.id,
+    card.path,
+    card.folder,
+    card.filename,
+    card.lora,
+    card.lora_author,
+    card.trigger,
+    (card.tags || []).join(" "),
+  ]
     .join(" ")
     .toLowerCase();
   return haystack.includes(keyword);
@@ -360,20 +418,48 @@ function attachPicker(node) {
         saveCharacterPickerPrefs(pickerConfig.nodeClass, {
           keyword: filterInput?.value || "",
           favoritesOnly,
+          chipFilter: chipFilter || "",
+          loraAuthor: creatorSelect ? creatorSelect.value : "",
+          queuePaths: queueSelectedPaths,
         });
       },
     });
 
+    const showFranchiseFilters = pickerConfig.nodeClass === ILLUSTRIOUS_NODE_CLASS;
+    const enableQueueSelection = pickerConfig.nodeClass === ILLUSTRIOUS_NODE_CLASS;
+    let queueSelectedPaths = Array.isArray(storedPrefs.queuePaths)
+      ? storedPrefs.queuePaths.map((path) => String(path || "").trim()).filter(Boolean)
+      : [];
     picker.innerHTML = `
       <div class="artsy-card-toolbar">
         <div class="artsy-search-wrap">
           <input type="search" placeholder="Filter cards" />
           <button type="button" class="artsy-search-clear" data-action="clear-search" title="Clear search" hidden aria-label="Clear search">×</button>
         </div>
+        ${
+          showFranchiseFilters
+            ? `<select class="artsy-filter-select" data-role="lora-author-filter" title="LoRA author folder">
+            <option value="">All LoRA authors</option>
+          </select>`
+            : ""
+        }
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
+      ${
+        showFranchiseFilters
+          ? `<div class="artsy-filter-chips" data-role="franchise-filters">
+          <button type="button" data-filter="">All</button>
+        </div>`
+          : ""
+      }
       <div class="artsy-card-actions">
+        ${
+          enableQueueSelection
+            ? `<button type="button" data-action="clear-queue-selection">Clear selection</button>
+        <button type="button" data-action="queue-selection">Queue Selection</button>`
+            : ""
+        }
         <button type="button" class="primary" data-action="new">New card</button>
         <button type="button" data-action="edit">Edit selected</button>
         <button type="button" class="danger" data-action="delete">Delete selected</button>
@@ -382,15 +468,37 @@ function attachPicker(node) {
       <div class="artsy-card-status">No card selected</div>
     `;
     picker.classList.add("artsy-character-picker");
+    if (enableQueueSelection) {
+      picker.classList.add("artsy-character-queue-picker");
+    }
 
     const filterInput = picker.querySelector('input[type="search"]');
     const listEl = picker.querySelector(".artsy-card-list");
     const statusEl = picker.querySelector(".artsy-card-status");
     const favoritesButton = picker.querySelector('[data-action="favorites"]');
+    const franchiseFilters = picker.querySelector('[data-role="franchise-filters"]');
+    const creatorSelect = picker.querySelector('[data-role="lora-author-filter"]');
     lazyThumbs = createLazyImageLoader({ root: listEl, rootMargin: "200px 0px" });
     let favoritesOnly = Boolean(storedPrefs.favoritesOnly);
+    let chipFilter = String(storedPrefs.chipFilter || "").trim().toLowerCase();
     filterInput.value = storedPrefs.keyword || "";
     favoritesButton.classList.toggle("primary", favoritesOnly);
+    if (creatorSelect && storedPrefs.loraAuthor) {
+      creatorSelect.dataset.pendingValue = storedPrefs.loraAuthor;
+    }
+    const quickFilterTagSet = new Set(characterQuickFilterTagList(catalog));
+    if (chipFilter && !quickFilterTagSet.has(chipFilter)) {
+      chipFilter = "";
+    }
+    const franchiseChipControls = franchiseFilters
+      ? bindFilterChips(franchiseFilters, {
+          value: chipFilter,
+          onChange: (next) => {
+            chipFilter = next;
+            render();
+          },
+        })
+      : null;
     bindSearchClear(picker.querySelector(".artsy-search-wrap"), filterInput, {
       onChange: () => {
         persistPickerPrefs();
@@ -401,9 +509,63 @@ function attachPicker(node) {
       saveCharacterPickerPrefs(pickerConfig.nodeClass, {
         keyword: filterInput.value,
         favoritesOnly,
+        chipFilter,
+        loraAuthor: creatorSelect ? creatorSelect.value : "",
+        queuePaths: queueSelectedPaths,
       });
     };
+    const queuePathSet = () => new Set(queueSelectedPaths);
+    const toggleQueuePath = (path, enabled) => {
+      const normalized = String(path || "").trim();
+      if (!normalized) {
+        return;
+      }
+      if (enabled) {
+        if (!queuePathSet().has(normalized)) {
+          queueSelectedPaths = [...queueSelectedPaths, normalized];
+        }
+      } else {
+        queueSelectedPaths = queueSelectedPaths.filter((item) => item !== normalized);
+      }
+      persistPickerPrefs();
+    };
+    const clearQueueSelection = () => {
+      queueSelectedPaths = [];
+      persistPickerPrefs();
+    };
+    const refreshCreatorFilterOptions = () => {
+      if (!creatorSelect) {
+        return;
+      }
+      const current = creatorSelect.value;
+      const authors = characterLoraAuthors(catalog.cards);
+      creatorSelect.innerHTML = [
+        `<option value="">All LoRA authors</option>`,
+        ...authors.map(
+          (author) => `<option value="${author.replace(/"/g, "&quot;")}">${author}</option>`,
+        ),
+      ].join("");
+      const pending = creatorSelect.dataset.pendingValue || "";
+      if (pending && authors.includes(pending)) {
+        creatorSelect.value = pending;
+        delete creatorSelect.dataset.pendingValue;
+      } else {
+        creatorSelect.value = authors.includes(current) ? current : "";
+      }
+    };
     const modal = { render: () => render() };
+    const afterCatalogRefresh = () => {
+      if (!showFranchiseFilters) {
+        return;
+      }
+      mountCharacterQuickFilterChips(franchiseFilters, catalog);
+      refreshCreatorFilterOptions();
+      franchiseChipControls?.setValue(chipFilter);
+    };
+    const refreshModalCatalog = async (options) => {
+      await refreshCatalog(modal, options);
+      afterCatalogRefresh();
+    };
 
     const renderEmpty = () => {
       listEl.innerHTML = "";
@@ -430,18 +592,31 @@ function attachPicker(node) {
     const updateSelectionStatus = () => {
       const current = selectedCard();
       const weightLabel = selectedWeightLabel(current, overrideWidget, weightWidget);
-      statusEl.textContent = current
-        ? `Selected: ${current.name || current.filename} (${current.path}) · ${weightLabel}`
+      const nodeLabel = current
+        ? `Node: ${current.name || current.filename} (${current.path}) · ${weightLabel}`
         : selectedPath()
-          ? `Selected: ${selectedPath()} · ${weightLabel}`
-          : "No card selected";
+          ? `Node: ${selectedPath()} · ${weightLabel}`
+          : "No character selected for node";
+      if (!enableQueueSelection) {
+        statusEl.textContent = nodeLabel.replace(/^Node: /, "Selected: ");
+        return;
+      }
+      const queueCount = queueSelectedPaths.length;
+      const queueLabel = queueCount
+        ? `Queue: ${queueCount} character${queueCount === 1 ? "" : "s"}`
+        : "Queue: none checked";
+      statusEl.textContent = `${nodeLabel} · ${queueLabel}`;
     };
 
     const buildCardRow = (card) => {
       const row = document.createElement("div");
-      row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
+      const queued = enableQueueSelection && queuePathSet().has(card.path);
+      row.className = "artsy-card-row"
+        + (card.path === selectedPath() ? " selected" : "")
+        + (queued ? " queued" : "");
       row.innerHTML = `
         ${favoriteStarHtml(card.favorite)}
+        ${enableQueueSelection ? `<input type="checkbox" ${queued ? "checked" : ""} title="Include in Queue Selection" />` : ""}
         ${characterThumbHtml(card)}
         <div class="meta">
           <div class="name">${card.name || card.filename}</div>
@@ -451,6 +626,13 @@ function attachPicker(node) {
       `;
       bindCharacterThumb(row.querySelector("img.thumb"), {
         title: card.name || card.filename || "Character LoRA preview",
+      });
+      const queueCheckbox = row.querySelector('input[type="checkbox"]');
+      queueCheckbox?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleQueuePath(card.path, queueCheckbox.checked);
+        row.classList.toggle("queued", queueCheckbox.checked);
+        updateSelectionStatus();
       });
       row.addEventListener("click", () => setSelectedPath(card.path, modal));
       row.addEventListener("dblclick", () => {
@@ -475,8 +657,15 @@ function attachPicker(node) {
       rowRenderJob?.cancel();
       persistPickerPrefs();
       const keyword = filterInput.value.trim().toLowerCase();
+      const loraAuthor = creatorSelect ? creatorSelect.value : "";
       const cards = (catalog.cards || []).filter((card) => {
         if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        if (loraAuthor && String(card.lora_author || "").trim() !== loraAuthor) {
+          return false;
+        }
+        if (chipFilter && !matchesCharacterChipFilter(card, chipFilter)) {
           return false;
         }
         return matchesFilter(card, keyword);
@@ -511,6 +700,7 @@ function attachPicker(node) {
     };
 
     filterInput.addEventListener("input", render);
+    creatorSelect?.addEventListener("change", render);
     favoritesButton.addEventListener("click", () => {
       favoritesOnly = !favoritesOnly;
       favoritesButton.classList.toggle("primary", favoritesOnly);
@@ -518,10 +708,13 @@ function attachPicker(node) {
       render();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
-      refreshCatalog(modal, { refresh: true }).catch((error) => {
+      refreshModalCatalog({ refresh: true }).catch((error) => {
         statusEl.textContent = error.message;
       });
     });
+    if (showFranchiseFilters) {
+      afterCatalogRefresh();
+    }
     picker.querySelector('[data-action="new"]').addEventListener("click", () => {
       openEditor({
         apiBase,
@@ -533,7 +726,7 @@ function attachPicker(node) {
         folders: catalog.folders || [],
         overwrite: false,
         onSaved: async (path) => {
-          await refreshCatalog(modal, { refresh: true });
+          await refreshModalCatalog({ refresh: true });
           setSelectedPath(path, modal);
         },
       });
@@ -558,11 +751,68 @@ function attachPicker(node) {
           folders: catalog.folders || [],
           overwrite: true,
           onSaved: async () => {
-            await refreshCatalog(modal, { refresh: true });
+            await refreshModalCatalog({ refresh: true });
           },
         });
       } catch (error) {
         statusEl.textContent = error.message;
+      }
+    });
+    picker.querySelector('[data-action="clear-queue-selection"]')?.addEventListener("click", () => {
+      clearQueueSelection();
+      modal.render();
+    });
+    const queueSelectionButton = picker.querySelector('[data-action="queue-selection"]');
+    queueSelectionButton?.addEventListener("click", async () => {
+      if (queueSelectionButton.disabled) {
+        return;
+      }
+      const knownPaths = new Set((catalog.cards || []).map((card) => card.path));
+      const toQueue = queueSelectedPaths.filter((path) => knownPaths.has(path));
+      if (!toQueue.length) {
+        statusEl.textContent = "Check one or more characters to queue.";
+        return;
+      }
+      const capped = toQueue.length > QUEUE_SELECTION_MAX_COUNT;
+      const pathsToRun = toQueue.slice(0, QUEUE_SELECTION_MAX_COUNT);
+      const count = pathsToRun.length;
+      if (count > QUEUE_SELECTION_WARN_COUNT) {
+        const parts = [
+          `Queue ${count} ComfyUI job(s)? Each run uses one checked character on this node.`,
+          capped
+            ? `You checked ${toQueue.length}; only the first ${QUEUE_SELECTION_MAX_COUNT} will be queued.`
+            : "",
+          "Other graph settings (prompt, seed, checkpoint, etc.) stay the same.",
+        ].filter(Boolean);
+        const confirmed = await confirmDialog({
+          title: "Queue selected characters?",
+          message: parts.join("\n\n"),
+          confirmLabel: `Queue ${count}`,
+          cancelLabel: "Cancel",
+        });
+        if (!confirmed) {
+          return;
+        }
+      }
+      const previousPath = selectedPath();
+      queueSelectionButton.disabled = true;
+      let queued = 0;
+      try {
+        for (const path of pathsToRun) {
+          queued += 1;
+          const card = (catalog.cards || []).find((item) => item.path === path);
+          statusEl.textContent = `Queuing ${queued}/${count}: ${card?.name || card?.filename || path}…`;
+          setSelectedPath(path, null);
+          await app.queuePrompt(0, 1);
+        }
+        const capNote = capped ? ` (capped at ${QUEUE_SELECTION_MAX_COUNT})` : "";
+        statusEl.textContent = `Queued ${count} job(s)${capNote}. Node selection restored.`;
+      } catch (error) {
+        statusEl.textContent = error.message || String(error);
+      } finally {
+        setSelectedPath(previousPath, modal);
+        queueSelectionButton.disabled = false;
+        modal.render();
       }
     });
     picker.querySelector('[data-action="delete"]').addEventListener("click", async () => {
@@ -589,7 +839,7 @@ function attachPicker(node) {
         if (cardWidget) {
           cardWidget.value = "";
         }
-        await refreshCatalog(modal, { refresh: true });
+        await refreshModalCatalog({ refresh: true });
       } catch (error) {
         statusEl.textContent = error.message;
       }
@@ -600,7 +850,7 @@ function attachPicker(node) {
     } else {
       listEl.innerHTML = `<div class="artsy-empty">Loading character cards…</div>`;
       statusEl.textContent = "Loading character cards…";
-      refreshCatalog(modal, { refresh: false }).catch((error) => {
+      refreshModalCatalog({ refresh: false }).catch((error) => {
         statusEl.textContent = error.message;
         renderEmpty();
       });

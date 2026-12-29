@@ -828,6 +828,34 @@ def resolve_style_selection(
     return {"entries": entries}
 
 
+def apply_global_style_weight(selection: dict[str, Any] | None, weight: float) -> dict[str, Any]:
+    """Return a copy of a style selection with the same weight on every entry."""
+    if not isinstance(selection, dict):
+        return {"entries": []}
+    uniform = _as_float(weight, 1.0)
+    entries: list[dict[str, Any]] = []
+    for item in selection.get("entries") or []:
+        if not isinstance(item, dict):
+            continue
+        copy = dict(item)
+        copy["weight"] = uniform
+        entries.append(copy)
+    return {"entries": entries}
+
+
+def style_selection_with_weight_override(
+    selection: dict[str, Any] | None,
+    *,
+    override: bool = False,
+    weight: float = 1.0,
+) -> dict[str, Any]:
+    """Apply a global style LoRA weight when override is enabled."""
+    base = selection if isinstance(selection, dict) else {"entries": []}
+    if not override:
+        return base
+    return apply_global_style_weight(base, weight)
+
+
 def apply_style_selection(stack: dict[str, Any], selection: dict[str, Any] | None) -> str:
     """Append resolved style LoRAs to a stack and return leftover trigger text."""
     leftovers: list[str] = []
@@ -917,29 +945,52 @@ class LoadSubstrateCard:
         return True
 
 
-def _make_select_style_loras_node(card_type: str, class_name: str, display_name: str) -> type:
+def _make_select_style_loras_node(
+    card_type: str,
+    class_name: str,
+    display_name: str,
+    *,
+    global_weight_override: bool = False,
+) -> type:
     """Create a style LoRA selector node for one card library."""
 
     class SelectStyleLorasNode:
         """Select one or more style LoRA cards and override weights per selection."""
 
         _card_type = card_type
+        _global_weight_override = global_weight_override
 
         @classmethod
         def INPUT_TYPES(cls) -> dict[str, Any]:
-            return {
-                "required": {
-                    "selection": ("STRING", {"default": "[]", "multiline": False}),
-                },
+            required: dict[str, Any] = {
+                "selection": ("STRING", {"default": "[]", "multiline": False}),
             }
+            if cls._global_weight_override:
+                required["override_style_weight"] = ("BOOLEAN", {"default": False})
+                required["style_weight"] = (
+                    "FLOAT",
+                    {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05},
+                )
+            return {"required": required}
 
         RETURN_TYPES = ("STYLE_SELECTION", "LORA_STACK", "STRING", "STRING")
         RETURN_NAMES = ("selection", "loras", "summary", "style_lora")
         FUNCTION = "select"
         CATEGORY = "ArtsyStages/LoRAs"
 
-        def select(self, selection: str = "[]") -> tuple[dict[str, Any], dict[str, Any], str, str]:
+        def select(
+            self,
+            selection: str = "[]",
+            override_style_weight: bool = False,
+            style_weight: float = 1.0,
+        ) -> tuple[dict[str, Any], dict[str, Any], str, str]:
             resolved = resolve_style_selection(selection, card_type=self._card_type)
+            if self._global_weight_override:
+                resolved = style_selection_with_weight_override(
+                    resolved,
+                    override=override_style_weight,
+                    weight=style_weight,
+                )
             stack = empty_lora_stack()
             apply_style_selection(stack, resolved)
             entries = [item for item in resolved.get("entries") or [] if isinstance(item, dict)]
@@ -949,11 +1000,11 @@ def _make_select_style_loras_node(card_type: str, class_name: str, display_name:
             return (resolved, stack, summary, style_lora or "vanilla")
 
         @classmethod
-        def IS_CHANGED(cls, selection: str = "[]") -> str:
+        def IS_CHANGED(cls, selection: str = "[]", **_kwargs: Any) -> str:
             return f"{selection}|{style_cards_mtime_token(selection, card_type=card_type)}"
 
         @classmethod
-        def VALIDATE_INPUTS(cls, selection: str = "[]") -> bool | str:
+        def VALIDATE_INPUTS(cls, selection: str = "[]", **_kwargs: Any) -> bool | str:
             try:
                 resolve_style_selection(selection, card_type=card_type)
             except (OSError, ValueError, json.JSONDecodeError) as exc:
@@ -969,6 +1020,7 @@ SelectIllustriousStyleLoras = _make_select_style_loras_node(
     "style",
     "SelectIllustriousStyleLoras",
     "Select Illustrious Style LoRAs",
+    global_weight_override=True,
 )
 SelectKrea2StyleLoras = _make_select_style_loras_node(
     "krea2_style",

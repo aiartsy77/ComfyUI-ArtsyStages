@@ -36,6 +36,18 @@ style_lora_picker:
     - milkfactory
     - murakami
 
+# Franchise tag chips in Select character card (matched to card tags).
+character_card_picker:
+  quick_filter_tags:
+    - resident_evil
+    - final_fantasy
+    - taimanin
+    - tomb_raider
+    - disney
+    - kuroinu
+    - street_fighter
+    - kangoku
+
 # Sidecar models for split checkpoint cards (Krea 2 DiT files in models/checkpoints).
 checkpoint_defaults:
   krea_2:
