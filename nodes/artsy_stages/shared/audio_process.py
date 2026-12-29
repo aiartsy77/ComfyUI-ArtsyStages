@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Any, Literal
 
 import torch
 
 logger = logging.getLogger("artsy_stages.audio")
 
 _DF_CACHE: tuple[Any, Any] | None = None
+DENOISE_METHODS = ("auto", "noisereduce", "deepfilter")
 
 
 def _resample(audio: dict, target_rate: int) -> dict:
@@ -22,14 +23,17 @@ def _resample(audio: dict, target_rate: int) -> dict:
     return {"waveform": comfy.audio.resample(waveform, rate, target_rate), "sample_rate": target_rate}
 
 
-def denoise_audio(audio: dict) -> dict:
-    """Run DeepFilterNet when the deepfilternet package is installed."""
+def _deepfilter_available() -> bool:
     try:
-        from df.enhance import enhance, init_df
-    except ImportError as exc:
-        raise ImportError(
-            "Install DeepFilterNet for AI denoise: pip install deepfilternet"
-        ) from exc
+        from df.enhance import enhance, init_df  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def _denoise_deepfilter(audio: dict) -> dict:
+    from df.enhance import enhance, init_df
+
     global _DF_CACHE
     if _DF_CACHE is None:
         model, state, _ = init_df()
@@ -46,6 +50,48 @@ def denoise_audio(audio: dict) -> dict:
     if target != 48_000:
         result = _resample(result, target)
     return result
+
+
+def _denoise_noisereduce(audio: dict, *, prop_decrease: float = 0.85) -> dict:
+    try:
+        import noisereduce as nr
+    except ImportError as exc:
+        raise ImportError(
+            "Install noisereduce for AI denoise: pip install noisereduce "
+            "(or install deepfilterlib wheels for DeepFilterNet on Windows)."
+        ) from exc
+    waveform = audio["waveform"].detach().cpu()
+    sample_rate = int(audio["sample_rate"])
+    channels: list[torch.Tensor] = []
+    for channel in waveform[0]:
+        reduced = nr.reduce_noise(
+            y=channel.numpy(),
+            sr=sample_rate,
+            stationary=False,
+            prop_decrease=float(prop_decrease),
+        )
+        channels.append(torch.from_numpy(reduced).float())
+    if not channels:
+        return audio
+    stacked = torch.stack(channels, dim=0).unsqueeze(0)
+    return {"waveform": stacked, "sample_rate": sample_rate}
+
+
+def denoise_audio(audio: dict, method: str = "auto", *, prop_decrease: float = 0.85) -> dict:
+    """Denoise using DeepFilterNet when available, otherwise noisereduce."""
+    mode: Literal["auto", "noisereduce", "deepfilter"] = (
+        method if method in DENOISE_METHODS else "auto"
+    )
+    if mode == "deepfilter":
+        return _denoise_deepfilter(audio)
+    if mode == "noisereduce":
+        return _denoise_noisereduce(audio, prop_decrease=prop_decrease)
+    if _deepfilter_available():
+        try:
+            return _denoise_deepfilter(audio)
+        except Exception as exc:
+            logger.warning("DeepFilterNet failed (%s); falling back to noisereduce.", exc)
+    return _denoise_noisereduce(audio, prop_decrease=prop_decrease)
 
 
 def _db_to_linear(db: float) -> float:

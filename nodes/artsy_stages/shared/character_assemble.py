@@ -141,8 +141,8 @@ def _breast_phrase(breast_size: str) -> str:
     return BREAST_NATURAL.get(key, f"{key} breasts")
 
 
-def assemble_character_description(data: dict[str, Any] | None) -> str:
-    """Turn flat trait keys into model-agnostic natural-language appearance text."""
+def assemble_face_description(data: dict[str, Any] | None) -> str:
+    """Eyes and skin only — for face detailer prompts (no hair or body)."""
     if not isinstance(data, dict):
         return ""
     face_bits: list[str] = []
@@ -152,9 +152,19 @@ def assemble_character_description(data: dict[str, Any] | None) -> str:
         face_bits.append(eyes)
     if skin:
         face_bits.append(skin)
+    if not face_bits:
+        return ""
+    return " and ".join(face_bits).capitalize() + "."
+
+
+def assemble_character_description(data: dict[str, Any] | None) -> str:
+    """Turn flat trait keys into model-agnostic natural-language appearance text."""
+    if not isinstance(data, dict):
+        return ""
     sentences: list[str] = []
-    if face_bits:
-        sentences.append(" and ".join(face_bits).capitalize())
+    face = assemble_face_description(data).rstrip(".")
+    if face:
+        sentences.append(face)
     hair = _hair_phrase(data)
     if hair:
         sentences.append(hair.capitalize())
@@ -162,6 +172,11 @@ def assemble_character_description(data: dict[str, Any] | None) -> str:
     if bust:
         sentences.append(bust.capitalize())
     return _join_natural(*sentences)
+
+
+def assemble_face_from_yaml(text: str) -> str:
+    """Parse trait YAML and return face-only natural-language text."""
+    return assemble_face_description(parse_character_yaml(text))
 
 
 def assemble_character_from_yaml(text: str) -> str:

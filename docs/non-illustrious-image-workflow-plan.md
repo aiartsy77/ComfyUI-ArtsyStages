@@ -162,7 +162,7 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 |------|------|
 | **Load Krea 2 Base Prompt Card** / **Load Krea 2 Style Prompt Card** | Read YAML from `cards/krea2/base_prompts` and `cards/krea2/style_prompts` (separate path keys from Illustrious loaders). |
 | **Assemble Simple Prompt Parts** | Maps style prompt card → `<style_prompt>` and scene text → `<extra>` without scene compose. |
-| **Assemble Prompt (Natural Language)** | Merges character appearance, outfit card, resolved scene text, style, and free extra → fills a base prompt card (default: all detail in `<extra>`). |
+| **Assemble Prompt (Natural Language)** | Trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)** → image `prompt` and `face_prompt` (eyes/skin + expression + style). |
 | **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
 | **Select Krea 2 Style LoRAs** + **Apply LoRA Stack** | Style LoRA cards from `cards/krea2/styles`; applied on MODEL/CLIP before encode. |
 | **Build Character Traits** | Flat YAML (`eyes`, `skin`, `hair_*`, `bangs`, `beautifully_styled`, `breast_size`) — catalog keys, not danbooru tags. |
@@ -170,7 +170,7 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 | **Compose Scene (Natural Language)** / **Resolve Scene (Natural Language)** | Combo picker over `cards/generic/{poses,perspectives,expressions}` (YAML with NL `prompt` fields). Same UX as Illustrious compose; no LoRA/OpenPose. |
 | **Load Generic * Card** | Optional single-card loaders for the generic scene libraries. |
 
-Wire **Build Character Traits** → **Assemble Character (NL)** → **Assemble Prompt (NL)**; **Build Outfit** → **Assemble Outfit (NL)** → same; **Compose Scene (NL)** → **Resolve Scene (NL)** `description` → same; load base + style cards into **Assemble Prompt (NL)**. Or use **Assemble Simple Prompt Parts** + **Fill Base Prompt** if you merge text manually.
+Wire **Build Character Traits** `character_yaml` → **Assemble Prompt (NL)**; **Build Outfit** → **Assemble Outfit (NL)** → `clothing`; **Compose Scene (NL)** → **Resolve Scene (NL)** → `pose`, `perspective`, `expression`; load base (+ optional face base) and style cards. Use `face_prompt` on FaceDetailer. **Assemble Character (NL)** is optional if you only pass YAML into assemble.
 
 Regenerate generic scene cards from Illustrious (skipping LoRA/OpenPose poses):
 

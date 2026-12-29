@@ -1,18 +1,15 @@
-"""Load, process, and save voice reference clips from the configured source folder."""
+"""Process and save voice reference clips (save path uses paths.source_root in config.yaml)."""
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 from typing import Any
 
-from ..shared.audio_io import ensure_mono, list_media_files, load_audio_file, write_audio_file
-from ..shared.audio_process import compress_and_maximize, denoise_audio
-from ..shared.config import get_source_root, resolve_voice_sample_path
+from ..shared.audio_io import ensure_mono, load_audio_file, write_audio_file
+from ..shared.audio_process import DENOISE_METHODS, compress_and_maximize, denoise_audio
+from ..shared.config import resolve_voice_sample_path
 
-UNSAFE_SEGMENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
 VOICE_FORMATS = ("flac", "wav", "mp3")
-PLACEHOLDER_FILE = "(add media under source_root in config.yaml)"
 
 
 def _as_text(value: Any) -> str:
@@ -34,68 +31,51 @@ def _as_bool(value: Any, default: bool = False) -> bool:
     return default
 
 
-def sanitize_sample_name(value: str, fallback: str = "sample") -> str:
-    text = UNSAFE_SEGMENT.sub("_", _as_text(value)).replace(" ", "_")
-    text = re.sub(r"_+", "_", text).strip(" ._")
-    return text or fallback
+def _video_path_from_input(video: Any) -> Path | None:
+    getter = getattr(video, "get_stream_source", None)
+    if not callable(getter):
+        return None
+    raw = getter()
+    if isinstance(raw, (str, Path)) and _as_text(raw):
+        return Path(raw).resolve()
+    return None
 
 
-def _source_file_choices() -> list[str]:
-    try:
-        root = get_source_root(create=False)
-    except (ValueError, OSError):
-        return [PLACEHOLDER_FILE]
-    files = list_media_files(root)
-    return files or [PLACEHOLDER_FILE]
+def _audio_from_video(video: Any) -> dict:
+    getter = getattr(video, "get_components", None)
+    if callable(getter):
+        components = getter()
+        audio = getattr(components, "audio", None)
+        if audio is not None:
+            return audio
+    path = _video_path_from_input(video)
+    if path is not None:
+        return load_audio_file(path)
+    raise ValueError("ExtractAudioFromVideo: could not read audio from the video input.")
 
 
-def _resolve_source_path(relative_path: str) -> Path:
-    text = _as_text(relative_path)
-    if not text or text == PLACEHOLDER_FILE:
-        raise ValueError("Choose a source audio or video file under paths.source_root in config.yaml.")
-    root = get_source_root(create=False)
-    candidate = (root / text.replace("\\", "/")).resolve()
-    root_resolved = root.resolve()
-    if candidate != root_resolved and root_resolved not in candidate.parents:
-        raise ValueError("Source file must stay inside the configured source_root directory.")
-    if not candidate.is_file():
-        raise FileNotFoundError(f"Source file not found: {candidate}")
-    return candidate
-
-
-class LoadSourceMedia:
-    """Load the audio track from a file under paths.source_root (audio or video)."""
+class ExtractAudioFromVideo:
+    """Decode the audio track from a ComfyUI VIDEO input."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "source_file": (cls.list_files(), {"tooltip": "Relative path under source_root from config.yaml."}),
+                "video": ("VIDEO",),
                 "force_mono": ("BOOLEAN", {"default": True}),
             },
         }
 
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
-    FUNCTION = "load"
+    FUNCTION = "extract"
     CATEGORY = "artsy_stages/audio"
 
-    @classmethod
-    def list_files(cls) -> list[str]:
-        return _source_file_choices()
-
-    def load(self, source_file: str, force_mono: bool = True) -> tuple[dict]:
-        audio = load_audio_file(_resolve_source_path(source_file))
+    def extract(self, video: Any, force_mono: bool = True) -> tuple[dict]:
+        audio = _audio_from_video(video)
         if force_mono:
             audio = ensure_mono(audio)
         return (audio,)
-
-    @classmethod
-    def IS_CHANGED(cls, source_file: str, **kwargs: Any) -> Any:
-        try:
-            return _resolve_source_path(source_file).stat().st_mtime
-        except (OSError, ValueError):
-            return float("nan")
 
 
 class TrimAudioRange:
@@ -142,7 +122,7 @@ class TrimAudioRange:
 
 
 class DenoiseAudio:
-    """Optional DeepFilterNet denoising (pip install deepfilternet)."""
+    """Optional AI denoising (noisereduce by default; DeepFilterNet when installed)."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -150,6 +130,24 @@ class DenoiseAudio:
             "required": {
                 "audio": ("AUDIO",),
                 "enabled": ("BOOLEAN", {"default": True}),
+                "method": (
+                    list(DENOISE_METHODS),
+                    {
+                        "default": "auto",
+                        "tooltip": "auto: DeepFilterNet if available, else noisereduce. "
+                        "noisereduce works on Windows without Rust builds.",
+                    },
+                ),
+                "strength": (
+                    "FLOAT",
+                    {
+                        "default": 0.85,
+                        "min": 0.0,
+                        "max": 1.0,
+                        "step": 0.05,
+                        "tooltip": "Noise reduction amount for noisereduce (prop_decrease).",
+                    },
+                ),
             },
         }
 
@@ -158,10 +156,10 @@ class DenoiseAudio:
     FUNCTION = "process"
     CATEGORY = "artsy_stages/audio"
 
-    def process(self, audio: dict, enabled: bool = True) -> tuple[dict]:
+    def process(self, audio: dict, enabled: bool = True, method: str = "auto", strength: float = 0.85) -> tuple[dict]:
         if not _as_bool(enabled):
             return (audio,)
-        return (denoise_audio(audio),)
+        return (denoise_audio(audio, method=method, prop_decrease=float(strength)),)
 
 
 class CompressMaximizeAudio:
@@ -273,7 +271,7 @@ class SaveVoiceSample:
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
-    "ArtsyStages_LoadSourceMedia": LoadSourceMedia,
+    "ArtsyStages_ExtractAudioFromVideo": ExtractAudioFromVideo,
     "ArtsyStages_TrimAudioRange": TrimAudioRange,
     "ArtsyStages_DenoiseAudio": DenoiseAudio,
     "ArtsyStages_CompressMaximizeAudio": CompressMaximizeAudio,
@@ -282,7 +280,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_LoadSourceMedia": "Load Source Media",
+    "ArtsyStages_ExtractAudioFromVideo": "Extract Audio From Video",
     "ArtsyStages_TrimAudioRange": "Trim Audio Range",
     "ArtsyStages_DenoiseAudio": "Denoise Audio (AI)",
     "ArtsyStages_CompressMaximizeAudio": "Compress And Maximize Audio",

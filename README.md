@@ -65,7 +65,7 @@ config.yaml             Pack paths and save naming
 | `workflows/sampler_upscale_face.json` | Shorter upscale + face path |
 | `workflows/image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image_krea_2_face_upscale.md)) |
 | `workflows/sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
-| `workflows/voice_sample.json` | Trim, denoise, master, and save voice clips from `paths.source_root` to `source_samples/<name>` |
+| `workflows/voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise/master, save voice clips to `source_samples/<name>` under `paths.source_root` |
 
 The main graph is very large (~30k lines). Before editing it, read **`workflows/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
 

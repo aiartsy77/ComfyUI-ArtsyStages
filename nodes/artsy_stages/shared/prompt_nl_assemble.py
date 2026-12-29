@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from .character_assemble import _join_natural
+from .character_assemble import (
+    _eyes_phrase,
+    _hair_phrase,
+    _join_natural,
+    _skin_phrase,
+    assemble_character_description,
+    assemble_face_description,
+    parse_character_yaml,
+)
 
 
 def _as_text(value: Any) -> str:
@@ -39,54 +47,59 @@ def clothing_description_from_card(
     )
 
 
-def scene_description_block(
-    scene_description: str = "",
-    *,
-    pose: str = "",
-    perspective: str = "",
-    expression: str = "",
-) -> str:
-    """Prefer a resolved scene `description`; otherwise join pose/perspective/expression."""
-    combined = _as_text(scene_description)
-    if combined:
-        return combined
-    return _join_natural(pose, perspective, expression)
+def _trait_fields_from_yaml(character_yaml: str) -> dict[str, str]:
+    data = parse_character_yaml(character_yaml)
+    if not data:
+        return {"eyecolor": "", "skin": "", "hair": ""}
+    hair = _hair_phrase(data)
+    return {
+        "eyecolor": _eyes_phrase(_as_text(data.get("eyes"))),
+        "skin": _skin_phrase(_as_text(data.get("skin"))),
+        "hair": hair.capitalize() if hair else "",
+    }
 
 
 def build_natural_language_prompt_parts(
     *,
-    character_description: str = "",
+    character_yaml: str = "",
     clothing_card: dict[str, Any] | None = None,
-    scene_description: str = "",
     pose: str = "",
     perspective: str = "",
     expression: str = "",
     style_prompt: str = "",
     extra: str = "",
-    merge_all_into_extra: bool = True,
 ) -> dict[str, str]:
     """Build PROMPT_PARTS-compatible fields for natural-language base templates."""
-    character = _as_text(character_description)
+    traits = _trait_fields_from_yaml(character_yaml)
+    character = assemble_character_description(parse_character_yaml(character_yaml))
     clothing = clothing_description_from_card(clothing_card)
-    scene = scene_description_block(
-        scene_description,
-        pose=pose,
-        perspective=perspective,
-        expression=expression,
-    )
+    pose_text = _as_text(pose)
+    perspective_text = _as_text(perspective)
+    expression_text = _as_text(expression)
     free_extra = _as_text(extra)
     style = _as_text(style_prompt)
-    if merge_all_into_extra:
-        merged_extra = _join_natural(character, clothing, scene, free_extra)
-    else:
-        merged_extra = _join_natural(scene, free_extra)
+    merged_extra = _join_natural(character, clothing, pose_text, perspective_text, expression_text, free_extra)
     return {
         "style_prompt": style,
         "character": character,
         "clothing": clothing,
         "footwear": _as_text(_clothing_block(clothing_card).get("footwear")),
-        "pose": _as_text(pose),
-        "perspective": _as_text(perspective),
-        "expression": _as_text(expression),
+        "pose": pose_text,
+        "perspective": perspective_text,
+        "expression": expression_text,
+        "eyecolor": traits["eyecolor"],
+        "skin": traits["skin"],
+        "hair": traits["hair"],
         "extra": merged_extra,
     }
+
+
+def build_face_natural_language_prompt(
+    *,
+    character_yaml: str = "",
+    expression: str = "",
+    style_prompt: str = "",
+) -> str:
+    """Face detailer text: style, eyes/skin from traits YAML, and expression (no hair or body)."""
+    face = assemble_face_description(parse_character_yaml(character_yaml))
+    return _join_natural(_as_text(style_prompt), face, _as_text(expression))

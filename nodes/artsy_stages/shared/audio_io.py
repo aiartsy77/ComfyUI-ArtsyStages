@@ -11,31 +11,6 @@ import torch
 
 logger = logging.getLogger("artsy_stages.audio")
 
-AUDIO_EXTENSIONS = {
-    ".wav",
-    ".mp3",
-    ".ogg",
-    ".flac",
-    ".aiff",
-    ".aif",
-    ".m4a",
-    ".aac",
-    ".wma",
-}
-VIDEO_EXTENSIONS = {
-    ".mp4",
-    ".mkv",
-    ".mov",
-    ".webm",
-    ".avi",
-    ".m4v",
-    ".mpeg",
-    ".mpg",
-    ".wmv",
-}
-MEDIA_EXTENSIONS = AUDIO_EXTENSIONS | VIDEO_EXTENSIONS
-
-
 def f32_pcm(wav: torch.Tensor) -> torch.Tensor:
     """Convert integer PCM to float32 in [-1, 1]."""
     if wav.dtype.is_floating_point:
@@ -68,25 +43,6 @@ def load_audio_file(filepath: Path) -> dict[str, torch.Tensor | int]:
         waveform = torch.cat(frames, dim=1)
         waveform = f32_pcm(waveform)
         return {"waveform": waveform.unsqueeze(0), "sample_rate": sample_rate}
-
-
-def list_media_files(root: Path, *, recursive: bool = True) -> list[str]:
-    """Return pack-relative-style paths for media files under root."""
-    if not root.is_dir():
-        return []
-    paths: list[str] = []
-    iterator = root.rglob("*") if recursive else root.iterdir()
-    for item in iterator:
-        if not item.is_file():
-            continue
-        if item.suffix.lower() not in MEDIA_EXTENSIONS:
-            continue
-        try:
-            rel = item.relative_to(root).as_posix()
-        except ValueError:
-            rel = item.as_posix()
-        paths.append(rel)
-    return sorted(set(paths))
 
 
 def ensure_mono(audio: dict) -> dict:
