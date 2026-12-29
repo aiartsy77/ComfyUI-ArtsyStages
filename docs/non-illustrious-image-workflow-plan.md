@@ -171,7 +171,7 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 | **Load Krea 2 Base Prompt Card** / **Load Krea 2 Style Prompt Card** | Read YAML from `cards/krea2/base_prompts` and `cards/krea2/style_prompts` (separate path keys from Illustrious loaders). |
 | **Assemble Simple Prompt Parts** | Maps style prompt card → `<style_prompt>` and scene text → `<extra>` without scene compose. |
 | **Select Krea 2 Character** → **Assemble Character Prompt (NL)** | Optional character card from `cards/krea2/characters`; merged character LoRA on `loras` output. Trait YAML and clothing inputs override card fields when connected. |
-| **Assemble Character Prompt (Natural Language)** | Character card and/or trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)**; optional location card and style `LORA_STACK` → image `prompt`, `face_prompt`, and merged `loras` (character + location background LoRA + style LoRAs) for **Apply LoRA Stack**. |
+| **Assemble Character Prompt (Natural Language)** | Character card and/or trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)**; optional location card and style `LORA_STACK` → image `prompt`, `face_prompt`, and merged `loras` (character + location background LoRA + style LoRAs) for **Apply LoRA Stack**. Footwear is left out of the clothing text when the perspective crops the feet (cowboy shot, close-up, portrait, waist-up, medium shot). |
 | **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
 | **Select Krea 2 Style LoRAs** → **Assemble Character Prompt (NL)** `style_loras` | Style LoRA cards from `cards/krea2/styles`; merged on the assemble `loras` output, then **Apply LoRA Stack** on MODEL/CLIP before encode. |
 | **Select Krea 2 Location** → **Assemble Character Prompt (NL)** | Location cards from `cards/krea2/locations`; **None** is the default and means no location prompt or background LoRA. Wire `location_card` + `location` text; background LoRA is included on the assemble `loras` output. |
@@ -244,7 +244,7 @@ Do not hard-code `CheckpointLoaderSimple` filenames on these workflows. Put new 
 
 Krea 2 checkpoint cards in `cards/krea2/checkpoints/`: Hyphoria, official Turbo, Krexplicit, Luxurious cartoon, Moody Mix V8.
 
-Krea 2 style LoRA cards mirror files under ComfyUI `models/loras/krea2/style/` (Pixar, Pure Pixar 3D, 3D Fairytales, 3D Render, General Butch, Hentai Studio Quality).
+Krea 2 style LoRA cards mirror files under ComfyUI `models/loras/krea2/style/` (Pixar, Pure Pixar 3D, 3D Fairytales, 3D Render, General Butch, Hentai Studio Quality, Jamaican Pit Style, Milk Factory Style, Pooxy Style, SleepyGimp Comic Style, Tell Style).
 
 ## Checklist
 

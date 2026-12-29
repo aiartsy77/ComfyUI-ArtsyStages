@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from .character_assemble import (
@@ -15,6 +16,37 @@ from .character_assemble import (
 )
 from ..generic.loras import add_lora_text, empty_lora_stack
 from ..generic.prompts import parts_from_character
+
+_FOOTWEAR_IN_VIEW_TAGS = frozenset({"full_body"})
+_FOOTWEAR_OUT_OF_VIEW_TAGS = frozenset(
+    {
+        "close_up",
+        "cowboy_shot",
+        "face",
+        "medium_shot",
+        "portrait",
+        "upper_body",
+        "waist_up",
+    }
+)
+_FOOTWEAR_OUT_OF_VIEW_RE = re.compile(
+    r"\b("
+    r"cowboy[\s_-]?shot|"
+    r"close[\s_-]?up|"
+    r"closeup|"
+    r"close frontal|"
+    r"close range|"
+    r"portrait|"
+    r"waist[\s_-]?up|"
+    r"upper[\s_-]?body|"
+    r"medium[\s_-]?shot|"
+    r"head[\s_-]?shot|"
+    r"bust[\s_-]?shot|"
+    r"mid[\s_-]?thigh|"
+    r"knee to head"
+    r")\b",
+    re.IGNORECASE,
+)
 
 
 def _as_text(value: Any) -> str:
@@ -30,21 +62,69 @@ def _clothing_block(card: dict[str, Any] | None) -> dict[str, Any]:
     return nested if isinstance(nested, dict) else {}
 
 
+def _normalize_match_text(value: str) -> str:
+    return re.sub(r"\s+", " ", _as_text(value)).casefold()
+
+
+def _perspective_card_for_text(perspective: str) -> dict[str, Any] | None:
+    """Match resolved perspective text or a card id against generic perspective cards."""
+    wanted = _normalize_match_text(perspective)
+    if not wanted:
+        return None
+    try:
+        from ..generic.scene_cards import index_scene_cards
+
+        index = index_scene_cards("generic_perspective")
+    except (OSError, ValueError):
+        return None
+    for card in index.values():
+        if _as_text(card.get("kind")).lower() == "group":
+            continue
+        card_id = _normalize_match_text(_as_text(card.get("id")))
+        prompt = _normalize_match_text(_as_text(card.get("prompt")))
+        if wanted == card_id or (prompt and wanted == prompt):
+            return card
+    return None
+
+
+def footwear_visible_for_perspective(perspective: str) -> bool:
+    """Return False when the shot crops the feet out of frame."""
+    text = _as_text(perspective)
+    if not text:
+        return True
+    card = _perspective_card_for_text(text)
+    tags = {_as_text(tag).lower() for tag in (card.get("tags") or [])} if card else set()
+    if tags & _FOOTWEAR_IN_VIEW_TAGS:
+        return True
+    if tags & _FOOTWEAR_OUT_OF_VIEW_TAGS:
+        return False
+    haystack = text
+    if card:
+        haystack = f"{_as_text(card.get('id'))} {_as_text(card.get('prompt'))} {text}"
+    if _FOOTWEAR_OUT_OF_VIEW_RE.search(haystack):
+        return False
+    if re.search(r"\bfull[\s_-]?body\b|\bhead to toe\b", haystack, re.IGNORECASE):
+        return True
+    return True
+
+
 def clothing_description_from_card(
     card: dict[str, Any] | None,
     *,
     include_rear: bool = True,
+    include_footwear: bool = True,
 ) -> str:
     """Join natural-language clothing slots from a CLOTHING_CARD."""
     block = _clothing_block(card)
     rear = _as_text(block.get("extra_rear")) if include_rear else ""
+    footwear = _as_text(block.get("footwear")) if include_footwear else ""
     card_extra = _as_text(card.get("extra")) if isinstance(card, dict) else ""
     return _join_natural(
         _as_text(block.get("upper_body")),
         _as_text(block.get("lower_body")),
         _as_text(block.get("extra_front")),
         rear,
-        _as_text(block.get("footwear")),
+        footwear,
         card_extra,
     )
 
@@ -133,7 +213,8 @@ def build_natural_language_prompt_parts(
         clothing_source = character_card
     else:
         clothing_source = None
-    clothing = clothing_description_from_card(clothing_source)
+    include_footwear = footwear_visible_for_perspective(perspective)
+    clothing = clothing_description_from_card(clothing_source, include_footwear=include_footwear)
     pose_text = _as_text(pose)
     perspective_text = _as_text(perspective)
     expression_text = _as_text(expression)
@@ -149,11 +230,12 @@ def build_natural_language_prompt_parts(
         location_text,
         free_extra,
     )
+    footwear = _as_text(_clothing_block(clothing_source).get("footwear")) if include_footwear else ""
     return {
         "style_prompt": style,
         "character": character,
         "clothing": clothing,
-        "footwear": _as_text(_clothing_block(clothing_source).get("footwear")),
+        "footwear": footwear,
         "pose": pose_text,
         "perspective": perspective_text,
         "expression": expression_text,

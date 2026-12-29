@@ -43,7 +43,7 @@ class AssembleNaturalLanguageCharacterPrompt:
                     {
                         "default": "",
                         "multiline": False,
-                        "tooltip": "From Resolve Scene (Natural Language).",
+                        "tooltip": "From Resolve Scene (Natural Language). Footwear is omitted when this framing crops the feet, such as a cowboy shot or close-up.",
                     },
                 ),
                 "expression": (
