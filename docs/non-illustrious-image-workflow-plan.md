@@ -162,7 +162,7 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 |------|------|
 | **Load Krea 2 Base Prompt Card** / **Load Krea 2 Style Prompt Card** | Read YAML from `cards/krea2/base_prompts` and `cards/krea2/style_prompts` (separate path keys from Illustrious loaders). |
 | **Assemble Simple Prompt Parts** | Maps style prompt card → `<style_prompt>` and scene text → `<extra>` without scene compose. |
-| **Assemble Prompt (Natural Language)** | Trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)** → image `prompt` and `face_prompt` (eyes/skin + expression + style). |
+| **Assemble Character Prompt (Natural Language)** | Trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)** → image `prompt` and `face_prompt` (eyes/skin + expression + style). |
 | **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
 | **Select Krea 2 Style LoRAs** + **Apply LoRA Stack** | Style LoRA cards from `cards/krea2/styles`; applied on MODEL/CLIP before encode. |
 | **Build Character Traits** | Flat YAML (`eyes`, `skin`, `hair_*`, `bangs`, `beautifully_styled`, `breast_size`) — catalog keys, not danbooru tags. |

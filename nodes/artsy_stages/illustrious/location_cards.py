@@ -707,5 +707,5 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_SelectLocation": "Select Location",
+    "ArtsyStages_SelectLocation": "Select Location (Illustrious)",
 }

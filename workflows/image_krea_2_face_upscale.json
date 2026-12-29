@@ -5943,7 +5943,7 @@
     },
     {
       "id": 158,
-      "type": "ArtsyStages_AssembleNaturalLanguagePrompt",
+      "type": "ArtsyStages_AssembleNaturalLanguageCharacterPrompt",
       "pos": [
         3103.0915188480985,
         -1653.244901897443
@@ -5958,7 +5958,7 @@
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "3333a35f6f1b6051dc7365e7781c95150c9c3f51",
-        "Node name for S&R": "ArtsyStages_AssembleNaturalLanguagePrompt"
+        "Node name for S&R": "ArtsyStages_AssembleNaturalLanguageCharacterPrompt"
       },
       "inputs": [
         {

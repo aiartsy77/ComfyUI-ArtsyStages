@@ -18,7 +18,7 @@ from .prompts import (
 from .scene_cards import style_prompt_card_text
 
 
-class AssembleNaturalLanguagePrompt:
+class AssembleNaturalLanguageCharacterPrompt:
     """Merge NL traits, outfit, and scene parts into image and face prompts."""
 
     @classmethod
@@ -124,9 +124,9 @@ class AssembleNaturalLanguagePrompt:
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
-    "ArtsyStages_AssembleNaturalLanguagePrompt": AssembleNaturalLanguagePrompt,
+    "ArtsyStages_AssembleNaturalLanguageCharacterPrompt": AssembleNaturalLanguageCharacterPrompt,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_AssembleNaturalLanguagePrompt": "Assemble Prompt (Natural Language)",
+    "ArtsyStages_AssembleNaturalLanguageCharacterPrompt": "Assemble Character Prompt (Natural Language)",
 }
