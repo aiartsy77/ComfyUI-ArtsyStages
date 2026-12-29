@@ -14,7 +14,59 @@ import {
   updateChoiceButton,
 } from "./picker_ui.js";
 
-const NODE_CLASS = "ArtsyStages_SelectLocation";
+const ILLUSTRIOUS_NODE_CLASS = "ArtsyStages_SelectLocation";
+const KREA2_NODE_CLASS = "ArtsyStages_SelectKrea2Location";
+
+const PICKER_CONFIGS = {
+  [ILLUSTRIOUS_NODE_CLASS]: {
+    nodeClass: ILLUSTRIOUS_NODE_CLASS,
+    apiBase: "/artsy_stages/location_cards",
+    dialogTitle: "Select location",
+    emptyName: "Character locations",
+    emptyDetail: "Click to choose a location card, or keep the character card list",
+    configuredPathHint: "/cards/illustrious/locations",
+    showCharacterButton: true,
+    kindFilters: [
+      ["", "All"],
+      ["singular", "Singular"],
+      ["lora", "LoRA"],
+    ],
+    matchesKind: (card, kind) => {
+      if (kind === "singular") {
+        return isSingularLocation(card);
+      }
+      if (kind === "lora") {
+        return isLoraLocation(card);
+      }
+      return true;
+    },
+  },
+  [KREA2_NODE_CLASS]: {
+    nodeClass: KREA2_NODE_CLASS,
+    apiBase: "/artsy_stages/krea2_location_cards",
+    dialogTitle: "Select Krea 2 location",
+    emptyName: "None",
+    emptyDetail: "No location card",
+    configuredPathHint: "/cards/krea2/locations",
+    showCharacterButton: false,
+    allowNone: true,
+    kindFilters: [
+      ["", "All"],
+      ["prompt", "Prompt"],
+      ["lora", "LoRA"],
+    ],
+    matchesKind: (card, kind) => {
+      if (kind === "prompt") {
+        return !isLoraLocation(card);
+      }
+      if (kind === "lora") {
+        return isLoraLocation(card);
+      }
+      return true;
+    },
+  },
+};
+
 const STYLE_IDS = {
   base: "artsy-stages-character-card-css",
   scene: "artsy-stages-scene-card-css",
@@ -69,16 +121,6 @@ function locationBadges(card) {
     badges.unshift("lora");
   }
   return badges;
-}
-
-function matchesLocationKind(card, kind) {
-  if (kind === "singular") {
-    return isSingularLocation(card);
-  }
-  if (kind === "lora") {
-    return isLoraLocation(card);
-  }
-  return true;
 }
 
 function matchesFilter(card, keyword) {
@@ -157,7 +199,7 @@ function fillForm(editor, card) {
   setValue("notes", card.notes || "");
 }
 
-function openEditor({ title, path, folder, filename, card, yamlText, catalog, overwrite, onSaved }) {
+function openEditor({ title, path, folder, filename, card, yamlText, catalog, overwrite, onSaved, apiBase }) {
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
   const editor = document.createElement("div");
@@ -226,7 +268,7 @@ function openEditor({ title, path, folder, filename, card, yamlText, catalog, ov
     try {
       if (tab === "yaml" && activeTab === "form") {
         currentCard = collectForm(editor);
-        const preview = await apiJson("/artsy_stages/location_cards/preview", {
+        const preview = await apiJson(`${apiBase}/preview`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ card: currentCard }),
@@ -234,7 +276,7 @@ function openEditor({ title, path, folder, filename, card, yamlText, catalog, ov
         yamlInput.value = preview.yaml || "";
         currentCard = preview.card || currentCard;
       } else if (tab === "form" && activeTab === "yaml") {
-        const preview = await apiJson("/artsy_stages/location_cards/preview", {
+        const preview = await apiJson(`${apiBase}/preview`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ yaml: yamlInput.value }),
@@ -276,7 +318,7 @@ function openEditor({ title, path, folder, filename, card, yamlText, catalog, ov
       } else {
         payload.card = collectForm(editor);
       }
-      const saved = await apiJson("/artsy_stages/location_cards/item", {
+      const saved = await apiJson(`${apiBase}/item`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -293,7 +335,7 @@ function openEditor({ title, path, folder, filename, card, yamlText, catalog, ov
   document.body.appendChild(backdrop);
 }
 
-function attachPicker(node) {
+function attachPicker(node, config) {
   if (node.__artsyLocationPicker) {
     return;
   }
@@ -320,16 +362,19 @@ function attachPicker(node) {
   };
   let pickerOpen = false;
 
+  const allowNone = Boolean(config.allowNone);
+  const isNoneValue = (value) => allowNone && (!value || String(value).trim().toLowerCase() === "none");
   const selectedPath = () => (cardWidget ? String(cardWidget.value || "") : "");
   const selectedCard = () => (catalog.cards || []).find((card) => card.path === selectedPath());
 
   const renderChoice = () => {
     const current = selectedCard();
+    const noneSelected = isNoneValue(selectedPath());
     updateChoiceButton(choiceButton, {
-      name: current?.name || current?.filename || selectedPath(),
-      detail: current ? current.path : selectedPath(),
-      emptyName: "Character locations",
-      emptyDetail: "Click to choose a location card, or keep the character card list",
+      name: noneSelected ? "None" : current?.name || current?.filename || selectedPath(),
+      detail: noneSelected ? config.emptyDetail : current ? current.path : selectedPath(),
+      emptyName: config.emptyName,
+      emptyDetail: config.emptyDetail,
     });
   };
 
@@ -345,7 +390,7 @@ function attachPicker(node) {
   };
 
   const refreshCatalog = async (modal, { refresh = false } = {}) => {
-    catalog = await fetchCardCatalog("/artsy_stages/location_cards", apiJson, {
+    catalog = await fetchCardCatalog(config.apiBase, apiJson, {
       includeTemplate: refresh || !catalog.template_yaml,
       refresh,
     });
@@ -361,12 +406,15 @@ function attachPicker(node) {
     }
     pickerOpen = true;
     const { picker, close: closeModal } = openPickerDialog({
-      title: "Select location",
+      title: config.dialogTitle,
       onClose: () => {
         pickerOpen = false;
       },
     });
 
+    const kindFilterButtons = config.kindFilters
+      .map(([value, label]) => `<button type="button" data-filter="${value}">${label}</button>`)
+      .join("");
     picker.innerHTML = `
       <div class="artsy-card-toolbar">
         <input type="search" placeholder="Filter location cards" />
@@ -374,14 +422,12 @@ function attachPicker(node) {
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
       <div class="artsy-filter-chips" data-role="kind-filters">
-        <button type="button" data-filter="">All</button>
-        <button type="button" data-filter="singular">Singular</button>
-        <button type="button" data-filter="lora">LoRA</button>
+        ${kindFilterButtons}
       </div>
       <div class="artsy-card-actions">
         <button type="button" class="primary" data-action="new">New card</button>
         <button type="button" data-action="edit">Edit selected</button>
-        <button type="button" data-action="character">Use character locations</button>
+        ${config.showCharacterButton ? '<button type="button" data-action="character">Use character locations</button>' : ""}
         <button type="button" class="danger" data-action="delete">Delete selected</button>
       </div>
       <div class="artsy-card-list"></div>
@@ -404,8 +450,30 @@ function attachPicker(node) {
       },
     });
 
+    const appendNoneRow = () => {
+      const row = document.createElement("div");
+      row.className = "artsy-card-row" + (isNoneValue(selectedPath()) ? " selected" : "");
+      row.innerHTML = `
+        <div></div>
+        <div class="meta">
+          <div class="name">None</div>
+          <div class="path">No location card</div>
+        </div>
+        <div class="path">none</div>
+      `;
+      row.addEventListener("click", () => setSelectedPath("None", modal));
+      row.addEventListener("dblclick", () => {
+        setSelectedPath("None", modal);
+        closeModal();
+      });
+      listEl.appendChild(row);
+    };
+
     const renderEmpty = () => {
       listEl.innerHTML = "";
+      if (allowNone) {
+        appendNoneRow();
+      }
       const empty = document.createElement("div");
       empty.className = "artsy-empty";
       empty.innerHTML = [
@@ -415,9 +483,9 @@ function attachPicker(node) {
         `<code>${catalog.config_file || "config.yaml"}</code>`,
         "",
         "Set:",
-        "<code>paths.location_cards: /cards/illustrious/locations</code>",
+        `<code>paths.${config.nodeClass === KREA2_NODE_CLASS ? "krea2_location_cards" : "location_cards"}: ${config.configuredPathHint}</code>`,
         "",
-        `Current setting: <code>${catalog.configured_path || "/cards/illustrious/locations"}</code>`,
+        `Current setting: <code>${catalog.configured_path || config.configuredPathHint}</code>`,
         `Resolved folder: <code>${catalog.directory || ""}</code>`,
         "",
         "Add .yaml/.yml cards, or click <b>New card</b>.",
@@ -431,17 +499,21 @@ function attachPicker(node) {
         if (favoritesOnly && !card.favorite) {
           return false;
         }
-        if (!matchesLocationKind(card, kindFilter)) {
+        if (!config.matchesKind(card, kindFilter)) {
           return false;
         }
         return matchesFilter(card, keyword);
       });
+      const showNone = allowNone && (!keyword || "none".includes(keyword) || "no location card".includes(keyword));
       if (!(catalog.cards || []).length) {
         renderEmpty();
-      } else if (!cards.length) {
+      } else if (!cards.length && !showNone) {
         listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
       } else {
         listEl.innerHTML = "";
+        if (showNone) {
+          appendNoneRow();
+        }
         for (const card of cards) {
           const row = document.createElement("div");
           row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
@@ -460,7 +532,7 @@ function attachPicker(node) {
             closeModal();
           });
           bindFavoriteStar(row.querySelector(".star"), card, {
-            toggle: (_card, favorite) => apiJson("/artsy_stages/location_cards/favorite", {
+            toggle: (_card, favorite) => apiJson(`${config.apiBase}/favorite`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ path: card.path, favorite }),
@@ -474,11 +546,13 @@ function attachPicker(node) {
         }
       }
       const current = selectedCard();
-      statusEl.textContent = current
-        ? `Selected: ${current.name || current.filename} (${current.path})`
-        : selectedPath()
-          ? `Selected: ${selectedPath()}`
-          : "Using character card locations";
+      statusEl.textContent = isNoneValue(selectedPath())
+        ? "Selected: None"
+        : current
+          ? `Selected: ${current.name || current.filename} (${current.path})`
+          : selectedPath()
+            ? `Selected: ${selectedPath()}`
+            : config.emptyDetail;
     };
 
     const openBlankEditor = (card = null, extras = {}) => {
@@ -495,6 +569,7 @@ function attachPicker(node) {
           await refreshCatalog(modal, { refresh: true });
           setSelectedPath(path, modal);
         },
+        apiBase: config.apiBase,
       });
     };
 
@@ -512,18 +587,20 @@ function attachPicker(node) {
     picker.querySelector('[data-action="new"]').addEventListener("click", () => {
       openBlankEditor();
     });
-    picker.querySelector('[data-action="character"]').addEventListener("click", () => {
-      setSelectedPath("", modal);
-      closeModal();
-    });
+    if (config.showCharacterButton) {
+      picker.querySelector('[data-action="character"]').addEventListener("click", () => {
+        setSelectedPath("", modal);
+        closeModal();
+      });
+    }
     picker.querySelector('[data-action="edit"]').addEventListener("click", async () => {
       const path = selectedPath();
-      if (!path) {
+      if (!path || isNoneValue(path)) {
         statusEl.textContent = "Select a card to edit.";
         return;
       }
       try {
-        const item = await apiJson(`/artsy_stages/location_cards/item?path=${encodeURIComponent(path)}`);
+        const item = await apiJson(`${config.apiBase}/item?path=${encodeURIComponent(path)}`);
         const parts = path.split("/");
         const filename = parts.pop();
         openEditor({
@@ -538,6 +615,7 @@ function attachPicker(node) {
           onSaved: async () => {
             await refreshCatalog(modal, { refresh: true });
           },
+          apiBase: config.apiBase,
         });
       } catch (error) {
         statusEl.textContent = error.message;
@@ -545,7 +623,7 @@ function attachPicker(node) {
     });
     picker.querySelector('[data-action="delete"]').addEventListener("click", async () => {
       const path = selectedPath();
-      if (!path) {
+      if (!path || isNoneValue(path)) {
         statusEl.textContent = "Select a card to delete.";
         return;
       }
@@ -559,13 +637,13 @@ function attachPicker(node) {
         return;
       }
       try {
-        await apiJson("/artsy_stages/location_cards/delete", {
+        await apiJson(`${config.apiBase}/delete`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ path }),
         });
         if (cardWidget) {
-          cardWidget.value = "";
+          cardWidget.value = allowNone ? "None" : "";
         }
         await refreshCatalog(modal, { refresh: true });
       } catch (error) {
@@ -610,23 +688,36 @@ function attachPicker(node) {
   });
 }
 
-function isLocationNode(node) {
+function pickerConfigForNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
-  return names.includes(NODE_CLASS) || names.includes("SelectLocation");
+  for (const nodeClass of names) {
+    if (nodeClass && PICKER_CONFIGS[nodeClass]) {
+      return PICKER_CONFIGS[nodeClass];
+    }
+  }
+  if (names.includes("SelectLocation")) {
+    return PICKER_CONFIGS[ILLUSTRIOUS_NODE_CLASS];
+  }
+  if (names.includes("SelectKrea2Location")) {
+    return PICKER_CONFIGS[KREA2_NODE_CLASS];
+  }
+  return null;
 }
 
 app.registerExtension({
   name: "ArtsyStages.LocationCardPicker",
   async nodeCreated(node) {
-    if (!isLocationNode(node)) {
+    const config = pickerConfigForNode(node);
+    if (!config) {
       return;
     }
-    attachPicker(node);
+    attachPicker(node, config);
   },
   async loadedGraphNode(node) {
-    if (!isLocationNode(node)) {
+    const config = pickerConfigForNode(node);
+    if (!config) {
       return;
     }
-    attachPicker(node);
+    attachPicker(node, config);
   },
 });

@@ -12,6 +12,7 @@ Patches (re-apply after manual link surgery):
 
 ```bash
 python scripts/patch_image_krea_2_generic_save.py
+python scripts/patch_image_krea_2_save_modes.py
 python scripts/patch_image_krea_2_checkpoint_cards.py
 python scripts/patch_image_krea_2_sampler_combo_bridge.py
 python scripts/patch_image_krea_2_face_detailer_scheduler.py
@@ -43,6 +44,8 @@ Under `cards/krea2/` (see `config.yaml` `paths.*`):
 | `base_prompts/` | Templates with `<style_prompt>` and `<extra>` (male / female / object) |
 | `style_prompts/` | Natural-language style phrases |
 | `styles/` | Style LoRA cards (`models/loras/krea2/style/…`) |
+| `locations/` | Location prompts + optional background LoRAs (`models/loras/krea2/background/…`); **Select Krea 2 Location** (`None` = no location) |
+| `characters/` | Natural-language character cards + `models/loras/krea2/characters/…` LoRAs; **Select Krea 2 Character** → **Assemble Character Prompt (NL)** |
 
 ## Toggles
 
@@ -72,7 +75,7 @@ The sampler has no enable switch.
 
 Pixel upscale does not read the upscale prompt widgets yet.
 
-Save writes PNG metadata from the property chain (`model`, `checkpoint`, `seed`, prompts, toggles, size). Path is `{model}/{seed}.png` under `save.gallery_root`.
+Save writes PNG metadata from the property chain (`model`, `checkpoint`, `seed`, `character`, `character_lora`, `style_lora`, `style_prompt`, prompts, toggles, size). **Resolve Generic Save Path** uses `save_krea2` modes. Default `character` mode writes `{gallery_root}/character/{character}/{tag}_{seed}.png`, where `{tag}` is checkpoint + first style LoRA + style prompt key + character LoRA.
 
 ## Dependencies
 

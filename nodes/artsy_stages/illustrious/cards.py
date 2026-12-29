@@ -10,7 +10,7 @@ from typing import Any
 
 import yaml
 
-from ..shared.config import PACK_ROOT, get_card_template_path, get_character_cards_dir, get_character_cards_path_setting
+from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
 from ..shared.favorites import path_is_favorite, update_favorite_paths
 from ..generic.loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
@@ -49,8 +49,48 @@ CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
 }
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
-FAVORITES_PATH = PACK_ROOT / "data" / "character_card_favorites.json"
+DEFAULT_CHARACTER_PROFILE = "illustrious"
+CHARACTER_PROFILES: dict[str, dict[str, str]] = {
+    "illustrious": {
+        "path_key": "character_cards",
+        "favorites_file": "character_card_favorites.json",
+        "catalog_key": "character_cards",
+        "configured_path_hint": "/cards/illustrious/characters",
+    },
+    "krea2": {
+        "path_key": "krea2_character_cards",
+        "favorites_file": "krea2_character_card_favorites.json",
+        "catalog_key": "krea2_character_cards",
+        "configured_path_hint": "/cards/krea2/characters",
+    },
+}
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
+
+
+def character_profile_info(profile: str) -> dict[str, str]:
+    """Return path and catalog metadata for a character card library."""
+    key = (profile or DEFAULT_CHARACTER_PROFILE).strip()
+    if key not in CHARACTER_PROFILES:
+        raise ValueError(f"Unknown character profile: {profile}")
+    return CHARACTER_PROFILES[key]
+
+
+def get_character_cards_dir(profile: str = DEFAULT_CHARACTER_PROFILE) -> Path:
+    """Return the configured character card directory for a profile."""
+    info = character_profile_info(profile)
+    return get_configured_dir(info["path_key"])
+
+
+def get_character_cards_path_setting(profile: str = DEFAULT_CHARACTER_PROFILE) -> str:
+    """Return the configured character cards path string for a profile."""
+    info = character_profile_info(profile)
+    return get_path_setting(info["path_key"])
+
+
+def favorites_path(profile: str = DEFAULT_CHARACTER_PROFILE) -> Path:
+    """Return the favorites JSON path for a character card library."""
+    info = character_profile_info(profile)
+    return PACK_ROOT / "data" / info["favorites_file"]
 
 
 def empty_character_card() -> dict[str, Any]:
@@ -63,9 +103,9 @@ def _posix_relative(path: Path, root: Path) -> str:
     return path.resolve().relative_to(root.resolve()).as_posix()
 
 
-def list_character_card_files() -> list[str]:
+def list_character_card_files(profile: str = DEFAULT_CHARACTER_PROFILE) -> list[str]:
     """Return YAML card paths from the configured directory, including subfolders."""
-    directory = get_character_cards_dir().resolve()
+    directory = get_character_cards_dir(profile).resolve()
     names = [
         _posix_relative(path, directory)
         for path in directory.rglob("*")
@@ -75,9 +115,9 @@ def list_character_card_files() -> list[str]:
     return names
 
 
-def list_character_card_folders() -> list[str]:
+def list_character_card_folders(profile: str = DEFAULT_CHARACTER_PROFILE) -> list[str]:
     """Return subfolder paths under the character cards directory."""
-    directory = get_character_cards_dir().resolve()
+    directory = get_character_cards_dir(profile).resolve()
     folders = [
         _posix_relative(path, directory)
         for path in directory.rglob("*")
@@ -87,12 +127,17 @@ def list_character_card_folders() -> list[str]:
     return folders
 
 
-def resolve_card_path(relative_path: str, *, must_exist: bool = True) -> Path:
+def resolve_card_path(
+    relative_path: str,
+    *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
+    must_exist: bool = True,
+) -> Path:
     """Resolve a card path inside the configured character cards directory."""
     raw = (relative_path or "").strip().replace("\\", "/")
     if not raw:
         raise ValueError("Character card path is empty.")
-    cards_dir = get_character_cards_dir().resolve()
+    cards_dir = get_character_cards_dir(profile).resolve()
     card_path = (cards_dir / raw).resolve()
     if not card_path.is_relative_to(cards_dir):
         raise ValueError(f"Character card path escapes the cards directory: {raw}")
@@ -172,9 +217,13 @@ def _read_yaml_mapping(card_path: Path) -> dict[str, Any]:
     return data
 
 
-def load_character_card(filename: str | Path) -> dict[str, Any]:
+def load_character_card(
+    filename: str | Path,
+    *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
+) -> dict[str, Any]:
     """Load a character card YAML file and fill missing keys from the template."""
-    card_path = resolve_card_path(str(filename))
+    card_path = resolve_card_path(str(filename), profile=profile)
     return _apply_defaults(CHARACTER_CARD_TEMPLATE, _read_yaml_mapping(card_path))
 
 
@@ -210,8 +259,12 @@ def apply_character_overrides(
     return card
 
 
-def get_template_yaml() -> str:
+def get_template_yaml(profile: str = DEFAULT_CHARACTER_PROFILE) -> str:
     """Return the character card template YAML text."""
+    if character_profile_info(profile)["path_key"] == "krea2_character_cards":
+        krea_template = PACK_ROOT / "templates" / "krea2" / "character_card.yaml"
+        if krea_template.is_file():
+            return krea_template.read_text(encoding="utf-8")
     template_path = get_card_template_path("character_card.yaml")
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
@@ -223,9 +276,9 @@ def get_template_yaml() -> str:
     )
 
 
-def read_character_card_text(relative_path: str) -> str:
+def read_character_card_text(relative_path: str, *, profile: str = DEFAULT_CHARACTER_PROFILE) -> str:
     """Return the raw YAML text of a character card."""
-    return resolve_card_path(relative_path).read_text(encoding="utf-8")
+    return resolve_card_path(relative_path, profile=profile).read_text(encoding="utf-8")
 
 
 def parse_character_card_yaml(yaml_text: str) -> dict[str, Any]:
@@ -245,29 +298,31 @@ def save_character_card_yaml(
     relative_path: str,
     yaml_text: str,
     *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
     overwrite: bool = False,
 ) -> str:
     """Validate and write raw character card YAML, preserving the pasted text."""
     parse_character_card_yaml(yaml_text)
-    card_path = resolve_card_path(relative_path, must_exist=False)
+    card_path = resolve_card_path(relative_path, profile=profile, must_exist=False)
     if card_path.exists() and not overwrite:
         raise FileExistsError(f"Character card already exists: {relative_path}")
     card_path.parent.mkdir(parents=True, exist_ok=True)
     text = yaml_text if yaml_text.endswith("\n") else f"{yaml_text}\n"
     card_path.write_text(text, encoding="utf-8")
-    return _posix_relative(card_path, get_character_cards_dir())
+    return _posix_relative(card_path, get_character_cards_dir(profile))
 
 
 def save_character_card(
     relative_path: str,
     card: dict[str, Any],
     *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
     overwrite: bool = False,
 ) -> str:
     """Write a character card YAML file and return its relative path."""
     if not isinstance(card, dict):
         raise ValueError("Character card data must be a mapping.")
-    card_path = resolve_card_path(relative_path, must_exist=False)
+    card_path = resolve_card_path(relative_path, profile=profile, must_exist=False)
     if card_path.exists() and not overwrite:
         raise FileExistsError(f"Character card already exists: {relative_path}")
     merged = _apply_defaults(CHARACTER_CARD_TEMPLATE, card)
@@ -280,15 +335,16 @@ def save_character_card(
             allow_unicode=True,
             sort_keys=False,
         )
-    return _posix_relative(card_path, get_character_cards_dir())
+    return _posix_relative(card_path, get_character_cards_dir(profile))
 
 
-def load_favorite_paths() -> set[str]:
+def load_favorite_paths(profile: str = DEFAULT_CHARACTER_PROFILE) -> set[str]:
     """Load favorite card paths from disk."""
-    if not FAVORITES_PATH.is_file():
+    fav_path = favorites_path(profile)
+    if not fav_path.is_file():
         return set()
     try:
-        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+        data = json.loads(fav_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
     if not isinstance(data, list):
@@ -296,45 +352,51 @@ def load_favorite_paths() -> set[str]:
     return {str(item).replace("\\", "/") for item in data if str(item).strip()}
 
 
-def save_favorite_paths(paths: set[str]) -> None:
+def save_favorite_paths(paths: set[str], *, profile: str = DEFAULT_CHARACTER_PROFILE) -> None:
     """Persist favorite card paths."""
-    FAVORITES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    fav_path = favorites_path(profile)
+    fav_path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
-    FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+    fav_path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
-def set_card_favorite(relative_path: str, favorite: bool) -> bool:
+def set_card_favorite(
+    relative_path: str,
+    favorite: bool,
+    *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
+) -> bool:
     """Mark or unmark a card as favorite. Returns the stored favorite state."""
-    card_path = resolve_card_path(relative_path)
-    stored = _posix_relative(card_path, get_character_cards_dir())
+    card_path = resolve_card_path(relative_path, profile=profile)
+    stored = _posix_relative(card_path, get_character_cards_dir(profile))
     favorites = update_favorite_paths(
-        load_favorite_paths(),
+        load_favorite_paths(profile),
         stored=stored,
         relative_path=relative_path,
         favorite=favorite,
     )
-    save_favorite_paths(favorites)
+    save_favorite_paths(favorites, profile=profile)
     return path_is_favorite(stored, favorites)
 
 
-def delete_character_card(relative_path: str) -> str:
+def delete_character_card(relative_path: str, *, profile: str = DEFAULT_CHARACTER_PROFILE) -> str:
     """Delete a character card file and drop it from favorites."""
-    card_path = resolve_card_path(relative_path)
-    stored = _posix_relative(card_path, get_character_cards_dir())
+    card_path = resolve_card_path(relative_path, profile=profile)
+    stored = _posix_relative(card_path, get_character_cards_dir(profile))
     card_path.unlink()
     favorites = update_favorite_paths(
-        load_favorite_paths(),
+        load_favorite_paths(profile),
         stored=stored,
         relative_path=relative_path,
         favorite=False,
     )
-    save_favorite_paths(favorites)
+    save_favorite_paths(favorites, profile=profile)
     return stored
 
 
-def summarize_character_card(relative_path: str) -> dict[str, Any]:
+def summarize_character_card(relative_path: str, *, profile: str = DEFAULT_CHARACTER_PROFILE) -> dict[str, Any]:
     """Return list metadata for one card, including invalid files."""
-    favorites = load_favorite_paths()
+    favorites = load_favorite_paths(profile)
     folder = str(Path(relative_path).parent.as_posix())
     if folder == ".":
         folder = ""
@@ -348,7 +410,7 @@ def summarize_character_card(relative_path: str) -> dict[str, Any]:
         "error": "",
     }
     try:
-        card = load_character_card(relative_path)
+        card = load_character_card(relative_path, profile=profile)
         summary["id"] = str(card.get("id") or "")
         summary["name"] = str(card.get("name") or summary["name"])
         summary["lora"] = str(card.get("lora") or "")
@@ -358,30 +420,40 @@ def summarize_character_card(relative_path: str) -> dict[str, Any]:
     return summary
 
 
-def _build_character_catalog(*, include_template: bool) -> dict[str, Any]:
-    cards = [summarize_character_card(path) for path in list_character_card_files()]
+def _build_character_catalog(*, profile: str, include_template: bool) -> dict[str, Any]:
+    cards = [summarize_character_card(path, profile=profile) for path in list_character_card_files(profile)]
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
     return {
-        "configured_path": get_character_cards_path_setting(),
-        "directory": str(get_character_cards_dir()),
+        "configured_path": get_character_cards_path_setting(profile),
+        "directory": str(get_character_cards_dir(profile)),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(get_card_template_path("character_card.yaml")),
+        "template_file": str(
+            PACK_ROOT / "templates" / "krea2" / "character_card.yaml"
+            if profile == "krea2"
+            else get_card_template_path("character_card.yaml")
+        ),
         "cards": cards,
-        "folders": list_character_card_folders(),
+        "folders": list_character_card_folders(profile),
         "template": empty_character_card() if include_template else {},
-        "template_yaml": get_template_yaml() if include_template else "",
+        "template_yaml": get_template_yaml(profile) if include_template else "",
     }
 
 
-def list_character_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+def list_character_cards(
+    *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
+    refresh: bool = False,
+    include_template: bool = True,
+) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
     from ..shared.card_catalog_cache import cached_catalog_list
 
+    info = character_profile_info(profile)
     return cached_catalog_list(
-        "character_cards",
+        info["catalog_key"],
         refresh=refresh,
-        build=lambda: _build_character_catalog(include_template=include_template),
-        load_favorites=load_favorite_paths,
+        build=lambda: _build_character_catalog(profile=profile, include_template=include_template),
+        load_favorites=lambda: load_favorite_paths(profile),
         variant=f"tpl={int(include_template)}",
     )
 

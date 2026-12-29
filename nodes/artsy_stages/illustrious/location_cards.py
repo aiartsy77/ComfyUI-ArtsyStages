@@ -17,8 +17,22 @@ from ..shared.favorites import path_is_favorite, update_favorite_paths
 from ..generic.loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
-FAVORITES_PATH = PACK_ROOT / "data" / "location_card_favorites.json"
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
+DEFAULT_LOCATION_PROFILE = "illustrious"
+LOCATION_PROFILES: dict[str, dict[str, str]] = {
+    "illustrious": {
+        "path_key": "location_cards",
+        "favorites_file": "location_card_favorites.json",
+        "catalog_key": "location_cards",
+        "configured_path_hint": "/cards/illustrious/locations",
+    },
+    "krea2": {
+        "path_key": "krea2_location_cards",
+        "favorites_file": "krea2_location_card_favorites.json",
+        "catalog_key": "krea2_location_cards",
+        "configured_path_hint": "/cards/krea2/locations",
+    },
+}
 _SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 _EMPTY_LORA_TAG = re.compile(r"^<lora:\s*:?\s*[\d.]*\s*>$", re.IGNORECASE)
 
@@ -95,14 +109,27 @@ def empty_location_card() -> dict[str, Any]:
     return copy.deepcopy(LOCATION_CARD_TEMPLATE)
 
 
-def get_location_cards_dir() -> Path:
+def location_profile_info(profile: str) -> dict[str, str]:
+    """Return path and catalog metadata for a location card library."""
+    key = (profile or DEFAULT_LOCATION_PROFILE).strip()
+    if key not in LOCATION_PROFILES:
+        raise ValueError(f"Unknown location profile: {profile}")
+    return LOCATION_PROFILES[key]
+
+
+def favorites_path(profile: str = DEFAULT_LOCATION_PROFILE) -> Path:
+    """Return the favorites JSON path for a location card library."""
+    return PACK_ROOT / "data" / location_profile_info(profile)["favorites_file"]
+
+
+def get_location_cards_dir(profile: str = DEFAULT_LOCATION_PROFILE) -> Path:
     """Return the configured location cards directory, creating it if needed."""
-    return get_configured_dir("location_cards")
+    return get_configured_dir(location_profile_info(profile)["path_key"])
 
 
-def get_location_cards_path_setting() -> str:
+def get_location_cards_path_setting(profile: str = DEFAULT_LOCATION_PROFILE) -> str:
     """Return the configured location cards path string."""
-    return get_path_setting("location_cards")
+    return get_path_setting(location_profile_info(profile)["path_key"])
 
 
 def normalize_location_lora(value: Any) -> str:
@@ -188,9 +215,9 @@ def get_template_yaml() -> str:
     return dump_location_card(empty_location_card())
 
 
-def list_location_card_files() -> list[str]:
+def list_location_card_files(profile: str = DEFAULT_LOCATION_PROFILE) -> list[str]:
     """Return YAML card paths from the configured directory, including subfolders."""
-    directory = get_location_cards_dir().resolve()
+    directory = get_location_cards_dir(profile).resolve()
     names = [
         _posix_relative(path, directory)
         for path in directory.rglob("*")
@@ -200,9 +227,9 @@ def list_location_card_files() -> list[str]:
     return names
 
 
-def list_location_card_folders() -> list[str]:
+def list_location_card_folders(profile: str = DEFAULT_LOCATION_PROFILE) -> list[str]:
     """Return subfolder paths under the location cards directory."""
-    directory = get_location_cards_dir().resolve()
+    directory = get_location_cards_dir(profile).resolve()
     folders = [
         _posix_relative(path, directory)
         for path in directory.rglob("*")
@@ -212,12 +239,17 @@ def list_location_card_folders() -> list[str]:
     return folders
 
 
-def resolve_location_card_path(relative_path: str, *, must_exist: bool = True) -> Path:
+def resolve_location_card_path(
+    relative_path: str,
+    *,
+    profile: str = DEFAULT_LOCATION_PROFILE,
+    must_exist: bool = True,
+) -> Path:
     """Resolve a card path inside the configured location cards directory."""
     raw = (relative_path or "").strip().replace("\\", "/")
     if not raw:
         raise ValueError("Location card path is empty.")
-    cards_dir = get_location_cards_dir().resolve()
+    cards_dir = get_location_cards_dir(profile).resolve()
     card_path = (cards_dir / raw).resolve()
     if not card_path.is_relative_to(cards_dir):
         raise ValueError(f"Location card path escapes the cards directory: {raw}")
@@ -282,16 +314,16 @@ def parse_location_card_yaml(yaml_text: str) -> dict[str, Any]:
     return data
 
 
-def load_location_card(filename: str | Path) -> dict[str, Any]:
+def load_location_card(filename: str | Path, *, profile: str = DEFAULT_LOCATION_PROFILE) -> dict[str, Any]:
     """Load a location card YAML file and fill missing keys from the template."""
-    card_path = resolve_location_card_path(str(filename))
+    card_path = resolve_location_card_path(str(filename), profile=profile)
     loaded = _read_yaml_mapping(card_path)
     return normalize_location_card(loaded, fallback_id=card_path.stem)
 
 
-def read_location_card_text(relative_path: str) -> str:
+def read_location_card_text(relative_path: str, *, profile: str = DEFAULT_LOCATION_PROFILE) -> str:
     """Return the raw YAML text of a location card."""
-    return resolve_location_card_path(relative_path).read_text(encoding="utf-8")
+    return resolve_location_card_path(relative_path, profile=profile).read_text(encoding="utf-8")
 
 
 def validate_location_card(card: dict[str, Any], *, relative_path: str = "") -> dict[str, Any]:
@@ -310,13 +342,15 @@ def save_location_card_yaml(
     relative_path: str,
     yaml_text: str,
     *,
+    profile: str = DEFAULT_LOCATION_PROFILE,
     overwrite: bool = False,
 ) -> str:
     """Validate and write location card YAML, preserving the pasted text after validation."""
     parsed = parse_location_card_yaml(yaml_text)
-    card_path = resolve_location_card_path(relative_path, must_exist=False)
+    card_path = resolve_location_card_path(relative_path, profile=profile, must_exist=False)
+    cards_dir = get_location_cards_dir(profile)
     stored_path = (
-        _posix_relative(card_path, get_location_cards_dir())
+        _posix_relative(card_path, cards_dir)
         if card_path.exists()
         else relative_path.replace("\\", "/")
     )
@@ -326,34 +360,37 @@ def save_location_card_yaml(
     card_path.parent.mkdir(parents=True, exist_ok=True)
     text = yaml_text if yaml_text.endswith("\n") else f"{yaml_text}\n"
     card_path.write_text(text, encoding="utf-8")
-    return _posix_relative(card_path, get_location_cards_dir())
+    return _posix_relative(card_path, cards_dir)
 
 
 def save_location_card(
     relative_path: str,
     card: dict[str, Any],
     *,
+    profile: str = DEFAULT_LOCATION_PROFILE,
     overwrite: bool = False,
 ) -> str:
     """Write a normalized location card YAML file and return its relative path."""
     if not isinstance(card, dict):
         raise ValueError("Location card data must be a mapping.")
-    card_path = resolve_location_card_path(relative_path, must_exist=False)
+    card_path = resolve_location_card_path(relative_path, profile=profile, must_exist=False)
+    cards_dir = get_location_cards_dir(profile)
     stored_path = relative_path.replace("\\", "/")
     normalized = validate_location_card(card, relative_path=stored_path)
     if card_path.exists() and not overwrite:
         raise FileExistsError(f"Location card already exists: {relative_path}")
     card_path.parent.mkdir(parents=True, exist_ok=True)
     card_path.write_text(dump_location_card(normalized), encoding="utf-8")
-    return _posix_relative(card_path, get_location_cards_dir())
+    return _posix_relative(card_path, cards_dir)
 
 
-def load_favorite_paths() -> set[str]:
+def load_favorite_paths(profile: str = DEFAULT_LOCATION_PROFILE) -> set[str]:
     """Load favorite card paths from disk."""
-    if not FAVORITES_PATH.is_file():
+    path = favorites_path(profile)
+    if not path.is_file():
         return set()
     try:
-        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
     if not isinstance(data, list):
@@ -361,39 +398,47 @@ def load_favorite_paths() -> set[str]:
     return {str(item).replace("\\", "/") for item in data if str(item).strip()}
 
 
-def save_favorite_paths(paths: set[str]) -> None:
+def save_favorite_paths(paths: set[str], profile: str = DEFAULT_LOCATION_PROFILE) -> None:
     """Persist favorite card paths."""
-    FAVORITES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    path = favorites_path(profile)
+    path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
-    FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
-def set_location_card_favorite(relative_path: str, favorite: bool) -> bool:
+def set_location_card_favorite(
+    relative_path: str,
+    favorite: bool,
+    *,
+    profile: str = DEFAULT_LOCATION_PROFILE,
+) -> bool:
     """Mark or unmark a card as favorite. Returns the stored favorite state."""
-    card_path = resolve_location_card_path(relative_path)
-    stored = _posix_relative(card_path, get_location_cards_dir())
+    card_path = resolve_location_card_path(relative_path, profile=profile)
+    cards_dir = get_location_cards_dir(profile)
+    stored = _posix_relative(card_path, cards_dir)
     favorites = update_favorite_paths(
-        load_favorite_paths(),
+        load_favorite_paths(profile),
         stored=stored,
         relative_path=relative_path,
         favorite=favorite,
     )
-    save_favorite_paths(favorites)
+    save_favorite_paths(favorites, profile)
     return path_is_favorite(stored, favorites)
 
 
-def delete_location_card(relative_path: str) -> str:
+def delete_location_card(relative_path: str, *, profile: str = DEFAULT_LOCATION_PROFILE) -> str:
     """Delete a location card file and drop it from favorites."""
-    card_path = resolve_location_card_path(relative_path)
-    stored = _posix_relative(card_path, get_location_cards_dir())
+    card_path = resolve_location_card_path(relative_path, profile=profile)
+    cards_dir = get_location_cards_dir(profile)
+    stored = _posix_relative(card_path, cards_dir)
     card_path.unlink()
     favorites = update_favorite_paths(
-        load_favorite_paths(),
+        load_favorite_paths(profile),
         stored=stored,
         relative_path=relative_path,
         favorite=False,
     )
-    save_favorite_paths(favorites)
+    save_favorite_paths(favorites, profile)
     return stored
 
 
@@ -408,9 +453,9 @@ def location_prompt_preview(card: dict[str, Any] | None) -> str:
     return f"{locations[0]}{extra}"
 
 
-def summarize_location_card(relative_path: str) -> dict[str, Any]:
+def summarize_location_card(relative_path: str, *, profile: str = DEFAULT_LOCATION_PROFILE) -> dict[str, Any]:
     """Return list metadata for one location card, including invalid files."""
-    favorites = load_favorite_paths()
+    favorites = load_favorite_paths(profile)
     folder = str(Path(relative_path).parent.as_posix())
     if folder == ".":
         folder = ""
@@ -428,7 +473,7 @@ def summarize_location_card(relative_path: str) -> dict[str, Any]:
         "count": 0,
     }
     try:
-        card = load_location_card(relative_path)
+        card = load_location_card(relative_path, profile=profile)
         summary["id"] = str(card.get("id") or summary["id"])
         summary["name"] = str(card.get("name") or summary["name"])
         summary["tags"] = list(card.get("tags") or [])
@@ -440,32 +485,54 @@ def summarize_location_card(relative_path: str) -> dict[str, Any]:
     return summary
 
 
-def _build_location_catalog(*, include_template: bool) -> dict[str, Any]:
-    cards = [summarize_location_card(path) for path in list_location_card_files()]
+def _build_location_catalog(*, profile: str, include_template: bool) -> dict[str, Any]:
+    info = location_profile_info(profile)
+    cards = [summarize_location_card(path, profile=profile) for path in list_location_card_files(profile)]
     cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
     return {
-        "configured_path": get_location_cards_path_setting(),
-        "directory": str(get_location_cards_dir()),
+        "profile": profile,
+        "configured_path": get_location_cards_path_setting(profile),
+        "configured_path_hint": info["configured_path_hint"],
+        "directory": str(get_location_cards_dir(profile)),
         "config_file": str(PACK_ROOT / "config.yaml"),
         "template_file": str(get_card_template_path("location_card.yaml")),
         "cards": cards,
-        "folders": list_location_card_folders(),
+        "folders": list_location_card_folders(profile),
         "template": empty_location_card() if include_template else {},
         "template_yaml": get_template_yaml() if include_template else "",
     }
 
 
-def list_location_cards(*, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
+def list_location_cards(
+    *,
+    profile: str = DEFAULT_LOCATION_PROFILE,
+    refresh: bool = False,
+    include_template: bool = True,
+) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
     from ..shared.card_catalog_cache import cached_catalog_list
 
+    catalog_key = location_profile_info(profile)["catalog_key"]
     return cached_catalog_list(
-        "location_cards",
+        catalog_key,
         refresh=refresh,
-        build=lambda: _build_location_catalog(include_template=include_template),
-        load_favorites=load_favorite_paths,
+        build=lambda: _build_location_catalog(profile=profile, include_template=include_template),
+        load_favorites=lambda: load_favorite_paths(profile),
         variant=f"tpl={int(include_template)}",
     )
+
+
+def location_card_lora_stack(card: dict[str, Any] | None) -> dict[str, Any]:
+    """Build a LoRA stack from a location card default LoRA tag."""
+    from ..generic.loras import add_lora_text, empty_lora_stack
+
+    stack = empty_lora_stack()
+    if not isinstance(card, dict):
+        return stack
+    lora_text = normalize_location_lora(card.get("lora"))
+    if lora_text:
+        add_lora_text(stack, "location", lora_text)
+    return stack
 
 
 def character_locations(character_card: dict[str, Any] | None) -> list[str]:

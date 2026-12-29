@@ -614,6 +614,10 @@ class Builder:
             ("upscale_enabled", "flag", "", get_upscale_enabled_save),
             ("upscale_prompt", "text", "", get_upscale_prompt_save),
             ("upscale_negative", "text", "", get_upscale_negative_save),
+            ("character", "text", "", None),
+            ("character_lora", "text", "", None),
+            ("style_lora", "text", "", None),
+            ("style_prompt", "text", "", None),
         ]
         add_y = -150
         add_nodes: list[tuple[int, str, int | None]] = []
@@ -645,11 +649,19 @@ class Builder:
             "ArtsyStages_ResolveGenericSavePath",
             (3940, -220),
             (320, 140),
-            widgets=["{model}", "{seed}", ""],
-            widgets_named={"path": "{model}", "filename": "{seed}", "root": ""},
+            widgets=["krea2", "character", "{character}", "{tag}_{seed}", ""],
+            widgets_named={
+                "profile": "krea2",
+                "mode": "character",
+                "path": "{character}",
+                "filename": "{tag}_{seed}",
+                "root": "",
+            },
             properties=props("ArtsyStages_ResolveGenericSavePath", cnr="", aux="aiartsy77/ComfyUI-ArtsyStages"),
             inputs=[
                 {"name": "labels", "type": "SAVE_LABELS", "link": None},
+                {"name": "profile", "type": "COMBO", "widget": {"name": "profile"}, "link": None},
+                {"name": "mode", "type": "COMBO", "widget": {"name": "mode"}, "link": None},
                 {"name": "path", "type": "STRING", "widget": {"name": "path"}, "link": None},
                 {"name": "filename", "type": "STRING", "widget": {"name": "filename"}, "link": None},
                 {"name": "root", "type": "STRING", "widget": {"name": "root"}, "link": None},

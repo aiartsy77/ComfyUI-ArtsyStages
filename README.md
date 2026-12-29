@@ -11,7 +11,7 @@ The pack is built to grow into a broader production workspace (video, audio, pro
 - **Prompt pipeline** — Named parts (`<character>`, `<hair>`, `<clothing>`, …), LoRA stack ordering, negatives with optional embeddings, stage-specific overrides.
 - **Stages** — Seed, resolution, checkpoint selection, per-stage strength, polish/upscale/face/eye toggles and settings.
 - **Upscale backends** — Illustrious SDXL upscale path plus alternate checkpoints (Krea, Flux, MOSS, MiniMax H3 Image, etc.) with separate prompt cards and backend-specific LoRA slots.
-- **Save** — Illustrious gallery modes (`collection`, `character`, `catalog`, …) plus a generic chain (`Empty Save Labels` → `Add Save Property` → `Resolve Generic Save Path`) that writes any metadata properties onto the PNG.
+- **Save** — Illustrious gallery modes from `save_illustrious` (`collection`, `character`, `catalog`, …) plus a generic chain (`Empty Save Labels` → `Add Save Property` → `Resolve Generic Save Path`) that writes metadata properties onto the PNG and can use Krea 2 modes from `save_krea2`.
 
 ## Installation
 
@@ -23,7 +23,7 @@ The pack is built to grow into a broader production workspace (video, audio, pro
    ```
 
 3. Restart ComfyUI so nodes under **ArtsyStages/** appear in the menu.
-4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, `paths.source_root`, and `save.gallery_root`.
+4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, `paths.source_root`, `save_illustrious.gallery_root`, and `save_krea2.gallery_root`.
 
 Paths in `config.yaml` may be absolute or **pack-relative** (a leading `/` is resolved under this repository, not the filesystem root).
 
@@ -47,7 +47,7 @@ scripts/                Patch helpers for large workflow graphs (prefer over han
 cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
   upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
-  krea2/                Krea 2 checkpoints, base prompts, style prompts, style LoRAs
+  krea2/                Krea 2 checkpoints, base prompts, style prompts, style LoRAs, locations, character cards
 templates/illustrious/ Empty card templates for the editor
 templates/checkpoints/ Empty checkpoint card template
 prompts/                Reusable prompt books (e.g. MiniMax H3 video templates)

@@ -103,7 +103,7 @@ Empty Save Labels
     → Add Save Property (checkpoint)
     → Add Save Property (seed)        ← integer from Get_seed
     → … more properties …
-    → Resolve Generic Save Path       ← path / filename templates
+    → Resolve Generic Save Path       ← save_krea2 modes, or custom path / filename templates
     → Save Image                      ← image + full_path + labels
 ```
 
@@ -115,8 +115,12 @@ Generic labels are a dict with a `properties` map: lowercase snake_case keys →
 
 | Property | Typical source | Used for |
 |----------|----------------|----------|
-| `model` | widget on **Add Save Property** | Path segment (`krea_2`, `moss`, `flux_…`) |
-| `checkpoint` | `Get_checkpoint` from the resolved card | Metadata only |
+| `model` | widget on **Add Save Property** | Metadata (`krea_2`, `moss`, `flux_…`) |
+| `checkpoint` | `Get_checkpoint` from the resolved card | `{tag}` + metadata |
+| `character` | **Select Krea 2 Character** `character` | Path / filename + metadata |
+| `character_lora` | **Select Krea 2 Character** `character_lora` | `{tag}` + metadata |
+| `style_lora` | **Select Krea 2 Style LoRAs** `style_lora` (first selected) | `{tag}` + metadata |
+| `style_prompt` | **Load Krea 2 Style Prompt Card** `id` | `{tag}` + metadata |
 | `seed` | `Get_seed` → **integer** input | Path + metadata |
 | `width` / `height` | `Get_width` / `Get_height` | Metadata |
 | `sampler_prompt` / `sampler_negative` | `Get_*` → **text** input | Metadata |
@@ -131,13 +135,16 @@ Add more **Add Save Property** nodes anywhere in the chain for anything you want
 
 ### Path templates
 
-**Resolve Generic Save Path** fills `{token}` from `properties` only (not Illustrious `config.yaml` modes). Defaults:
+**Resolve Generic Save Path** reads modes from `config.yaml` → `save_krea2` when **profile** is `krea2`. Mode templates may use only `{character}`, `{seed}`, and `{tag}`. `{tag}` is built from checkpoint stem, first style LoRA, style prompt key, and character LoRA.
 
-- **path:** `{model}`
-- **filename:** `{seed}`
-- **root:** empty → `save.gallery_root` in `config.yaml`
+- **profile:** `krea2`
+- **mode:** `character` (also `collection`, `catalog`, `explore`, or `custom`)
+- **path / filename:** used when mode is `custom`
+- **root:** empty → `save_krea2.gallery_root`
 
-Resolved example: `D:/ai_galleries3/krea_2/12345.png`. Unknown `{tokens}` in a template raise an error at run time.
+Resolved `character` example: `D:/ai_galleries3/krea2/character/jenna361/hyphoria_krea2_int8_convrot_pure_pixar_3d_pixar3d_jenna361_12345.png`. Unknown `{tokens}` in a custom template raise an error at run time.
+
+Illustrious **Resolve Save Path** reads `save_illustrious` instead.
 
 ### Illustrious pipelines
 
@@ -149,6 +156,7 @@ Keep **Resolve Save Labels** / **Resolve Save Path** on `sampler_polish_upscale_
 
 ```bash
 python scripts/patch_image_krea_2_generic_save.py
+python scripts/patch_image_krea_2_save_modes.py
 python scripts/patch_image_krea_2_prompt_assembly.py
 ```
 
@@ -162,9 +170,11 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 |------|------|
 | **Load Krea 2 Base Prompt Card** / **Load Krea 2 Style Prompt Card** | Read YAML from `cards/krea2/base_prompts` and `cards/krea2/style_prompts` (separate path keys from Illustrious loaders). |
 | **Assemble Simple Prompt Parts** | Maps style prompt card → `<style_prompt>` and scene text → `<extra>` without scene compose. |
-| **Assemble Character Prompt (Natural Language)** | Trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)** → image `prompt` and `face_prompt` (eyes/skin + expression + style). |
+| **Select Krea 2 Character** → **Assemble Character Prompt (NL)** | Optional character card from `cards/krea2/characters`; merged character LoRA on `loras` output. Trait YAML and clothing inputs override card fields when connected. |
+| **Assemble Character Prompt (Natural Language)** | Character card and/or trait YAML + outfit + pose/perspective/expression from **Resolve Scene (NL)**; optional location card and style `LORA_STACK` → image `prompt`, `face_prompt`, and merged `loras` (character + location background LoRA + style LoRAs) for **Apply LoRA Stack**. |
 | **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
-| **Select Krea 2 Style LoRAs** + **Apply LoRA Stack** | Style LoRA cards from `cards/krea2/styles`; applied on MODEL/CLIP before encode. |
+| **Select Krea 2 Style LoRAs** → **Assemble Character Prompt (NL)** `style_loras` | Style LoRA cards from `cards/krea2/styles`; merged on the assemble `loras` output, then **Apply LoRA Stack** on MODEL/CLIP before encode. |
+| **Select Krea 2 Location** → **Assemble Character Prompt (NL)** | Location cards from `cards/krea2/locations`; **None** is the default and means no location prompt or background LoRA. Wire `location_card` + `location` text; background LoRA is included on the assemble `loras` output. |
 | **Build Character Traits** | Flat YAML (`eyes`, `skin`, `hair_*`, `bangs`, `beautifully_styled`, `breast_size`) — catalog keys, not danbooru tags. |
 | **Assemble Character (Natural Language)** | YAML → short appearance sentences for scene `<extra>` or face/upscale widgets. Same node for Krea 2, MOSS, Flux, MiniMax H3, etc. |
 | **Compose Scene (Natural Language)** / **Resolve Scene (Natural Language)** | Combo picker over `cards/generic/{poses,perspectives,expressions}` (YAML with NL `prompt` fields). Same UX as Illustrious compose; no LoRA/OpenPose. |
@@ -251,7 +261,7 @@ Copy this when adding a model.
 - [ ] Face and upscale: boolean only
 - [ ] All cross-group data on `Set` / `Get`
 - [ ] Review group with sampler, face, and final review nodes
-- [ ] Save: metadata chain per [Save (generic metadata chain)](#save-generic-metadata-chain); set `model` widget for gallery folder; path `{model}`, filename `{seed}` unless you need more tokens
+- [ ] Save: metadata chain per [Save (generic metadata chain)](#save-generic-metadata-chain); Krea 2 uses `save_krea2` modes and `{character}` / `{tag}` / `{seed}`
 - [ ] Upscale uses no extra generative checkpoint
 - [ ] Companion `.md` with bus names and defaults
 - [ ] README workflow table entry

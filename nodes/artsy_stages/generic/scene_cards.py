@@ -1010,6 +1010,7 @@ def _make_load_node(card_type: str) -> type:
     """Create a Load * Card node class for one scene card type."""
     info = card_type_info(card_type)
     output_type = info["output_type"]
+    emit_id = card_type == "krea2_style_prompt"
 
     class LoadSceneCard:
         """ComfyUI node that loads a YAML scene card into a dictionary."""
@@ -1028,13 +1029,15 @@ def _make_load_node(card_type: str) -> type:
                 },
             }
 
-        RETURN_TYPES = (output_type,)
-        RETURN_NAMES = ("card",)
+        RETURN_TYPES = (output_type, "STRING") if emit_id else (output_type,)
+        RETURN_NAMES = ("card", "id") if emit_id else ("card",)
         FUNCTION = "load"
         CATEGORY = "ArtsyStages/Cards"
 
-        def load(self, card: str) -> tuple[dict[str, Any]]:
+        def load(self, card: str) -> tuple[Any, ...]:
             loaded = load_scene_card(card_type, card)
+            if emit_id:
+                return (loaded, _as_text(loaded.get("id")) or Path(card).stem)
             return (loaded,)
 
         @classmethod

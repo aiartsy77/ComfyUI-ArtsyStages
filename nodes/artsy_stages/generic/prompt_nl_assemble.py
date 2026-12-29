@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..illustrious.location_cards import _as_location_list, location_card_lora_stack, pick_location
 from ..shared.prompt_nl_assemble import (
     build_face_natural_language_prompt,
     build_natural_language_prompt_parts,
+    character_card_lora_stack,
 )
+from .loras import empty_lora_stack, merge_lora_stacks, strip_lora_tags
 from .prompts import (
+    _as_text,
     _card_prompt,
     empty_prompt_parts,
     fill_base_prompt,
@@ -26,14 +30,6 @@ class AssembleNaturalLanguageCharacterPrompt:
         return {
             "required": {
                 "base_prompt_card": ("BASE_PROMPT_CARD",),
-                "character_yaml": (
-                    "STRING",
-                    {
-                        "default": "",
-                        "multiline": False,
-                        "tooltip": "Flat YAML from Build Character Traits.",
-                    },
-                ),
                 "pose": (
                     "STRING",
                     {
@@ -60,9 +56,37 @@ class AssembleNaturalLanguageCharacterPrompt:
                 ),
             },
             "optional": {
+                "character_card": (
+                    "CHARACTER_CARD",
+                    {"tooltip": "Krea 2 or Illustrious character card. Trait YAML and clothing inputs override card fields when connected."},
+                ),
+                "character_yaml": (
+                    "STRING",
+                    {
+                        "default": "",
+                        "multiline": False,
+                        "tooltip": "Optional flat YAML from Build Character Traits. When set, overrides appearance from the character card.",
+                    },
+                ),
                 "clothing": (
                     "CLOTHING_CARD",
-                    {"tooltip": "Clothing from Assemble Outfit (Natural Language) or a clothing card."},
+                    {"tooltip": "Clothing from Assemble Outfit (Natural Language) or a clothing card. When connected, overrides clothing on the character card."},
+                ),
+                "location_card": (
+                    "LOCATION_CARD",
+                    {"tooltip": "Optional location card (e.g. from Select Krea 2 Location). None or an empty card adds no location prompt or LoRA."},
+                ),
+                "location": (
+                    "STRING",
+                    {
+                        "default": "",
+                        "multiline": False,
+                        "tooltip": "Location prompt text. When empty, uses the first entry on the location card.",
+                    },
+                ),
+                "style_loras": (
+                    "LORA_STACK",
+                    {"tooltip": "Style LoRAs from Select Style LoRAs / Select Krea 2 Style LoRAs."},
                 ),
                 "style_prompt_card": ("STYLE_PROMPT_CARD",),
                 "style_prompt_override": (
@@ -84,31 +108,38 @@ class AssembleNaturalLanguageCharacterPrompt:
             },
         }
 
-    RETURN_TYPES = ("STRING", "STRING", "PROMPT_PARTS", "STRING", "STRING")
-    RETURN_NAMES = ("prompt", "face_prompt", "parts", "image_missing", "preview")
+    RETURN_TYPES = ("STRING", "STRING", "PROMPT_PARTS", "STRING", "STRING", "LORA_STACK")
+    RETURN_NAMES = ("prompt", "face_prompt", "parts", "image_missing", "preview", "loras")
     FUNCTION = "assemble"
     CATEGORY = "ArtsyStages/Prompts"
 
     def assemble(
         self,
         base_prompt_card: dict[str, Any],
-        character_yaml: str,
         pose: str,
         perspective: str,
         expression: str,
+        character_card: dict[str, Any] | None = None,
+        character_yaml: str = "",
         clothing: dict[str, Any] | None = None,
+        location_card: dict[str, Any] | None = None,
+        location: str = "",
+        style_loras: dict[str, Any] | None = None,
         style_prompt_card: dict[str, Any] | None = None,
         style_prompt_override: str = "",
         extra: str = "",
-    ) -> tuple[str, str, dict[str, str], str, str]:
+    ) -> tuple[str, str, dict[str, str], str, str, dict[str, Any]]:
+        location_text = self._resolve_location_text(location_card, location)
         override = style_prompt_override.strip()
         style = override if override else style_prompt_card_text(style_prompt_card)
         built = build_natural_language_prompt_parts(
             character_yaml=character_yaml,
+            character_card=character_card,
             clothing_card=clothing,
             pose=pose,
             perspective=perspective,
             expression=expression,
+            location=location_text,
             style_prompt=style,
             extra=extra,
         )
@@ -117,10 +148,29 @@ class AssembleNaturalLanguageCharacterPrompt:
         prompt, image_missing = fill_base_prompt(image_template, parts)
         face_prompt = build_face_natural_language_prompt(
             character_yaml=character_yaml,
+            character_card=character_card,
             expression=expression,
             style_prompt=style,
         )
-        return (prompt, face_prompt, parts, ", ".join(image_missing), format_prompt_parts(parts))
+        loras = merge_lora_stacks(
+            character_card_lora_stack(character_card),
+            location_card_lora_stack(location_card),
+            style_loras if style_loras is not None else empty_lora_stack(),
+        )
+        return (prompt, face_prompt, parts, ", ".join(image_missing), format_prompt_parts(parts), loras)
+
+    @staticmethod
+    def _resolve_location_text(
+        location_card: dict[str, Any] | None,
+        location: str,
+    ) -> str:
+        override = _as_text(location)
+        if override:
+            return strip_lora_tags(override)
+        if not isinstance(location_card, dict):
+            return ""
+        choices = _as_location_list(location_card.get("locations"))
+        return strip_lora_tags(pick_location(choices, pick="first", seed=0, index=0, override=""))
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {

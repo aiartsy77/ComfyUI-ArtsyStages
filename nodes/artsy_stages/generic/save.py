@@ -8,7 +8,14 @@ import re
 from pathlib import Path
 from typing import Any
 
-from ..shared.config import CONFIG_PATH, get_gallery_root, get_save_config, save_mode_choices
+from ..shared.config import (
+    CONFIG_PATH,
+    SAVE_PROFILE_KREA2,
+    generic_save_profile_choices,
+    get_gallery_root,
+    get_save_config,
+    save_mode_choices,
+)
 from .loras import parse_lora_tags
 from .scene_cards import style_prompt_card_text
 from .stages import STRENGTH_CHOICES, default_stage_cfg, normalize_stage_settings, resolve_stage_values
@@ -488,25 +495,83 @@ def render_generic_template(template: str, properties: dict[str, str]) -> str:
     return TOKEN_RE.sub(replace, template or "")
 
 
+def _filename_stem(value: str, fallback: str) -> str:
+    """Return a sanitized file or card stem for gallery tokens."""
+    raw = _as_text(value).replace("\\", "/")
+    if not raw:
+        return fallback
+    return sanitize_segment(Path(raw).stem or raw, fallback)
+
+
+def derive_generic_save_tokens(properties: dict[str, str]) -> dict[str, str]:
+    """Add sanitized path tokens, including the combined Krea 2 look tag."""
+    tokens = dict(properties)
+    checkpoint = _filename_stem(tokens.get("checkpoint") or "", "checkpoint")
+    style_lora = _filename_stem(
+        tokens.get("style_lora") or tokens.get("style") or "",
+        "vanilla",
+    )
+    style_prompt = _filename_stem(
+        tokens.get("style_prompt") or tokens.get("style_prompt_key") or "",
+        "none",
+    )
+    character_lora = _filename_stem(
+        first_lora_name(tokens.get("character_lora") or "") or tokens.get("character_lora") or "",
+        "none",
+    )
+    character = sanitize_segment(tokens.get("character") or "", "") or character_lora
+    tokens["checkpoint"] = checkpoint
+    tokens["style_lora"] = style_lora
+    tokens["style_prompt"] = style_prompt
+    tokens["character_lora"] = character_lora
+    tokens["character"] = sanitize_segment(character, "none")
+    tokens["seed"] = sanitize_segment(tokens.get("seed") or "", "0")
+    tokens["tag"] = "_".join((checkpoint, style_lora, style_prompt, character_lora))
+    if tokens.get("model"):
+        tokens["model"] = sanitize_segment(tokens["model"], "model")
+    return tokens
+
+
+def generic_mode_choices(profile: str = SAVE_PROFILE_KREA2) -> list[str]:
+    """Return config modes for a generic save profile, plus custom templates."""
+    names = save_mode_choices(profile)
+    if "custom" not in names:
+        names.append("custom")
+    return names
+
+
 def resolve_generic_save_path(
     labels: dict[str, Any] | None,
     *,
-    path: str = "{model}",
-    filename: str = "{seed}",
+    profile: str = SAVE_PROFILE_KREA2,
+    mode: str = "",
+    path: str = "{character}",
+    filename: str = "{tag}_{seed}",
     root: str = "",
 ) -> tuple[str, str, str]:
-    """Resolve a gallery path from generic save properties and templates."""
-    properties = labels_properties(labels)
-    gallery_root = get_gallery_root(root)
+    """Resolve a gallery path from generic save properties, config modes, or custom templates."""
+    chosen_profile = _as_text(profile) or SAVE_PROFILE_KREA2
+    save = get_save_config(chosen_profile)
+    tokens = derive_generic_save_tokens(labels_properties(labels))
+    gallery_root = get_gallery_root(root, profile=chosen_profile)
+    chosen_mode = _as_text(mode) or _as_text(save.get("default_mode")) or "character"
     directory = gallery_root
-    rendered_path = render_generic_template(path, properties)
+    if chosen_mode != "custom":
+        modes = save.get("modes") if isinstance(save.get("modes"), dict) else {}
+        if chosen_mode not in modes:
+            raise ValueError(f"Unknown save mode: {chosen_mode}")
+        spec = modes[chosen_mode] if isinstance(modes[chosen_mode], dict) else {}
+        path = _as_text(spec.get("path"))
+        filename = _as_text(spec.get("filename"))
+        directory = directory / sanitize_segment(chosen_mode, "character")
+    rendered_path = render_generic_template(path, tokens)
     for raw in rendered_path.replace("\\", "/").split("/"):
         cleaned = sanitize_segment(raw, "")
         if cleaned:
             directory = directory / cleaned
-    stem = sanitize_segment(render_generic_template(filename, properties), properties.get("seed") or "image")
+    stem = sanitize_segment(render_generic_template(filename, tokens), tokens.get("seed") or "image")
     file_name = stem if stem.lower().endswith(".png") else f"{stem}.png"
-    max_path = int(get_save_config().get("max_path") or 0)
+    max_path = int(save.get("max_path") or 0)
     directory, file_name = shorten_for_max_path(directory, file_name, max_path)
     full_path = directory / file_name
     return (
@@ -1064,15 +1129,19 @@ class AddSaveProperty:
 
 
 class ResolveGenericSavePath:
-    """Resolve gallery path and filename from generic save properties."""
+    """Resolve gallery path and filename from generic save properties and config modes."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
+        profiles = generic_save_profile_choices()
+        modes = generic_mode_choices(profiles[0])
         return {
             "required": {
                 "labels": ("SAVE_LABELS",),
-                "path": ("STRING", {"default": "{model}", "multiline": False}),
-                "filename": ("STRING", {"default": "{seed}", "multiline": False}),
+                "profile": (profiles, {"default": profiles[0]}),
+                "mode": (modes, {"default": modes[0]}),
+                "path": ("STRING", {"default": "{character}", "multiline": False}),
+                "filename": ("STRING", {"default": "{tag}_{seed}", "multiline": False}),
                 "root": ("STRING", {"default": "", "multiline": False}),
             },
         }
@@ -1085,11 +1154,20 @@ class ResolveGenericSavePath:
     def resolve(
         self,
         labels: dict[str, Any],
-        path: str = "{model}",
-        filename: str = "{seed}",
+        profile: str = SAVE_PROFILE_KREA2,
+        mode: str = "character",
+        path: str = "{character}",
+        filename: str = "{tag}_{seed}",
         root: str = "",
     ) -> tuple[str, str, str]:
-        return resolve_generic_save_path(labels, path=path, filename=filename, root=root)
+        return resolve_generic_save_path(
+            labels,
+            profile=profile,
+            mode=mode,
+            path=path,
+            filename=filename,
+            root=root,
+        )
 
     @classmethod
     def IS_CHANGED(cls, labels: dict[str, Any] | None = None, **_kwargs: Any) -> str:
@@ -1097,7 +1175,7 @@ class ResolveGenericSavePath:
             mtime = CONFIG_PATH.stat().st_mtime
         except OSError:
             mtime = 0.0
-        token = labels_hash(labels_properties(labels))
+        token = labels_hash(derive_generic_save_tokens(labels_properties(labels)))
         return f"{mtime}|{token}"
 
 

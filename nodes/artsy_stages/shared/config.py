@@ -36,6 +36,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "krea2_base_prompt_cards": "/cards/krea2/base_prompts",
         "krea2_style_prompt_cards": "/cards/krea2/style_prompts",
         "krea2_style_cards": "/cards/krea2/styles",
+        "krea2_location_cards": "/cards/krea2/locations",
+        "krea2_character_cards": "/cards/krea2/characters",
         "openpose": "",
         "source_root": "/sources",
     },
@@ -46,8 +48,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "vae": "qwen_image_vae.safetensors",
         },
     },
-    "save": {
-        "gallery_root": "D:/ai_galleries3",
+    "save_illustrious": {
+        "gallery_root": "D:/ai_galleries3/illustrious",
         "default_mode": "collection",
         "max_path": 240,
         "modes": {
@@ -77,7 +79,33 @@ DEFAULT_CONFIG: dict[str, Any] = {
             },
         },
     },
+    "save_krea2": {
+        "gallery_root": "D:/ai_galleries3/krea2",
+        "default_mode": "character",
+        "max_path": 240,
+        "modes": {
+            "collection": {
+                "path": "{character}/{tag}",
+                "filename": "{tag}_{seed}",
+            },
+            "character": {
+                "path": "{character}",
+                "filename": "{tag}_{seed}",
+            },
+            "catalog": {
+                "path": "{tag}",
+                "filename": "{character}_{tag}_{seed}",
+            },
+            "explore": {
+                "path": "",
+                "filename": "{character}_{tag}_{seed}",
+            },
+        },
+    },
 }
+
+SAVE_PROFILE_ILLUSTRIOUS = "illustrious"
+SAVE_PROFILE_KREA2 = "krea2"
 
 
 def _deep_merge(defaults: dict[str, Any], loaded: Any) -> dict[str, Any]:
@@ -186,23 +214,58 @@ def get_openpose_dir() -> Path | None:
     return directory
 
 
-def get_save_config() -> dict[str, Any]:
-    """Return merged save/gallery settings from config.yaml."""
+def save_section_name(profile: str = SAVE_PROFILE_ILLUSTRIOUS) -> str:
+    """Return the config.yaml section for a save profile."""
+    text = (profile or SAVE_PROFILE_ILLUSTRIOUS).strip().lower().replace("-", "_")
+    if text in {"", "save", "illustrious", "save_illustrious"}:
+        return "save_illustrious"
+    if text.startswith("save_"):
+        return text
+    return f"save_{text}"
+
+
+def get_save_config(profile: str = SAVE_PROFILE_ILLUSTRIOUS) -> dict[str, Any]:
+    """Return merged save/gallery settings for one profile from config.yaml."""
     config = load_config()
-    save = config.get("save", {})
-    return save if isinstance(save, dict) else copy.deepcopy(DEFAULT_CONFIG["save"])
+    section = save_section_name(profile)
+    save = config.get(section)
+    if not isinstance(save, dict) and section == "save_illustrious":
+        save = config.get("save")
+    default = DEFAULT_CONFIG.get(section)
+    if not isinstance(default, dict):
+        default = DEFAULT_CONFIG["save_illustrious"]
+    return save if isinstance(save, dict) else copy.deepcopy(default)
 
 
-def save_mode_choices() -> list[str]:
-    """Return configured save-mode names, keeping collection first when present."""
-    modes = get_save_config().get("modes", {})
+def save_mode_choices(profile: str = SAVE_PROFILE_ILLUSTRIOUS) -> list[str]:
+    """Return configured save-mode names, keeping the default mode first when present."""
+    save = get_save_config(profile)
+    modes = save.get("modes", {})
     names = [str(name) for name in modes] if isinstance(modes, dict) else []
     if not names:
-        names = list(DEFAULT_CONFIG["save"]["modes"])
-    default = str(get_save_config().get("default_mode") or "collection")
+        section = save_section_name(profile)
+        default_modes = DEFAULT_CONFIG.get(section, {}).get("modes", {})
+        names = [str(name) for name in default_modes] if isinstance(default_modes, dict) else []
+    default = str(save.get("default_mode") or (names[0] if names else "collection"))
     if default in names:
         names = [default] + [name for name in names if name != default]
     return names
+
+
+def generic_save_profile_choices() -> list[str]:
+    """Return generic save profiles that have a save_* config section."""
+    config = load_config()
+    names: list[str] = []
+    for key in list(DEFAULT_CONFIG) + list(config):
+        text = str(key)
+        if not text.startswith("save_") or text == "save_illustrious":
+            continue
+        profile = text[5:]
+        if profile and profile not in names:
+            names.append(profile)
+    if SAVE_PROFILE_KREA2 in names:
+        names = [SAVE_PROFILE_KREA2] + [name for name in names if name != SAVE_PROFILE_KREA2]
+    return names or [SAVE_PROFILE_KREA2]
 
 
 def get_checkpoint_family_defaults(family: str = "") -> dict[str, Any]:
@@ -217,11 +280,14 @@ def get_checkpoint_family_defaults(family: str = "") -> dict[str, Any]:
     return {}
 
 
-def get_gallery_root(override: str = "") -> Path:
-    """Return the workflow gallery root, or the configured default."""
-    raw = (override or "").strip() or str(get_save_config().get("gallery_root") or "")
+def get_gallery_root(override: str = "", profile: str = SAVE_PROFILE_ILLUSTRIOUS) -> Path:
+    """Return the workflow gallery root, or the configured default for a profile."""
+    save = get_save_config(profile)
+    raw = (override or "").strip() or str(save.get("gallery_root") or "")
     if not raw:
-        raw = str(DEFAULT_CONFIG["save"]["gallery_root"])
+        section = save_section_name(profile)
+        default = DEFAULT_CONFIG.get(section) if isinstance(DEFAULT_CONFIG.get(section), dict) else {}
+        raw = str((default or {}).get("gallery_root") or DEFAULT_CONFIG["save_illustrious"]["gallery_root"])
     return resolve_user_path(raw)
 
 

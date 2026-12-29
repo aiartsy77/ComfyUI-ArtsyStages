@@ -166,8 +166,14 @@ def make_path(node_id: int, pos: list[float]) -> dict:
             {"name": "filename", "type": "STRING", "links": []},
         ],
         "title": "Resolve Generic Save Path",
-        "widgets_values": ["{model}", "{seed}", ""],
-        "widgets_values_named": {"path": "{model}", "filename": "{seed}", "root": ""},
+        "widgets_values": ["krea2", "character", "{character}", "{tag}_{seed}", ""],
+        "widgets_values_named": {
+            "profile": "krea2",
+            "mode": "character",
+            "path": "{character}",
+            "filename": "{tag}_{seed}",
+            "root": "",
+        },
     }
 
 

@@ -23,6 +23,8 @@ paths:
   krea2_base_prompt_cards: /cards/krea2/base_prompts
   krea2_style_prompt_cards: /cards/krea2/style_prompts
   krea2_style_cards: /cards/krea2/styles
+  krea2_location_cards: /cards/krea2/locations
+  krea2_character_cards: /cards/krea2/characters
   openpose: "D:/ai/ai-data/controlnet_poses"
   # Audio/video sources for voice sampling and other media workflows.
   source_root: /sources
@@ -34,11 +36,10 @@ checkpoint_defaults:
     text_encoder: qwen3vl_4b_fp8_scaled.safetensors
     vae: qwen_image_vae.safetensors
 
-# Output naming. The workflow Resolve Save Path node can override gallery_root.
+# Illustrious output naming. Resolve Save Path can override gallery_root.
 # path/filename templates use {tokens}. Empty path segments are dropped.
-# Non-Illustrious workflows use Resolve Generic Save Path with any property tokens instead.
-save:
-  gallery_root: "D:/ai_galleries3"
+save_illustrious:
+  gallery_root: "D:/ai_galleries3/illustrious"
   default_mode: collection
   max_path: 240
   modes:
@@ -60,3 +61,24 @@ save:
     project:
       path: "{project}"
       filename: "{character_w}_{look_w}_{clothing_w}_{seed}{recipe}"
+
+# Krea 2 output naming. Resolve Generic Save Path uses these modes when profile is krea2.
+# Allowed tokens: {character}, {seed}, {tag}.
+# {tag} is checkpoint + first style LoRA + style prompt key + character LoRA.
+save_krea2:
+  gallery_root: "D:/ai_galleries3/krea2"
+  default_mode: character
+  max_path: 240
+  modes:
+    collection:
+      path: "{character}/{tag}"
+      filename: "{tag}_{seed}"
+    character:
+      path: "{character}"
+      filename: "{tag}_{seed}"
+    catalog:
+      path: "{tag}"
+      filename: "{character}_{tag}_{seed}"
+    explore:
+      path: ""
+      filename: "{character}_{tag}_{seed}"

@@ -13,8 +13,37 @@ import {
   updateChoiceButton,
 } from "./picker_ui.js";
 
-const NODE_CLASS = "ArtsyStages_LoadCharacterCard";
+const ILLUSTRIOUS_NODE_CLASS = "ArtsyStages_LoadCharacterCard";
+const KREA2_NODE_CLASS = "ArtsyStages_SelectKrea2Character";
+
+const PICKER_CONFIGS = {
+  [ILLUSTRIOUS_NODE_CLASS]: {
+    nodeClass: ILLUSTRIOUS_NODE_CLASS,
+    apiBase: "/artsy_stages/character_cards",
+    dialogTitle: "Select character card",
+    emptyDetail: "Click to choose, filter, or manage cards",
+    configuredPathHint: "/cards/illustrious/characters",
+    templateHint: "from character_card.yaml: id, name, lora, trigger, traits, body, clothing, accessories, extra, and locations.",
+  },
+  [KREA2_NODE_CLASS]: {
+    nodeClass: KREA2_NODE_CLASS,
+    apiBase: "/artsy_stages/krea2_character_cards",
+    dialogTitle: "Select Krea 2 character",
+    emptyDetail: "Click to choose a Krea 2 character card",
+    configuredPathHint: "/cards/krea2/characters",
+    templateHint: "Natural-language traits, body, and clothing plus a krea2/characters LoRA path in lora.",
+  },
+};
+
 const STYLE_ID = "artsy-stages-character-card-css";
+
+function pickerConfigForNode(node) {
+  const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
+  if (names.includes(KREA2_NODE_CLASS)) {
+    return PICKER_CONFIGS[KREA2_NODE_CLASS];
+  }
+  return PICKER_CONFIGS[ILLUSTRIOUS_NODE_CLASS];
+}
 
 function loadStyles() {
   if (document.getElementById(STYLE_ID)) {
@@ -80,7 +109,7 @@ function selectedWeightLabel(card, overrideWidget, weightWidget) {
   return `weight ${formatWeight(weight)}`;
 }
 
-function openEditor({ title, path, folder, filename, yamlText, folders, overwrite, onSaved }) {
+function openEditor({ apiBase, title, path, folder, filename, yamlText, folders, overwrite, onSaved }) {
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
   const editor = document.createElement("div");
@@ -146,7 +175,7 @@ function openEditor({ title, path, folder, filename, yamlText, folders, overwrit
       const payload = overwrite
         ? { path, yaml: yamlInput.value, overwrite: true }
         : { folder: chosenFolder, filename: filenameInput.value, yaml: yamlInput.value, overwrite: false };
-      const saved = await apiJson("/artsy_stages/character_cards/item", {
+      const saved = await apiJson(`${apiBase}/item`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -169,6 +198,8 @@ function attachPicker(node) {
     return;
   }
   node.__artsyCardPicker = true;
+  const pickerConfig = pickerConfigForNode(node);
+  const { apiBase } = pickerConfig;
   loadStyles();
 
   const cardWidget = node.widgets?.find((widget) => widget.name === "card");
@@ -233,7 +264,7 @@ function attachPicker(node) {
   };
 
   const refreshCatalog = async (modal, { refresh = false } = {}) => {
-    catalog = await fetchCardCatalog("/artsy_stages/character_cards", apiJson, {
+    catalog = await fetchCardCatalog(apiBase, apiJson, {
       includeTemplate: refresh || !catalog.template_yaml,
       refresh,
     });
@@ -253,7 +284,7 @@ function attachPicker(node) {
     }
     pickerOpen = true;
     const { picker, close: closeModal } = openPickerDialog({
-      title: "Select character card",
+      title: pickerConfig.dialogTitle,
       onClose: () => {
         pickerOpen = false;
       },
@@ -292,15 +323,13 @@ function attachPicker(node) {
         `<code>${catalog.config_file || "config.yaml"}</code>`,
         "",
         "Set:",
-        "<code>paths.character_cards: /cards/illustrious/characters</code>",
+        `<code>paths.${pickerConfig.nodeClass === KREA2_NODE_CLASS ? "krea2_character_cards" : "character_cards"}: ${pickerConfig.configuredPathHint}</code>`,
         "",
-        `Current setting: <code>${catalog.configured_path || "/cards/illustrious/characters"}</code>`,
+        `Current setting: <code>${catalog.configured_path || pickerConfig.configuredPathHint}</code>`,
         `Resolved folder: <code>${catalog.directory || ""}</code>`,
         "",
         "Add .yaml/.yml cards to that folder (subfolders are allowed),",
-        "or click <b>New card</b> to create one. Use the template fields",
-        "from character_card.yaml: id, name, lora, trigger, traits, body,",
-        "clothing, accessories, extra, and locations.",
+        `or click <b>New card</b> to create one. Use the template fields ${pickerConfig.templateHint}`,
       ].join("<br>");
       listEl.appendChild(empty);
     };
@@ -336,7 +365,7 @@ function attachPicker(node) {
             closeModal();
           });
           bindFavoriteStar(row.querySelector(".star"), card, {
-            toggle: (_card, favorite) => apiJson("/artsy_stages/character_cards/favorite", {
+            toggle: (_card, favorite) => apiJson(`${apiBase}/favorite`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ path: card.path, favorite }),
@@ -371,6 +400,7 @@ function attachPicker(node) {
     });
     picker.querySelector('[data-action="new"]').addEventListener("click", () => {
       openEditor({
+        apiBase,
         title: "New character card",
         path: "",
         folder: "",
@@ -391,10 +421,11 @@ function attachPicker(node) {
         return;
       }
       try {
-        const item = await apiJson(`/artsy_stages/character_cards/item?path=${encodeURIComponent(path)}`);
+        const item = await apiJson(`${apiBase}/item?path=${encodeURIComponent(path)}`);
         const parts = path.split("/");
         const filename = parts.pop();
         openEditor({
+          apiBase,
           title: "Edit character card",
           path,
           folder: parts.join("/"),
@@ -426,7 +457,7 @@ function attachPicker(node) {
         return;
       }
       try {
-        await apiJson("/artsy_stages/character_cards/delete", {
+        await apiJson(`${apiBase}/delete`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ path }),
@@ -480,7 +511,11 @@ function attachPicker(node) {
 
 function isCardNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
-  return names.includes(NODE_CLASS) || names.includes("LoadCharacterCard");
+  return (
+    names.includes(ILLUSTRIOUS_NODE_CLASS)
+    || names.includes(KREA2_NODE_CLASS)
+    || names.includes("LoadCharacterCard")
+  );
 }
 
 app.registerExtension({

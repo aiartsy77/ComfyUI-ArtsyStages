@@ -903,19 +903,20 @@ def _make_select_style_loras_node(card_type: str, class_name: str, display_name:
                 },
             }
 
-        RETURN_TYPES = ("STYLE_SELECTION", "LORA_STACK", "STRING")
-        RETURN_NAMES = ("selection", "loras", "summary")
+        RETURN_TYPES = ("STYLE_SELECTION", "LORA_STACK", "STRING", "STRING")
+        RETURN_NAMES = ("selection", "loras", "summary", "style_lora")
         FUNCTION = "select"
         CATEGORY = "ArtsyStages/LoRAs"
 
-        def select(self, selection: str = "[]") -> tuple[dict[str, Any], dict[str, Any], str]:
+        def select(self, selection: str = "[]") -> tuple[dict[str, Any], dict[str, Any], str, str]:
             resolved = resolve_style_selection(selection, card_type=self._card_type)
             stack = empty_lora_stack()
             apply_style_selection(stack, resolved)
-            summary = "; ".join(
-                f"{item['name']}@{item['weight']}" for item in resolved.get("entries") or []
-            )
-            return (resolved, stack, summary)
+            entries = [item for item in resolved.get("entries") or [] if isinstance(item, dict)]
+            summary = "; ".join(f"{item['name']}@{item['weight']}" for item in entries)
+            first = entries[0] if entries else {}
+            style_lora = _as_text(first.get("id")) or Path(_as_text(first.get("lora") or first.get("path"))).stem
+            return (resolved, stack, summary, style_lora or "vanilla")
 
         @classmethod
         def IS_CHANGED(cls, selection: str = "[]") -> str:
