@@ -6,13 +6,16 @@ import re
 from typing import Any
 
 from .character_assemble import (
+    _all_hair_yaml_passthrough,
     _eyes_phrase,
     _hair_phrase,
+    _is_passthrough,
     _join_natural,
     _skin_phrase,
     assemble_character_description,
     assemble_face_description,
     parse_character_yaml,
+    yaml_trait_fields_passthrough,
 )
 from ..generic.loras import add_lora_text, empty_lora_stack
 from ..generic.prompts import parts_from_character
@@ -190,6 +193,68 @@ def _trait_fields_from_yaml(character_yaml: str) -> dict[str, str]:
     }
 
 
+def _resolve_trait_fields(
+    yaml_data: dict[str, Any],
+    card_parts: dict[str, str],
+) -> dict[str, str]:
+    """Per-trait merge: passthrough YAML fields keep character card text."""
+    if _is_passthrough(yaml_data.get("eyes")):
+        eyecolor = _as_text(card_parts.get("eyecolor"))
+    else:
+        eyecolor = _eyes_phrase(_as_text(yaml_data.get("eyes")))
+    if _is_passthrough(yaml_data.get("skin")):
+        skin = _as_text(card_parts.get("skin"))
+    else:
+        skin = _skin_phrase(_as_text(yaml_data.get("skin")))
+    if _all_hair_yaml_passthrough(yaml_data):
+        hair = _as_text(card_parts.get("hair"))
+    else:
+        hair_text = _hair_phrase(yaml_data)
+        hair = hair_text.capitalize() if hair_text else _as_text(card_parts.get("hair"))
+    return {"eyecolor": eyecolor, "skin": skin, "hair": hair}
+
+
+def _resolve_face_description(
+    yaml_data: dict[str, Any],
+    character_card: dict[str, Any] | None,
+) -> str:
+    card_parts = parts_from_character(character_card, include_trigger=False) if isinstance(character_card, dict) else {}
+    if _is_passthrough(yaml_data.get("eyes")):
+        eyes = _as_text(card_parts.get("eyecolor"))
+    else:
+        eyes = _eyes_phrase(_as_text(yaml_data.get("eyes")))
+    if _is_passthrough(yaml_data.get("skin")):
+        skin = _as_text(card_parts.get("skin"))
+    else:
+        skin = _skin_phrase(_as_text(yaml_data.get("skin")))
+    bits = [part for part in (eyes, skin) if part]
+    if not bits:
+        return ""
+    return " and ".join(bits).capitalize() + "."
+
+
+def _resolve_character_block(
+    yaml_data: dict[str, Any],
+    character_card: dict[str, Any],
+    *,
+    include_trigger: bool = True,
+) -> str:
+    card_parts = parts_from_character(character_card, include_trigger=include_trigger)
+    if yaml_trait_fields_passthrough(yaml_data):
+        return _join_natural(
+            _as_text(card_parts.get("character")),
+            _as_text(card_parts.get("body")),
+            _as_text(card_parts.get("extra")),
+        )
+    appearance = assemble_character_description(yaml_data)
+    return _join_natural(
+        _as_text(card_parts.get("character")),
+        appearance,
+        _as_text(card_parts.get("body")),
+        _as_text(card_parts.get("extra")),
+    )
+
+
 def build_natural_language_prompt_parts(
     *,
     character_yaml: str = "",
@@ -205,9 +270,13 @@ def build_natural_language_prompt_parts(
 ) -> dict[str, str]:
     """Build PROMPT_PARTS-compatible fields for natural-language base templates."""
     yaml_data = parse_character_yaml(character_yaml)
-    yaml_traits = bool(yaml_data)
+    yaml_present = bool(_as_text(character_yaml))
     card_active = _character_card_active(character_card)
-    if yaml_traits:
+    if yaml_present and card_active and isinstance(character_card, dict):
+        card_parts = parts_from_character(character_card, include_trigger=True)
+        traits = _resolve_trait_fields(yaml_data, card_parts)
+        character = _resolve_character_block(yaml_data, character_card, include_trigger=True)
+    elif yaml_present:
         traits = _trait_fields_from_yaml(character_yaml)
         character = assemble_character_description(yaml_data)
     elif card_active and isinstance(character_card, dict):
@@ -271,7 +340,10 @@ def build_face_natural_language_prompt(
 ) -> str:
     """Face detailer text: style, eyes/skin from traits YAML, and expression (no hair or body)."""
     yaml_data = parse_character_yaml(character_yaml)
-    if yaml_data:
+    yaml_present = bool(_as_text(character_yaml))
+    if yaml_present and _character_card_active(character_card):
+        face = _resolve_face_description(yaml_data, character_card)
+    elif yaml_present:
         face = assemble_face_description(yaml_data)
     elif _character_card_active(character_card) and isinstance(character_card, dict):
         face = _face_from_card_traits(character_card)

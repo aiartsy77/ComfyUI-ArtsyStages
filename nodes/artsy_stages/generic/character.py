@@ -14,6 +14,7 @@ from ..illustrious.character_traits import (
     HAIR_LENGTHS,
     HAIR_STYLES,
     NONE,
+    PASSTHROUGH,
     SKIN_OPTIONS,
 )
 
@@ -21,6 +22,13 @@ SKIN_CHOICES = tuple(SKIN_OPTIONS.keys())
 HAIR_STYLE_CHOICES = tuple(HAIR_STYLES.keys())
 HAIR_LENGTH_CHOICES = (*HAIR_LENGTHS, NONE)
 HAIR_BANGS_CHOICES = (NONE, *HAIR_BANGS)
+EYE_CHOICES = (PASSTHROUGH, *EYE_COLORS)
+SKIN_DROPDOWN = (PASSTHROUGH, *SKIN_CHOICES)
+HAIR_COLOR_CHOICES = (PASSTHROUGH, *HAIR_COLORS)
+HAIR_LENGTH_DROPDOWN = (PASSTHROUGH, *HAIR_LENGTH_CHOICES)
+HAIR_STYLE_DROPDOWN = (PASSTHROUGH, *HAIR_STYLE_CHOICES)
+HAIR_BANGS_DROPDOWN = (PASSTHROUGH, *HAIR_BANGS_CHOICES)
+BREAST_DROPDOWN = (PASSTHROUGH, *BREAST_SIZES)
 
 
 def _as_text(value: Any) -> str:
@@ -29,7 +37,7 @@ def _as_text(value: Any) -> str:
     return str(value).strip()
 
 
-def _choice(value: Any, allowed: tuple[str, ...], default: str) -> str:
+def _choice(value: Any, allowed: tuple[str, ...], default: str = PASSTHROUGH) -> str:
     text = _as_text(value).lower()
     if text in {item.lower() for item in allowed}:
         return text
@@ -39,14 +47,14 @@ def _choice(value: Any, allowed: tuple[str, ...], default: str) -> str:
 def serialize_character_traits(values: dict[str, Any]) -> dict[str, Any]:
     """Map widget values to a flat trait dict (catalog keys only)."""
     return {
-        "eyes": _choice(values.get("eyes"), EYE_COLORS, "brown"),
-        "skin": _choice(values.get("skin"), SKIN_CHOICES, "fair"),
-        "hair_color": _choice(values.get("hair_color"), HAIR_COLORS, "brown"),
-        "hair_length": _choice(values.get("hair_length"), HAIR_LENGTH_CHOICES, "long"),
-        "hair_style": _choice(values.get("hair_style"), HAIR_STYLE_CHOICES, "straight"),
-        "bangs": _choice(values.get("bangs"), HAIR_BANGS_CHOICES, NONE),
+        "eyes": _choice(values.get("eyes"), EYE_CHOICES, PASSTHROUGH),
+        "skin": _choice(values.get("skin"), SKIN_DROPDOWN, PASSTHROUGH),
+        "hair_color": _choice(values.get("hair_color"), HAIR_COLOR_CHOICES, PASSTHROUGH),
+        "hair_length": _choice(values.get("hair_length"), HAIR_LENGTH_DROPDOWN, PASSTHROUGH),
+        "hair_style": _choice(values.get("hair_style"), HAIR_STYLE_DROPDOWN, PASSTHROUGH),
+        "bangs": _choice(values.get("bangs"), HAIR_BANGS_DROPDOWN, PASSTHROUGH),
         "beautifully_styled": bool(values.get("beautifully_styled")),
-        "breast_size": _choice(values.get("breast_size"), BREAST_SIZES, "medium"),
+        "breast_size": _choice(values.get("breast_size"), BREAST_DROPDOWN, PASSTHROUGH),
     }
 
 
@@ -63,17 +71,20 @@ class BuildCharacterTraits:
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
             "required": {
-                "eyes": (list(EYE_COLORS), {"default": "brown"}),
-                "skin": (list(SKIN_CHOICES), {"default": "fair"}),
-                "hair_color": (list(HAIR_COLORS), {"default": "brown"}),
-                "hair_length": (list(HAIR_LENGTH_CHOICES), {"default": "long"}),
-                "hair_style": (list(HAIR_STYLE_CHOICES), {"default": "straight"}),
-                "bangs": (list(HAIR_BANGS_CHOICES), {"default": NONE}),
+                "eyes": (
+                    list(EYE_CHOICES),
+                    {"default": PASSTHROUGH, "tooltip": "Passthrough keeps the selected character card value."},
+                ),
+                "skin": (list(SKIN_DROPDOWN), {"default": PASSTHROUGH}),
+                "hair_color": (list(HAIR_COLOR_CHOICES), {"default": PASSTHROUGH}),
+                "hair_length": (list(HAIR_LENGTH_DROPDOWN), {"default": PASSTHROUGH}),
+                "hair_style": (list(HAIR_STYLE_DROPDOWN), {"default": PASSTHROUGH}),
+                "bangs": (list(HAIR_BANGS_DROPDOWN), {"default": PASSTHROUGH}),
                 "beautifully_styled": (
                     "BOOLEAN",
-                    {"default": False, "tooltip": "When enabled, describe hair as beautifully styled."},
+                    {"default": False, "tooltip": "When enabled, describe overridden hair as beautifully styled."},
                 ),
-                "breast_size": (list(BREAST_SIZES), {"default": "medium"}),
+                "breast_size": (list(BREAST_DROPDOWN), {"default": PASSTHROUGH}),
             },
         }
 

@@ -65,7 +65,7 @@ class AssembleNaturalLanguageCharacterPrompt:
                     {
                         "default": "",
                         "multiline": False,
-                        "tooltip": "Optional flat YAML from Build Character Traits. When set, overrides appearance from the character card.",
+                        "tooltip": "Optional flat YAML from Build Character Traits. Non-passthrough traits override the character card; passthrough keeps each field from the card.",
                     },
                 ),
                 "clothing": (

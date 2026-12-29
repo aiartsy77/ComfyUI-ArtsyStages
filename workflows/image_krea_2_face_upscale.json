@@ -40,11 +40,11 @@
         }
       ],
       "widgets_values": [
-        229010739273887,
+        574501999469794,
         "randomize"
       ],
       "widgets_values_named": {
-        "seed": 229010739273887,
+        "seed": 574501999469794,
         "control_after_generate": "randomize"
       },
       "color": "#2a363b",
@@ -2834,10 +2834,10 @@
         }
       ],
       "widgets_values": [
-        "D:/ai_galleries3/krea2/character/hana_choi/krea2_turbo_fp8_scaled_pooxy_style_3d_render_h4n4-ch01-k_1124537583156308.png"
+        "D:/ai_galleries3/krea2/character/lara_croft/krea2_turbo_fp8_scaled_milkfactory_style_2_5f_Woomy_7_-_Lara_Croft_512368709947063.png"
       ],
       "widgets_values_named": {
-        "text_0": "D:/ai_galleries3/krea2/character/hana_choi/krea2_turbo_fp8_scaled_pooxy_style_3d_render_h4n4-ch01-k_1124537583156308.png"
+        "text_0": "D:/ai_galleries3/krea2/character/lara_croft/krea2_turbo_fp8_scaled_milkfactory_style_2_5f_Woomy_7_-_Lara_Croft_512368709947063.png"
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -4739,7 +4739,7 @@
       ],
       "widgets_values": [
         "",
-        "megapixels",
+        "pixels",
         1360,
         2048,
         1,
@@ -4750,7 +4750,7 @@
       ],
       "widgets_values_named": {
         "resolution_ui": "",
-        "mode": "megapixels",
+        "mode": "pixels",
         "width": 1360,
         "height": 2048,
         "upscale_by": 1,
@@ -4758,7 +4758,9 @@
         "ratio": "2:3",
         "upscale_megapixels": 1,
         "multiple": "16"
-      }
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     },
     {
       "id": 116,
@@ -4849,11 +4851,11 @@
       ],
       "title": "Style prompt card",
       "widgets_values": [
-        "3d_render.yaml",
+        "2_5f.yaml",
         ""
       ],
       "widgets_values_named": {
-        "card": "3d_render.yaml",
+        "card": "2_5f.yaml",
         "card_picker": ""
       },
       "color": "#222",
@@ -4868,7 +4870,7 @@
       ],
       "size": [
         374.7239979581353,
-        204
+        162
       ],
       "flags": {},
       "order": 39,
@@ -4912,11 +4914,11 @@
         }
       ],
       "widgets_values": [
-        "[{\"id\":\"pooxy_style\",\"weight\":0.65}]",
+        "[{\"id\":\"milkfactory_style\",\"weight\":1}]",
         ""
       ],
       "widgets_values_named": {
-        "selection": "[{\"id\":\"pooxy_style\",\"weight\":0.65}]",
+        "selection": "[{\"id\":\"milkfactory_style\",\"weight\":1}]",
         "selection_selector": ""
       },
       "color": "#222",
@@ -5077,10 +5079,10 @@
         }
       ],
       "widgets_values": [
-        "Clean real-time 3D render with crisp edges, balanced global illumination, and polished game-cinematic materials.\nFull-body shot, entire figure from head to feet in frame, facing the camera, straight-on front view at eye level.\nAn image of a beautiful young woman, 18 years of age. Brown eyes and tanned skin. Wavy long black hair, beautifully styled. A medium bust. white satin sundress. silver dangle earrings. silver pendant necklace. high heels. She is standing. She has neutral expression."
+        "Semi-realistic 2.5D illustration with dimensional lighting, stylized facial features, soft shading, and a painted sense of depth.\nFull-body shot, entire figure from head to feet in frame, facing the camera, straight-on front view at eye level.\nAn image of a beautiful young woman, 18 years of age. Lara Croft. adventurer with a fit athletic build and determined expression. fitted teal tank top. khaki cargo shorts. brown hiking boots. She is standing. She has neutral expression."
       ],
       "widgets_values_named": {
-        "text_0": "Clean real-time 3D render with crisp edges, balanced global illumination, and polished game-cinematic materials.\nFull-body shot, entire figure from head to feet in frame, facing the camera, straight-on front view at eye level.\nAn image of a beautiful young woman, 18 years of age. Brown eyes and tanned skin. Wavy long black hair, beautifully styled. A medium bust. white satin sundress. silver dangle earrings. silver pendant necklace. high heels. She is standing. She has neutral expression."
+        "text_0": "Semi-realistic 2.5D illustration with dimensional lighting, stylized facial features, soft shading, and a painted sense of depth.\nFull-body shot, entire figure from head to feet in frame, facing the camera, straight-on front view at eye level.\nAn image of a beautiful young woman, 18 years of age. Lara Croft. adventurer with a fit athletic build and determined expression. fitted teal tank top. khaki cargo shorts. brown hiking boots. She is standing. She has neutral expression."
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -5158,10 +5160,10 @@
         }
       ],
       "widgets_values": [
-        "Clean real-time 3D render with crisp edges, balanced global illumination, and polished game-cinematic materials. Brown eyes and tanned skin. She has neutral expression."
+        "Semi-realistic 2.5D illustration with dimensional lighting, stylized facial features, soft shading, and a painted sense of depth. brown eyes. light skin with faint freckles. She has neutral expression."
       ],
       "widgets_values_named": {
-        "text_0": "Clean real-time 3D render with crisp edges, balanced global illumination, and polished game-cinematic materials. Brown eyes and tanned skin. She has neutral expression."
+        "text_0": "Semi-realistic 2.5D illustration with dimensional lighting, stylized facial features, soft shading, and a painted sense of depth. brown eyes. light skin with faint freckles. She has neutral expression."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -5516,7 +5518,7 @@
       ],
       "flags": {},
       "order": 47,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "8340a9114c0f0005ec99b5a456947f4a58c16beb",
@@ -5535,7 +5537,7 @@
       "widgets_values": [
         "female",
         "one_piece",
-        "summer_dress",
+        "sundress",
         "white",
         "satin",
         "blouse",
@@ -5636,7 +5638,7 @@
       "widgets_values_named": {
         "gender": "female",
         "mode": "one_piece",
-        "one_piece_garment": "summer_dress",
+        "one_piece_garment": "sundress",
         "one_piece_color": "white",
         "one_piece_fabric": "satin",
         "top_garment": "blouse",
@@ -5748,7 +5750,7 @@
       ],
       "flags": {},
       "order": 48,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "8340a9114c0f0005ec99b5a456947f4a58c16beb",
@@ -5928,7 +5930,7 @@
         "collapsed": true
       },
       "order": 83,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "8340a9114c0f0005ec99b5a456947f4a58c16beb",
@@ -6250,13 +6252,13 @@
         }
       ],
       "widgets_values": [
-        "hana_choi.yaml",
+        "lara_croft.yaml",
         "",
         true,
         0.7
       ],
       "widgets_values_named": {
-        "card": "hana_choi.yaml",
+        "card": "lara_croft.yaml",
         "card_picker": "",
         "override_weight": true,
         "weight": 0.7
@@ -7081,14 +7083,16 @@
       ],
       "widgets_values_named": {
         "value": ""
-      }
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
     },
     {
       "id": 183,
       "type": "Note",
       "pos": [
-        853.8949960779056,
-        -1965.3933602867069
+        874.3802349375002,
+        -1923.4991719880074
       ],
       "size": [
         256.0751977123462,
@@ -8016,6 +8020,14 @@
       "STYLE_PROMPT_CARD"
     ],
     [
+      219,
+      182,
+      0,
+      166,
+      10,
+      "STRING"
+    ],
+    [
       202,
       169,
       0,
@@ -8085,14 +8097,6 @@
       0,
       181,
       1,
-      "STRING"
-    ],
-    [
-      219,
-      182,
-      0,
-      166,
-      10,
       "STRING"
     ]
   ],
@@ -8217,10 +8221,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.8390545288824499,
+      "scale": 0.5730855330117156,
       "offset": [
-        776.6237042467843,
-        1662.842685647769
+        545.1487549104519,
+        2434.482682044214
       ]
     },
     "frontendVersion": "1.61.21",
@@ -8256,5 +8260,12 @@
       "49": 3
     }
   },
-  "version": 0.4
+  "version": 0.4,
+  "seed_widgets": {
+    "7": 0,
+    "32": 0,
+    "49": 3,
+    "147": 0,
+    "168": 3
+  }
 }

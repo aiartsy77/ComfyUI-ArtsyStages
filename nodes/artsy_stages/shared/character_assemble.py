@@ -17,6 +17,7 @@ from ..illustrious.character_traits import (
 
 NONE = "none"
 SKIP = "skip"
+PASSTHROUGH = "passthrough"
 
 BREAST_NATURAL = {
     "small": "a petite bust, small sized breasts",
@@ -62,6 +63,11 @@ def _as_text(value: Any) -> str:
     return str(value).strip()
 
 
+def _is_passthrough(value: Any) -> bool:
+    key = _as_text(value).lower()
+    return key in ("", PASSTHROUGH, SKIP)
+
+
 def _join_natural(*parts: str) -> str:
     cleaned = [part.strip().rstrip(".") for part in parts if part and part.strip()]
     return ". ".join(cleaned) + ("." if cleaned else "")
@@ -78,14 +84,14 @@ def parse_character_yaml(text: str) -> dict[str, Any]:
 
 def _eyes_phrase(eyes: str) -> str:
     key = _as_text(eyes).lower()
-    if not key:
+    if not key or _is_passthrough(key):
         return ""
     return f"{key} eyes"
 
 
 def _skin_phrase(skin: str) -> str:
     key = _as_text(skin).lower()
-    if not key or key in (NONE, SKIP):
+    if not key or key in (NONE, SKIP) or _is_passthrough(key):
         return ""
     if key in SKIN_NATURAL:
         return SKIN_NATURAL[key]
@@ -101,12 +107,14 @@ def _hair_phrase(data: dict[str, Any]) -> str:
     style = _as_text(data.get("hair_style")).lower()
     bangs = _as_text(data.get("bangs")).lower()
     beautifully_styled = bool(data.get("beautifully_styled"))
-    if length == NONE:
+    if length in (NONE, PASSTHROUGH):
         length = ""
-    if style == NONE:
+    if style in (NONE, PASSTHROUGH):
         style = ""
-    if bangs == NONE:
+    if bangs in (NONE, PASSTHROUGH):
         bangs = ""
+    if color in (PASSTHROUGH,):
+        color = ""
     lead: list[str] = []
     if length:
         lead.append(length)
@@ -136,9 +144,32 @@ def _hair_phrase(data: dict[str, Any]) -> str:
 
 def _breast_phrase(breast_size: str) -> str:
     key = _as_text(breast_size).lower()
-    if not key or key == NONE:
+    if not key or key in (NONE, PASSTHROUGH) or _is_passthrough(key):
         return ""
     return BREAST_NATURAL.get(key, f"{key} breasts")
+
+
+def yaml_trait_fields_passthrough(data: dict[str, Any]) -> bool:
+    """Return True when every trait in flat YAML is passthrough (or absent)."""
+    if not isinstance(data, dict) or not data:
+        return True
+    checks = (
+        data.get("eyes"),
+        data.get("skin"),
+        data.get("hair_color"),
+        data.get("hair_length"),
+        data.get("hair_style"),
+        data.get("bangs"),
+        data.get("breast_size"),
+    )
+    return all(_is_passthrough(value) for value in checks)
+
+
+def _all_hair_yaml_passthrough(data: dict[str, Any]) -> bool:
+    if not isinstance(data, dict):
+        return True
+    hair_keys = ("hair_color", "hair_length", "hair_style", "bangs")
+    return all(_is_passthrough(data.get(key)) for key in hair_keys)
 
 
 def assemble_face_description(data: dict[str, Any] | None) -> str:

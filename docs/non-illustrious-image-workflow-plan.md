@@ -175,7 +175,7 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 | **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
 | **Select Krea 2 Style LoRAs** → **Assemble Character Prompt (NL)** `style_loras` | Style LoRA cards from `cards/krea2/styles`; merged on the assemble `loras` output, then **Apply LoRA Stack** on MODEL/CLIP before encode. |
 | **Select Krea 2 Location** → **Assemble Character Prompt (NL)** | Location cards from `cards/krea2/locations`; **None** is the default and means no location prompt or background LoRA. Wire `location_card` + `location` text; background LoRA is included on the assemble `loras` output. |
-| **Build Character Traits** | Flat YAML (`eyes`, `skin`, `hair_*`, `bangs`, `beautifully_styled`, `breast_size`) — catalog keys, not danbooru tags. |
+| **Build Character Traits** | Flat YAML (`eyes`, `skin`, `hair_*`, `bangs`, `beautifully_styled`, `breast_size`) — catalog keys, not danbooru tags. Each dropdown defaults to **passthrough** (keep the character card value); only non-passthrough fields override the card in **Assemble Character Prompt (NL)**. |
 | **Assemble Character (Natural Language)** | YAML → short appearance sentences for scene `<extra>` or face/upscale widgets. Same node for Krea 2, MOSS, Flux, MiniMax H3, etc. |
 | **Compose Scene (Natural Language)** / **Resolve Scene (Natural Language)** | Combo picker over `cards/generic/{poses,perspectives,expressions}` (YAML with NL `prompt` fields). Same UX as Illustrious compose; no LoRA/OpenPose. |
 | **Load Generic * Card** | Optional single-card loaders for the generic scene libraries. |
