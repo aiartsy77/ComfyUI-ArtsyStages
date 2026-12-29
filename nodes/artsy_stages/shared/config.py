@@ -79,6 +79,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
             },
         },
     },
+    "style_lora_picker": {
+        "quick_filter_tags": ["pit", "milkfactory", "murakami"],
+    },
     "save_krea2": {
         "gallery_root": "D:/ai_galleries3/krea2",
         "default_mode": "character",
@@ -142,6 +145,26 @@ def resolve_user_path(raw: str) -> Path:
     # "/cards/characters" and "cards/characters" both live under the pack root.
     relative = text.lstrip("/\\")
     return (PACK_ROOT / relative).resolve()
+
+
+def get_style_lora_quick_filter_tags() -> list[str]:
+    """Return tag ids for style LoRA picker quick-filter chips from config."""
+    config = load_config()
+    section = config.get("style_lora_picker")
+    raw = section.get("quick_filter_tags") if isinstance(section, dict) else []
+    if not isinstance(raw, list):
+        return list(DEFAULT_CONFIG["style_lora_picker"]["quick_filter_tags"])
+    seen: set[str] = set()
+    tags: list[str] = []
+    for item in raw:
+        tag = str(item or "").strip().lower()
+        if not tag or tag in seen:
+            continue
+        seen.add(tag)
+        tags.append(tag)
+    if tags:
+        return tags
+    return list(DEFAULT_CONFIG["style_lora_picker"]["quick_filter_tags"])
 
 
 def get_path_setting(key: str) -> str:

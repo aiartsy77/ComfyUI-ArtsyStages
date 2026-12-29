@@ -10,7 +10,13 @@ from typing import Any
 
 import yaml
 
-from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
+from ..shared.config import (
+    PACK_ROOT,
+    get_card_template_path,
+    get_configured_dir,
+    get_path_setting,
+    get_style_lora_quick_filter_tags,
+)
 from ..shared.favorites import path_is_favorite, update_favorite_paths
 from .loras import (
     empty_lora_stack,
@@ -106,6 +112,14 @@ def _as_str_list(value: Any) -> list[str]:
 def _posix_relative(path: Path, root: Path) -> str:
     """Return a forward-slash path relative to the cards directory."""
     return path.resolve().relative_to(root.resolve()).as_posix()
+
+
+def _safe_mtime(path: Path) -> float:
+    """Return file mtime or 0.0 when the path is missing or unreadable."""
+    try:
+        return path.stat().st_mtime if path.is_file() else 0.0
+    except OSError:
+        return 0.0
 
 
 def card_type_info(card_type: str) -> dict[str, Any]:
@@ -636,7 +650,13 @@ def summarize_style_card(card_type: str, relative_path: str) -> dict[str, Any]:
         "weight": 1.0,
         "entries": [],
         "prompt": "",
+        "card_mtime": 0.0,
+        "lora_mtime": 0.0,
     }
+    try:
+        summary["card_mtime"] = _safe_mtime(resolve_style_card_path(card_type, relative_path))
+    except OSError:
+        summary["card_mtime"] = 0.0
     try:
         card = load_style_card(card_type, relative_path)
         summary["id"] = str(card.get("id") or summary["id"])
@@ -650,6 +670,14 @@ def summarize_style_card(card_type: str, relative_path: str) -> dict[str, Any]:
             summary["preview"] = str(card.get("preview") or "")
             summary["weight"] = float(card.get("weight") or 1.0)
             summary["prompt"] = format_lora_tag(summary["lora"], summary["weight"], summary["weight"])
+            lora_rel = _as_text(card.get("path"))
+            if lora_rel:
+                from ..shared.lora_library import resolve_lora_path
+
+                try:
+                    summary["lora_mtime"] = _safe_mtime(resolve_lora_path(lora_rel))
+                except (OSError, ValueError, FileNotFoundError):
+                    summary["lora_mtime"] = 0.0
         else:
             summary["entries"] = list(card.get("entries") or [])
             summary["prompt"] = substrate_prompt_text(card)
@@ -661,7 +689,7 @@ def summarize_style_card(card_type: str, relative_path: str) -> dict[str, Any]:
 def _build_style_catalog(card_type: str, *, include_template: bool) -> dict[str, Any]:
     info = card_type_info(card_type)
     cards = [summarize_style_card(card_type, path) for path in list_style_card_files(card_type)]
-    cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
+    cards.sort(key=lambda item: (item["name"].lower(), item["path"].lower()))
     return {
         "card_type": card_type,
         "configured_path": get_style_cards_path_setting(card_type),
@@ -672,6 +700,7 @@ def _build_style_catalog(card_type: str, *, include_template: bool) -> dict[str,
         "folders": list_style_card_folders(card_type),
         "template": empty_style_card(card_type) if include_template else {},
         "template_yaml": get_template_yaml(card_type) if include_template else "",
+        "quick_filter_tags": get_style_lora_quick_filter_tags(),
     }
 
 
@@ -679,12 +708,13 @@ def list_style_cards(card_type: str, *, refresh: bool = False, include_template:
     """Return picker payload: cards, folders, and path configuration."""
     from ..shared.card_catalog_cache import cached_catalog_list
 
+    quick_tags_key = ",".join(get_style_lora_quick_filter_tags())
     return cached_catalog_list(
         f"style_cards:{card_type}",
         refresh=refresh,
         build=lambda: _build_style_catalog(card_type, include_template=include_template),
         load_favorites=lambda: load_favorite_paths(card_type),
-        variant=f"tpl={int(include_template)}",
+        variant=f"tpl={int(include_template)}|qft={quick_tags_key}",
     )
 
 

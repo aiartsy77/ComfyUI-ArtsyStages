@@ -29,6 +29,13 @@ paths:
   # Audio/video sources for voice sampling and other media workflows.
   source_root: /sources
 
+# Quick tag chips in Select Style LoRAs picker (matched to card tags).
+style_lora_picker:
+  quick_filter_tags:
+    - pit
+    - milkfactory
+    - murakami
+
 # Sidecar models for split checkpoint cards (Krea 2 DiT files in models/checkpoints).
 checkpoint_defaults:
   krea_2:

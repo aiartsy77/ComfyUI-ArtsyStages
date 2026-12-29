@@ -12,7 +12,14 @@ import yaml
 
 from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
 from ..shared.favorites import path_is_favorite, update_favorite_paths
-from ..generic.loras import format_lora_tag, parse_lora_tags, strip_lora_tags
+from ..generic.loras import (
+    build_lora_file_index,
+    build_lora_lookup,
+    format_lora_tag,
+    parse_lora_tags,
+    resolve_lora_file,
+    strip_lora_tags,
+)
 
 # Empty defaults matching character_card.yaml.
 CHARACTER_CARD_TEMPLATE: dict[str, Any] = {
@@ -379,6 +386,24 @@ def set_card_favorite(
     return path_is_favorite(stored, favorites)
 
 
+def character_lora_relative_path(
+    lora_text: str,
+    *,
+    lora_index: list[tuple[str, str]] | None = None,
+    lora_lookup: dict[str, str] | None = None,
+) -> str:
+    """Resolve the installed LoRA file path referenced by a character card LoRA field."""
+    text = "" if lora_text is None else str(lora_text).strip()
+    if not text:
+        return ""
+    tags = parse_lora_tags(text)
+    name = tags[0]["name"] if tags else strip_lora_tags(text)
+    if not name or name.lower().startswith("<lora:"):
+        return ""
+    resolved = resolve_lora_file(name, lora_index, lora_lookup)
+    return resolved or ""
+
+
 def delete_character_card(relative_path: str, *, profile: str = DEFAULT_CHARACTER_PROFILE) -> str:
     """Delete a character card file and drop it from favorites."""
     card_path = resolve_card_path(relative_path, profile=profile)
@@ -394,9 +419,16 @@ def delete_character_card(relative_path: str, *, profile: str = DEFAULT_CHARACTE
     return stored
 
 
-def summarize_character_card(relative_path: str, *, profile: str = DEFAULT_CHARACTER_PROFILE) -> dict[str, Any]:
+def summarize_character_card(
+    relative_path: str,
+    *,
+    profile: str = DEFAULT_CHARACTER_PROFILE,
+    favorites: set[str] | None = None,
+    lora_index: list[tuple[str, str]] | None = None,
+    lora_lookup: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """Return list metadata for one card, including invalid files."""
-    favorites = load_favorite_paths(profile)
+    favorite_paths = favorites if favorites is not None else load_favorite_paths(profile)
     folder = str(Path(relative_path).parent.as_posix())
     if folder == ".":
         folder = ""
@@ -406,14 +438,23 @@ def summarize_character_card(relative_path: str, *, profile: str = DEFAULT_CHARA
         "folder": folder,
         "id": "",
         "name": Path(relative_path).stem,
-        "favorite": path_is_favorite(relative_path, favorites),
+        "favorite": path_is_favorite(relative_path, favorite_paths),
         "error": "",
+        "lora": "",
+        "lora_path": "",
+        "trigger": "",
     }
     try:
         card = load_character_card(relative_path, profile=profile)
         summary["id"] = str(card.get("id") or "")
         summary["name"] = str(card.get("name") or summary["name"])
-        summary["lora"] = str(card.get("lora") or "")
+        lora_text = str(card.get("lora") or "")
+        summary["lora"] = lora_text
+        summary["lora_path"] = character_lora_relative_path(
+            lora_text,
+            lora_index=lora_index,
+            lora_lookup=lora_lookup,
+        )
         summary["trigger"] = str(card.get("trigger") or "")
     except (OSError, ValueError, yaml.YAMLError) as exc:
         summary["error"] = str(exc)
@@ -421,8 +462,20 @@ def summarize_character_card(relative_path: str, *, profile: str = DEFAULT_CHARA
 
 
 def _build_character_catalog(*, profile: str, include_template: bool) -> dict[str, Any]:
-    cards = [summarize_character_card(path, profile=profile) for path in list_character_card_files(profile)]
-    cards.sort(key=lambda item: (not item["favorite"], item["name"].lower(), item["path"].lower()))
+    favorites = load_favorite_paths(profile)
+    lora_index = build_lora_file_index()
+    lora_lookup = build_lora_lookup(lora_index)
+    cards = [
+        summarize_character_card(
+            path,
+            profile=profile,
+            favorites=favorites,
+            lora_index=lora_index,
+            lora_lookup=lora_lookup,
+        )
+        for path in list_character_card_files(profile)
+    ]
+    cards.sort(key=lambda item: (item["name"].lower(), item["path"].lower()))
     return {
         "configured_path": get_character_cards_path_setting(profile),
         "directory": str(get_character_cards_dir(profile)),

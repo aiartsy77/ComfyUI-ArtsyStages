@@ -3,9 +3,13 @@ import { api } from "../../scripts/api.js";
 import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
+  bindPreviewImage,
+  bindSearchClear,
   confirmDelete,
   createChoiceButton,
+  createLazyImageLoader,
   favoriteStarHtml,
+  renderRowsBatched,
   fitCompactNode,
   hideWidget,
   openPickerDialog,
@@ -37,6 +41,38 @@ const PICKER_CONFIGS = {
 
 const STYLE_ID = "artsy-stages-character-card-css";
 
+const characterPickerPrefsCache = {};
+
+function characterPickerStorageKey(nodeClass) {
+  return `artsy-stages-character-card-picker:${nodeClass}`;
+}
+
+function loadCharacterPickerPrefs(nodeClass) {
+  if (characterPickerPrefsCache[nodeClass]) {
+    return characterPickerPrefsCache[nodeClass];
+  }
+  let parsed = {};
+  try {
+    const raw = sessionStorage.getItem(characterPickerStorageKey(nodeClass));
+    if (raw) {
+      parsed = JSON.parse(raw);
+    }
+  } catch {
+    parsed = {};
+  }
+  characterPickerPrefsCache[nodeClass] = parsed;
+  return parsed;
+}
+
+function saveCharacterPickerPrefs(nodeClass, prefs) {
+  characterPickerPrefsCache[nodeClass] = prefs;
+  try {
+    sessionStorage.setItem(characterPickerStorageKey(nodeClass), JSON.stringify(prefs));
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
+
 function pickerConfigForNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
   if (names.includes(KREA2_NODE_CLASS)) {
@@ -66,6 +102,35 @@ async function apiJson(path, options) {
 }
 
 const LORA_TAG_RE = /<lora:([^:>]+)(?::([-+]?\d*\.?\d+))?(?::([-+]?\d*\.?\d+))?>/i;
+
+function loraPreviewUrl(loraPath) {
+  if (!loraPath) {
+    return "";
+  }
+  return api.apiURL(`/artsy_stages/loras/preview?path=${encodeURIComponent(loraPath)}`);
+}
+
+function characterThumbHtml(card) {
+  if (!card.lora_path) {
+    return `<div class="thumb empty"></div>`;
+  }
+  return `<img class="thumb" alt="" decoding="async" data-src="${loraPreviewUrl(card.lora_path)}" />`;
+}
+
+function bindCharacterThumb(image, { title } = {}) {
+  if (!image) {
+    return;
+  }
+  image.addEventListener(
+    "error",
+    () => {
+      image.classList.add("empty");
+      image.removeAttribute("src");
+    },
+    { once: true },
+  );
+  bindPreviewImage(image, { title });
+}
 
 function matchesFilter(card, keyword) {
   if (!keyword) {
@@ -283,16 +348,28 @@ function attachPicker(node) {
       return;
     }
     pickerOpen = true;
+    let lazyThumbs = null;
+    let rowRenderJob = null;
+    const storedPrefs = loadCharacterPickerPrefs(pickerConfig.nodeClass);
     const { picker, close: closeModal } = openPickerDialog({
       title: pickerConfig.dialogTitle,
       onClose: () => {
         pickerOpen = false;
+        rowRenderJob?.cancel();
+        lazyThumbs?.disconnect();
+        saveCharacterPickerPrefs(pickerConfig.nodeClass, {
+          keyword: filterInput?.value || "",
+          favoritesOnly,
+        });
       },
     });
 
     picker.innerHTML = `
       <div class="artsy-card-toolbar">
-        <input type="search" placeholder="Filter cards" />
+        <div class="artsy-search-wrap">
+          <input type="search" placeholder="Filter cards" />
+          <button type="button" class="artsy-search-clear" data-action="clear-search" title="Clear search" hidden aria-label="Clear search">×</button>
+        </div>
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
@@ -304,12 +381,28 @@ function attachPicker(node) {
       <div class="artsy-card-list"></div>
       <div class="artsy-card-status">No card selected</div>
     `;
+    picker.classList.add("artsy-character-picker");
 
     const filterInput = picker.querySelector('input[type="search"]');
     const listEl = picker.querySelector(".artsy-card-list");
     const statusEl = picker.querySelector(".artsy-card-status");
     const favoritesButton = picker.querySelector('[data-action="favorites"]');
-    let favoritesOnly = false;
+    lazyThumbs = createLazyImageLoader({ root: listEl, rootMargin: "200px 0px" });
+    let favoritesOnly = Boolean(storedPrefs.favoritesOnly);
+    filterInput.value = storedPrefs.keyword || "";
+    favoritesButton.classList.toggle("primary", favoritesOnly);
+    bindSearchClear(picker.querySelector(".artsy-search-wrap"), filterInput, {
+      onChange: () => {
+        persistPickerPrefs();
+        render();
+      },
+    });
+    const persistPickerPrefs = () => {
+      saveCharacterPickerPrefs(pickerConfig.nodeClass, {
+        keyword: filterInput.value,
+        favoritesOnly,
+      });
+    };
     const modal = { render: () => render() };
 
     const renderEmpty = () => {
@@ -334,50 +427,7 @@ function attachPicker(node) {
       listEl.appendChild(empty);
     };
 
-    const render = () => {
-      const keyword = filterInput.value.trim().toLowerCase();
-      const cards = (catalog.cards || []).filter((card) => {
-        if (favoritesOnly && !card.favorite) {
-          return false;
-        }
-        return matchesFilter(card, keyword);
-      });
-      if (!(catalog.cards || []).length) {
-        renderEmpty();
-      } else if (!cards.length) {
-        listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
-      } else {
-        listEl.innerHTML = "";
-        for (const card of cards) {
-          const row = document.createElement("div");
-          row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
-          row.innerHTML = `
-            ${favoriteStarHtml(card.favorite)}
-            <div class="meta">
-              <div class="name">${card.name || card.filename}</div>
-              <div class="path">${card.path}${card.error ? " — " + card.error : ""}</div>
-            </div>
-            <div class="path">${card.id || ""}</div>
-          `;
-          row.addEventListener("click", () => setSelectedPath(card.path, modal));
-          row.addEventListener("dblclick", () => {
-            setSelectedPath(card.path, modal);
-            closeModal();
-          });
-          bindFavoriteStar(row.querySelector(".star"), card, {
-            toggle: (_card, favorite) => apiJson(`${apiBase}/favorite`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ path: card.path, favorite }),
-            }),
-            onChanged: () => modal.render(),
-            onError: (error) => {
-              statusEl.textContent = error.message;
-            },
-          });
-          listEl.appendChild(row);
-        }
-      }
+    const updateSelectionStatus = () => {
       const current = selectedCard();
       const weightLabel = selectedWeightLabel(current, overrideWidget, weightWidget);
       statusEl.textContent = current
@@ -387,10 +437,84 @@ function attachPicker(node) {
           : "No card selected";
     };
 
+    const buildCardRow = (card) => {
+      const row = document.createElement("div");
+      row.className = "artsy-card-row" + (card.path === selectedPath() ? " selected" : "");
+      row.innerHTML = `
+        ${favoriteStarHtml(card.favorite)}
+        ${characterThumbHtml(card)}
+        <div class="meta">
+          <div class="name">${card.name || card.filename}</div>
+          <div class="path">${card.path}${card.error ? " — " + card.error : ""}</div>
+        </div>
+        <div class="path">${card.id || ""}</div>
+      `;
+      bindCharacterThumb(row.querySelector("img.thumb"), {
+        title: card.name || card.filename || "Character LoRA preview",
+      });
+      row.addEventListener("click", () => setSelectedPath(card.path, modal));
+      row.addEventListener("dblclick", () => {
+        setSelectedPath(card.path, modal);
+        closeModal();
+      });
+      bindFavoriteStar(row.querySelector(".star"), card, {
+        toggle: (_card, favorite) => apiJson(`${apiBase}/favorite`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: card.path, favorite }),
+        }),
+        onChanged: () => modal.render(),
+        onError: (error) => {
+          statusEl.textContent = error.message;
+        },
+      });
+      return row;
+    };
+
+    const render = () => {
+      rowRenderJob?.cancel();
+      persistPickerPrefs();
+      const keyword = filterInput.value.trim().toLowerCase();
+      const cards = (catalog.cards || []).filter((card) => {
+        if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        return matchesFilter(card, keyword);
+      });
+      if (!(catalog.cards || []).length) {
+        renderEmpty();
+        updateSelectionStatus();
+        return;
+      }
+      if (!cards.length) {
+        listEl.innerHTML = `<div class="artsy-empty">No cards match this filter.</div>`;
+        updateSelectionStatus();
+        return;
+      }
+      statusEl.textContent = `Loading list… 0/${cards.length}`;
+      rowRenderJob = renderRowsBatched({
+        container: listEl,
+        items: cards,
+        batchSize: 40,
+        buildRow: (card) => buildCardRow(card),
+        onProgress: (done, total) => {
+          lazyThumbs.observeAll(listEl);
+          if (done < total) {
+            statusEl.textContent = `Loading list… ${done}/${total}`;
+          }
+        },
+        onDone: () => {
+          lazyThumbs.observeAll(listEl);
+          updateSelectionStatus();
+        },
+      });
+    };
+
     filterInput.addEventListener("input", render);
     favoritesButton.addEventListener("click", () => {
       favoritesOnly = !favoritesOnly;
       favoritesButton.classList.toggle("primary", favoritesOnly);
+      persistPickerPrefs();
       render();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {

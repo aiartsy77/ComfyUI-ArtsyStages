@@ -4,8 +4,10 @@ import { fetchCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
   bindFilterChips,
+  bindSearchClear,
   bindPreviewImage,
   confirmDelete,
+  confirmDialog,
   createChoiceButton,
   favoriteStarHtml,
   fitCompactNode,
@@ -25,6 +27,15 @@ const SUBSTRATE_NODE = "ArtsyStages_LoadSubstrateCard";
 const STYLE_NODE = "ArtsyStages_SelectIllustriousStyleLoras";
 const KREA2_STYLE_NODE = "ArtsyStages_SelectKrea2StyleLoras";
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
+const STYLE_LORA_LOOK_FILTERS = new Set(["2d", "3d", "realistic"]);
+const STYLE_LORA_SORT_OPTIONS = [
+  { value: "name", label: "Alphabetically" },
+  { value: "lora_mtime", label: "Download date" },
+  { value: "card_mtime", label: "Card date" },
+];
+const styleLoraPickerPrefsCache = {};
+const QUEUE_FILTERED_WARN_COUNT = 10;
+const QUEUE_FILTERED_MAX_COUNT = 100;
 
 function loadStyles() {
   if (!document.getElementById(STYLE_IDS.base)) {
@@ -83,6 +94,160 @@ function styleLook(card) {
 function styleCreators(cards) {
   return [...new Set((cards || []).map((card) => String(card.creator || "").trim()).filter(Boolean))]
     .sort((left, right) => left.localeCompare(right, undefined, { sensitivity: "base" }));
+}
+
+function styleLoraPickerStorageKey(cardType) {
+  return `artsy-stages-style-lora-picker:${cardType}`;
+}
+
+function loadStyleLoraPickerPrefs(cardType) {
+  if (styleLoraPickerPrefsCache[cardType]) {
+    return styleLoraPickerPrefsCache[cardType];
+  }
+  let parsed = {};
+  try {
+    const raw = sessionStorage.getItem(styleLoraPickerStorageKey(cardType));
+    if (raw) {
+      parsed = JSON.parse(raw);
+    }
+  } catch {
+    parsed = {};
+  }
+  styleLoraPickerPrefsCache[cardType] = parsed;
+  return parsed;
+}
+
+function saveStyleLoraPickerPrefs(cardType, prefs) {
+  styleLoraPickerPrefsCache[cardType] = prefs;
+  try {
+    sessionStorage.setItem(styleLoraPickerStorageKey(cardType), JSON.stringify(prefs));
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
+
+function compareStyleLoraCards(left, right, sortMode, sortDescending) {
+  let delta = 0;
+  if (sortMode === "lora_mtime" || sortMode === "card_mtime") {
+    const field = sortMode;
+    delta = Number(left[field] || 0) - Number(right[field] || 0);
+  } else {
+    const leftName = String(left.name || left.id || "").toLowerCase();
+    const rightName = String(right.name || right.id || "").toLowerCase();
+    delta = leftName.localeCompare(rightName, undefined, { sensitivity: "base" });
+    if (delta === 0) {
+      delta = String(left.path || "").localeCompare(String(right.path || ""), undefined, { sensitivity: "base" });
+    }
+  }
+  if (sortDescending) {
+    delta = -delta;
+  }
+  return delta;
+}
+
+function sortStyleLoraCards(cards, sortMode, sortDescending) {
+  return [...cards].sort((left, right) => compareStyleLoraCards(left, right, sortMode, sortDescending));
+}
+
+function orderStyleLoraCardsForDisplay(cards, { multi, sortMode, sortDescending, selectedIds, selectedOrder }) {
+  const sorted = sortStyleLoraCards(cards, sortMode, sortDescending);
+  if (!multi || !selectedIds?.size) {
+    return sorted;
+  }
+  const byId = new Map(sorted.map((card) => [card.id, card]));
+  const pinned = [];
+  for (const id of selectedOrder || []) {
+    const card = byId.get(id);
+    if (card && selectedIds.has(id)) {
+      pinned.push(card);
+    }
+  }
+  const pinnedIds = new Set(pinned.map((card) => card.id));
+  return [...pinned, ...sorted.filter((card) => !pinnedIds.has(card.id))];
+}
+
+function styleLoraQuickFilterTagList(catalog) {
+  return (catalog?.quick_filter_tags || [])
+    .map((tag) => String(tag || "").trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function isValidStyleChipFilter(chipFilter, quickFilterTagSet) {
+  if (!chipFilter) {
+    return true;
+  }
+  if (STYLE_LORA_LOOK_FILTERS.has(chipFilter)) {
+    return true;
+  }
+  return quickFilterTagSet.has(chipFilter);
+}
+
+function mountStyleLoraQuickFilterChips(host, catalog) {
+  if (!host) {
+    return;
+  }
+  const sortControls = host.querySelector(".artsy-sort-controls");
+  const tags = styleLoraQuickFilterTagList(catalog);
+  const tagSet = new Set(tags);
+  for (const button of host.querySelectorAll("button[data-filter]")) {
+    const value = button.dataset.filter || "";
+    if (value && !STYLE_LORA_LOOK_FILTERS.has(value) && !tagSet.has(value)) {
+      button.remove();
+    }
+  }
+  for (const tag of tags) {
+    if (host.querySelector(`button[data-filter="${tag}"]`)) {
+      continue;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.filter = tag;
+    button.textContent = tag;
+    host.insertBefore(button, sortControls || null);
+  }
+}
+
+function matchesStyleChipFilter(card, chipFilter, quickFilterTagSet) {
+  if (!chipFilter) {
+    return true;
+  }
+  const tags = cardTags(card);
+  if (STYLE_LORA_LOOK_FILTERS.has(chipFilter) || quickFilterTagSet.has(chipFilter)) {
+    return tags.includes(chipFilter);
+  }
+  return false;
+}
+
+function resolveStoredChipFilter(storedPrefs) {
+  if (storedPrefs.chipFilter) {
+    return storedPrefs.chipFilter;
+  }
+  if (storedPrefs.lookFilter) {
+    return storedPrefs.lookFilter;
+  }
+  const quickTags = storedPrefs.quickTags;
+  if (Array.isArray(quickTags) && quickTags.length) {
+    return String(quickTags[0] || "");
+  }
+  return "";
+}
+
+function snapshotStyleLoraPickerPrefs({
+  keyword,
+  favoritesOnly,
+  chipFilter,
+  creator,
+  sortMode,
+  sortDescending,
+}) {
+  return {
+    keyword: keyword || "",
+    favoritesOnly: Boolean(favoritesOnly),
+    chipFilter: chipFilter || "",
+    creator: creator || "",
+    sortMode: sortMode || "name",
+    sortDescending: Boolean(sortDescending),
+  };
 }
 
 function matchesFilter(card, keyword) {
@@ -342,7 +507,10 @@ async function openLoraBrowser({ onSelect }) {
   });
   picker.innerHTML = `
     <div class="artsy-card-toolbar">
-      <input type="search" placeholder="Filter LoRAs" />
+      <div class="artsy-search-wrap">
+        <input type="search" placeholder="Filter LoRAs" />
+        <button type="button" class="artsy-search-clear" data-action="clear-search" title="Clear search" hidden aria-label="Clear search">×</button>
+      </div>
       <select class="artsy-lora-folder">
         <option value="">All folders</option>
       </select>
@@ -358,6 +526,7 @@ async function openLoraBrowser({ onSelect }) {
   const listEl = picker.querySelector(".artsy-lora-list");
   const statusEl = picker.querySelector(".artsy-card-status");
   let catalog = { loras: [], folders: [], roots: [] };
+  bindSearchClear(picker.querySelector(".artsy-search-wrap"), filterInput, { onChange: () => render() });
 
     const render = () => {
     const keyword = filterInput.value.trim().toLowerCase();
@@ -680,19 +849,30 @@ function attachCardPicker(node, cardType, options = {}) {
     });
     picker.innerHTML = `
       <div class="artsy-card-toolbar">
-        <input type="search" placeholder="Filter ${cardType} cards" />
+        <div class="artsy-search-wrap">
+          <input type="search" placeholder="Filter ${cardType} cards" />
+          <button type="button" class="artsy-search-clear" data-action="clear-search" title="Clear search" hidden aria-label="Clear search">×</button>
+        </div>
         ${isStyleLoraCardType(cardType) ? `<select class="artsy-filter-select" data-role="creator-filter"><option value="">All creators</option></select>` : ""}
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
       ${isStyleLoraCardType(cardType) ? `
-      <div class="artsy-filter-chips" data-role="look-filters">
+      <div class="artsy-filter-chips artsy-filter-chips-with-sort" data-role="style-filters">
         <button type="button" data-filter="">All styles</button>
         <button type="button" data-filter="2d">2D</button>
         <button type="button" data-filter="3d">3D</button>
         <button type="button" data-filter="realistic">Realistic</button>
+        <div class="artsy-sort-controls">
+          <select class="artsy-filter-select artsy-filter-sort" data-role="sort" title="Sort cards">
+            ${STYLE_LORA_SORT_OPTIONS.map((option) => `<option value="${option.value}">${option.label}</option>`).join("")}
+          </select>
+          <button type="button" class="artsy-sort-direction" data-action="sort-dir" title="Sort direction">↓</button>
+        </div>
       </div>` : ""}
       <div class="artsy-card-actions">
+        ${multi && isStyleLoraCardType(cardType) ? `<button type="button" data-action="queue-filtered">Queue filtered</button>` : ""}
+        ${multi ? `<button type="button" data-action="deselect-all">Deselect all</button>` : ""}
         <button type="button" class="primary" data-action="new">New card</button>
         <button type="button" data-action="edit">Edit selected</button>
         <button type="button" class="danger" data-action="delete">Delete selected</button>
@@ -703,18 +883,71 @@ function attachCardPicker(node, cardType, options = {}) {
     picker.classList.add(multi ? "artsy-style-picker" : "artsy-substrate-picker");
 
     const filterInput = picker.querySelector('input[type="search"]');
+    const searchWrap = picker.querySelector(".artsy-search-wrap");
     const creatorSelect = picker.querySelector('[data-role="creator-filter"]');
     const listEl = picker.querySelector(".artsy-card-list");
     const statusEl = picker.querySelector(".artsy-card-status");
     const favoritesButton = picker.querySelector('[data-action="favorites"]');
-    let favoritesOnly = false;
-    let lookFilter = "";
+    const sortSelect = picker.querySelector('[data-role="sort"]');
+    const sortDirButton = picker.querySelector('[data-action="sort-dir"]');
+    const storedPrefs = isStyleLoraCardType(cardType) ? loadStyleLoraPickerPrefs(cardType) : {};
+    let favoritesOnly = Boolean(storedPrefs.favoritesOnly);
+    let quickFilterTagSet = new Set(styleLoraQuickFilterTagList(catalog));
+    let chipFilter = resolveStoredChipFilter(storedPrefs);
+    if (!isValidStyleChipFilter(chipFilter, quickFilterTagSet)) {
+      chipFilter = "";
+    }
+    let sortMode = storedPrefs.sortMode || "name";
+    let sortDescending = Object.prototype.hasOwnProperty.call(storedPrefs, "sortDescending")
+      ? Boolean(storedPrefs.sortDescending)
+      : sortMode !== "name";
+    filterInput.value = storedPrefs.keyword || "";
+    if (creatorSelect && storedPrefs.creator) {
+      creatorSelect.dataset.pendingValue = storedPrefs.creator;
+    }
+    if (sortSelect) {
+      sortSelect.value = STYLE_LORA_SORT_OPTIONS.some((option) => option.value === sortMode) ? sortMode : "name";
+    }
+    const paintSortDirection = () => {
+      if (!sortDirButton) {
+        return;
+      }
+      sortDirButton.textContent = sortDescending ? "↓" : "↑";
+      sortDirButton.title = sortDescending ? "Descending" : "Ascending";
+    };
+    paintSortDirection();
+    favoritesButton.classList.toggle("primary", favoritesOnly);
+
+    const persistPickerPrefs = () => {
+      if (!isStyleLoraCardType(cardType)) {
+        return;
+      }
+      saveStyleLoraPickerPrefs(
+        cardType,
+        snapshotStyleLoraPickerPrefs({
+          keyword: filterInput.value,
+          favoritesOnly,
+          chipFilter,
+          creator: creatorSelect ? creatorSelect.value : "",
+          sortMode,
+          sortDescending,
+        }),
+      );
+    };
+
+    const styleFiltersHost = picker.querySelector('[data-role="style-filters"]');
+    if (isStyleLoraCardType(cardType)) {
+      mountStyleLoraQuickFilterChips(styleFiltersHost, catalog);
+    }
+
+    let styleFilterChips = null;
     const modal = { render: () => render() };
     if (isStyleLoraCardType(cardType)) {
-      bindFilterChips(picker.querySelector('[data-role="look-filters"]'), {
-        value: lookFilter,
+      styleFilterChips = bindFilterChips(styleFiltersHost, {
+        value: chipFilter,
         onChange: (next) => {
-          lookFilter = next;
+          chipFilter = next;
+          persistPickerPrefs();
           render();
         },
       });
@@ -730,7 +963,13 @@ function attachCardPicker(node, cardType, options = {}) {
         `<option value="">All creators</option>`,
         ...creators.map((creator) => `<option value="${creator.replace(/"/g, "&quot;")}">${creator}</option>`),
       ].join("");
-      creatorSelect.value = creators.includes(current) ? current : "";
+      const pending = creatorSelect.dataset.pendingValue || "";
+      if (pending && creators.includes(pending)) {
+        creatorSelect.value = pending;
+        delete creatorSelect.dataset.pendingValue;
+      } else {
+        creatorSelect.value = creators.includes(current) ? current : "";
+      }
     };
 
     const focusedCard = () => {
@@ -768,6 +1007,23 @@ function attachCardPicker(node, cardType, options = {}) {
       listEl.appendChild(row);
     };
 
+    const getFilteredCards = () => {
+      const keyword = filterInput.value.trim().toLowerCase();
+      const creator = creatorSelect ? creatorSelect.value : "";
+      return (catalog.cards || []).filter((card) => {
+        if (favoritesOnly && !card.favorite) {
+          return false;
+        }
+        if (creator && String(card.creator || "").trim() !== creator) {
+          return false;
+        }
+        if (chipFilter && !matchesStyleChipFilter(card, chipFilter, quickFilterTagSet)) {
+          return false;
+        }
+        return matchesFilter(card, keyword);
+      });
+    };
+
     const renderEmpty = () => {
       listEl.innerHTML = "";
       if (allowNone && !multi) {
@@ -790,21 +1046,20 @@ function attachCardPicker(node, cardType, options = {}) {
 
     const render = () => {
       fillCreatorFilter();
+      quickFilterTagSet = new Set(styleLoraQuickFilterTagList(catalog));
+      mountStyleLoraQuickFilterChips(styleFiltersHost, catalog);
+      if (!isValidStyleChipFilter(chipFilter, quickFilterTagSet)) {
+        chipFilter = "";
+      }
+      styleFilterChips?.setValue(chipFilter);
       const keyword = filterInput.value.trim().toLowerCase();
-      const creator = creatorSelect ? creatorSelect.value : "";
-      const cards = (catalog.cards || []).filter((card) => {
-        if (favoritesOnly && !card.favorite) {
-          return false;
-        }
-        if (creator && String(card.creator || "").trim() !== creator) {
-          return false;
-        }
-        if (lookFilter && styleLook(card) !== lookFilter) {
-          return false;
-        }
-        return matchesFilter(card, keyword);
-      });
-      const selectedIds = new Set(selectedItems().map((item) => item.id));
+      const cards = getFilteredCards();
+      const selection = selectedItems();
+      const selectedIds = new Set(selection.map((item) => item.id));
+      const selectedOrder = selection.map((item) => item.id);
+      const orderedCards = isStyleLoraCardType(cardType)
+        ? orderStyleLoraCardsForDisplay(cards, { multi, sortMode, sortDescending, selectedIds, selectedOrder })
+        : cards;
       const selectedWeights = new Map(selectedItems().map((item) => [item.id, item.weight]));
       const showNone = allowNone && !multi && (!keyword || "none".includes(keyword) || "no substrate loras".includes(keyword));
       if (!(catalog.cards || []).length) {
@@ -822,7 +1077,7 @@ function attachCardPicker(node, cardType, options = {}) {
           empty.textContent = "No cards match this filter.";
           listEl.appendChild(empty);
         }
-        for (const card of cards) {
+        for (const card of orderedCards) {
           const row = document.createElement("div");
           const selected = multi ? selectedIds.has(card.id) : card.path === selectedPath();
           const weight = selectedWeights.has(card.id)
@@ -911,17 +1166,93 @@ function attachCardPicker(node, cardType, options = {}) {
       }
     };
 
-    filterInput.addEventListener("input", render);
-    creatorSelect?.addEventListener("change", render);
+    const renderAndPersist = () => {
+      searchClear.refresh();
+      persistPickerPrefs();
+      render();
+    };
+    const searchClear = bindSearchClear(searchWrap, filterInput, { onChange: renderAndPersist });
+    searchClear.refresh();
+    filterInput.addEventListener("input", renderAndPersist);
+    creatorSelect?.addEventListener("change", renderAndPersist);
+    sortSelect?.addEventListener("change", () => {
+      sortMode = sortSelect.value || "name";
+      renderAndPersist();
+    });
+    sortDirButton?.addEventListener("click", () => {
+      sortDescending = !sortDescending;
+      paintSortDirection();
+      renderAndPersist();
+    });
     favoritesButton.addEventListener("click", () => {
       favoritesOnly = !favoritesOnly;
       favoritesButton.classList.toggle("primary", favoritesOnly);
-      render();
+      renderAndPersist();
     });
     picker.querySelector('[data-action="refresh"]').addEventListener("click", () => {
       refreshCatalog(modal, { refresh: true }).catch((error) => {
         statusEl.textContent = error.message;
       });
+    });
+    picker.querySelector('[data-action="deselect-all"]')?.addEventListener("click", () => {
+      writeSelection([]);
+      modal.render();
+    });
+    const queueFilteredButton = picker.querySelector('[data-action="queue-filtered"]');
+    queueFilteredButton?.addEventListener("click", async () => {
+      if (queueFilteredButton.disabled) {
+        return;
+      }
+      fillCreatorFilter();
+      const allFiltered = getFilteredCards();
+      if (!allFiltered.length) {
+        statusEl.textContent = "No cards match this filter.";
+        return;
+      }
+      const capped = allFiltered.length > QUEUE_FILTERED_MAX_COUNT;
+      const toQueue = allFiltered.slice(0, QUEUE_FILTERED_MAX_COUNT);
+      const count = toQueue.length;
+      if (count > QUEUE_FILTERED_WARN_COUNT) {
+        const parts = [
+          `Queue ${count} ComfyUI job(s)? Each run uses one style LoRA on this node only.`,
+          capped
+            ? `The filter matched ${allFiltered.length} cards; only the first ${QUEUE_FILTERED_MAX_COUNT} will be queued.`
+            : "",
+          "Other graph settings (prompt, seed, checkpoint, etc.) stay the same.",
+        ].filter(Boolean);
+        const confirmed = await confirmDialog({
+          title: "Queue filtered style LoRAs?",
+          message: parts.join("\n\n"),
+          confirmLabel: `Queue ${count}`,
+          cancelLabel: "Cancel",
+        });
+        if (!confirmed) {
+          return;
+        }
+      }
+      const previousSelection = selectedItems();
+      const selectedWeights = new Map(previousSelection.map((item) => [item.id, item.weight]));
+      queueFilteredButton.disabled = true;
+      let queued = 0;
+      try {
+        for (const card of toQueue) {
+          queued += 1;
+          const weight = selectedWeights.has(card.id)
+            ? Number(selectedWeights.get(card.id))
+            : Number(card.weight ?? 1);
+          statusEl.textContent = `Queuing ${queued}/${count}: ${card.name || card.id}…`;
+          writeSelection([{ id: card.id, weight }]);
+          await app.queuePrompt(0, 1);
+        }
+        const capNote = capped ? ` (capped at ${QUEUE_FILTERED_MAX_COUNT})` : "";
+        statusEl.textContent = `Queued ${count} job(s)${capNote}. Selection restored.`;
+      } catch (error) {
+        statusEl.textContent = error.message || String(error);
+      } finally {
+        writeSelection(previousSelection);
+        queueFilteredButton.disabled = false;
+        modal.render();
+      }
     });
     const openBlankEditor = (card = null, extras = {}) => {
       openEditor({
@@ -1121,7 +1452,7 @@ function attachStyleSelector(node, widgetName = "selection", cardType = "style")
       row.className = "artsy-style-row";
       row.dataset.id = item.id;
       row.innerHTML = `
-        <div>
+        <div class="artsy-style-row-meta">
           <div class="name">${card?.name || item.id}</div>
           <div class="path">${card?.lora || item.id}</div>
         </div>

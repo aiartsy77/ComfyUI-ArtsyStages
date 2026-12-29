@@ -13,21 +13,29 @@ export function stopNodeDrag(element) {
 }
 
 export function confirmDelete({ title, message }) {
+  return confirmDialog({ title, message, confirmLabel: "Delete", danger: true });
+}
+
+export function confirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel = "Cancel", danger = false }) {
   return new Promise((resolve) => {
     const backdrop = document.createElement("div");
     backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
     const dialog = document.createElement("div");
     dialog.className = "artsy-editor artsy-confirm";
     stopNodeDrag(dialog);
+    const confirmClass = danger ? "danger" : "primary";
     dialog.innerHTML = `
-      <h3>${title}</h3>
+      <h3></h3>
       <div class="artsy-confirm-message"></div>
       <div class="artsy-editor-actions">
-        <button type="button" class="danger" data-action="confirm">Delete</button>
-        <button type="button" data-action="cancel">Cancel</button>
+        <button type="button" class="${confirmClass}" data-action="confirm"></button>
+        <button type="button" data-action="cancel"></button>
       </div>
     `;
+    dialog.querySelector("h3").textContent = title;
     dialog.querySelector(".artsy-confirm-message").textContent = message;
+    dialog.querySelector('[data-action="confirm"]').textContent = confirmLabel;
+    dialog.querySelector('[data-action="cancel"]').textContent = cancelLabel;
     const finish = (confirmed) => {
       backdrop.remove();
       resolve(confirmed);
@@ -215,6 +223,29 @@ export function openPickerDialog({ title, onClose, dialogClass }) {
   backdrop.appendChild(dialog);
   document.body.appendChild(backdrop);
   return { backdrop, dialog, picker, close };
+}
+
+export function bindSearchClear(wrap, input, { onChange } = {}) {
+  if (!wrap || !input) {
+    return { refresh() {} };
+  }
+  const clearButton = wrap.querySelector('[data-action="clear-search"]');
+  const refresh = () => {
+    if (clearButton) {
+      clearButton.hidden = !input.value;
+    }
+  };
+  input.addEventListener("input", refresh);
+  clearButton?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    input.value = "";
+    refresh();
+    input.focus();
+    onChange?.();
+  });
+  refresh();
+  return { refresh };
 }
 
 export function bindFilterChips(host, { value, onChange }) {
