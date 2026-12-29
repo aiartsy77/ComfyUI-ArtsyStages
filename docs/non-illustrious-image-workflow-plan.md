@@ -152,7 +152,7 @@ Keep **Resolve Save Labels** / **Resolve Save Path** on `sampler_polish_upscale_
 
 ### Krea template
 
-`workflows/image_krea_2_face_upscale.json` is patched with the full property chain above. Re-apply after manual edits if needed:
+`workflows/image/image_krea_2_face_upscale.json` is patched with the full property chain above. Re-apply after manual edits if needed:
 
 ```bash
 python scripts/patch_image_krea_2_generic_save.py
@@ -250,7 +250,7 @@ Krea 2 style LoRA cards mirror files under ComfyUI `models/loras/krea2/style/` (
 
 Copy this when adding a model.
 
-- [ ] File: `workflows/image_<id>_face_upscale.json`
+- [ ] File: `workflows/image/image_<id>_face_upscale.json`
 - [ ] Groups: Prompt assembly, Prompts, Sampler, Face detailer, Pixel upscale, Review, Save
 - [ ] No Illustrious scene compose; use model-native card folders under `cards/<family>/`
 - [ ] Checkpoint card picker + override in Prompts; family set for this model
@@ -268,6 +268,6 @@ Copy this when adding a model.
 
 ## Current template
 
-Krea 2: `workflows/image_krea_2_face_upscale.json`  
+Krea 2: `workflows/image/image_krea_2_face_upscale.json`  
 Rebuild: `python scripts/build_image_krea_2_workflow.py`  
-Notes: `workflows/image_krea_2_face_upscale.md`
+Notes: `workflows/image/image_krea_2_face_upscale.md`

@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image_krea_2_face_upscale.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "image_krea_2_face_upscale.json"
 SAMPLER_ID = 32
 SAMPLER_BRIDGE = "ArtsyStages_StringToSamplerName"
 SCHEDULER_BRIDGE = "ArtsyStages_StringToScheduler"

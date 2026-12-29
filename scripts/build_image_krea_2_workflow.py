@@ -1,4 +1,4 @@
-"""Build workflows/image_krea_2_face_upscale.json — basic Krea 2 sampler workflow."""
+"""Build workflows/image/image_krea_2_face_upscale.json — basic Krea 2 sampler workflow."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "workflows" / "image_krea_2_face_upscale.json"
+OUT = ROOT / "workflows" / "image" / "image_krea_2_face_upscale.json"
 
 VER = "0.49.3"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}

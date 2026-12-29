@@ -38,6 +38,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "krea2_style_cards": "/cards/krea2/styles",
         "krea2_location_cards": "/cards/krea2/locations",
         "krea2_character_cards": "/cards/krea2/characters",
+        "voice_cards": "/cards/voices",
         "openpose": "",
         "source_root": "/sources",
     },

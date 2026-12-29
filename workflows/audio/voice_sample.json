@@ -1,8 +1,8 @@
 {
   "id": "48c4274d-95d1-4762-85a5-4a1910a3b60c",
   "revision": 0,
-  "last_node_id": 14,
-  "last_link_id": 14,
+  "last_node_id": 15,
+  "last_link_id": 15,
   "nodes": [
     {
       "id": 9,
@@ -301,7 +301,9 @@
           "name": "saved_path",
           "type": "STRING",
           "slot_index": 1,
-          "links": null
+          "links": [
+            15
+          ]
         }
       ],
       "widgets_values": [
@@ -535,6 +537,70 @@
         "audio": "005733-mulan-sexymove_00001.mp4",
         "upload": ""
       }
+    },
+    {
+      "id": 15,
+      "type": "ArtsyStages_SaveVoiceCard",
+      "pos": [
+        1980,
+        340
+      ],
+      "size": [
+        400,
+        260
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "3333a35f6f1b6051dc7365e7781c95150c9c3f51",
+        "Node name for S&R": "ArtsyStages_SaveVoiceCard"
+      },
+      "inputs": [
+        {
+          "name": "audio_path",
+          "shape": 7,
+          "type": "STRING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card_path",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "yaml",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "joi",
+        "joi",
+        "female",
+        "normal",
+        false,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "transcript": "",
+        "character": "joi",
+        "card_id": "joi",
+        "gender": "female",
+        "tags": "normal",
+        "overwrite": false,
+        "project": "",
+        "notes": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     }
   ],
   "links": [
@@ -625,6 +691,14 @@
       13,
       0,
       "AUDIO"
+    ],
+    [
+      15,
+      6,
+      1,
+      15,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -682,8 +756,8 @@
       "bounding": [
         1540,
         60,
-        805.824311932849,
-        477.40466578411633
+        880,
+        560
       ],
       "color": "#3f789e",
       "flags": {}

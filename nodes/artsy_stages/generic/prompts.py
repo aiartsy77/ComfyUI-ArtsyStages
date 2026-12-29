@@ -191,6 +191,15 @@ def _first_location(card: dict[str, Any]) -> str:
     return ""
 
 
+def _omit_footwear_by_perspective(parts: dict[str, str], *, perspective: str | None = None) -> None:
+    """Clear the footwear part when the resolved perspective crops feet out of frame."""
+    from ..shared.prompt_nl_assemble import footwear_visible_for_perspective
+
+    text = _as_text(parts.get("perspective")) if perspective is None else _as_text(perspective)
+    if not footwear_visible_for_perspective(text):
+        parts["footwear"] = ""
+
+
 def parts_from_character(
     card: dict[str, Any] | None,
     scene: dict[str, Any] | None = None,
@@ -234,6 +243,12 @@ def parts_from_character(
     parts["footwear"] = resolve_color_markers(_nested_text(card, "clothing", "footwear"))
     parts["location"] = strip_lora_tags(_first_location(card))
     parts["extra"] = resolve_color_markers(_as_text(card.get("extra")))
+    scene_perspective = ""
+    if isinstance(scene, dict):
+        scene_prompts = scene.get("prompts") if isinstance(scene.get("prompts"), dict) else {}
+        scene_perspective = _as_text(scene_prompts.get("perspective"))
+    if scene_perspective:
+        _omit_footwear_by_perspective(parts, perspective=scene_perspective)
     return parts
 
 
@@ -372,6 +387,7 @@ def build_prompt_parts(
     card_negative = extra_negative_from_card(character_card)
     incoming_negative = strip_lora_tags(_as_text(negative))
     negative_text = incoming_negative or card_negative
+    _omit_footwear_by_perspective(built)
     return built, merge_lora_stacks(*stacks), negative_text
 
 
@@ -406,6 +422,7 @@ def build_backend_upscale_prompt_parts(
     extra_text = strip_lora_tags(_as_text(extra))
     if extra_text:
         built["extra"] = _join_prompt(built.get("extra", ""), extra_text)
+    _omit_footwear_by_perspective(built)
     return built
 
 
@@ -683,7 +700,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_BuildPromptParts": "Build Prompt Parts",
+    "ArtsyStages_BuildPromptParts": "Build Illustrious Prompt Parts",
     "ArtsyStages_AssembleSimplePromptParts": "Assemble Simple Prompt Parts",
     "ArtsyStages_FillBasePrompt": "Fill Base Prompt",
     "ArtsyStages_FillStagePrompts": "Fill Stage Prompts",

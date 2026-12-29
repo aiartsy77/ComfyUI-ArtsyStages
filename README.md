@@ -42,7 +42,7 @@ User-specific data (favorites, etc.) is stored under `data/` when present.
 ```text
 nodes/artsy_stages/     Python nodes and HTTP APIs for card pickers
 js/                     ComfyUI frontend extensions (pickers, stage UI)
-workflows/              Example and production ComfyUI workflow JSON
+workflows/              ComfyUI workflow JSON (`image/`, `audio/`, `video/`)
 scripts/                Patch helpers for large workflow graphs (prefer over hand-editing links)
 cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
@@ -59,15 +59,19 @@ config.yaml             Pack paths and save naming
 
 | File | Purpose |
 |------|---------|
-| `workflows/basic_example.json` | Cards → prompt parts → sampler → review/save |
-| `workflows/prompt_and_loras.json` | Prompt and LoRA assembly |
-| `workflows/review_image.json` | Stage review node |
-| `workflows/sampler_upscale_face.json` | Shorter upscale + face path |
-| `workflows/image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image_krea_2_face_upscale.md)) |
-| `workflows/sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
-| `workflows/voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise/master, save voice clips to `source_samples/<name>` under `paths.source_root` |
+| **Image** (`workflows/image/`) | |
+| `basic_example.json` | Cards → prompt parts → sampler → review/save |
+| `prompt_and_loras.json` | Prompt and LoRA assembly |
+| `review_image.json` | Stage review node |
+| `sampler_upscale_face.json` | Shorter upscale + face path |
+| `image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image/image_krea_2_face_upscale.md)) |
+| `sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
+| **Audio** (`workflows/audio/`) | |
+| `voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise/master, save voice clips to `source_samples/<name>` under `paths.source_root`, then **Save Voice Card** YAML under `paths.voice_cards` |
+| *(node)* **Select Voice Card** | Picker dialog → `AUDIO`, transcript, gender, character, project, card path |
+| **Video** (`workflows/video/`) | *(empty — add MiniMax / Ref2VA graphs here)* |
 
-The main graph is very large (~30k lines). Before editing it, read **`workflows/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
+The main image graph is very large (~30k lines). Before editing it, read **`workflows/image/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
 
 ### Typical external nodes
 
@@ -85,7 +89,7 @@ Exact versions depend on how you built your ComfyUI install; open the workflow i
 
 - Node mappings: `nodes/artsy_stages/__init__.py`  
 - Card APIs: `nodes/artsy_stages/*_api.py` and matching `js/*_picker.js`  
-- When adding nodes that affect the pipeline, update the relevant workflow under `workflows/`  
+- When adding nodes that affect the pipeline, update the relevant workflow under `workflows/image/`, `workflows/audio/`, or `workflows/video/`  
 - Python style: type hints, focused nodes, minimal diff; see `.cursorrules` for project conventions  
 
 ## Related docs
@@ -93,7 +97,7 @@ Exact versions depend on how you built your ComfyUI install; open the workflow i
 - [Scene cards plan](docs/scene-cards-plan.md) — poses, expressions, perspectives as individual YAML cards  
 - [Non-Illustrious image workflows](docs/non-illustrious-image-workflow-plan.md) — basic sampler + face + pixel-upscale templates, no cards or LoRAs  
 - [Prompt book](prompts/README.md) — layout for ComfyUI and LLM prompt templates  
-- [Main workflow reference](workflows/sampler_polish_upscale_face_eye.md) — graph structure and upscale invariants  
+- [Main workflow reference](workflows/image/sampler_polish_upscale_face_eye.md) — graph structure and upscale invariants  
 
 ## License
 

@@ -184,7 +184,7 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 
 1. Change **node behavior** in `nodes/artsy_stages/*.py`.  
 2. Change **graph wiring** via an existing or new `scripts/patch_*.py` (copy `add_link`, `node_by_id` helpers).  
-3. Run script against `workflows/sampler_polish_upscale_face_eye.json`.  
+3. Run script against `workflows/image/sampler_polish_upscale_face_eye.json`.  
 4. Reload ComfyUI; smoke-test Illustrious + one alternate backend.  
 5. Update **this file** if bus names, anchor ids, or invariants changed.
 
@@ -202,7 +202,7 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 ## Optional: refresh snapshot ids
 
 ```bash
-python -c "import json; p='workflows/sampler_polish_upscale_face_eye.json'; d=json.load(open(p,encoding='utf-8')); print('last_node_id',d['last_node_id'],'last_link_id',d['last_link_id'])"
+python -c "import json; p='workflows/image/sampler_polish_upscale_face_eye.json'; d=json.load(open(p,encoding='utf-8')); print('last_node_id',d['last_node_id'],'last_link_id',d['last_link_id'])"
 ```
 
 After large saves in ComfyUI, grep anchor titles (e.g. `"Backend Upscale Prompt"`) to confirm ids still match the table above.

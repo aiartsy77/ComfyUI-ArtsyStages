@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image_krea_2_face_upscale.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "image_krea_2_face_upscale.json"
 FACE_DETAILER_ID = 49
 BRIDGE = "ArtsyStages_StringToFaceDetailerScheduler"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}

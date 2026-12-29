@@ -1,8 +1,8 @@
 {
   "id": "7a80415a-105b-4002-9432-d3610c881141",
   "revision": 0,
-  "last_node_id": 547,
-  "last_link_id": 815,
+  "last_node_id": 548,
+  "last_link_id": 816,
   "nodes": [
     {
       "id": 1,
@@ -76,7 +76,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 247,
+      "order": 248,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -213,13 +213,13 @@
         }
       ],
       "widgets_values": [
-        "moai/idolmaster_iori.yaml",
+        "naga1.yaml",
         "",
         true,
         0.5
       ],
       "widgets_values_named": {
-        "card": "moai/idolmaster_iori.yaml",
+        "card": "naga1.yaml",
         "card_picker": "",
         "override_weight": true,
         "weight": 0.5
@@ -239,7 +239,7 @@
         340
       ],
       "flags": {},
-      "order": 302,
+      "order": 303,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -305,7 +305,7 @@
         220
       ],
       "flags": {},
-      "order": 372,
+      "order": 373,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -421,7 +421,7 @@
       ],
       "size": [
         399.99999999999994,
-        188.56218547915458
+        120
       ],
       "flags": {},
       "order": 3,
@@ -457,14 +457,25 @@
           "type": "STRING",
           "slot_index": 2,
           "links": []
+        },
+        {
+          "name": "style_lora",
+          "type": "STRING",
+          "links": null
         }
       ],
       "widgets_values": [
         "[{\"id\":\"Yuusha-hime_Miria\",\"weight\":1}]",
+        false,
+        1,
+        "",
         ""
       ],
       "widgets_values_named": {
         "selection": "[{\"id\":\"Yuusha-hime_Miria\",\"weight\":1}]",
+        "override_style_weight": false,
+        "style_weight": 1,
+        "style_weight_slider": "",
         "selection_selector": ""
       },
       "color": "#323",
@@ -482,7 +493,7 @@
         320
       ],
       "flags": {},
-      "order": 295,
+      "order": 296,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -656,7 +667,7 @@
         150
       ],
       "flags": {},
-      "order": 353,
+      "order": 354,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -741,7 +752,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 425,
+      "order": 426,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -827,7 +838,7 @@
         160
       ],
       "flags": {},
-      "order": 445,
+      "order": 446,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -888,7 +899,7 @@
         140
       ],
       "flags": {},
-      "order": 446,
+      "order": 447,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -949,7 +960,7 @@
         110
       ],
       "flags": {},
-      "order": 269,
+      "order": 270,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1015,7 +1026,7 @@
         262
       ],
       "flags": {},
-      "order": 470,
+      "order": 471,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1116,7 +1127,7 @@
         50
       ],
       "flags": {},
-      "order": 476,
+      "order": 477,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1351,6 +1362,9 @@
         3,
         false,
         "[]",
+        "",
+        false,
+        1,
         ""
       ],
       "widgets_values_named": {
@@ -1376,7 +1390,10 @@
         "cfg": 3,
         "override_style": false,
         "style_selection": "[]",
-        "style_selection_selector": ""
+        "style_selection_selector": "",
+        "override_style_weight": false,
+        "style_weight": 1,
+        "style_weight_slider": ""
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -1393,7 +1410,7 @@
         210
       ],
       "flags": {},
-      "order": 296,
+      "order": 297,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1519,7 +1536,7 @@
         300
       ],
       "flags": {},
-      "order": 359,
+      "order": 360,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1648,7 +1665,7 @@
         120
       ],
       "flags": {},
-      "order": 397,
+      "order": 398,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1724,7 +1741,7 @@
         100
       ],
       "flags": {},
-      "order": 355,
+      "order": 356,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1842,6 +1859,9 @@
         3,
         false,
         "[]",
+        "",
+        false,
+        1,
         ""
       ],
       "widgets_values_named": {
@@ -1867,7 +1887,10 @@
         "cfg": 3,
         "override_style": false,
         "style_selection": "[]",
-        "style_selection_selector": ""
+        "style_selection_selector": "",
+        "override_style_weight": false,
+        "style_weight": 1,
+        "style_weight_slider": ""
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -1931,6 +1954,9 @@
         3,
         false,
         "[]",
+        "",
+        false,
+        1,
         ""
       ],
       "widgets_values_named": {
@@ -1956,7 +1982,10 @@
         "cfg": 3,
         "override_style": false,
         "style_selection": "[]",
-        "style_selection_selector": ""
+        "style_selection_selector": "",
+        "override_style_weight": false,
+        "style_weight": 1,
+        "style_weight_slider": ""
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -2020,6 +2049,9 @@
         3,
         true,
         "[]",
+        "",
+        false,
+        1,
         ""
       ],
       "widgets_values_named": {
@@ -2045,7 +2077,10 @@
         "cfg": 3,
         "override_style": true,
         "style_selection": "[]",
-        "style_selection_selector": ""
+        "style_selection_selector": "",
+        "override_style_weight": false,
+        "style_weight": 1,
+        "style_weight_slider": ""
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -2109,6 +2144,9 @@
         3,
         false,
         "[]",
+        "",
+        false,
+        1,
         ""
       ],
       "widgets_values_named": {
@@ -2134,7 +2172,10 @@
         "cfg": 3,
         "override_style": false,
         "style_selection": "[]",
-        "style_selection_selector": ""
+        "style_selection_selector": "",
+        "override_style_weight": false,
+        "style_weight": 1,
+        "style_weight_slider": ""
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -2151,7 +2192,7 @@
         380
       ],
       "flags": {},
-      "order": 265,
+      "order": 266,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2317,7 +2358,7 @@
         210
       ],
       "flags": {},
-      "order": 297,
+      "order": 298,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2440,7 +2481,7 @@
         300
       ],
       "flags": {},
-      "order": 361,
+      "order": 362,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2568,7 +2609,7 @@
         120
       ],
       "flags": {},
-      "order": 400,
+      "order": 401,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2643,7 +2684,7 @@
         100
       ],
       "flags": {},
-      "order": 360,
+      "order": 361,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2713,7 +2754,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 426,
+      "order": 427,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2799,7 +2840,7 @@
         160
       ],
       "flags": {},
-      "order": 448,
+      "order": 449,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2860,7 +2901,7 @@
         140
       ],
       "flags": {},
-      "order": 449,
+      "order": 450,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2921,7 +2962,7 @@
         594
       ],
       "flags": {},
-      "order": 464,
+      "order": 465,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -3070,7 +3111,7 @@
         210
       ],
       "flags": {},
-      "order": 300,
+      "order": 301,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3196,7 +3237,7 @@
         300
       ],
       "flags": {},
-      "order": 370,
+      "order": 371,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3326,7 +3367,7 @@
         100
       ],
       "flags": {},
-      "order": 366,
+      "order": 367,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3396,7 +3437,7 @@
         149.99641275135173
       ],
       "flags": {},
-      "order": 431,
+      "order": 432,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3482,7 +3523,7 @@
         99.99999999999983
       ],
       "flags": {},
-      "order": 457,
+      "order": 458,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3543,7 +3584,7 @@
         88
       ],
       "flags": {},
-      "order": 458,
+      "order": 459,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3649,7 +3690,7 @@
         638
       ],
       "flags": {},
-      "order": 467,
+      "order": 468,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -3812,7 +3853,7 @@
         210
       ],
       "flags": {},
-      "order": 299,
+      "order": 300,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3935,7 +3976,7 @@
         300
       ],
       "flags": {},
-      "order": 365,
+      "order": 366,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4063,7 +4104,7 @@
         120
       ],
       "flags": {},
-      "order": 404,
+      "order": 405,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4138,7 +4179,7 @@
         100
       ],
       "flags": {},
-      "order": 364,
+      "order": 365,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4208,7 +4249,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 429,
+      "order": 430,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4294,7 +4335,7 @@
         160
       ],
       "flags": {},
-      "order": 454,
+      "order": 455,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4355,7 +4396,7 @@
         140
       ],
       "flags": {},
-      "order": 455,
+      "order": 456,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4416,7 +4457,7 @@
         594
       ],
       "flags": {},
-      "order": 466,
+      "order": 467,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -4565,7 +4606,7 @@
         210
       ],
       "flags": {},
-      "order": 298,
+      "order": 299,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4688,7 +4729,7 @@
         300
       ],
       "flags": {},
-      "order": 363,
+      "order": 364,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4816,7 +4857,7 @@
         120
       ],
       "flags": {},
-      "order": 402,
+      "order": 403,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4892,7 +4933,7 @@
         100
       ],
       "flags": {},
-      "order": 362,
+      "order": 363,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4962,7 +5003,7 @@
         149.99641275135173
       ],
       "flags": {},
-      "order": 428,
+      "order": 429,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -5049,7 +5090,7 @@
         160
       ],
       "flags": {},
-      "order": 451,
+      "order": 452,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5110,7 +5151,7 @@
         140
       ],
       "flags": {},
-      "order": 452,
+      "order": 453,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5269,7 +5310,7 @@
         960
       ],
       "flags": {},
-      "order": 465,
+      "order": 466,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-impact-pack",
@@ -5486,7 +5527,7 @@
         100
       ],
       "flags": {},
-      "order": 248,
+      "order": 249,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5556,7 +5597,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 305,
+      "order": 306,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -5641,7 +5682,7 @@
         160
       ],
       "flags": {},
-      "order": 373,
+      "order": 374,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5702,7 +5743,7 @@
         140
       ],
       "flags": {},
-      "order": 374,
+      "order": 375,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5861,7 +5902,7 @@
         960
       ],
       "flags": {},
-      "order": 412,
+      "order": 413,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-impact-pack",
@@ -6124,7 +6165,7 @@
         60
       ],
       "flags": {},
-      "order": 249,
+      "order": 250,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -6174,7 +6215,7 @@
         140
       ],
       "flags": {},
-      "order": 306,
+      "order": 307,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -6231,7 +6272,7 @@
         757.316650390625
       ],
       "flags": {},
-      "order": 250,
+      "order": 251,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6300,7 +6341,7 @@
         757.3120541605274
       ],
       "flags": {},
-      "order": 308,
+      "order": 309,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6369,7 +6410,7 @@
         754.316650390625
       ],
       "flags": {},
-      "order": 377,
+      "order": 378,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6438,7 +6479,7 @@
         757.3120541605275
       ],
       "flags": {},
-      "order": 414,
+      "order": 415,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6503,11 +6544,11 @@
         414.1946933126857
       ],
       "size": [
-        359.9999999999999,
+        360,
         754.3166503906249
       ],
       "flags": {},
-      "order": 435,
+      "order": 436,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6576,7 +6617,7 @@
         754.3120541605277
       ],
       "flags": {},
-      "order": 461,
+      "order": 462,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6645,7 +6686,7 @@
         754.3166503906249
       ],
       "flags": {},
-      "order": 469,
+      "order": 470,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6713,7 +6754,7 @@
         220
       ],
       "flags": {},
-      "order": 475,
+      "order": 476,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6788,7 +6829,7 @@
         870
       ],
       "flags": {},
-      "order": 318,
+      "order": 319,
       "mode": 0,
       "properties": {
         "controls": [
@@ -6914,7 +6955,7 @@
         280
       ],
       "flags": {},
-      "order": 463,
+      "order": 464,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -7006,7 +7047,7 @@
         520
       ],
       "flags": {},
-      "order": 301,
+      "order": 302,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -7171,7 +7212,7 @@
         180
       ],
       "flags": {},
-      "order": 371,
+      "order": 372,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -7188,6 +7229,14 @@
           "name": "labels",
           "type": "SAVE_LABELS",
           "link": 101
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": 816
         }
       ],
       "outputs": [
@@ -7239,7 +7288,7 @@
         870
       ],
       "flags": {},
-      "order": 262,
+      "order": 263,
       "mode": 0,
       "properties": {
         "controls": [
@@ -7368,7 +7417,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 244,
+      "order": 245,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7416,7 +7465,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 242,
+      "order": 243,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7464,7 +7513,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 243,
+      "order": 244,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7512,7 +7561,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 309,
+      "order": 310,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7560,7 +7609,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 245,
+      "order": 246,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7608,7 +7657,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 240,
+      "order": 241,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7656,7 +7705,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 241,
+      "order": 242,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7704,7 +7753,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 354,
+      "order": 355,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7752,7 +7801,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 326,
+      "order": 327,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7800,7 +7849,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 303,
+      "order": 304,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7848,7 +7897,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 432,
+      "order": 433,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7896,7 +7945,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 310,
+      "order": 311,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7944,7 +7993,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 312,
+      "order": 313,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7992,7 +8041,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 356,
+      "order": 357,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8040,7 +8089,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 357,
+      "order": 358,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8088,7 +8137,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 358,
+      "order": 359,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8136,7 +8185,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 398,
+      "order": 399,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8184,7 +8233,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 313,
+      "order": 314,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8232,7 +8281,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 315,
+      "order": 316,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8280,7 +8329,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 323,
+      "order": 324,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8328,7 +8377,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 367,
+      "order": 368,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8376,7 +8425,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 368,
+      "order": 369,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8424,7 +8473,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 369,
+      "order": 370,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8472,7 +8521,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 406,
+      "order": 407,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8520,7 +8569,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 324,
+      "order": 325,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8568,7 +8617,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 320,
+      "order": 321,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8616,7 +8665,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 329,
+      "order": 330,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8664,7 +8713,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 330,
+      "order": 331,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8712,7 +8761,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 331,
+      "order": 332,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8760,7 +8809,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 307,
+      "order": 308,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8808,7 +8857,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 376,
+      "order": 377,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8856,7 +8905,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 413,
+      "order": 414,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8904,7 +8953,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 434,
+      "order": 435,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8952,7 +9001,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 460,
+      "order": 461,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9000,7 +9049,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 468,
+      "order": 469,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9048,7 +9097,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 304,
+      "order": 305,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9096,7 +9145,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 411,
+      "order": 412,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9144,7 +9193,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 263,
+      "order": 264,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9192,7 +9241,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 246,
+      "order": 247,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9240,7 +9289,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 264,
+      "order": 265,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9288,7 +9337,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 311,
+      "order": 312,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9336,7 +9385,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 314,
+      "order": 315,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9384,7 +9433,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 316,
+      "order": 317,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9432,7 +9481,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 317,
+      "order": 318,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9480,7 +9529,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 325,
+      "order": 326,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9528,7 +9577,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 321,
+      "order": 322,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9576,7 +9625,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 322,
+      "order": 323,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9624,7 +9673,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 327,
+      "order": 328,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9672,7 +9721,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 328,
+      "order": 329,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9720,7 +9769,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 479,
+      "order": 480,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9768,7 +9817,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 471,
+      "order": 472,
       "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9816,7 +9865,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 477,
+      "order": 478,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9864,7 +9913,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 473,
+      "order": 474,
       "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9912,7 +9961,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 472,
+      "order": 473,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9960,7 +10009,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 433,
+      "order": 434,
       "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -10008,7 +10057,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 375,
+      "order": 376,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -14570,7 +14619,7 @@
         280
       ],
       "flags": {},
-      "order": 410,
+      "order": 411,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -14621,7 +14670,7 @@
         }
       ],
       "widgets_values": [
-        "modern_house.yaml",
+        "singular/school_hallway.yaml",
         "",
         "auto",
         "first",
@@ -14631,7 +14680,7 @@
         ""
       ],
       "widgets_values_named": {
-        "card": "modern_house.yaml",
+        "card": "singular/school_hallway.yaml",
         "card_picker": "",
         "source": "auto",
         "pick": "first",
@@ -14957,7 +15006,7 @@
         110
       ],
       "flags": {},
-      "order": 251,
+      "order": 252,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15028,7 +15077,7 @@
         110
       ],
       "flags": {},
-      "order": 252,
+      "order": 253,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15099,7 +15148,7 @@
         110
       ],
       "flags": {},
-      "order": 253,
+      "order": 254,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15170,7 +15219,7 @@
         110
       ],
       "flags": {},
-      "order": 255,
+      "order": 256,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15241,7 +15290,7 @@
         110
       ],
       "flags": {},
-      "order": 257,
+      "order": 258,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15361,7 +15410,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 258,
+      "order": 259,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15594,7 +15643,7 @@
         150
       ],
       "flags": {},
-      "order": 261,
+      "order": 262,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15702,7 +15751,7 @@
         150
       ],
       "flags": {},
-      "order": 260,
+      "order": 261,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15769,7 +15818,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 259,
+      "order": 260,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15997,7 +16046,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 266,
+      "order": 267,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16045,7 +16094,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 267,
+      "order": 268,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16349,7 +16398,7 @@
         150
       ],
       "flags": {},
-      "order": 270,
+      "order": 271,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -16521,7 +16570,7 @@
         150
       ],
       "flags": {},
-      "order": 378,
+      "order": 379,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -16601,7 +16650,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 268,
+      "order": 269,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16741,7 +16790,7 @@
         46
       ],
       "flags": {},
-      "order": 271,
+      "order": 272,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16799,7 +16848,7 @@
         26
       ],
       "flags": {},
-      "order": 332,
+      "order": 333,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16852,7 +16901,7 @@
         26
       ],
       "flags": {},
-      "order": 333,
+      "order": 334,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16905,7 +16954,7 @@
         46
       ],
       "flags": {},
-      "order": 272,
+      "order": 273,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16963,7 +17012,7 @@
         461.193937309897
       ],
       "flags": {},
-      "order": 274,
+      "order": 275,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17026,7 +17075,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 424,
+      "order": 425,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17119,7 +17168,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 430,
+      "order": 431,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17210,7 +17259,7 @@
         458.3776156696508
       ],
       "flags": {},
-      "order": 273,
+      "order": 274,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17316,7 +17365,7 @@
         120
       ],
       "flags": {},
-      "order": 239,
+      "order": 240,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -17387,7 +17436,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 427,
+      "order": 428,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17478,7 +17527,7 @@
         464.10938773398357
       ],
       "flags": {},
-      "order": 275,
+      "order": 276,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17539,7 +17588,7 @@
         90
       ],
       "flags": {},
-      "order": 276,
+      "order": 277,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -17609,7 +17658,7 @@
         280.0000000000001
       ],
       "flags": {},
-      "order": 474,
+      "order": 475,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -17711,7 +17760,7 @@
         1182
       ],
       "flags": {},
-      "order": 319,
+      "order": 320,
       "mode": 0,
       "properties": {
         "controls": [
@@ -17864,7 +17913,7 @@
         140
       ],
       "flags": {},
-      "order": 277,
+      "order": 278,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -17990,7 +18039,7 @@
         88
       ],
       "flags": {},
-      "order": 379,
+      "order": 380,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18047,7 +18096,7 @@
         130
       ],
       "flags": {},
-      "order": 380,
+      "order": 381,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18096,7 +18145,7 @@
         70
       ],
       "flags": {},
-      "order": 336,
+      "order": 337,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18143,7 +18192,7 @@
         490
       ],
       "flags": {},
-      "order": 415,
+      "order": 416,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18226,7 +18275,7 @@
         70
       ],
       "flags": {},
-      "order": 436,
+      "order": 437,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18273,7 +18322,7 @@
         140
       ],
       "flags": {},
-      "order": 278,
+      "order": 279,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18399,7 +18448,7 @@
         140
       ],
       "flags": {},
-      "order": 381,
+      "order": 382,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18456,7 +18505,7 @@
         130
       ],
       "flags": {},
-      "order": 382,
+      "order": 383,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18505,7 +18554,7 @@
         70
       ],
       "flags": {},
-      "order": 337,
+      "order": 338,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18552,7 +18601,7 @@
         490
       ],
       "flags": {},
-      "order": 416,
+      "order": 417,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18635,7 +18684,7 @@
         70
       ],
       "flags": {},
-      "order": 437,
+      "order": 438,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18682,7 +18731,7 @@
         140
       ],
       "flags": {},
-      "order": 279,
+      "order": 280,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18808,7 +18857,7 @@
         140
       ],
       "flags": {},
-      "order": 383,
+      "order": 384,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18865,7 +18914,7 @@
         130
       ],
       "flags": {},
-      "order": 384,
+      "order": 385,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18914,7 +18963,7 @@
         70
       ],
       "flags": {},
-      "order": 338,
+      "order": 339,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18961,7 +19010,7 @@
         490
       ],
       "flags": {},
-      "order": 417,
+      "order": 418,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19044,7 +19093,7 @@
         70
       ],
       "flags": {},
-      "order": 438,
+      "order": 439,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19091,7 +19140,7 @@
         140
       ],
       "flags": {},
-      "order": 280,
+      "order": 281,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19217,7 +19266,7 @@
         88
       ],
       "flags": {},
-      "order": 385,
+      "order": 386,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19274,7 +19323,7 @@
         130
       ],
       "flags": {},
-      "order": 386,
+      "order": 387,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19323,7 +19372,7 @@
         70
       ],
       "flags": {},
-      "order": 339,
+      "order": 340,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19370,7 +19419,7 @@
         490
       ],
       "flags": {},
-      "order": 418,
+      "order": 419,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19453,7 +19502,7 @@
         70
       ],
       "flags": {},
-      "order": 439,
+      "order": 440,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19500,7 +19549,7 @@
         140
       ],
       "flags": {},
-      "order": 281,
+      "order": 282,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19626,7 +19675,7 @@
         140
       ],
       "flags": {},
-      "order": 387,
+      "order": 388,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19683,7 +19732,7 @@
         130
       ],
       "flags": {},
-      "order": 388,
+      "order": 389,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19732,7 +19781,7 @@
         70
       ],
       "flags": {},
-      "order": 340,
+      "order": 341,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19779,7 +19828,7 @@
         490
       ],
       "flags": {},
-      "order": 419,
+      "order": 420,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19862,7 +19911,7 @@
         70
       ],
       "flags": {},
-      "order": 440,
+      "order": 441,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19909,7 +19958,7 @@
         130
       ],
       "flags": {},
-      "order": 282,
+      "order": 283,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20023,7 +20072,7 @@
         90
       ],
       "flags": {},
-      "order": 389,
+      "order": 390,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20159,7 +20208,7 @@
         220
       ],
       "flags": {},
-      "order": 390,
+      "order": 391,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20265,7 +20314,7 @@
         40
       ],
       "flags": {},
-      "order": 420,
+      "order": 421,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20306,7 +20355,7 @@
         490
       ],
       "flags": {},
-      "order": 441,
+      "order": 442,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20388,7 +20437,7 @@
         60
       ],
       "flags": {},
-      "order": 462,
+      "order": 463,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20435,7 +20484,7 @@
         280
       ],
       "flags": {},
-      "order": 254,
+      "order": 255,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -20694,7 +20743,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 334,
+      "order": 335,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -20739,7 +20788,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 335,
+      "order": 336,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -22427,7 +22476,7 @@
         120
       ],
       "flags": {},
-      "order": 407,
+      "order": 408,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -22502,7 +22551,7 @@
         180
       ],
       "flags": {},
-      "order": 408,
+      "order": 409,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -22589,7 +22638,7 @@
         140
       ],
       "flags": {},
-      "order": 289,
+      "order": 290,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22715,7 +22764,7 @@
         140
       ],
       "flags": {},
-      "order": 391,
+      "order": 392,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22772,7 +22821,7 @@
         130
       ],
       "flags": {},
-      "order": 392,
+      "order": 393,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22821,7 +22870,7 @@
         70
       ],
       "flags": {},
-      "order": 347,
+      "order": 348,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22868,7 +22917,7 @@
         490
       ],
       "flags": {},
-      "order": 421,
+      "order": 422,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22951,7 +23000,7 @@
         70
       ],
       "flags": {},
-      "order": 442,
+      "order": 443,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23278,7 +23327,7 @@
         140
       ],
       "flags": {},
-      "order": 291,
+      "order": 292,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23404,7 +23453,7 @@
         88
       ],
       "flags": {},
-      "order": 393,
+      "order": 394,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23461,7 +23510,7 @@
         130
       ],
       "flags": {},
-      "order": 394,
+      "order": 395,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23510,7 +23559,7 @@
         70
       ],
       "flags": {},
-      "order": 349,
+      "order": 350,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23557,7 +23606,7 @@
         490
       ],
       "flags": {},
-      "order": 422,
+      "order": 423,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23640,7 +23689,7 @@
         70
       ],
       "flags": {},
-      "order": 443,
+      "order": 444,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23967,7 +24016,7 @@
         140
       ],
       "flags": {},
-      "order": 293,
+      "order": 294,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24093,7 +24142,7 @@
         140
       ],
       "flags": {},
-      "order": 395,
+      "order": 396,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24150,7 +24199,7 @@
         130
       ],
       "flags": {},
-      "order": 396,
+      "order": 397,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24199,7 +24248,7 @@
         70
       ],
       "flags": {},
-      "order": 351,
+      "order": 352,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24246,7 +24295,7 @@
         490
       ],
       "flags": {},
-      "order": 423,
+      "order": 424,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24329,7 +24378,7 @@
         70
       ],
       "flags": {},
-      "order": 444,
+      "order": 445,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24656,7 +24705,7 @@
         262
       ],
       "flags": {},
-      "order": 341,
+      "order": 342,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24738,7 +24787,7 @@
         262
       ],
       "flags": {},
-      "order": 342,
+      "order": 343,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24820,7 +24869,7 @@
         262
       ],
       "flags": {},
-      "order": 343,
+      "order": 344,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24902,7 +24951,7 @@
         262
       ],
       "flags": {},
-      "order": 344,
+      "order": 345,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24984,7 +25033,7 @@
         262
       ],
       "flags": {},
-      "order": 345,
+      "order": 346,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25066,7 +25115,7 @@
         262
       ],
       "flags": {},
-      "order": 346,
+      "order": 347,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25147,7 +25196,7 @@
         262
       ],
       "flags": {},
-      "order": 348,
+      "order": 349,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25229,7 +25278,7 @@
         262
       ],
       "flags": {},
-      "order": 350,
+      "order": 351,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25311,7 +25360,7 @@
         262
       ],
       "flags": {},
-      "order": 352,
+      "order": 353,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25631,7 +25680,7 @@
         340
       ],
       "flags": {},
-      "order": 283,
+      "order": 284,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25719,7 +25768,7 @@
         340
       ],
       "flags": {},
-      "order": 284,
+      "order": 285,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25807,7 +25856,7 @@
         340
       ],
       "flags": {},
-      "order": 285,
+      "order": 286,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25895,7 +25944,7 @@
         340
       ],
       "flags": {},
-      "order": 286,
+      "order": 287,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25983,7 +26032,7 @@
         340
       ],
       "flags": {},
-      "order": 287,
+      "order": 288,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26071,7 +26120,7 @@
         340
       ],
       "flags": {},
-      "order": 288,
+      "order": 289,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26159,7 +26208,7 @@
         340
       ],
       "flags": {},
-      "order": 290,
+      "order": 291,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26247,7 +26296,7 @@
         340
       ],
       "flags": {},
-      "order": 292,
+      "order": 293,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26335,7 +26384,7 @@
         340
       ],
       "flags": {},
-      "order": 294,
+      "order": 295,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26537,7 +26586,7 @@
         235.34574370510785
       ],
       "flags": {},
-      "order": 447,
+      "order": 448,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26581,7 +26630,7 @@
         200.78677755973263
       ],
       "flags": {},
-      "order": 450,
+      "order": 451,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26625,7 +26674,7 @@
         235.35000610351562
       ],
       "flags": {},
-      "order": 459,
+      "order": 460,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26669,7 +26718,7 @@
         200.78677755973263
       ],
       "flags": {},
-      "order": 456,
+      "order": 457,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26713,7 +26762,7 @@
         242.51863470026183
       ],
       "flags": {},
-      "order": 453,
+      "order": 454,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26757,7 +26806,7 @@
         41.8053066873166
       ],
       "flags": {},
-      "order": 478,
+      "order": 479,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26801,7 +26850,7 @@
         662
       ],
       "flags": {},
-      "order": 256,
+      "order": 257,
       "mode": 0,
       "properties": {
         "controls": [
@@ -26923,7 +26972,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 399,
+      "order": 400,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26994,7 +27043,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 401,
+      "order": 402,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27065,7 +27114,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 409,
+      "order": 410,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27136,7 +27185,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 405,
+      "order": 406,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27207,7 +27256,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 403,
+      "order": 404,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27263,6 +27312,44 @@
         "character_weight": -1,
         "clothing_weight": -1
       }
+    },
+    {
+      "id": 548,
+      "type": "ArtsyStages_SelectIllustriousSaveMode",
+      "pos": [
+        1390.098191845267,
+        42
+      ],
+      "size": [
+        286.6272796630859,
+        58
+      ],
+      "flags": {},
+      "order": 239,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "1c9a45b9f98b226f22caaac69518616541a36697",
+        "Node name for S&R": "ArtsyStages_SelectIllustriousSaveMode"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "links": [
+            816
+          ]
+        }
+      ],
+      "widgets_values": [
+        "character"
+      ],
+      "widgets_values_named": {
+        "mode": "character"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
     }
   ],
   "links": [
@@ -31331,6 +31418,30 @@
       "IMAGE"
     ],
     [
+      806,
+      104,
+      0,
+      105,
+      1,
+      "IMAGE"
+    ],
+    [
+      812,
+      273,
+      0,
+      106,
+      0,
+      "IMAGE"
+    ],
+    [
+      807,
+      105,
+      0,
+      106,
+      1,
+      "IMAGE"
+    ],
+    [
       789,
       274,
       0,
@@ -31339,11 +31450,59 @@
       "IMAGE"
     ],
     [
+      808,
+      106,
+      0,
+      107,
+      1,
+      "IMAGE"
+    ],
+    [
+      814,
+      275,
+      0,
+      108,
+      0,
+      "IMAGE"
+    ],
+    [
+      809,
+      107,
+      0,
+      108,
+      1,
+      "IMAGE"
+    ],
+    [
       408,
       276,
       0,
       109,
       0,
+      "IMAGE"
+    ],
+    [
+      810,
+      108,
+      0,
+      109,
+      1,
+      "IMAGE"
+    ],
+    [
+      815,
+      277,
+      0,
+      110,
+      0,
+      "IMAGE"
+    ],
+    [
+      811,
+      109,
+      0,
+      110,
+      1,
       "IMAGE"
     ],
     [
@@ -31955,76 +32114,12 @@
       "STRING"
     ],
     [
-      806,
-      104,
+      816,
+      548,
       0,
-      105,
+      114,
       1,
-      "IMAGE"
-    ],
-    [
-      807,
-      105,
-      0,
-      106,
-      1,
-      "IMAGE"
-    ],
-    [
-      808,
-      106,
-      0,
-      107,
-      1,
-      "IMAGE"
-    ],
-    [
-      809,
-      107,
-      0,
-      108,
-      1,
-      "IMAGE"
-    ],
-    [
-      810,
-      108,
-      0,
-      109,
-      1,
-      "IMAGE"
-    ],
-    [
-      811,
-      109,
-      0,
-      110,
-      1,
-      "IMAGE"
-    ],
-    [
-      812,
-      273,
-      0,
-      106,
-      0,
-      "IMAGE"
-    ],
-    [
-      814,
-      275,
-      0,
-      108,
-      0,
-      "IMAGE"
-    ],
-    [
-      815,
-      277,
-      0,
-      110,
-      0,
-      "IMAGE"
+      "COMBO"
     ]
   ],
   "groups": [
@@ -32356,10 +32451,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.8390545288824038,
+      "scale": 0.9229599817706456,
       "offset": [
-        -614.3822732529295,
-        1712.5754672416278
+        -375.6413932915834,
+        1279.4784884279338
       ]
     },
     "frontendVersion": "1.61.21",
@@ -32504,6 +32599,9 @@
         "hidden": true
       },
       "795": {
+        "hidden": true
+      },
+      "816": {
         "hidden": true
       }
     }

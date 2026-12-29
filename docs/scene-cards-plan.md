@@ -539,7 +539,7 @@ Build in this order so each step is usable:
 4. **Migrate old catalogs**, then correct inferred perspective visibility on important views.
 5. **Character/wardrobe `supports` / `obscures` / `traits` / `details`**, plus **Apply Conditional Details** and a preview.
 6. Wire `SCENE` into the later character prompt / stage pipeline.
-7. **Build Prompt Parts**, **Fill Stage Prompts**, and **Apply LoRA Stack**, plus `workflows/prompt_and_loras.json`.
+7. **Build Prompt Parts**, **Fill Stage Prompts**, and **Apply LoRA Stack**, plus `workflows/image/prompt_and_loras.json`.
 
 Example workflow in `/workflows` should be added when compose/resolve nodes land.
 

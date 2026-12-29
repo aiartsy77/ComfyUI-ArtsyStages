@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "sampler_polish_upscale_face_eye.json"
+DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "sampler_polish_upscale_face_eye.json"
 CONTROL_NODE = 282
 SCENE_GET = 204
 CHARACTER_GET = 205

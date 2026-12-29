@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image_krea_2_face_upscale.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "image_krea_2_face_upscale.json"
 KREA_CKPT = "krea2/hyphoria_krea2_int8_convrot.safetensors"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}
 OLD_LABELS_ID = 66
