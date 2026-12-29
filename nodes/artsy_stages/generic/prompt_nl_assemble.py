@@ -86,7 +86,7 @@ class AssembleNaturalLanguageCharacterPrompt:
                 ),
                 "style_loras": (
                     "LORA_STACK",
-                    {"tooltip": "Style LoRAs from Select Style LoRAs / Select Krea 2 Style LoRAs."},
+                    {"tooltip": "Style LoRAs from Select Illustrious Style LoRAs / Select Krea 2 Style LoRAs."},
                 ),
                 "style_prompt_card": ("STYLE_PROMPT_CARD",),
                 "style_prompt_override": (

@@ -935,10 +935,10 @@ def _make_select_style_loras_node(card_type: str, class_name: str, display_name:
     return SelectStyleLorasNode
 
 
-SelectStyleLoras = _make_select_style_loras_node(
+SelectIllustriousStyleLoras = _make_select_style_loras_node(
     "style",
-    "ArtsyStages_SelectStyleLoras",
-    "Select Style LoRAs",
+    "SelectIllustriousStyleLoras",
+    "Select Illustrious Style LoRAs",
 )
 SelectKrea2StyleLoras = _make_select_style_loras_node(
     "krea2_style",
@@ -949,12 +949,12 @@ SelectKrea2StyleLoras = _make_select_style_loras_node(
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadSubstrateCard": LoadSubstrateCard,
-    "ArtsyStages_SelectStyleLoras": SelectStyleLoras,
+    "ArtsyStages_SelectIllustriousStyleLoras": SelectIllustriousStyleLoras,
     "ArtsyStages_SelectKrea2StyleLoras": SelectKrea2StyleLoras,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadSubstrateCard": "Load Substrate Card",
-    "ArtsyStages_SelectStyleLoras": "Select Style LoRAs",
+    "ArtsyStages_SelectIllustriousStyleLoras": "Select Illustrious Style LoRAs",
     "ArtsyStages_SelectKrea2StyleLoras": "Select Krea 2 Style LoRAs",
 }

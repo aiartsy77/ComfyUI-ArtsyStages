@@ -1066,7 +1066,7 @@
     },
     {
       "id": 19,
-      "type": "ArtsyStages_SelectStyleLoras",
+      "type": "ArtsyStages_SelectIllustriousStyleLoras",
       "pos": [
         430.0,
         1050.0
@@ -1102,7 +1102,7 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "ArtsyStages_SelectStyleLoras"
+        "Node name for S&R": "ArtsyStages_SelectIllustriousStyleLoras"
       },
       "widgets_values": [
         "[{\"id\":\"Jarri34_style\",\"weight\":0.6}]"

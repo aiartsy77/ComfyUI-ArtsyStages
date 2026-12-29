@@ -414,7 +414,7 @@
     },
     {
       "id": 6,
-      "type": "ArtsyStages_SelectStyleLoras",
+      "type": "ArtsyStages_SelectIllustriousStyleLoras",
       "pos": [
         2711.2495423911205,
         -156.59745060473108
@@ -429,7 +429,7 @@
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "577e87957d6904adbad9375caeb44fce7abaebf4",
-        "Node name for S&R": "ArtsyStages_SelectStyleLoras",
+        "Node name for S&R": "ArtsyStages_SelectIllustriousStyleLoras",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",

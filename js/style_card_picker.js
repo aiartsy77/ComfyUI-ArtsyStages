@@ -22,7 +22,7 @@ const STYLE_IDS = {
 };
 
 const SUBSTRATE_NODE = "ArtsyStages_LoadSubstrateCard";
-const STYLE_NODE = "ArtsyStages_SelectStyleLoras";
+const STYLE_NODE = "ArtsyStages_SelectIllustriousStyleLoras";
 const KREA2_STYLE_NODE = "ArtsyStages_SelectKrea2StyleLoras";
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 
