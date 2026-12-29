@@ -43,7 +43,7 @@ class AssembleNaturalLanguageCharacterPrompt:
                     {
                         "default": "",
                         "multiline": False,
-                        "tooltip": "From Resolve Scene (Natural Language). Footwear is omitted when this framing crops the feet, such as a cowboy shot or close-up.",
+                        "tooltip": "From Resolve Scene (Natural Language). Full-body shots keep footwear in the clothing text; cowboy shots, close-ups, portraits, waist-up, and medium shots omit it.",
                     },
                 ),
                 "expression": (
@@ -132,6 +132,7 @@ class AssembleNaturalLanguageCharacterPrompt:
         location_text = self._resolve_location_text(location_card, location)
         override = style_prompt_override.strip()
         style = override if override else style_prompt_card_text(style_prompt_card)
+        image_template = _card_prompt(base_prompt_card, "Image")
         built = build_natural_language_prompt_parts(
             character_yaml=character_yaml,
             character_card=character_card,
@@ -142,9 +143,9 @@ class AssembleNaturalLanguageCharacterPrompt:
             location=location_text,
             style_prompt=style,
             extra=extra,
+            perspective_in_extra="<perspective>" not in image_template,
         )
         parts = merge_prompt_parts(empty_prompt_parts(), built)
-        image_template = _card_prompt(base_prompt_card, "Image")
         prompt, image_missing = fill_base_prompt(image_template, parts)
         face_prompt = build_face_natural_language_prompt(
             character_yaml=character_yaml,

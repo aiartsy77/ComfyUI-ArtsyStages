@@ -118,13 +118,28 @@ def parse_outfit_yaml(text: str) -> dict[str, Any]:
     return loaded if isinstance(loaded, dict) else {}
 
 
+_GARMENT_KEY_ALIASES: dict[str, str] = {
+    "sundress": "summer_dress",
+}
+
+# Extra prompt phrases appended when compiling certain catalog keys (not separate dropdown entries).
+_GARMENT_EXTRA_PHRASES: dict[str, tuple[str, ...]] = {
+    "summer_dress": ("short dress", "sundress"),
+}
+
+
 def _catalog_words(key: str) -> str:
     return _as_text(key).replace("_", " ")
 
 
+def _canonical_garment_key(garment: str) -> str:
+    key = _as_text(garment).lower()
+    return _GARMENT_KEY_ALIASES.get(key, key)
+
+
 def _simple_garment_root(garment: str) -> str:
     """Return the trailing noun used for color/fabric tags (e.g. skirt in mini_skirt)."""
-    key = _as_text(garment).lower()
+    key = _canonical_garment_key(garment)
     if not key or key == "none":
         return ""
     tokens = key.split("_")
@@ -136,7 +151,7 @@ def _simple_garment_root(garment: str) -> str:
 
 def _garment_modifier_phrase(garment: str) -> str:
     """Return a modifier phrase for the garment, or the bare root when there are no modifiers."""
-    key = _as_text(garment).lower()
+    key = _canonical_garment_key(garment)
     if not key or key == "none":
         return ""
     full = _catalog_words(key)
@@ -158,7 +173,7 @@ def _effective_color(color: str, shared_color: str) -> str:
 
 def danbooru_tags_for_garment(garment: str, color: str, fabric: str, *, shared_color: str = "") -> list[str]:
     """Decompose a garment piece into short danbooru tags (modifier, color, fabric + root)."""
-    key = _as_text(garment).lower()
+    key = _canonical_garment_key(garment)
     if not key or key == "none":
         return []
     simple_root = _simple_garment_root(key)
@@ -175,6 +190,8 @@ def danbooru_tags_for_garment(garment: str, color: str, fabric: str, *, shared_c
         tags.append(cleaned)
 
     add(modifier_phrase)
+    for extra in _GARMENT_EXTRA_PHRASES.get(key, ()):
+        add(extra)
     effective = _effective_color(color, shared_color)
     if effective:
         add(f"{_catalog_words(effective)} {simple_root}")
@@ -201,7 +218,7 @@ def danbooru_tags_for_accessory(kind: str, color: str, *, shared_color: str = ""
 
 
 def natural_phrase_for_garment(garment: str, color: str, fabric: str, *, shared_color: str = "") -> str:
-    key = _as_text(garment).lower()
+    key = _canonical_garment_key(garment)
     if not key or key == "none":
         return ""
     words: list[str] = []
@@ -211,8 +228,11 @@ def natural_phrase_for_garment(garment: str, color: str, fabric: str, *, shared_
     fabric_text = _as_text(fabric).lower()
     if fabric_text and fabric_text != "none":
         words.append(_catalog_words(fabric_text))
-    words.append(_catalog_words(key))
-    return " ".join(words)
+    lead = " ".join(words + [_catalog_words(key)]) if words else _catalog_words(key)
+    extras = _GARMENT_EXTRA_PHRASES.get(key, ())
+    if not extras:
+        return lead
+    return lead + ", " + ", ".join(extras)
 
 
 def natural_phrase_for_accessory(kind: str, color: str, *, shared_color: str = "") -> str:

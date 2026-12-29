@@ -19,11 +19,11 @@ NONE = "none"
 SKIP = "skip"
 
 BREAST_NATURAL = {
-    "small": "a petite bust",
-    "medium": "a medium bust",
-    "large": "a large bust",
-    "huge": "a very large bust",
-    "massive": "an exceptionally large bust",
+    "small": "a petite bust, small sized breasts",
+    "medium": "a medium bust, medium sized breasts",
+    "large": "a large bust, large sized breasts",
+    "huge": "a very large bust, huge sized breasts",
+    "massive": "an exceptionally large bust, massive sized breasts",
 }
 
 SKIN_NATURAL = {

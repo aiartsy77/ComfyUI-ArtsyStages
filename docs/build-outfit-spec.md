@@ -132,7 +132,7 @@ Teddy → `one_piece`, not lingerie set.
 
 **Jewelry** (female + male, same lists): earrings — `stud_earrings`, `hoop_earrings`, `small_hoops`, `drop_earrings`, `dangle_earrings`, `pearl_earrings`, `chandelier_earrings`, `ear_cuff`; necklace — `choker`, `pendant_necklace`, `chain_necklace`, `pearl_necklace`, `layered_necklace`, `statement_necklace`, `lariat_necklace`; wrist — `bracelet`, `bangle`, `wristband`, `cuff_bracelet`, `beaded_bracelet`, `tennis_bracelet`, `leather_wristband`
 
-**Female — one_piece garment:** `dress`, `mini_dress`, `midi_dress`, `maxi_dress`, `gown`, `princess_dress`, `ball_gown`, `frilled_dress`, `idol_dress`, `magical_girl_dress`, `sundress`, `leotard`, `high_leg_leotard`, `bodysuit`, `swimsuit`, `one_piece_swimsuit`, `romper`, `jumpsuit`, `robe`, `negligee_dress`, …
+**Female — one_piece garment:** `dress`, `mini_dress`, `midi_dress`, `maxi_dress`, `gown`, `princess_dress`, `ball_gown`, `frilled_dress`, `idol_dress`, `magical_girl_dress`, `summer_dress` (saved `sundress` → `summer_dress`; assembler adds **short dress** and **sundress** to prompts), `leotard`, `high_leg_leotard`, `bodysuit`, `swimsuit`, `one_piece_swimsuit`, `romper`, `jumpsuit`, `robe`, `negligee_dress`, …
 
 **Female — separates / set pieces:** jackets — `blazer`, `suit_jacket`, `jacket`, `military_jacket`, `police_jacket`, `cardigan`, `coat`, `denim_jacket`, `leather_jacket`; tops — `t_shirt`, `blouse`, `shirt`, `uniform_blouse`, `sailor_collar_top`, `crop_top`, `tank_top`, `camisole`, `sweater`, `hoodie`, `tube_top`, `sports_bra`; bottoms — `skirt`, `mini_skirt`, `pleated_skirt`, `pencil_skirt`, `jeans`, `trousers`, `dress_pants`, `shorts`, `bike_shorts`; neckwear — `neckerchief`, `ribbon`, `tie`; bikini/lingerie/cheerleader/idol garment keys as needed (`bikini_top`, `bra`, `idol_dress`, …)
 
@@ -170,3 +170,4 @@ Fine detail (insignia, sleeves) is out of this node.
 - **2025-12-29:** v1 condensed; costume/uniform set kinds locked.
 - **2025-12-29:** Generic reusable node (`ArtsyStages/Scene`); doc renamed to `build-outfit-spec.md`.
 - **2026-12-29:** Removed `extra`; reordered UI; hide details when garment is `none`; added colors and `platform_heels`.
+- **2026-12-29:** One-piece `summer_dress` entry; legacy `sundress` key maps to it; prompts include short dress and sundress wording.

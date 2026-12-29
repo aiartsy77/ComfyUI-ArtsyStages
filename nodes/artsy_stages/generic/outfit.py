@@ -168,7 +168,7 @@ ONE_PIECE_FEMALE: tuple[str, ...] = (
     "frilled_dress",
     "idol_dress",
     "magical_girl_dress",
-    "sundress",
+    "summer_dress",
     "leotard",
     "high_leg_leotard",
     "bodysuit",
@@ -181,6 +181,12 @@ ONE_PIECE_FEMALE: tuple[str, ...] = (
 )
 
 ONE_PIECE_MALE: tuple[str, ...] = ("none", "shirt", "robe", "jumpsuit", "wetsuit")
+
+# Saved graphs may still use sundress for the summer dress entry.
+GARMENT_ALIASES: dict[str, str] = {
+    "sundress": "summer_dress",
+}
+ONE_PIECE_FEMALE_WIDGETS: tuple[str, ...] = ONE_PIECE_FEMALE + tuple(GARMENT_ALIASES)
 
 JACKETS_FEMALE: tuple[str, ...] = (
     "none",
@@ -303,6 +309,11 @@ def _as_text(value: Any) -> str:
     return str(value).strip()
 
 
+def _canonical_garment(value: Any) -> str:
+    text = _as_text(value)
+    return GARMENT_ALIASES.get(text, text)
+
+
 def _choice(value: Any, allowed: tuple[str, ...] | list[str], default: str) -> str:
     text = _as_text(value)
     if text in allowed:
@@ -343,7 +354,7 @@ def _build_input_widgets() -> dict[str, Any]:
         "gender": _combo(GENDERS, "female"),
         "mode": _combo(MODES_FEMALE, "separates"),
     }
-    _piece_widgets(required, "one_piece", ONE_PIECE_FEMALE, garment_default="dress", color_default="white")
+    _piece_widgets(required, "one_piece", ONE_PIECE_FEMALE_WIDGETS, garment_default="dress", color_default="white")
     _piece_widgets(required, "top", TOPS_FEMALE, garment_default="blouse", color_default="white")
     _piece_widgets(required, "bottoms", BOTTOMS_FEMALE, garment_default="pleated_skirt", color_default="navy")
     required["set_kind"] = _combo(SET_KINDS_FEMALE, "school_uniform")
@@ -396,7 +407,7 @@ def _effective_mode(gender: str, mode: str) -> str:
 
 
 def _piece_block(values: dict[str, Any], prefix: str) -> dict[str, str]:
-    garment = _as_text(values.get(f"{prefix}_garment")) or "none"
+    garment = _canonical_garment(values.get(f"{prefix}_garment")) or "none"
     return {
         "garment": garment,
         "color": _choice(values.get(f"{prefix}_color"), COLORS, "none"),

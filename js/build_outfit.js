@@ -168,7 +168,7 @@ const ONE_PIECE_FEMALE = [
   "frilled_dress",
   "idol_dress",
   "magical_girl_dress",
-  "sundress",
+  "summer_dress",
   "leotard",
   "high_leg_leotard",
   "bodysuit",
@@ -288,8 +288,21 @@ function setWidgetValue(node, name, value) {
   widget.callback?.(value);
 }
 
+const GARMENT_ALIASES = {
+  sundress: "summer_dress",
+};
+const GARMENT_LABELS = {
+  summer_dress: "summer dress / short dress / sundress",
+};
+
+function canonicalGarment(value) {
+  const key = String(value || "none");
+  return GARMENT_ALIASES[key] || key;
+}
+
 function catalogLabel(value) {
-  return String(value || "").replaceAll("_", " ");
+  const key = String(value || "");
+  return GARMENT_LABELS[key] || key.replaceAll("_", " ");
 }
 
 function currentGender(node) {
@@ -353,7 +366,11 @@ function comboRow(node, name, label, values, selected) {
 }
 
 function pieceRows(node, prefix, garments, garmentLabel) {
-  const garment = String(widgetValue(node, `${prefix}_garment`, "none") || "none");
+  const rawGarment = String(widgetValue(node, `${prefix}_garment`, "none") || "none");
+  const garment = canonicalGarment(rawGarment);
+  if (garment !== rawGarment) {
+    setWidgetValue(node, `${prefix}_garment`, garment);
+  }
   const color = String(widgetValue(node, `${prefix}_color`, "none") || "none");
   const fabric = String(widgetValue(node, `${prefix}_fabric`, "none") || "none");
   const hideDetails = garment === "none";

@@ -29,6 +29,16 @@ _FOOTWEAR_OUT_OF_VIEW_TAGS = frozenset(
         "waist_up",
     }
 )
+_FOOTWEAR_IN_VIEW_RE = re.compile(
+    r"\b("
+    r"full[\s_-]?body|"
+    r"head to toe|"
+    r"head to feet|"
+    r"entire figure|"
+    r"from head to"
+    r")\b",
+    re.IGNORECASE,
+)
 _FOOTWEAR_OUT_OF_VIEW_RE = re.compile(
     r"\b("
     r"cowboy[\s_-]?shot|"
@@ -59,7 +69,11 @@ def _clothing_block(card: dict[str, Any] | None) -> dict[str, Any]:
     if not isinstance(card, dict):
         return {}
     nested = card.get("clothing")
-    return nested if isinstance(nested, dict) else {}
+    if isinstance(nested, dict):
+        return nested
+    if any(key in card for key in ("upper_body", "lower_body", "footwear", "extra_front", "extra_rear")):
+        return card
+    return {}
 
 
 def _normalize_match_text(value: str) -> str:
@@ -101,10 +115,10 @@ def footwear_visible_for_perspective(perspective: str) -> bool:
     haystack = text
     if card:
         haystack = f"{_as_text(card.get('id'))} {_as_text(card.get('prompt'))} {text}"
+    if _FOOTWEAR_IN_VIEW_RE.search(haystack):
+        return True
     if _FOOTWEAR_OUT_OF_VIEW_RE.search(haystack):
         return False
-    if re.search(r"\bfull[\s_-]?body\b|\bhead to toe\b", haystack, re.IGNORECASE):
-        return True
     return True
 
 
@@ -187,6 +201,7 @@ def build_natural_language_prompt_parts(
     location: str = "",
     style_prompt: str = "",
     extra: str = "",
+    perspective_in_extra: bool = True,
 ) -> dict[str, str]:
     """Build PROMPT_PARTS-compatible fields for natural-language base templates."""
     yaml_data = parse_character_yaml(character_yaml)
@@ -222,10 +237,10 @@ def build_natural_language_prompt_parts(
     free_extra = _as_text(extra)
     style = _as_text(style_prompt)
     merged_extra = _join_natural(
+        perspective_text if perspective_in_extra else "",
         character,
         clothing,
         pose_text,
-        perspective_text,
         expression_text,
         location_text,
         free_extra,
