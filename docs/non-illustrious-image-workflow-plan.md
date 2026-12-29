@@ -164,6 +164,18 @@ These nodes are **not** Krea-specific; wire them for any simple card-driven natu
 | **Assemble Simple Prompt Parts** | Maps style prompt card → `<style_prompt>` and scene text → `<extra>` without scene compose. |
 | **Fill Base Prompt** | Replaces `<style_prompt>`, `<extra>`, and other known placeholders in the base template. |
 | **Select Krea 2 Style LoRAs** + **Apply LoRA Stack** | Style LoRA cards from `cards/krea2/styles`; applied on MODEL/CLIP before encode. |
+| **Build Character Traits** | Flat YAML (`eyes`, `skin`, `hair_*`, `bangs`, `beautifully_styled`, `breast_size`) — catalog keys, not danbooru tags. |
+| **Assemble Character (Natural Language)** | YAML → short appearance sentences for scene `<extra>` or face/upscale widgets. Same node for Krea 2, MOSS, Flux, MiniMax H3, etc. |
+| **Compose Scene (Natural Language)** / **Resolve Scene (Natural Language)** | Combo picker over `cards/generic/{poses,perspectives,expressions}` (YAML with NL `prompt` fields). Same UX as Illustrious compose; no LoRA/OpenPose. |
+| **Load Generic * Card** | Optional single-card loaders for the generic scene libraries. |
+
+Wire **Compose Scene (NL)** → **Resolve Scene (NL)** → merge `description` with character/outfit text → **Assemble Simple Prompt Parts** `extra` → **Fill Base Prompt**.
+
+Regenerate generic scene cards from Illustrious (skipping LoRA/OpenPose poses):
+
+```bash
+python scripts/migrate_illustrious_to_generic_scene_cards.py
+```
 
 Base templates use markers such as `<style_prompt>` and `<extra>`. Style triggers stay in LoRA cards, not in CLIP text.
 

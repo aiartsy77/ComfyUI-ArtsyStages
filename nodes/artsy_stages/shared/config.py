@@ -11,6 +11,7 @@ import yaml
 PACK_ROOT = Path(__file__).resolve().parents[3]
 CONFIG_PATH = PACK_ROOT / "config.yaml"
 ILLUSTRIOUS_TEMPLATE_DIR = PACK_ROOT / "templates" / "illustrious"
+GENERIC_TEMPLATE_DIR = PACK_ROOT / "templates" / "generic"
 CHECKPOINT_TEMPLATE_DIR = PACK_ROOT / "templates" / "checkpoints"
 
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -22,6 +23,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "perspective_cards": "/cards/illustrious/perspectives",
         "expression_cards": "/cards/illustrious/expressions",
         "pose_cards": "/cards/illustrious/poses",
+        "generic_pose_cards": "/cards/generic/poses",
+        "generic_perspective_cards": "/cards/generic/perspectives",
+        "generic_expression_cards": "/cards/generic/expressions",
         "base_prompt_cards": "/cards/illustrious/base_prompts",
         "style_prompt_cards": "/cards/illustrious/style_prompts",
         "extra_cards": "/cards/illustrious/extras",

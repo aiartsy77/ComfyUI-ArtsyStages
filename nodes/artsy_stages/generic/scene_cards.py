@@ -11,6 +11,8 @@ from typing import Any
 import yaml
 
 from ..shared.config import (
+    GENERIC_TEMPLATE_DIR,
+    ILLUSTRIOUS_TEMPLATE_DIR,
     PACK_ROOT,
     get_card_template_path,
     get_configured_dir,
@@ -96,6 +98,24 @@ GROUP_TEMPLATE: dict[str, Any] = {
     "notes": "",
 }
 
+GENERIC_SCENE_PROMPT_TEMPLATE: dict[str, Any] = {
+    "id": "",
+    "name": "",
+    "kind": "prompt",
+    "prompt": "",
+    "tags": [],
+    "notes": "",
+}
+
+GENERIC_PERSPECTIVE_TEMPLATE: dict[str, Any] = {
+    "id": "",
+    "name": "",
+    "kind": "view",
+    "prompt": "",
+    "tags": [],
+    "notes": "",
+}
+
 CARD_TYPES: dict[str, dict[str, Any]] = {
     "perspective": {
         "path_key": "perspective_cards",
@@ -129,6 +149,39 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "node_class": "ArtsyStages_LoadPoseCard",
         "display_name": "Load Pose Card",
         "favorites_file": "pose_card_favorites.json",
+    },
+    "generic_perspective": {
+        "path_key": "generic_perspective_cards",
+        "template_file": "perspective_card.yaml",
+        "default_kind": "view",
+        "kinds": {"view", "group"},
+        "label": "generic perspective",
+        "output_type": "PERSPECTIVE_CARD",
+        "node_class": "ArtsyStages_LoadGenericPerspectiveCard",
+        "display_name": "Load Generic Perspective Card",
+        "favorites_file": "generic_perspective_card_favorites.json",
+    },
+    "generic_expression": {
+        "path_key": "generic_expression_cards",
+        "template_file": "expression_card.yaml",
+        "default_kind": "prompt",
+        "kinds": {"prompt", "group"},
+        "label": "generic expression",
+        "output_type": "EXPRESSION_CARD",
+        "node_class": "ArtsyStages_LoadGenericExpressionCard",
+        "display_name": "Load Generic Expression Card",
+        "favorites_file": "generic_expression_card_favorites.json",
+    },
+    "generic_pose": {
+        "path_key": "generic_pose_cards",
+        "template_file": "pose_card.yaml",
+        "default_kind": "prompt",
+        "kinds": {"prompt", "group"},
+        "label": "generic pose",
+        "output_type": "POSE_CARD",
+        "node_class": "ArtsyStages_LoadGenericPoseCard",
+        "display_name": "Load Generic Pose Card",
+        "favorites_file": "generic_pose_card_favorites.json",
     },
     "base_prompt": {
         "path_key": "base_prompt_cards",
@@ -258,6 +311,13 @@ def card_type_info(card_type: str) -> dict[str, Any]:
     return CARD_TYPES[card_type]
 
 
+def scene_card_template_path(card_type: str, template_file: str) -> Path:
+    """Return the on-disk template path for a scene card type."""
+    if card_type.startswith("generic_"):
+        return GENERIC_TEMPLATE_DIR / template_file
+    return ILLUSTRIOUS_TEMPLATE_DIR / template_file
+
+
 def get_scene_cards_dir(card_type: str) -> Path:
     """Return the configured directory for a scene card type."""
     return get_configured_dir(card_type_info(card_type)["path_key"])
@@ -276,6 +336,13 @@ def empty_scene_card(card_type: str, kind: str | None = None) -> dict[str, Any]:
         return copy.deepcopy(GROUP_TEMPLATE)
     if card_type == "perspective":
         return copy.deepcopy(PERSPECTIVE_VIEW_TEMPLATE)
+    if card_type == "generic_perspective":
+        return copy.deepcopy(GENERIC_PERSPECTIVE_TEMPLATE)
+    if card_type in {"generic_pose", "generic_expression"}:
+        card = copy.deepcopy(GENERIC_SCENE_PROMPT_TEMPLATE)
+        if chosen == "view":
+            card["kind"] = "view"
+        return card
     if card_type in {"expression", "style_prompt", "krea2_style_prompt", "extra"}:
         return copy.deepcopy(EXPRESSION_PROMPT_TEMPLATE)
     if card_type in {"base_prompt", "krea2_base_prompt"}:
@@ -415,6 +482,8 @@ def infer_kind(card_type: str, loaded: dict[str, Any]) -> str:
     if card_type in {"base_prompt", "krea2_base_prompt"}:
         target = _as_text(loaded.get("target") or loaded.get("kind")).lower()
         return target if target in info["kinds"] else info["default_kind"]
+    if card_type in {"generic_pose", "generic_expression", "generic_perspective"}:
+        return kind if kind in info["kinds"] else info["default_kind"]
     if card_type == "pose":
         if _as_text(loaded.get("openpose") or loaded.get("openpose_path")):
             return "openpose"
@@ -442,6 +511,8 @@ def normalize_scene_card(card_type: str, loaded: dict[str, Any], *, fallback_id:
     if card_type in {"base_prompt", "krea2_base_prompt"}:
         if card_type == "base_prompt":
             card["upscale_backend"] = _as_text(source.get("upscale_backend"))
+        return card
+    if card_type in {"generic_pose", "generic_expression", "generic_perspective"}:
         return card
     if card_type == "perspective":
         facing = _as_text(source.get("facing")).lower() or "front"
@@ -520,6 +591,11 @@ def dump_scene_card(card_type: str, card: dict[str, Any]) -> str:
         lines.extend(_yaml_list("tags", normalized.get("tags") or []))
         lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
         return "\n".join(lines) + "\n"
+    if card_type in {"generic_pose", "generic_expression", "generic_perspective"}:
+        lines.append(f"prompt: {_yaml_block(normalized['prompt'])}")
+        lines.extend(_yaml_list("tags", normalized.get("tags") or []))
+        lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
+        return "\n".join(lines) + "\n"
     lines.append(f"prompt: {_yaml_scalar(normalized['prompt'])}")
     if card_type == "perspective":
         lines.extend(
@@ -557,7 +633,8 @@ def dump_scene_card(card_type: str, card: dict[str, Any]) -> str:
 
 def get_template_yaml(card_type: str) -> str:
     """Return the scene card template YAML text."""
-    template_path = get_card_template_path(card_type_info(card_type)["template_file"])
+    info = card_type_info(card_type)
+    template_path = scene_card_template_path(card_type, info["template_file"])
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
     return dump_scene_card(card_type, empty_scene_card(card_type))
@@ -669,6 +746,10 @@ def validate_scene_card(
                 raise ValueError(f"Group member not found: {member_id}")
             if member.get("kind") == "group":
                 raise ValueError(f"Nested groups are not allowed: {member_id}")
+        return normalized
+    if card_type in {"generic_pose", "generic_expression", "generic_perspective"}:
+        if normalized["kind"] != "group" and not normalized.get("prompt"):
+            raise ValueError("Prompt is empty.")
         return normalized
     if card_type not in {"pose", "style_prompt", "krea2_style_prompt"} and not normalized.get("prompt"):
         raise ValueError("Prompt is empty.")
@@ -875,7 +956,7 @@ def _build_scene_catalog(card_type: str, *, include_template: bool) -> dict[str,
         "configured_path": get_scene_cards_path_setting(card_type),
         "directory": str(get_scene_cards_dir(card_type)),
         "config_file": str(PACK_ROOT / "config.yaml"),
-        "template_file": str(get_card_template_path(info["template_file"])),
+        "template_file": str(scene_card_template_path(card_type, info["template_file"])),
         "cards": cards,
         "folders": list_scene_card_folders(card_type),
         "template": empty_scene_card(card_type) if include_template else {},
@@ -1009,6 +1090,9 @@ LoadBasePromptCard = _make_load_node("base_prompt")
 LoadStylePromptCard = _make_load_node("style_prompt")
 LoadKrea2BasePromptCard = _make_load_node("krea2_base_prompt")
 LoadKrea2StylePromptCard = _make_load_node("krea2_style_prompt")
+LoadGenericPerspectiveCard = _make_load_node("generic_perspective")
+LoadGenericExpressionCard = _make_load_node("generic_expression")
+LoadGenericPoseCard = _make_load_node("generic_pose")
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadPerspectiveCard": LoadPerspectiveCard,
@@ -1018,6 +1102,9 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadStylePromptCard": LoadStylePromptCard,
     "ArtsyStages_LoadKrea2BasePromptCard": LoadKrea2BasePromptCard,
     "ArtsyStages_LoadKrea2StylePromptCard": LoadKrea2StylePromptCard,
+    "ArtsyStages_LoadGenericPerspectiveCard": LoadGenericPerspectiveCard,
+    "ArtsyStages_LoadGenericExpressionCard": LoadGenericExpressionCard,
+    "ArtsyStages_LoadGenericPoseCard": LoadGenericPoseCard,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
@@ -1028,4 +1115,7 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadStylePromptCard": "Load Style Prompt Card",
     "ArtsyStages_LoadKrea2BasePromptCard": "Load Krea 2 Base Prompt Card",
     "ArtsyStages_LoadKrea2StylePromptCard": "Load Krea 2 Style Prompt Card",
+    "ArtsyStages_LoadGenericPerspectiveCard": "Load Generic Perspective Card",
+    "ArtsyStages_LoadGenericExpressionCard": "Load Generic Expression Card",
+    "ArtsyStages_LoadGenericPoseCard": "Load Generic Pose Card",
 }

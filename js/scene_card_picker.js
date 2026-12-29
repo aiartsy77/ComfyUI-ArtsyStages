@@ -28,9 +28,26 @@ const LOAD_NODES = {
   ArtsyStages_LoadStylePromptCard: "style_prompt",
   ArtsyStages_LoadKrea2BasePromptCard: "krea2_base_prompt",
   ArtsyStages_LoadKrea2StylePromptCard: "krea2_style_prompt",
+  ArtsyStages_LoadGenericPerspectiveCard: "generic_perspective",
+  ArtsyStages_LoadGenericExpressionCard: "generic_expression",
+  ArtsyStages_LoadGenericPoseCard: "generic_pose",
 };
 
 const COMPOSE_NODE = "ArtsyStages_ComposeScene";
+const COMPOSE_NATURAL_NODE = "ArtsyStages_ComposeNaturalScene";
+
+const COMPOSE_CONFIGS = {
+  [COMPOSE_NODE]: {
+    cardTypes: { pose: "pose", perspective: "perspective", expression: "expression" },
+    showOverride: true,
+    largePosePicker: true,
+  },
+  [COMPOSE_NATURAL_NODE]: {
+    cardTypes: { pose: "generic_pose", perspective: "generic_perspective", expression: "generic_expression" },
+    showOverride: false,
+    largePosePicker: true,
+  },
+};
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 const FRAMING_KEYS = ["face", "torso", "hips", "thighs", "legs", "full_body"];
 
@@ -75,6 +92,15 @@ function cardTypeLabel(cardType) {
   }
   if (cardType === "style_prompt" || cardType === "krea2_style_prompt") {
     return cardType === "krea2_style_prompt" ? "Krea 2 style prompt" : "Style prompt";
+  }
+  if (cardType === "generic_pose") {
+    return "Pose";
+  }
+  if (cardType === "generic_perspective") {
+    return "Perspective";
+  }
+  if (cardType === "generic_expression") {
+    return "Expression";
   }
   return cardType.charAt(0).toUpperCase() + cardType.slice(1);
 }
@@ -609,7 +635,7 @@ function attachScenePicker(node, cardType, options = {}) {
     pickerOpen = true;
     const { picker, close: closeModal } = openPickerDialog({
       title: `Select ${cardTypeLabel(cardType).toLowerCase()} card`,
-      dialogClass: cardType === "pose" ? "artsy-picker-dialog-large" : "",
+      dialogClass: cardType === "pose" || cardType === "generic_pose" ? "artsy-picker-dialog-large" : "",
       onClose: () => {
         pickerOpen = false;
       },
@@ -904,11 +930,13 @@ function attachScenePicker(node, cardType, options = {}) {
   return picker;
 }
 
-function attachCompose(node) {
+function attachCompose(node, config) {
   if (node.__artsyCompose) {
     return;
   }
   node.__artsyCompose = true;
+  const cardTypes = config?.cardTypes || COMPOSE_CONFIGS[COMPOSE_NODE].cardTypes;
+  const showOverride = config?.showOverride !== false;
   loadStyles();
   for (const name of ["pose", "perspective", "expression", "extra"]) {
     hideWidget(node.widgets?.find((widget) => widget.name === name));
@@ -932,7 +960,7 @@ function attachCompose(node) {
         <span class="artsy-card-choice-caret" aria-hidden="true">▾</span>
       </button>
     </div>
-    <div class="notice" data-role="override" hidden>This pose overrides perspective. The camera prompt will come from the pose, but the selected perspective stays in the combo.</div>
+    <div class="notice" data-role="override" hidden${showOverride ? "" : ' style="display:none"'}>This pose overrides perspective. The camera prompt will come from the pose, but the selected perspective stays in the combo.</div>
     <label>Extra prompt
       <input data-role="extra" placeholder="optional extra prompt" />
     </label>
@@ -951,23 +979,26 @@ function attachCompose(node) {
   };
 
   const updateSummary = () => {
-    for (const cardType of ["pose", "perspective", "expression"]) {
-      const slot = root.querySelector(`[data-slot="${cardType}"]`);
-      const picker = node[`__artsyScenePicker_${cardType}`];
+    for (const slotName of ["pose", "perspective", "expression"]) {
+      const catalogType = cardTypes[slotName];
+      const slot = root.querySelector(`[data-slot="${slotName}"]`);
+      const picker = node[`__artsyScenePicker_${slotName}`];
       const card = picker?.selectedCard();
       updateChoiceButton(slot, {
         name: card
-          ? `${cardTypeLabel(cardType)}: ${card.name || card.id}`
-          : `${cardTypeLabel(cardType)}: ${widgetValue(cardType) || "none"}`,
+          ? `${cardTypeLabel(catalogType)}: ${card.name || card.id}`
+          : `${cardTypeLabel(catalogType)}: ${widgetValue(slotName) || "none"}`,
         detail: card ? "" : "Click to choose, filter, or manage cards",
       });
       slot.classList.toggle(
         "dimmed",
-        cardType === "perspective" && Boolean(node.__artsyScenePicker_pose?.selectedCard()?.override_perspective),
+        showOverride
+          && slotName === "perspective"
+          && Boolean(node.__artsyScenePicker_pose?.selectedCard()?.override_perspective),
       );
     }
     const poseCard = node.__artsyScenePicker_pose?.selectedCard();
-    overrideEl.hidden = !poseCard?.override_perspective;
+    overrideEl.hidden = !showOverride || !poseCard?.override_perspective;
     const extra = extraInput.value.trim();
     const combo = `${widgetValue("pose")};${widgetValue("perspective")};${widgetValue("expression")}${extra ? ";" + extra : ""}`;
     comboEl.textContent = `Combo: ${combo}`;
@@ -979,10 +1010,11 @@ function attachCompose(node) {
 
   extraInput.addEventListener("input", updateSummary);
 
-  for (const cardType of ["pose", "perspective", "expression"]) {
-    const slot = root.querySelector(`[data-slot="${cardType}"]`);
-    attachScenePicker(node, cardType, {
-      widgetName: cardType,
+  for (const slotName of ["pose", "perspective", "expression"]) {
+    const catalogType = cardTypes[slotName];
+    const slot = root.querySelector(`[data-slot="${slotName}"]`);
+    attachScenePicker(node, catalogType, {
+      widgetName: slotName,
       selectBy: "id",
       headless: true,
       choiceButton: slot,
@@ -1048,8 +1080,8 @@ app.registerExtension({
     if (LOAD_NODES[className]) {
       attachScenePicker(node, LOAD_NODES[className], { widgetName: "card", selectBy: "path" });
     }
-    if (className === COMPOSE_NODE) {
-      attachCompose(node);
+    if (COMPOSE_CONFIGS[className]) {
+      attachCompose(node, COMPOSE_CONFIGS[className]);
     }
     if (className === STAGE_SETTINGS_NODE) {
       attachStageSettingsStylePrompt(node);
@@ -1060,8 +1092,8 @@ app.registerExtension({
     if (LOAD_NODES[className]) {
       attachScenePicker(node, LOAD_NODES[className], { widgetName: "card", selectBy: "path" });
     }
-    if (className === COMPOSE_NODE) {
-      attachCompose(node);
+    if (COMPOSE_CONFIGS[className]) {
+      attachCompose(node, COMPOSE_CONFIGS[className]);
     }
     if (className === STAGE_SETTINGS_NODE) {
       attachStageSettingsStylePrompt(node);

@@ -10,6 +10,9 @@ paths:
   perspective_cards: /cards/illustrious/perspectives
   expression_cards: /cards/illustrious/expressions
   pose_cards: /cards/illustrious/poses
+  generic_pose_cards: /cards/generic/poses
+  generic_perspective_cards: /cards/generic/perspectives
+  generic_expression_cards: /cards/generic/expressions
   base_prompt_cards: /cards/illustrious/base_prompts
   style_prompt_cards: /cards/illustrious/style_prompts
   extra_cards: /cards/illustrious/extras
