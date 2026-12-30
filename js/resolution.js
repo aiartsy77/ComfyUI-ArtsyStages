@@ -331,9 +331,11 @@ function renderPreview(node) {
 }
 
 async function openResolutionTable(node) {
+  loadStyles();
   const table = await loadResolutionTable(currentMultiple(node));
+  document.querySelectorAll(".artsy-resolution-backdrop").forEach((existing) => existing.remove());
   const backdrop = document.createElement("div");
-  backdrop.className = "artsy-modal-backdrop";
+  backdrop.className = "artsy-modal-backdrop artsy-resolution-backdrop";
   const dialog = document.createElement("div");
   dialog.className = "artsy-resolution-dialog";
   stopNodeDrag(dialog);

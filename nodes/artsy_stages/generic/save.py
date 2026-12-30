@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,7 @@ from ..shared.config import (
     generic_save_profile_choices,
     get_gallery_root,
     get_save_config,
+    normalize_save_profile,
     save_mode_choices,
 )
 from .loras import parse_lora_tags
@@ -540,15 +542,116 @@ def derive_generic_save_tokens(properties: dict[str, str]) -> dict[str, str]:
     tokens["tag"] = "_".join((checkpoint, style_lora, style_prompt, character_lora))
     if tokens.get("model"):
         tokens["model"] = sanitize_segment(tokens["model"], "model")
+    tokens["project"] = sanitize_segment(tokens.get("project") or "", "")
+    prompt_raw = _as_text(tokens.get("prompt") or "")
+    tokens["prompt_key"] = sanitize_segment(_filename_stem(prompt_raw[:240], "prompt"), "prompt")
     return tokens
 
 
 def generic_mode_choices(profile: str = SAVE_PROFILE_KREA2) -> list[str]:
     """Return config modes for a generic save profile, plus custom templates."""
-    names = save_mode_choices(profile)
+    names = save_mode_choices(normalize_save_profile(profile))
     if "custom" not in names:
         names.append("custom")
     return names
+
+
+def all_generic_mode_choices() -> list[str]:
+    """Return every mode name across generic save profiles (for combo widgets)."""
+    names: list[str] = []
+    for profile in generic_save_profile_choices():
+        for mode in generic_mode_choices(profile):
+            if mode not in names:
+                names.append(mode)
+    return names or generic_mode_choices(SAVE_PROFILE_KREA2)
+
+
+def coerce_generic_save_mode(profile: str, mode: str) -> str:
+    """Return a mode name that exists on the profile, or custom / profile default."""
+    chosen_profile = normalize_save_profile(profile) or SAVE_PROFILE_KREA2
+    save = get_save_config(chosen_profile)
+    modes = save.get("modes") if isinstance(save.get("modes"), dict) else {}
+    chosen = _as_text(mode)
+    default = _as_text(save.get("default_mode")) or (next(iter(modes), "") if modes else "")
+    if chosen == "custom":
+        return "custom"
+    if chosen in modes:
+        return chosen
+    if default in modes:
+        return default
+    if modes:
+        return next(iter(modes))
+    return "custom"
+
+
+MANUAL_IMAGE_SAVE_PROFILES = (
+    "minimax_h3_image",
+    "krea2",
+    "moss",
+    "illustrious",
+)
+MANUAL_EXTRA_SUBFOLDER_CHOICES = ("none", "date", "custom")
+
+
+def build_manual_image_filename(
+    *,
+    include_datetime: bool,
+    include_seed: bool,
+    custom_name: str,
+    seed: int,
+    separator: str,
+) -> str:
+    """Build a filename stem from enabled parts."""
+    parts: list[str] = []
+    if include_datetime:
+        parts.append(datetime.now().strftime("%Y%m%d_%H%M%S"))
+    if include_seed:
+        parts.append(str(int(seed)))
+    custom = sanitize_segment(custom_name, "")
+    if custom:
+        parts.append(custom)
+    sep = _as_text(separator) or "_"
+    return sep.join(parts) if parts else "image"
+
+
+def resolve_manual_image_save_path(
+    *,
+    profile: str,
+    root_override: str = "",
+    extra_subfolder: str = "none",
+    custom_subfolder: str = "",
+    include_datetime: bool = False,
+    include_seed: bool = True,
+    custom_name: str = "",
+    seed: int = 0,
+    separator: str = "_",
+) -> tuple[str, str, str]:
+    """Resolve a manual save path: gallery root (per profile config) / optional extra / filename."""
+    chosen_profile = normalize_save_profile(profile) or MANUAL_IMAGE_SAVE_PROFILES[0]
+    directory = get_gallery_root(root_override, profile=chosen_profile)
+    extra = _as_text(extra_subfolder) or "none"
+    if extra == "date":
+        directory = directory / datetime.now().strftime("%Y-%m-%d")
+    elif extra == "custom":
+        segment = sanitize_segment(custom_subfolder, "")
+        if segment:
+            directory = directory / segment
+    stem = build_manual_image_filename(
+        include_datetime=include_datetime,
+        include_seed=include_seed,
+        custom_name=custom_name,
+        seed=seed,
+        separator=separator,
+    )
+    file_name = f"{sanitize_segment(stem, 'image')}.png"
+    max_path = int(get_save_config(chosen_profile).get("max_path") or 0)
+    directory, file_name = shorten_for_max_path(directory, file_name, max_path)
+    full_path = directory / file_name
+    return (
+        str(full_path).replace("\\", "/"),
+        str(directory).replace("\\", "/"),
+        file_name,
+    )
 
 
 def resolve_generic_save_path(
@@ -561,11 +664,11 @@ def resolve_generic_save_path(
     root: str = "",
 ) -> tuple[str, str, str]:
     """Resolve a gallery path from generic save properties, config modes, or custom templates."""
-    chosen_profile = _as_text(profile) or SAVE_PROFILE_KREA2
+    chosen_profile = normalize_save_profile(profile) or SAVE_PROFILE_KREA2
     save = get_save_config(chosen_profile)
     tokens = derive_generic_save_tokens(labels_properties(labels))
     gallery_root = get_gallery_root(root, profile=chosen_profile)
-    chosen_mode = _as_text(mode) or _as_text(save.get("default_mode")) or "character"
+    chosen_mode = coerce_generic_save_mode(chosen_profile, _as_text(mode))
     directory = gallery_root
     if chosen_mode != "custom":
         modes = save.get("modes") if isinstance(save.get("modes"), dict) else {}
@@ -1090,17 +1193,9 @@ class SaveImage:
             raise ValueError("Save path is empty.")
         metadata: dict[str, Any] = {}
         if isinstance(labels, dict):
-            metadata["artsy_labels"] = labels
-            raw_properties = labels.get("properties")
-            if isinstance(raw_properties, dict):
-                for key, value in raw_properties.items():
-                    text = format_property_value(value)
-                    if text:
-                        metadata[str(key)] = text
+            metadata.update(labels_properties(labels))
             tokens = labels.get("tokens") if isinstance(labels.get("tokens"), dict) else {}
             if tokens:
-                for key in ("character", "look", "clothing", "seed", "recipe"):
-                    metadata[key] = _as_text(tokens.get(key))
                 metadata["upscale_backend"] = _as_text(labels.get("upscale_backend") or "illustrious")
                 metadata["upscale_backend_label"] = _as_text(
                     labels.get("upscale_backend_label") or backend_label(metadata["upscale_backend"])
@@ -1199,12 +1294,14 @@ class ResolveGenericSavePath:
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         profiles = generic_save_profile_choices()
-        modes = generic_mode_choices(profiles[0])
+        default_profile = profiles[0] if profiles else SAVE_PROFILE_KREA2
+        modes = all_generic_mode_choices()
+        default_mode = generic_mode_choices(default_profile)[0] if modes else "custom"
         return {
             "required": {
                 "labels": ("SAVE_LABELS",),
-                "profile": (profiles, {"default": profiles[0]}),
-                "mode": (modes, {"default": modes[0]}),
+                "profile": (profiles, {"default": default_profile}),
+                "mode": (modes, {"default": default_mode}),
                 "path": ("STRING", {"default": "{character}", "multiline": False}),
                 "filename": ("STRING", {"default": "{tag}_{seed}", "multiline": False}),
                 "root": ("STRING", {"default": "", "multiline": False}),
@@ -1227,7 +1324,7 @@ class ResolveGenericSavePath:
     ) -> tuple[str, str, str]:
         return resolve_generic_save_path(
             labels,
-            profile=profile,
+            profile=normalize_save_profile(profile),
             mode=mode,
             path=path,
             filename=filename,
@@ -1244,6 +1341,66 @@ class ResolveGenericSavePath:
         return f"{mtime}|{token}"
 
 
+class ResolveManualImageSavePath:
+    """Resolve save path for manual image workflows without card-based tokens."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "profile": (list(MANUAL_IMAGE_SAVE_PROFILES), {"default": MANUAL_IMAGE_SAVE_PROFILES[0]}),
+                "extra_subfolder": (list(MANUAL_EXTRA_SUBFOLDER_CHOICES), {"default": "none"}),
+                "custom_subfolder": ("STRING", {"default": "", "multiline": False}),
+                "include_datetime": ("BOOLEAN", {"default": False}),
+                "include_seed": ("BOOLEAN", {"default": True}),
+                "custom_name": ("STRING", {"default": "", "multiline": False}),
+                "separator": ("STRING", {"default": "_", "multiline": False}),
+                "root_override": ("STRING", {"default": "", "multiline": False}),
+            },
+            "optional": {
+                "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF, "forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING", "STRING")
+    RETURN_NAMES = ("full_path", "directory", "filename")
+    FUNCTION = "resolve"
+    CATEGORY = "ArtsyStages/Save"
+
+    def resolve(
+        self,
+        profile: str,
+        extra_subfolder: str = "none",
+        custom_subfolder: str = "",
+        include_datetime: bool = False,
+        include_seed: bool = True,
+        custom_name: str = "",
+        separator: str = "_",
+        root_override: str = "",
+        seed: int = 0,
+    ) -> tuple[str, str, str]:
+        if not include_datetime and not include_seed and not _as_text(custom_name):
+            raise ValueError("Pick at least one filename part: datetime, seed, or custom name.")
+        return resolve_manual_image_save_path(
+            profile=profile,
+            root_override=root_override,
+            extra_subfolder=extra_subfolder,
+            custom_subfolder=custom_subfolder,
+            include_datetime=include_datetime,
+            include_seed=include_seed,
+            custom_name=custom_name,
+            seed=seed,
+            separator=separator,
+        )
+
+    @classmethod
+    def IS_CHANGED(cls, **_kwargs: Any) -> str:
+        try:
+            return str(CONFIG_PATH.stat().st_mtime)
+        except OSError:
+            return "0"
+
+
 NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_ResolveSaveLabels": ResolveSaveLabels,
     "ArtsyStages_SelectIllustriousSaveMode": SelectIllustriousSaveMode,
@@ -1251,6 +1408,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_EmptySaveLabels": EmptySaveLabels,
     "ArtsyStages_AddSaveProperty": AddSaveProperty,
     "ArtsyStages_ResolveGenericSavePath": ResolveGenericSavePath,
+    "ArtsyStages_ResolveManualImageSavePath": ResolveManualImageSavePath,
     "ArtsyStages_SaveImage": SaveImage,
 }
 
@@ -1261,5 +1419,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_EmptySaveLabels": "Empty Save Labels",
     "ArtsyStages_AddSaveProperty": "Add Save Property",
     "ArtsyStages_ResolveGenericSavePath": "Resolve Generic Save Path",
+    "ArtsyStages_ResolveManualImageSavePath": "Resolve Manual Image Save Path",
     "ArtsyStages_SaveImage": "Save Image",
 }

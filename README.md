@@ -62,6 +62,8 @@ config.yaml             Pack paths and save naming
 | **Image generate** (`workflows/image/generate/`) | |
 | `gen_illustrious_cards_upscale_face.json` | Shorter Illustrious card pipeline: sampler, upscale, face |
 | `gen_krea_2_cards_face_upscale.json` | Krea 2 card txt2img, optional face + pixel upscale ([notes](workflows/image/generate/gen_krea_2_cards_face_upscale.md)) |
+| `gen_minimax_h3_manual.json` | MiniMax H3 Image manual prompt T2I + optional reference images ([notes](workflows/image/generate/gen_minimax_h3_manual.md)) |
+| `gen_minimax_h3_manual_character_sheet.json` | MiniMax H3 Image six-panel character reference sheet ([notes](workflows/image/generate/gen_minimax_h3_manual_character_sheet.md)) |
 | `gen_illustrious_cards_polish_upscale_face_eye.json` | Full Illustrious multi-stage pipeline with alternate upscale backends ([notes](workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md)) |
 | **Image edit** (`workflows/image/edit/`) | *(empty — add inpaint, resample, and reference-edit graphs here)* |
 | **Image examples** (`workflows/image/examples/`) | |

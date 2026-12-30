@@ -8,12 +8,12 @@
       "id": 1,
       "type": "Note",
       "pos": [
-        40.0,
-        -280.0
+        69.25,
+        -280
       ],
       "size": [
-        640.0,
-        230.0
+        640,
+        230
       ],
       "flags": {},
       "order": 0,
@@ -37,15 +37,15 @@
       "id": 2,
       "type": "PrimitiveStringMultiline",
       "pos": [
-        50.0,
-        40.0
+        99.25,
+        80
       ],
       "size": [
-        540.0,
-        220.0
+        540,
+        220
       ],
       "flags": {},
-      "order": 0,
+      "order": 1,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -57,16 +57,7 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
           "name": "STRING",
@@ -90,15 +81,15 @@
       "id": 3,
       "type": "PrimitiveFloat",
       "pos": [
-        50.0,
-        290.0
+        99.25,
+        385
       ],
       "size": [
-        240.0,
-        80.0
+        240,
+        80
       ],
       "flags": {},
-      "order": 0,
+      "order": 2,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -110,16 +101,7 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "name": "value",
-          "type": "FLOAT",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
           "name": "FLOAT",
@@ -131,10 +113,10 @@
       ],
       "title": "Duration (seconds)",
       "widgets_values": [
-        7.0
+        7
       ],
       "widgets_values_named": {
-        "value": 7.0
+        "value": 7
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -143,15 +125,15 @@
       "id": 4,
       "type": "SeedNode",
       "pos": [
-        320.0,
-        285.0
+        369.2500000000001,
+        380
       ],
       "size": [
-        270.0,
-        90.0
+        270,
+        90
       ],
       "flags": {},
-      "order": 0,
+      "order": 3,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -163,16 +145,7 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
           "name": "seed",
@@ -182,13 +155,12 @@
           ]
         }
       ],
-      "title": "Seed",
       "widgets_values": [
-        0,
+        295272481929298,
         "randomize"
       ],
       "widgets_values_named": {
-        "seed": 0,
+        "seed": 295272481929298,
         "control_after_generate": "randomize"
       }
     },
@@ -196,17 +168,17 @@
       "id": 5,
       "type": "SetNode",
       "pos": [
-        640.0,
-        40.0
+        689.2500000000001,
+        108
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 14,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -244,17 +216,17 @@
       "id": 6,
       "type": "SetNode",
       "pos": [
-        640.0,
-        120.0
+        679.1499977111818,
+        354
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 15,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -292,17 +264,17 @@
       "id": 7,
       "type": "SetNode",
       "pos": [
-        640.0,
-        200.0
+        688.7166671752931,
+        408
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 16,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -340,15 +312,15 @@
       "id": 8,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        50.0,
-        620.0
+        99.25,
+        648
       ],
       "size": [
-        480.0,
-        100.0
+        480,
+        100
       ],
       "flags": {},
-      "order": 0,
+      "order": 4,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -360,16 +332,7 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "name": "ckpt_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "ckpt_name"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
           "name": "MODEL",
@@ -403,15 +366,15 @@
       "id": 9,
       "type": "CLIPLoader",
       "pos": [
-        50.0,
-        750.0
+        99.25,
+        808
       ],
       "size": [
-        480.0,
-        120.0
+        480,
+        120
       ],
       "flags": {},
-      "order": 0,
+      "order": 5,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -423,32 +386,7 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [
-        {
-          "name": "clip_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "clip_name"
-          },
-          "link": null
-        },
-        {
-          "name": "type",
-          "type": "COMBO",
-          "widget": {
-            "name": "type"
-          },
-          "link": null
-        },
-        {
-          "name": "device",
-          "type": "COMBO",
-          "widget": {
-            "name": "device"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
           "name": "CLIP",
@@ -474,17 +412,17 @@
       "id": 10,
       "type": "SetNode",
       "pos": [
-        640.0,
-        620.0
+        689.2500000000001,
+        648
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 17,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -522,17 +460,17 @@
       "id": 11,
       "type": "SetNode",
       "pos": [
-        640.0,
-        700.0
+        688.7166671752931,
+        836
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 19,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -570,17 +508,17 @@
       "id": 12,
       "type": "SetNode",
       "pos": [
-        640.0,
-        780.0
+        689.2500000000001,
+        716
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 18,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -618,17 +556,17 @@
       "id": 13,
       "type": "GetNode",
       "pos": [
-        1020.0,
-        40.0
+        1020.75,
+        75
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 6,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -661,17 +599,17 @@
       "id": 14,
       "type": "GetNode",
       "pos": [
-        1020.0,
-        120.0
+        1020.75,
+        155
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 7,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -704,15 +642,15 @@
       "id": 15,
       "type": "CLIPTextEncode",
       "pos": [
-        1280.0,
-        40.0
+        1280.75,
+        75
       ],
       "size": [
-        420.0,
-        180.0
+        420,
+        180
       ],
       "flags": {},
-      "order": 0,
+      "order": 20,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -763,15 +701,15 @@
       "id": 16,
       "type": "ConditioningZeroOut",
       "pos": [
-        1280.0,
-        250.0
+        1280.75,
+        299
       ],
       "size": [
-        240.0,
-        40.0
+        240,
+        40
       ],
       "flags": {},
-      "order": 0,
+      "order": 25,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -805,17 +743,17 @@
       "id": 17,
       "type": "GetNode",
       "pos": [
-        1020.0,
-        340.0
+        1020.75,
+        435
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 8,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -848,15 +786,15 @@
       "id": 18,
       "type": "EmptyLatentAudio",
       "pos": [
-        1280.0,
-        330.0
+        1280.75,
+        383
       ],
       "size": [
-        320.0,
-        90.0
+        320,
+        90
       ],
       "flags": {},
-      "order": 0,
+      "order": 21,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -876,14 +814,6 @@
             "name": "seconds"
           },
           "link": 10
-        },
-        {
-          "name": "batch_size",
-          "type": "INT",
-          "widget": {
-            "name": "batch_size"
-          },
-          "link": null
         }
       ],
       "outputs": [
@@ -897,11 +827,11 @@
       ],
       "title": "Empty SFX latent",
       "widgets_values": [
-        7.0,
+        7,
         1
       ],
       "widgets_values_named": {
-        "seconds": 7.0,
+        "seconds": 7,
         "batch_size": 1
       }
     },
@@ -909,17 +839,17 @@
       "id": 19,
       "type": "GetNode",
       "pos": [
-        1020.0,
-        460.0
+        1020.75,
+        541
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 9,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -952,17 +882,17 @@
       "id": 20,
       "type": "GetNode",
       "pos": [
-        1020.0,
-        540.0
+        1020.75,
+        621
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 10,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -995,15 +925,15 @@
       "id": 21,
       "type": "KSampler",
       "pos": [
-        1280.0,
-        450.0
+        1280.75,
+        531
       ],
       "size": [
-        320.0,
-        280.0
+        320,
+        280
       ],
       "flags": {},
-      "order": 0,
+      "order": 27,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1030,38 +960,6 @@
           "link": 12
         },
         {
-          "name": "steps",
-          "type": "INT",
-          "widget": {
-            "name": "steps"
-          },
-          "link": null
-        },
-        {
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
           "name": "positive",
           "type": "CONDITIONING",
           "link": 13
@@ -1075,14 +973,6 @@
           "name": "latent_image",
           "type": "LATENT",
           "link": 15
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "widget": {
-            "name": "denoise"
-          },
-          "link": null
         }
       ],
       "outputs": [
@@ -1099,36 +989,36 @@
         0,
         "fixed",
         8,
-        1.0,
+        1,
         "lcm",
         "simple",
-        1.0
+        1
       ],
       "widgets_values_named": {
         "seed": 0,
         "control_after_generate": "fixed",
         "steps": 8,
-        "cfg": 1.0,
+        "cfg": 1,
         "sampler_name": "lcm",
         "scheduler": "simple",
-        "denoise": 1.0
+        "denoise": 1
       }
     },
     {
       "id": 22,
       "type": "GetNode",
       "pos": [
-        1640.0,
-        450.0
+        1640.75,
+        531
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 11,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -1161,15 +1051,15 @@
       "id": 23,
       "type": "VAEDecodeAudio",
       "pos": [
-        1640.0,
-        530.0
+        1640.75,
+        611
       ],
       "size": [
-        240.0,
-        70.0
+        240,
+        70
       ],
       "flags": {},
-      "order": 0,
+      "order": 29,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1208,17 +1098,17 @@
       "id": 24,
       "type": "SetNode",
       "pos": [
-        1920.0,
-        530.0
+        1920.75,
+        611
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 30,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1256,17 +1146,17 @@
       "id": 25,
       "type": "GetNode",
       "pos": [
-        2160.0,
-        40.0
+        2260,
+        75
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 12,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -1299,26 +1189,26 @@
       "id": 26,
       "type": "ArtsyStages_MeasureAudioLevels",
       "pos": [
-        2420.0,
-        40.0
+        2520,
+        75
       ],
       "size": [
-        300.0,
-        90.0
+        300,
+        90
       ],
       "flags": {},
-      "order": 0,
+      "order": 22,
       "mode": 0,
       "properties": {
-        "cnr_id": "comfy-core",
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_MeasureAudioLevels",
+        "cnr_id": "comfy-core",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        },
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+        }
       },
       "inputs": [
         {
@@ -1354,26 +1244,26 @@
       "id": 27,
       "type": "ArtsyStages_LimitAudio",
       "pos": [
-        2420.0,
-        160.0
+        2520,
+        210
       ],
       "size": [
-        300.0,
-        130.0
+        300,
+        130
       ],
       "flags": {},
-      "order": 0,
+      "order": 26,
       "mode": 0,
       "properties": {
-        "cnr_id": "comfy-core",
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_LimitAudio",
+        "cnr_id": "comfy-core",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        },
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+        }
       },
       "inputs": [
         {
@@ -1394,13 +1284,13 @@
       "title": "Limit (optional)",
       "widgets_values": [
         false,
-        -1.0,
-        0.0
+        -1,
+        0
       ],
       "widgets_values_named": {
         "enabled": false,
-        "ceiling_db": -1.0,
-        "lookahead_ms": 0.0
+        "ceiling_db": -1,
+        "lookahead_ms": 0
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -1409,17 +1299,17 @@
       "id": 28,
       "type": "SetNode",
       "pos": [
-        2760.0,
-        160.0
+        2857,
+        238
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 28,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1457,17 +1347,17 @@
       "id": 29,
       "type": "GetNode",
       "pos": [
-        2160.0,
-        400.0
+        2260,
+        516
       ],
       "size": [
-        220.0,
-        60.0
+        220,
+        60
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 0,
+      "order": 13,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -1501,15 +1391,15 @@
       "id": 30,
       "type": "PreviewAudio",
       "pos": [
-        2420.0,
-        400.0
+        2520,
+        488
       ],
       "size": [
-        320.0,
-        120.0
+        320,
+        120
       ],
       "flags": {},
-      "order": 0,
+      "order": 23,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1535,21 +1425,23 @@
           "links": []
         }
       ],
-      "title": "Preview"
+      "title": "Preview",
+      "widgets_values": [],
+      "widgets_values_named": {}
     },
     {
       "id": 31,
       "type": "SaveAudioAdvanced",
       "pos": [
-        2420.0,
-        560.0
+        2520,
+        648
       ],
       "size": [
-        420.0,
-        140.0
+        420,
+        136
       ],
       "flags": {},
-      "order": 0,
+      "order": 24,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1566,22 +1458,6 @@
           "name": "audio",
           "type": "AUDIO",
           "link": 23
-        },
-        {
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "name": "format",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "format"
-          },
-          "link": null
         }
       ],
       "outputs": [
@@ -1704,7 +1580,7 @@
       15,
       0,
       21,
-      6,
+      2,
       "CONDITIONING"
     ],
     [
@@ -1712,7 +1588,7 @@
       16,
       0,
       21,
-      7,
+      3,
       "CONDITIONING"
     ],
     [
@@ -1720,7 +1596,7 @@
       18,
       0,
       21,
-      8,
+      4,
       "LATENT"
     ],
     [
@@ -1793,10 +1669,10 @@
       "id": 1,
       "title": "Prompt",
       "bounding": [
-        20,
+        69.25,
         0,
         880,
-        440
+        498.5
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1805,10 +1681,10 @@
       "id": 2,
       "title": "Model",
       "bounding": [
-        20,
+        69.25,
         560,
         880,
-        380
+        427.25
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1819,8 +1695,8 @@
       "bounding": [
         980,
         0,
-        1200,
-        800
+        1204.5,
+        840
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1829,10 +1705,10 @@
       "id": 4,
       "title": "Master",
       "bounding": [
-        2120,
+        2215.25,
         0,
         900,
-        320
+        370
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1841,10 +1717,10 @@
       "id": 5,
       "title": "Preview and save",
       "bounding": [
-        2120,
-        360,
+        2215.25,
+        400,
         900,
-        400
+        440
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1853,13 +1729,17 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.75,
+      "scale": 1.4641000000000006,
       "offset": [
-        80,
-        320
+        298.3363167854651,
+        276.366380907228
       ]
     },
-    "frontendVersion": "1.61.21"
+    "frontendVersion": "1.61.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
   },
   "version": 0.4
 }

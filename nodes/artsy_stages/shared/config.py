@@ -118,10 +118,56 @@ DEFAULT_CONFIG: dict[str, Any] = {
             },
         },
     },
+    "save_minimax_h3_image": {
+        "gallery_root": "D:/ai_galleries3/minimax_h3_image",
+        "default_mode": "default",
+        "max_path": 240,
+        "modes": {
+            "default": {
+                "path": "",
+                "filename": "{seed}",
+            },
+            "project": {
+                "path": "{project}",
+                "filename": "{seed}",
+            },
+            "prompt": {
+                "path": "",
+                "filename": "{prompt_key}_{seed}",
+            },
+        },
+    },
+    "save_moss": {
+        "gallery_root": "D:/ai_galleries3/moss",
+        "default_mode": "default",
+        "max_path": 240,
+        "modes": {
+            "default": {
+                "path": "",
+                "filename": "{seed}",
+            },
+        },
+    },
 }
 
 SAVE_PROFILE_ILLUSTRIOUS = "illustrious"
 SAVE_PROFILE_KREA2 = "krea2"
+SAVE_PROFILE_MINIMAX_H3_IMAGE = "minimax_h3_image"
+
+SAVE_PROFILE_ALIASES: dict[str, str] = {
+    "minimax_h3": "minimax_h3_image",
+    "krea_2": "krea2",
+}
+
+
+def normalize_save_profile(profile: str) -> str:
+    """Map legacy profile slugs to the canonical save profile name."""
+    text = (profile or "").strip().lower().replace("-", "_")
+    if text in {"", "save", "illustrious", "save_illustrious"}:
+        return SAVE_PROFILE_ILLUSTRIOUS
+    if text.startswith("save_"):
+        text = text[5:]
+    return SAVE_PROFILE_ALIASES.get(text, text)
 
 
 def _deep_merge(defaults: dict[str, Any], loaded: Any) -> dict[str, Any]:
@@ -272,11 +318,9 @@ def get_openpose_dir() -> Path | None:
 
 def save_section_name(profile: str = SAVE_PROFILE_ILLUSTRIOUS) -> str:
     """Return the config.yaml section for a save profile."""
-    text = (profile or SAVE_PROFILE_ILLUSTRIOUS).strip().lower().replace("-", "_")
-    if text in {"", "save", "illustrious", "save_illustrious"}:
+    text = normalize_save_profile(profile)
+    if text == SAVE_PROFILE_ILLUSTRIOUS:
         return "save_illustrious"
-    if text.startswith("save_"):
-        return text
     return f"save_{text}"
 
 
@@ -285,6 +329,8 @@ def get_save_config(profile: str = SAVE_PROFILE_ILLUSTRIOUS) -> dict[str, Any]:
     config = load_config()
     section = save_section_name(profile)
     save = config.get(section)
+    if not isinstance(save, dict) and section == "save_minimax_h3_image":
+        save = config.get("save_minimax_h3")
     if not isinstance(save, dict) and section == "save_illustrious":
         save = config.get("save")
     default = DEFAULT_CONFIG.get(section)
@@ -316,9 +362,14 @@ def generic_save_profile_choices() -> list[str]:
         text = str(key)
         if not text.startswith("save_") or text == "save_illustrious":
             continue
-        profile = text[5:]
+        profile = normalize_save_profile(text[5:])
+        if profile == SAVE_PROFILE_ILLUSTRIOUS:
+            continue
         if profile and profile not in names:
             names.append(profile)
+    legacy = config.get("save_minimax_h3")
+    if isinstance(legacy, dict) and SAVE_PROFILE_MINIMAX_H3_IMAGE not in names:
+        names.append(SAVE_PROFILE_MINIMAX_H3_IMAGE)
     if SAVE_PROFILE_KREA2 in names:
         names = [SAVE_PROFILE_KREA2] + [name for name in names if name != SAVE_PROFILE_KREA2]
     return names or [SAVE_PROFILE_KREA2]

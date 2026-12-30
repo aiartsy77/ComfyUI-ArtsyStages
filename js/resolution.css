@@ -54,6 +54,16 @@
   border-color: #6a8aaa;
 }
 
+.artsy-modal-backdrop.artsy-resolution-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
 .artsy-resolution-dialog {
   display: flex;
   flex-direction: column;

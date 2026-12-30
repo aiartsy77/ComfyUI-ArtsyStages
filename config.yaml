@@ -102,3 +102,30 @@ save_krea2:
     explore:
       path: ""
       filename: "{character}_{tag}_{seed}"
+
+# MiniMax H3 Image gallery paths (profile minimax_h3_image — not H3 video).
+# Tokens: {seed}, {project}, {prompt_key} (short prompt stem for filenames).
+save_minimax_h3_image:
+  gallery_root: "D:/ai_galleries3/minimax_h3_image"
+  default_mode: default
+  max_path: 240
+  modes:
+    default:
+      path: ""
+      filename: "{seed}"
+    project:
+      path: "{project}"
+      filename: "{seed}"
+    prompt:
+      path: ""
+      filename: "{prompt_key}_{seed}"
+
+# Optional: MOSS manual / generic saves (Resolve Manual Image Save Path).
+save_moss:
+  gallery_root: "D:/ai_galleries3/moss"
+  default_mode: default
+  max_path: 240
+  modes:
+    default:
+      path: ""
+      filename: "{seed}"

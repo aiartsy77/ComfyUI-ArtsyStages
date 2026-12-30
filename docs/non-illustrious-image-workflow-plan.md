@@ -93,7 +93,7 @@ Impact `FaceDetailer` plus a face detector and SAM. Wire MODEL/CLIP/VAE from the
 
 Illustrious workflows use **Resolve Save Labels** and **Resolve Save Path**: they derive folder tokens from character, wardrobe, style, stage settings, and recipe tags in `config.yaml`. Non-Illustrious workflows do **not** use those nodes.
 
-Instead, build a **SAVE_LABELS** payload by chaining ArtsyStages save nodes. Each **Add Save Property** adds or replaces one metadata field. **Save Image** writes those fields as PNG text chunks (plus a full `artsy_labels` JSON blob for round-trip).
+Instead, build a **SAVE_LABELS** payload by chaining ArtsyStages save nodes. Each **Add Save Property** adds or replaces one metadata field. **Save Image** writes those fields as PNG text chunks.
 
 ### Node chain
 

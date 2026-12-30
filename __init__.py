@@ -11,6 +11,7 @@ from .nodes.artsy_stages.shared.resolution_api import register_resolution_routes
 from .nodes.artsy_stages.shared.archetype_api import register_archetype_routes
 from .nodes.artsy_stages.shared.checkpoint_api import register_checkpoint_routes
 from .nodes.artsy_stages.shared.voice_api import register_voice_routes
+from .nodes.artsy_stages.shared.save_api import register_save_routes
 
 WEB_DIRECTORY = "./js"
 register_routes()
@@ -23,5 +24,6 @@ register_resolution_routes()
 register_archetype_routes()
 register_checkpoint_routes()
 register_voice_routes()
+register_save_routes()
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

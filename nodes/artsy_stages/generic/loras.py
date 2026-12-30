@@ -286,6 +286,49 @@ def append_prompt_line(prompt: str, extra: str) -> str:
     return f"{base}\n{add}"
 
 
+def enrich_lora_stack_triggers(stack: dict[str, Any] | None) -> dict[str, Any]:
+    """Fill missing entry triggers from LoRA sidecars and safetensors metadata."""
+    from ..shared.lora_library import resolve_lora_info
+
+    normalized = normalize_lora_stack(stack)
+    for entry in normalized["entries"]:
+        if _as_text(entry.get("trigger")):
+            continue
+        name = _as_text(entry.get("name"))
+        resolved = resolve_lora_file(name)
+        if not resolved:
+            continue
+        try:
+            trigger = _as_text(resolve_lora_info(resolved).get("trigger"))
+        except (OSError, ValueError, FileNotFoundError):
+            trigger = ""
+        if trigger:
+            entry["trigger"] = trigger
+    return normalized
+
+
+def lora_stack_trigger_text(stack: dict[str, Any] | None, extra: str = "") -> str:
+    """Collect trigger words from stack entries and leftover extra text (no LoRA tags)."""
+    enriched = enrich_lora_stack_triggers(stack)
+    parts: list[str] = []
+    seen: set[str] = set()
+    for entry in enriched["entries"]:
+        trigger = _as_text(entry.get("trigger"))
+        if not trigger:
+            continue
+        key = trigger.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        parts.append(trigger)
+    extra_words = extra_prompt_text(extra)
+    if extra_words:
+        key = extra_words.lower()
+        if key not in seen:
+            parts.append(extra_words)
+    return ", ".join(parts)
+
+
 def build_manual_lora_stack(
     *slot_pairs: tuple[str, float],
     extra_text: str = "",
@@ -338,6 +381,76 @@ def apply_lora_stack(model: Any, clip: Any, stack: dict[str, Any] | None) -> tup
         applied.append(f"{entry.get('source')}:{resolved}@{_format_weight(model_weight)}")
 
     return model_lora, clip_lora, applied, missing
+
+
+class ManualImageLoras:
+    """Optional LoRA slots for manual image workflows (e.g. MiniMax H3 Image), with triggers appended to the prompt."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        from .stages import lora_choices
+
+        loras = lora_choices()
+        return {
+            "required": {
+                "lora_1": (loras, {"default": loras[0]}),
+                "weight_1": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_2": (loras, {"default": loras[0]}),
+                "weight_2": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_3": (loras, {"default": loras[0]}),
+                "weight_3": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_4": (loras, {"default": loras[0]}),
+                "weight_4": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_5": (loras, {"default": loras[0]}),
+                "weight_5": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "lora_6": (loras, {"default": loras[0]}),
+                "weight_6": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "extra": ("STRING", {"default": "", "multiline": True}),
+            },
+            "optional": {
+                "prompt": ("STRING", {"forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("LORA_STACK", "STRING", "STRING", "STRING")
+    RETURN_NAMES = ("loras", "triggers", "prompt", "summary")
+    FUNCTION = "build"
+    CATEGORY = "ArtsyStages/LoRAs"
+
+    def build(
+        self,
+        lora_1: str = "",
+        weight_1: float = 1.0,
+        lora_2: str = "",
+        weight_2: float = 1.0,
+        lora_3: str = "",
+        weight_3: float = 1.0,
+        lora_4: str = "",
+        weight_4: float = 1.0,
+        lora_5: str = "",
+        weight_5: float = 1.0,
+        lora_6: str = "",
+        weight_6: float = 1.0,
+        extra: str = "",
+        prompt: str = "",
+    ) -> tuple[dict[str, Any], str, str, str]:
+        stack = build_manual_lora_stack(
+            (lora_1, weight_1),
+            (lora_2, weight_2),
+            (lora_3, weight_3),
+            (lora_4, weight_4),
+            (lora_5, weight_5),
+            (lora_6, weight_6),
+            extra_text=extra,
+        )
+        stack = enrich_lora_stack_triggers(stack)
+        triggers = lora_stack_trigger_text(stack, extra)
+        return (
+            stack,
+            triggers,
+            append_prompt_line(prompt, triggers),
+            format_lora_stack(stack),
+        )
 
 
 class UpscaleBackendLoras:
@@ -461,12 +574,14 @@ class ApplyLoraStack:
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
+    "ArtsyStages_ManualImageLoras": ManualImageLoras,
     "ArtsyStages_UpscaleBackendLoras": UpscaleBackendLoras,
     "ArtsyStages_ScaleLoraStackWeights": ScaleLoraStackWeights,
     "ArtsyStages_ApplyLoraStack": ApplyLoraStack,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
+    "ArtsyStages_ManualImageLoras": "Manual Image LoRAs",
     "ArtsyStages_UpscaleBackendLoras": "Upscale Backend LoRAs",
     "ArtsyStages_ScaleLoraStackWeights": "Scale LoRA Stack Weights",
     "ArtsyStages_ApplyLoraStack": "Apply LoRA Stack",

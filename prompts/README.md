@@ -9,6 +9,7 @@ prompts/
   llm/                         System prompts for LLM helpers
   comfyui/
     minimax_h3/                MiniMax H3 video prompt templates
+    minimax_h3_image/          MiniMax H3 Image notes, including character sheets
       t2va/                    Text to audio-video
       i2va/                    First frame to audio-video
       fl2va/                   First and last frame to audio-video
@@ -28,4 +29,4 @@ prompts/
 
 ## Current focus
 
-MiniMax H3 video templates live in `comfyui/minimax_h3/`. LLM helper prompts live in `llm/`. Cursor project skills for MiniMax H3 Image prompting live in `.cursor/skills/`.
+MiniMax H3 video templates live in `comfyui/minimax_h3/`. MiniMax H3 Image notes live in `comfyui/minimax_h3_image/`. LLM helper prompts live in `llm/`. Cursor project skills for MiniMax H3 Image prompting live in `.cursor/skills/`.
