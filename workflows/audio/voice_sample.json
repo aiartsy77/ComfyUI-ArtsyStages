@@ -1,22 +1,22 @@
 {
   "id": "48c4274d-95d1-4762-85a5-4a1910a3b60c",
   "revision": 0,
-  "last_node_id": 15,
-  "last_link_id": 15,
+  "last_node_id": 30,
+  "last_link_id": 33,
   "nodes": [
     {
       "id": 9,
       "type": "ArtsyStages_ExtractAudioFromVideo",
       "pos": [
-        14.570922290119668,
-        417.2294233987541
+        -519.0402105917385,
+        436.06279591943206
       ],
       "size": [
         340,
         90
       ],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27,7 +27,7 @@
         {
           "name": "video",
           "type": "VIDEO",
-          "link": 9
+          "link": 33
         }
       ],
       "outputs": [
@@ -36,7 +36,7 @@
           "type": "AUDIO",
           "slot_index": 0,
           "links": [
-            11
+            28
           ]
         }
       ],
@@ -53,15 +53,15 @@
       "id": 2,
       "type": "ArtsyStages_TrimAudioRange",
       "pos": [
-        460,
-        120
+        -67.33338558312599,
+        115.2917058540113
       ],
       "size": [
         340,
         130
       ],
       "flags": {},
-      "order": 4,
+      "order": 5,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -72,7 +72,7 @@
         {
           "name": "audio",
           "type": "AUDIO",
-          "link": 11
+          "link": 28
         }
       ],
       "outputs": [
@@ -81,8 +81,8 @@
           "type": "AUDIO",
           "slot_index": 0,
           "links": [
-            2,
-            12
+            12,
+            29
           ]
         }
       ],
@@ -101,15 +101,15 @@
       "id": 3,
       "type": "ArtsyStages_DenoiseAudio",
       "pos": [
-        840,
-        132
+        516.3748955004141,
+        147
       ],
       "size": [
         300,
         106
       ],
       "flags": {},
-      "order": 5,
+      "order": 7,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -120,7 +120,7 @@
         {
           "name": "audio",
           "type": "AUDIO",
-          "link": 2
+          "link": 29
         }
       ],
       "outputs": [
@@ -148,29 +148,190 @@
       "bgcolor": "#335"
     },
     {
-      "id": 4,
-      "type": "ArtsyStages_CompressMaximizeAudio",
+      "id": 16,
+      "type": "ArtsyStages_AudioGain",
       "pos": [
-        1180,
-        120
+        898.1874477502076,
+        127.2917058540113
       ],
       "size": [
-        340,
-        180
+        260,
+        100
       ],
       "flags": {},
-      "order": 7,
+      "order": 8,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
-        "ver": "3333a35f6f1b6051dc7365e7781c95150c9c3f51",
-        "Node name for S&R": "ArtsyStages_CompressMaximizeAudio"
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_AudioGain"
       },
       "inputs": [
         {
           "name": "audio",
           "type": "AUDIO",
           "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            16,
+            21
+          ]
+        }
+      ],
+      "widgets_values": [
+        true,
+        10
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "gain_db": 10
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 17,
+      "type": "ArtsyStages_NormalizeAudio",
+      "pos": [
+        1176.2152342362829,
+        119.99999999999999
+      ],
+      "size": [
+        300,
+        174
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_NormalizeAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            17,
+            22
+          ]
+        },
+        {
+          "name": "applied_gain_db",
+          "type": "FLOAT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        true,
+        "peak",
+        0,
+        24,
+        24
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "mode": "peak",
+        "target_db": 0,
+        "max_boost_db": 24,
+        "max_cut_db": 24
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 18,
+      "type": "ArtsyStages_CompressAudio",
+      "pos": [
+        1518.1874477502065,
+        119.99999999999999
+      ],
+      "size": [
+        300,
+        190
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_CompressAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            18,
+            23
+          ]
+        }
+      ],
+      "widgets_values": [
+        true,
+        -12,
+        4,
+        2,
+        50
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "threshold_db": -12,
+        "ratio": 4,
+        "makeup_db": 2,
+        "release_ms": 50
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 19,
+      "type": "ArtsyStages_LimitAudio",
+      "pos": [
+        1838.1874477502065,
+        119.99999999999999
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_LimitAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 18
         }
       ],
       "outputs": [
@@ -186,75 +347,22 @@
       ],
       "widgets_values": [
         true,
-        -20,
-        4,
-        6,
-        -0.20000000000000015
+        -0.10000000000000014,
+        0.5
       ],
       "widgets_values_named": {
         "enabled": true,
-        "threshold_db": -20,
-        "ratio": 4,
-        "makeup_db": 6,
-        "ceiling_db": -0.20000000000000015
+        "ceiling_db": -0.10000000000000014,
+        "lookahead_ms": 0.5
       },
       "color": "#223",
       "bgcolor": "#335"
     },
     {
-      "id": 5,
-      "type": "ArtsyStages_ResolveVoiceSamplePath",
-      "pos": [
-        1560,
-        373.61471169937704
-      ],
-      "size": [
-        340,
-        120
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
-        "ver": "3333a35f6f1b6051dc7365e7781c95150c9c3f51",
-        "Node name for S&R": "ArtsyStages_ResolveVoiceSamplePath"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "directory",
-          "type": "STRING",
-          "slot_index": 0,
-          "links": [
-            5
-          ]
-        },
-        {
-          "name": "file_path",
-          "type": "STRING",
-          "slot_index": 1,
-          "links": [
-            6
-          ]
-        }
-      ],
-      "widgets_values": [
-        "joi",
-        "flac"
-      ],
-      "widgets_values_named": {
-        "sample_name": "joi",
-        "format": "flac"
-      },
-      "color": "#232",
-      "bgcolor": "#353"
-    },
-    {
       "id": 6,
       "type": "ArtsyStages_SaveVoiceSample",
       "pos": [
-        1573.1558029753264,
+        2220,
         140
       ],
       "size": [
@@ -262,7 +370,7 @@
         160
       ],
       "flags": {},
-      "order": 9,
+      "order": 16,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -276,16 +384,24 @@
           "link": 4
         },
         {
+          "name": "sample_name",
+          "type": "STRING",
+          "widget": {
+            "name": "sample_name"
+          },
+          "link": 26
+        },
+        {
           "name": "directory",
           "shape": 7,
           "type": "STRING",
-          "link": 5
+          "link": 24
         },
         {
           "name": "file_path",
           "shape": 7,
           "type": "STRING",
-          "link": 6
+          "link": null
         }
       ],
       "outputs": [
@@ -307,11 +423,11 @@
         }
       ],
       "widgets_values": [
-        "joi",
+        "note_sure",
         "flac"
       ],
       "widgets_values_named": {
-        "sample_name": "joi",
+        "sample_name": "note_sure",
         "format": "flac"
       },
       "color": "#232",
@@ -321,7 +437,7 @@
       "id": 7,
       "type": "PreviewAudio",
       "pos": [
-        1981.4389902027228,
+        2620,
         140
       ],
       "size": [
@@ -329,7 +445,7 @@
         120
       ],
       "flags": {},
-      "order": 11,
+      "order": 18,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -357,49 +473,11 @@
       "bgcolor": "#000"
     },
     {
-      "id": 10,
-      "type": "LoadVideo",
-      "pos": [
-        -657.4948155993984,
-        433.73951041367064
-      ],
-      "size": [
-        495.8848341174146,
-        391.2904036149564
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "LoadVideo"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "VIDEO",
-          "type": "VIDEO",
-          "links": [
-            9
-          ]
-        }
-      ],
-      "widgets_values": [
-        "Facial Ahegao JOI - EPORNER.mp4",
-        "image"
-      ],
-      "widgets_values_named": {
-        "file": "Facial Ahegao JOI - EPORNER.mp4",
-        "upload": "image"
-      }
-    },
-    {
       "id": 11,
       "type": "PreviewAudio",
       "pos": [
-        840,
-        -83.18043762460559
+        328.7638409932456,
+        -116.98608716328926
       ],
       "size": [
         300.00000000000006,
@@ -434,15 +512,15 @@
       "id": 12,
       "type": "PreviewAudio",
       "pos": [
-        1191.6899347935648,
-        -83.18043762460559
+        835.932934438344,
+        -139.4316441401096
       ],
       "size": [
         300,
         110
       ],
       "flags": {},
-      "order": 8,
+      "order": 9,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -470,15 +548,15 @@
       "id": 13,
       "type": "PreviewAudio",
       "pos": [
-        1560,
-        -83.18043762460559
+        2245.5573701275825,
+        -128.4316441401096
       ],
       "size": [
-        300,
+        663.1763493339206,
         110
       ],
       "flags": {},
-      "order": 10,
+      "order": 17,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -503,19 +581,322 @@
       "widgets_values_named": {}
     },
     {
-      "id": 14,
+      "id": 15,
+      "type": "ArtsyStages_SaveVoiceCard",
+      "pos": [
+        2620,
+        340
+      ],
+      "size": [
+        458.95603682704234,
+        554.3207980701507
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "3333a35f6f1b6051dc7365e7781c95150c9c3f51",
+        "Node name for S&R": "ArtsyStages_SaveVoiceCard"
+      },
+      "inputs": [
+        {
+          "name": "audio_path",
+          "type": "STRING",
+          "link": 15
+        },
+        {
+          "name": "character",
+          "type": "STRING",
+          "widget": {
+            "name": "character"
+          },
+          "link": 25
+        },
+        {
+          "name": "card_id",
+          "type": "STRING",
+          "widget": {
+            "name": "card_id"
+          },
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card_path",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "yaml",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "cameron",
+        "note_sure",
+        "female",
+        "source",
+        "normal",
+        true,
+        "",
+        "noise filtered and compressed"
+      ],
+      "widgets_values_named": {
+        "transcript": "",
+        "character": "cameron",
+        "card_id": "note_sure",
+        "gender": "female",
+        "sample_kind": "source",
+        "tags": "normal",
+        "overwrite": true,
+        "project": "",
+        "notes": "noise filtered and compressed"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 20,
+      "type": "PreviewAudio",
+      "pos": [
+        1202.4789910560726,
+        -139.4316441401096
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 21,
+      "type": "PreviewAudio",
+      "pos": [
+        1534.7840691660144,
+        -139.4316441401096
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 22,
+      "type": "PreviewAudio",
+      "pos": [
+        1867.0891472759563,
+        -122.9316441401096
+      ],
+      "size": [
+        299.99999999999983,
+        99
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 23,
+      "type": "easy string",
+      "pos": [
+        2206.6597707099004,
+        438.0627959194321
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.4.2",
+        "Node name for S&R": "easy string"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            24,
+            25
+          ]
+        }
+      ],
+      "title": "voice character name",
+      "widgets_values": [
+        "char"
+      ],
+      "widgets_values_named": {
+        "value": "char"
+      }
+    },
+    {
+      "id": 24,
+      "type": "easy string",
+      "pos": [
+        2206.6597707099004,
+        566.809266408012
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.4.2",
+        "Node name for S&R": "easy string"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            26,
+            27
+          ]
+        }
+      ],
+      "title": "voice sample name",
+      "widgets_values": [
+        "sample"
+      ],
+      "widgets_values_named": {
+        "value": "sample"
+      }
+    },
+    {
+      "id": 28,
+      "type": "LoadVideo",
+      "pos": [
+        -1191.1059484812565,
+        452.5728829343486
+      ],
+      "size": [
+        495.8848341174146,
+        391.2904036149564
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "LoadVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "widgets_values": [
+        "005733-mulan-sexymove_00001.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "005733-mulan-sexymove_00001.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 30,
       "type": "LoadAudio",
       "pos": [
-        39.93896111055764,
-        -50.44188484577677
+        106.87493468775907,
+        405.0627959194321
       ],
       "size": [
         336.03005723745014,
         136
       ],
       "flags": {},
-      "order": 2,
-      "mode": 4,
+      "order": 3,
+      "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -537,92 +918,44 @@
         "audio": "005733-mulan-sexymove_00001.mp4",
         "upload": ""
       }
-    },
-    {
-      "id": 15,
-      "type": "ArtsyStages_SaveVoiceCard",
-      "pos": [
-        1980,
-        340
-      ],
-      "size": [
-        400,
-        260
-      ],
-      "flags": {},
-      "order": 12,
-      "mode": 0,
-      "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
-        "ver": "3333a35f6f1b6051dc7365e7781c95150c9c3f51",
-        "Node name for S&R": "ArtsyStages_SaveVoiceCard"
-      },
-      "inputs": [
-        {
-          "name": "audio_path",
-          "shape": 7,
-          "type": "STRING",
-          "link": 15
-        }
-      ],
-      "outputs": [
-        {
-          "name": "card_path",
-          "type": "STRING",
-          "slot_index": 0,
-          "links": null
-        },
-        {
-          "name": "yaml",
-          "type": "STRING",
-          "slot_index": 1,
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "",
-        "joi",
-        "joi",
-        "female",
-        "normal",
-        false,
-        "",
-        ""
-      ],
-      "widgets_values_named": {
-        "transcript": "",
-        "character": "joi",
-        "card_id": "joi",
-        "gender": "female",
-        "tags": "normal",
-        "overwrite": false,
-        "project": "",
-        "notes": ""
-      },
-      "color": "#232",
-      "bgcolor": "#353"
     }
   ],
   "links": [
     [
-      2,
-      2,
-      0,
       3,
+      3,
+      0,
+      16,
       0,
       "AUDIO"
     ],
     [
-      3,
-      3,
+      16,
+      16,
       0,
-      4,
+      17,
+      0,
+      "AUDIO"
+    ],
+    [
+      17,
+      17,
+      0,
+      18,
+      0,
+      "AUDIO"
+    ],
+    [
+      18,
+      18,
+      0,
+      19,
       0,
       "AUDIO"
     ],
     [
       4,
-      4,
+      19,
       0,
       6,
       0,
@@ -633,38 +966,6 @@
       6,
       0,
       7,
-      0,
-      "AUDIO"
-    ],
-    [
-      5,
-      5,
-      0,
-      6,
-      1,
-      "STRING"
-    ],
-    [
-      6,
-      5,
-      1,
-      6,
-      2,
-      "STRING"
-    ],
-    [
-      9,
-      10,
-      0,
-      9,
-      0,
-      "VIDEO"
-    ],
-    [
-      11,
-      9,
-      0,
-      2,
       0,
       "AUDIO"
     ],
@@ -686,7 +987,7 @@
     ],
     [
       14,
-      4,
+      19,
       0,
       13,
       0,
@@ -699,6 +1000,86 @@
       15,
       0,
       "STRING"
+    ],
+    [
+      21,
+      16,
+      0,
+      20,
+      0,
+      "AUDIO"
+    ],
+    [
+      22,
+      17,
+      0,
+      21,
+      0,
+      "AUDIO"
+    ],
+    [
+      23,
+      18,
+      0,
+      22,
+      0,
+      "AUDIO"
+    ],
+    [
+      24,
+      23,
+      0,
+      6,
+      2,
+      "STRING"
+    ],
+    [
+      25,
+      23,
+      0,
+      15,
+      1,
+      "STRING"
+    ],
+    [
+      26,
+      24,
+      0,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      27,
+      24,
+      0,
+      15,
+      2,
+      "STRING"
+    ],
+    [
+      28,
+      9,
+      0,
+      2,
+      0,
+      "AUDIO"
+    ],
+    [
+      29,
+      2,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ],
+    [
+      33,
+      28,
+      0,
+      9,
+      0,
+      "VIDEO"
     ]
   ],
   "groups": [
@@ -706,8 +1087,8 @@
       "id": 2,
       "title": "Video source",
       "bounding": [
-        -691.2183864443243,
-        343.61471169937704,
+        -1224.8295193261824,
+        362.448084220055,
         1108.99528425427,
         541.5400010435436
       ],
@@ -718,8 +1099,8 @@
       "id": 3,
       "title": "Trim",
       "bounding": [
-        440,
-        60,
+        -87.33338558312599,
+        55.2917058540113,
         380,
         220
       ],
@@ -730,8 +1111,8 @@
       "id": 4,
       "title": "Denoise",
       "bounding": [
-        820,
-        60,
+        496.37489550041414,
+        75,
         340,
         220
       ],
@@ -742,10 +1123,10 @@
       "id": 5,
       "title": "Master",
       "bounding": [
-        1160,
-        60,
-        380,
-        280
+        870.1388018059008,
+        59.99999999999999,
+        1276.0972918886127,
+        283.61471169937704
       ],
       "color": "#3f789e",
       "flags": {}
@@ -754,10 +1135,10 @@
       "id": 6,
       "title": "Save and preview",
       "bounding": [
-        1540,
+        2180,
         60,
-        880,
-        560
+        1013.8331729171623,
+        919.0502423145588
       ],
       "color": "#3f789e",
       "flags": {}
@@ -766,10 +1147,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.8495575221238941,
+      "scale": 1.0279646017699142,
       "offset": [
-        777.0446685522746,
-        495.2633248273127
+        -312.9444745249813,
+        336.48228707544644
       ]
     },
     "frontendVersion": "1.61.21",

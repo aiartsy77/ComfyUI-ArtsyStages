@@ -3,6 +3,7 @@ import { api } from "../../scripts/api.js";
 import { dropCardCatalog } from "./card_catalog.js";
 import {
   bindFavoriteStar,
+  bindFilterChips,
   bindSearchClear,
   createChoiceButton,
   favoriteStarHtml,
@@ -21,6 +22,12 @@ const TRANSCRIPT_PREVIEW_LEN = 120;
 const SORT_OPTIONS = [
   { value: "name", label: "Name" },
   { value: "card_mtime", label: "Card date" },
+];
+const SAMPLE_KIND_FILTERS = [
+  { value: "", label: "All kinds" },
+  { value: "source", label: "Source" },
+  { value: "cloned", label: "Cloned" },
+  { value: "generated", label: "Generated" },
 ];
 
 function loadStyles() {
@@ -82,6 +89,7 @@ function matchesFilter(card, keyword) {
     card.project,
     card.path,
     card.gender,
+    card.sample_kind,
     card.transcript,
     (card.tags || []).join(" "),
     card.notes,
@@ -175,7 +183,7 @@ function cardDetail(card) {
     return "";
   }
   const tags = (card.tags || []).filter(Boolean).join(", ");
-  const bits = [cardFolderLabel(card), card.gender || "", tags].filter(Boolean);
+  const bits = [cardFolderLabel(card), card.sample_kind || "", card.gender || "", tags].filter(Boolean);
   return bits.join(" · ");
 }
 
@@ -259,6 +267,9 @@ function attachPicker(node) {
       ? Boolean(storedPrefs.sortDescending)
       : sortMode === "card_mtime";
     let favoritesOnly = Boolean(storedPrefs.favoritesOnly);
+    let sampleKindFilter = SAMPLE_KIND_FILTERS.some((item) => item.value === storedPrefs.sampleKindFilter)
+      ? storedPrefs.sampleKindFilter
+      : "";
     let renderBatch = null;
 
     const { picker, close: closeModal, dialog } = openPickerDialog({
@@ -280,7 +291,10 @@ function attachPicker(node) {
         <button type="button" data-action="favorites" title="Show favorites only">★</button>
         <button type="button" data-action="refresh" title="Refresh">↻</button>
       </div>
-      <div class="artsy-filter-chips artsy-filter-chips-with-sort">
+      <div class="artsy-filter-chips artsy-filter-chips-with-sort" data-role="sample-kind-filter">
+        ${SAMPLE_KIND_FILTERS.map(
+          (item) => `<button type="button" data-filter="${item.value}">${item.label}</button>`,
+        ).join("")}
         <div class="artsy-sort-controls">
           <select class="artsy-filter-select artsy-filter-sort" data-role="sort" title="Sort cards">
             ${SORT_OPTIONS.map((option) => `<option value="${option.value}">${option.label}</option>`).join("")}
@@ -299,7 +313,19 @@ function attachPicker(node) {
     const sortDirButton = picker.querySelector('[data-action="sort-dir"]');
     const modal = { render: () => render() };
 
+    const persistPrefs = () => {
+      writePrefs({ sortMode, sortDescending, favoritesOnly, sampleKindFilter });
+    };
+
     bindSearchClear(picker.querySelector(".artsy-search-wrap"), filterInput, { onChange: () => render() });
+    bindFilterChips(picker.querySelector('[data-role="sample-kind-filter"]'), {
+      value: sampleKindFilter,
+      onChange: (next) => {
+        sampleKindFilter = next || "";
+        persistPrefs();
+        render();
+      },
+    });
 
     const paintSortUi = () => {
       if (sortSelect) {
@@ -310,10 +336,6 @@ function attachPicker(node) {
         sortDirButton.title = sortDescending ? "Descending" : "Ascending";
       }
       favoritesButton.classList.toggle("primary", favoritesOnly);
-    };
-
-    const persistPrefs = () => {
-      writePrefs({ sortMode, sortDescending, favoritesOnly });
     };
 
     const renderEmpty = () => {
@@ -347,6 +369,9 @@ function attachPicker(node) {
           if (favoritesOnly && !card.favorite) {
             return false;
           }
+          if (sampleKindFilter && (card.sample_kind || "source") !== sampleKindFilter) {
+            return false;
+          }
           return matchesFilter(card, keyword);
         }),
         sortMode,
@@ -365,8 +390,9 @@ function attachPicker(node) {
             const row = document.createElement("div");
             row.className = `artsy-card-row artsy-voice-row${card.path === selectedPath() ? " selected" : ""}`;
             const badges = [
+              card.sample_kind ? `<span class="badge">${card.sample_kind}</span>` : "",
               card.gender ? `<span class="badge">${card.gender}</span>` : "",
-              ...(card.tags || []).slice(0, 3).map((tag) => `<span class="badge">${tag}</span>`),
+              ...(card.tags || []).slice(0, 2).map((tag) => `<span class="badge">${tag}</span>`),
             ].join("");
             row.innerHTML = `
               ${favoriteStarHtml(card.favorite)}

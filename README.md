@@ -67,8 +67,9 @@ config.yaml             Pack paths and save naming
 | `image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image/image_krea_2_face_upscale.md)) |
 | `sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
 | **Audio** (`workflows/audio/`) | |
-| `voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise/master, save voice clips to `source_samples/<name>` under `paths.source_root`, then **Save Voice Card** YAML under `paths.voice_cards` |
-| *(node)* **Select Voice Card** | Picker dialog → `AUDIO`, transcript, gender, character, project, card path |
+| `voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise, **gain → normalize → compress → limit**, save voice clips to `source_samples/<name>` under `paths.source_root`, then **Save Voice Card** YAML under `paths.voice_cards` |
+| `drama3_t8_voice_clone.json` | T8 Drama 3 reference clone (`workflow_reference.json` adapted): **Select Voice Card** → `T8DramaReference` (audio + transcript + name), generate, decode, save audio. Requires [Comfyui-Drama-3](https://github.com/T8mars/Comfyui-Drama-3) |
+| *(node)* **Select Voice Card** | Picker dialog (filter by sample kind) → `AUDIO`, transcript, gender, sample_kind, character, project, card path |
 | **Video** (`workflows/video/`) | *(empty — add MiniMax / Ref2VA graphs here)* |
 
 The main image graph is very large (~30k lines). Before editing it, read **`workflows/image/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.

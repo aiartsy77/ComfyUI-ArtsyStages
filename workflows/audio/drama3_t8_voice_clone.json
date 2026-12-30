@@ -1,0 +1,784 @@
+{
+  "id": "a7c4e8f2-9d1b-4a6e-b3c5-8f0e2d4a6b1c",
+  "revision": 0,
+  "last_node_id": 13,
+  "last_link_id": 13,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "T8DramaLoader",
+      "pos": [
+        -212.50797219272027,
+        -157.73703238092128
+      ],
+      "size": [
+        370,
+        430
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "7de957b4fb9d56804ce416b5d4f28375b09931ac",
+        "Node name for S&R": "T8DramaLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_ENGINE",
+          "type": "DRAMA3_T8_ENGINE",
+          "links": [
+            1,
+            5,
+            7
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 · Load models",
+      "widgets_values": [
+        "audio\\drama3-t8-fp8.safetensors",
+        "drama3-codec.safetensors",
+        12,
+        "torch",
+        "",
+        "",
+        "",
+        "",
+        "full",
+        "auto",
+        true,
+        "ram"
+      ],
+      "widgets_values_named": {
+        "model": "audio\\drama3-t8-fp8.safetensors",
+        "codec": "drama3-codec.safetensors",
+        "expert_cache_gb": 12,
+        "gdn_backend": "torch",
+        "model_path": "",
+        "codec_path": "",
+        "text_head_path": "",
+        "line_head_path": "",
+        "scene_head_mode": "full",
+        "moe_backend": "auto",
+        "cuda_graph": true,
+        "expert_placement": "ram"
+      }
+    },
+    {
+      "id": 2,
+      "type": "ArtsyStages_SelectVoiceCard",
+      "pos": [
+        -15.482099778127306,
+        520
+      ],
+      "size": [
+        400,
+        150
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_SelectVoiceCard"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "transcript",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "gender",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "sample_kind",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "character",
+          "type": "STRING",
+          "slot_index": 4,
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "project",
+          "type": "STRING",
+          "slot_index": 5,
+          "links": null
+        },
+        {
+          "name": "card_path",
+          "type": "STRING",
+          "slot_index": 6,
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "cameron/note_sure.yaml",
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "card": "cameron/note_sure.yaml",
+        "voice_card_picker": "",
+        "force_mono": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 3,
+      "type": "T8DramaReference",
+      "pos": [
+        423.4159437218258,
+        60
+      ],
+      "size": [
+        370,
+        280
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "7de957b4fb9d56804ce416b5d4f28375b09931ac",
+        "Node name for S&R": "T8DramaReference"
+      },
+      "inputs": [
+        {
+          "name": "engine",
+          "type": "DRAMA3_T8_ENGINE",
+          "link": 1
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "name": "transcript",
+          "type": "STRING",
+          "widget": {
+            "name": "transcript"
+          },
+          "link": 11
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "widget": {
+            "name": "name"
+          },
+          "link": 12
+        },
+        {
+          "name": "previous",
+          "shape": 7,
+          "type": "DRAMA3_T8_REFERENCES",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_REFERENCES",
+          "type": "DRAMA3_T8_REFERENCES",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 · Encode reference",
+      "widgets_values": [
+        "Enter the exact words spoken in the reference audio.",
+        "Narrator",
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "transcript": "Enter the exact words spoken in the reference audio.",
+        "name": "Narrator",
+        "trim_silence": false,
+        "normalize": false
+      }
+    },
+    {
+      "id": 4,
+      "type": "T8DramaSession",
+      "pos": [
+        854.5454545454546,
+        60
+      ],
+      "size": [
+        370,
+        260
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "7de957b4fb9d56804ce416b5d4f28375b09931ac",
+        "Node name for S&R": "T8DramaSession"
+      },
+      "inputs": [
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "DRAMA3_T8_REFERENCES",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_SESSION",
+          "type": "DRAMA3_T8_SESSION",
+          "links": [
+            4,
+            6
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 · New session",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "direction": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "T8DramaGenerate",
+      "pos": [
+        1320,
+        60
+      ],
+      "size": [
+        370,
+        540
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "7de957b4fb9d56804ce416b5d4f28375b09931ac",
+        "Node name for S&R": "T8DramaGenerate",
+        "drama3_t8_seed_control": "fixed"
+      },
+      "inputs": [
+        {
+          "name": "engine",
+          "type": "DRAMA3_T8_ENGINE",
+          "link": 5
+        },
+        {
+          "name": "session",
+          "shape": 7,
+          "type": "DRAMA3_T8_SESSION",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_SESSION",
+          "type": "DRAMA3_T8_SESSION",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 · Generate / Revise / Stream",
+      "widgets_values": [
+        "speech",
+        "Pull out your cock for me. [giggle]",
+        "",
+        300,
+        42,
+        "fixed",
+        0.7,
+        0.7,
+        30,
+        180,
+        "",
+        0,
+        "custom",
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "speech",
+        "text": "Pull out your cock for me. [giggle]",
+        "lookahead": "",
+        "chunk_bytes": 300,
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "temperature": 0.7,
+        "top_p": 0.7,
+        "top_k": 30,
+        "max_frames": 180,
+        "seed_text": "",
+        "opening_retries": 0,
+        "sampling_preset": "custom",
+        "replace_delivery_tags": false
+      }
+    },
+    {
+      "id": 6,
+      "type": "T8DramaSaveSession",
+      "pos": [
+        1261.818222172004,
+        701.2121178493026
+      ],
+      "size": [
+        370,
+        260
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "7de957b4fb9d56804ce416b5d4f28375b09931ac",
+        "Node name for S&R": "T8DramaSaveSession"
+      },
+      "inputs": [
+        {
+          "name": "session",
+          "type": "DRAMA3_T8_SESSION",
+          "link": 4
+        }
+      ],
+      "outputs": [],
+      "title": "T8 Drama 3 · Save session / voices",
+      "widgets_values": [
+        "drama3_voice_library"
+      ],
+      "widgets_values_named": {
+        "name": "drama3_voice_library"
+      }
+    },
+    {
+      "id": 7,
+      "type": "T8DramaDecode",
+      "pos": [
+        1740,
+        60
+      ],
+      "size": [
+        370,
+        260
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "7de957b4fb9d56804ce416b5d4f28375b09931ac",
+        "Node name for S&R": "T8DramaDecode"
+      },
+      "inputs": [
+        {
+          "name": "engine",
+          "type": "DRAMA3_T8_ENGINE",
+          "link": 7
+        },
+        {
+          "name": "session",
+          "type": "DRAMA3_T8_SESSION",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            9,
+            13
+          ]
+        },
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 · Decode audio",
+      "widgets_values": [
+        -1,
+        false,
+        false,
+        0.75
+      ],
+      "widgets_values_named": {
+        "take_index": -1,
+        "all_takes": false,
+        "shorten_long_pauses": false,
+        "max_pause_seconds": 0.75
+      }
+    },
+    {
+      "id": 8,
+      "type": "SaveAudio",
+      "pos": [
+        2160,
+        60
+      ],
+      "size": [
+        370,
+        260
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "SaveAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save audio",
+      "widgets_values": [
+        "Drama3_T8/reference"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Drama3_T8/reference"
+      }
+    },
+    {
+      "id": 9,
+      "type": "PreviewAny",
+      "pos": [
+        2144.407664584898,
+        508.99999999999994
+      ],
+      "size": [
+        370,
+        260
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Generated transcript",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 10,
+      "type": "Note",
+      "pos": [
+        -29.256235032400397,
+        912.78236303179
+      ],
+      "size": [
+        370,
+        300
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Instructions",
+      "widgets_values": [
+        "Pick a voice card for reference audio and transcript. The reference name comes from the card character field.\nFor multi-speaker cloning, prefix the card transcript with <|speaker:0|> / <|speaker:1|> before the spoken words; name is display-only.\nChain references into previous for multiple voices. Save reusable references, then open workflow_load_session.json from the T8 Drama 3 pack.\nBuild cards with workflows/audio/voice_sample.json and Save Voice Card."
+      ],
+      "widgets_values_named": {
+        "text": "Pick a voice card for reference audio and transcript. The reference name comes from the card character field.\nFor multi-speaker cloning, prefix the card transcript with <|speaker:0|> / <|speaker:1|> before the spoken words; name is display-only.\nChain references into previous for multiple voices. Save reusable references, then open workflow_load_session.json from the T8 Drama 3 pack.\nBuild cards with workflows/audio/voice_sample.json and Save Voice Card."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 11,
+      "type": "Note",
+      "pos": [
+        1249.9723429575977,
+        1048.0992487585697
+      ],
+      "size": [
+        370,
+        260
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Instructions",
+      "widgets_values": [
+        "The numeric seed widget supports JavaScript safe integers. For larger uint64 seeds, enter a decimal value in seed_text; leave it blank to use the numeric seed widget."
+      ],
+      "widgets_values_named": {
+        "text": "The numeric seed widget supports JavaScript safe integers. For larger uint64 seeds, enter a decimal value in seed_text; leave it blank to use the numeric seed widget."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [
+        1335.8166809082031,
+        -290.2832844444562
+      ],
+      "size": [
+        354.1832085726144,
+        260
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "These are the seven paired (scoped) tags that Drama 3 recognizes:\n\n<whisper></whisper>\n<emphasis></emphasis>\n<stress></stress>\n<soft></soft>\n<fast></fast>\n<slow></slow>\n<forceful></forceful>"
+      ],
+      "widgets_values_named": {
+        "text": "These are the seven paired (scoped) tags that Drama 3 recognizes:\n\n<whisper></whisper>\n<emphasis></emphasis>\n<stress></stress>\n<soft></soft>\n<fast></fast>\n<slow></slow>\n<forceful></forceful>"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "PreviewAudio",
+      "pos": [
+        2135.668153877391,
+        -220.77914304172768
+      ],
+      "size": [
+        354.1833190917967,
+        99.02123754967846
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "DRAMA3_T8_ENGINE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "AUDIO"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      0,
+      "DRAMA3_T8_SESSION"
+    ],
+    [
+      5,
+      1,
+      0,
+      5,
+      0,
+      "DRAMA3_T8_ENGINE"
+    ],
+    [
+      7,
+      1,
+      0,
+      7,
+      0,
+      "DRAMA3_T8_ENGINE"
+    ],
+    [
+      8,
+      5,
+      0,
+      7,
+      1,
+      "DRAMA3_T8_SESSION"
+    ],
+    [
+      9,
+      7,
+      0,
+      8,
+      0,
+      "AUDIO"
+    ],
+    [
+      10,
+      7,
+      1,
+      9,
+      0,
+      "STRING"
+    ],
+    [
+      11,
+      2,
+      1,
+      3,
+      2,
+      "STRING"
+    ],
+    [
+      12,
+      2,
+      4,
+      3,
+      3,
+      "STRING"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "DRAMA3_T8_REFERENCES"
+    ],
+    [
+      6,
+      4,
+      0,
+      5,
+      1,
+      "DRAMA3_T8_SESSION"
+    ],
+    [
+      13,
+      7,
+      0,
+      13,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9090909090909091,
+      "offset": [
+        -65.85655783767469,
+        564.2608288327435
+      ]
+    },
+    "linkPresentation": {
+      "1": {
+        "hidden": true
+      },
+      "5": {
+        "hidden": true
+      },
+      "7": {
+        "hidden": true
+      }
+    },
+    "frontendVersion": "1.61.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

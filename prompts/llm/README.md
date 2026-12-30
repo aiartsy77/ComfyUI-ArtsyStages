@@ -1,5 +1,13 @@
 # LLM system prompts
 
-This folder will hold system prompts for language models that help with a specific task, such as filling MiniMax H3 templates from character cards and reference lists.
+System prompts for language models that help with a specific task.
 
-No system prompts are stored here yet. MiniMax H3 video templates are in `../comfyui/minimax_h3/`.
+## Files
+
+| File | Use |
+| --- | --- |
+| `minimax_h3_image_t2i.md` | Conversational assistant that writes MiniMax H3 Image text-to-image prompts |
+
+Paste the whole instruction into the LLM as the system or first message. The assistant opens by asking what kind of image to generate, then writes a complete English prompt once the brief is clear.
+
+MiniMax H3 video templates are in `../comfyui/minimax_h3/`.

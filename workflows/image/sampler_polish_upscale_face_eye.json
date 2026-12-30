@@ -1,8 +1,8 @@
 {
   "id": "7a80415a-105b-4002-9432-d3610c881141",
   "revision": 0,
-  "last_node_id": 548,
-  "last_link_id": 816,
+  "last_node_id": 554,
+  "last_link_id": 821,
   "nodes": [
     {
       "id": 1,
@@ -46,16 +46,16 @@
         }
       ],
       "widgets_values": [
-        "OPENPOSE_POSE_FULL_08",
+        "WALKING",
         "FRONT_COWBOY_SHOT",
-        "RANDOM_CALM_SEDUCTIVE_SMILE",
+        "SMILE_CLOSED",
         "",
         ""
       ],
       "widgets_values_named": {
-        "pose": "OPENPOSE_POSE_FULL_08",
+        "pose": "WALKING",
         "perspective": "FRONT_COWBOY_SHOT",
-        "expression": "RANDOM_CALM_SEDUCTIVE_SMILE",
+        "expression": "SMILE_CLOSED",
         "extra": "",
         "scene_compose": ""
       },
@@ -76,7 +76,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 248,
+      "order": 246,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -239,7 +239,7 @@
         340
       ],
       "flags": {},
-      "order": 303,
+      "order": 301,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -305,7 +305,7 @@
         220
       ],
       "flags": {},
-      "order": 373,
+      "order": 370,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -421,7 +421,7 @@
       ],
       "size": [
         399.99999999999994,
-        120
+        162
       ],
       "flags": {},
       "order": 3,
@@ -465,14 +465,14 @@
         }
       ],
       "widgets_values": [
-        "[{\"id\":\"Yuusha-hime_Miria\",\"weight\":1}]",
+        "[{\"id\":\"3D_CGI_Blender\",\"weight\":1}]",
         false,
         1,
         "",
         ""
       ],
       "widgets_values_named": {
-        "selection": "[{\"id\":\"Yuusha-hime_Miria\",\"weight\":1}]",
+        "selection": "[{\"id\":\"3D_CGI_Blender\",\"weight\":1}]",
         "override_style_weight": false,
         "style_weight": 1,
         "style_weight_slider": "",
@@ -493,7 +493,7 @@
         320
       ],
       "flags": {},
-      "order": 296,
+      "order": 294,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -563,7 +563,6 @@
           "type": "PROMPT_PARTS",
           "slot_index": 0,
           "links": [
-            2,
             142
           ]
         },
@@ -592,7 +591,6 @@
           "links": []
         }
       ],
-      "title": "Base Prompt Parts",
       "widgets_values": [
         "",
         "",
@@ -656,91 +654,6 @@
       "bgcolor": "#3f5159"
     },
     {
-      "id": 9,
-      "type": "ArtsyStages_FillStagePrompts",
-      "pos": [
-        4191.183538308823,
-        -831.5593802504341
-      ],
-      "size": [
-        320,
-        150
-      ],
-      "flags": {},
-      "order": 354,
-      "mode": 0,
-      "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
-        "ver": "577e87957d6904adbad9375caeb44fce7abaebf4",
-        "Node name for S&R": "ArtsyStages_FillStagePrompts",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "image_card",
-          "type": "BASE_PROMPT_CARD",
-          "link": 192
-        },
-        {
-          "name": "face_card",
-          "shape": 7,
-          "type": "BASE_PROMPT_CARD",
-          "link": 193
-        },
-        {
-          "name": "parts",
-          "shape": 7,
-          "type": "PROMPT_PARTS",
-          "link": 2
-        },
-        {
-          "name": "scene",
-          "shape": 7,
-          "type": "SCENE",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "image_prompt",
-          "type": "STRING",
-          "slot_index": 0,
-          "links": []
-        },
-        {
-          "name": "face_prompt",
-          "type": "STRING",
-          "slot_index": 1,
-          "links": []
-        },
-        {
-          "name": "image_missing",
-          "type": "STRING",
-          "slot_index": 2,
-          "links": []
-        },
-        {
-          "name": "face_missing",
-          "type": "STRING",
-          "slot_index": 3,
-          "links": []
-        },
-        {
-          "name": "parts",
-          "type": "PROMPT_PARTS",
-          "slot_index": 4,
-          "links": []
-        }
-      ],
-      "title": "Base Stage Prompts",
-      "color": "#232",
-      "bgcolor": "#353"
-    },
-    {
       "id": 11,
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
@@ -752,7 +665,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 426,
+      "order": 424,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -838,7 +751,7 @@
         160
       ],
       "flags": {},
-      "order": 446,
+      "order": 444,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -899,7 +812,7 @@
         140
       ],
       "flags": {},
-      "order": 447,
+      "order": 445,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -960,7 +873,7 @@
         110
       ],
       "flags": {},
-      "order": 270,
+      "order": 268,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1026,7 +939,7 @@
         262
       ],
       "flags": {},
-      "order": 471,
+      "order": 469,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1127,7 +1040,7 @@
         50
       ],
       "flags": {},
-      "order": 477,
+      "order": 475,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1249,11 +1162,11 @@
         }
       ],
       "widgets_values": [
-        50495139956532,
+        50495139956539,
         "fixed"
       ],
       "widgets_values_named": {
-        "seed": 50495139956532,
+        "seed": 50495139956539,
         "control_after_generate": "fixed"
       },
       "color": "#222",
@@ -1410,7 +1323,7 @@
         210
       ],
       "flags": {},
-      "order": 297,
+      "order": 295,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1536,7 +1449,7 @@
         300
       ],
       "flags": {},
-      "order": 360,
+      "order": 357,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1629,7 +1542,8 @@
           "type": "STRING",
           "slot_index": 3,
           "links": [
-            13
+            13,
+            820
           ]
         },
         {
@@ -1665,7 +1579,7 @@
         120
       ],
       "flags": {},
-      "order": 398,
+      "order": 395,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1741,7 +1655,7 @@
         100
       ],
       "flags": {},
-      "order": 356,
+      "order": 353,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2028,7 +1942,7 @@
       "title": "Face Settings",
       "widgets_values": [
         "face",
-        true,
+        false,
         0.7,
         "",
         false,
@@ -2047,7 +1961,7 @@
         "",
         false,
         3,
-        true,
+        false,
         "[]",
         "",
         false,
@@ -2056,7 +1970,7 @@
       ],
       "widgets_values_named": {
         "stage": "face",
-        "override_char_weight": true,
+        "override_char_weight": false,
         "char_weight": 0.7,
         "char_weight_slider": "",
         "override_clothing_weight": false,
@@ -2075,7 +1989,7 @@
         "style_prompt_picker": "",
         "override_cfg": false,
         "cfg": 3,
-        "override_style": true,
+        "override_style": false,
         "style_selection": "[]",
         "style_selection_selector": "",
         "override_style_weight": false,
@@ -2192,7 +2106,7 @@
         380
       ],
       "flags": {},
-      "order": 266,
+      "order": 264,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2338,10 +2252,10 @@
       ],
       "title": "Final Upscale Toggle",
       "widgets_values": [
-        true
+        false
       ],
       "widgets_values_named": {
-        "enabled": true
+        "enabled": false
       },
       "color": "#323",
       "bgcolor": "#535"
@@ -2358,7 +2272,7 @@
         210
       ],
       "flags": {},
-      "order": 298,
+      "order": 296,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2481,7 +2395,7 @@
         300
       ],
       "flags": {},
-      "order": 362,
+      "order": 359,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2609,7 +2523,7 @@
         120
       ],
       "flags": {},
-      "order": 401,
+      "order": 399,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2684,7 +2598,7 @@
         100
       ],
       "flags": {},
-      "order": 361,
+      "order": 358,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2754,7 +2668,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 427,
+      "order": 425,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2840,7 +2754,7 @@
         160
       ],
       "flags": {},
-      "order": 449,
+      "order": 447,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2901,7 +2815,7 @@
         140
       ],
       "flags": {},
-      "order": 450,
+      "order": 448,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2962,7 +2876,7 @@
         594
       ],
       "flags": {},
-      "order": 465,
+      "order": 463,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -3111,7 +3025,7 @@
         210
       ],
       "flags": {},
-      "order": 301,
+      "order": 299,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3237,7 +3151,7 @@
         300
       ],
       "flags": {},
-      "order": 371,
+      "order": 368,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3367,7 +3281,7 @@
         100
       ],
       "flags": {},
-      "order": 367,
+      "order": 364,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3437,7 +3351,7 @@
         149.99641275135173
       ],
       "flags": {},
-      "order": 432,
+      "order": 430,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3523,7 +3437,7 @@
         99.99999999999983
       ],
       "flags": {},
-      "order": 458,
+      "order": 456,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3584,7 +3498,7 @@
         88
       ],
       "flags": {},
-      "order": 459,
+      "order": 457,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3690,7 +3604,7 @@
         638
       ],
       "flags": {},
-      "order": 468,
+      "order": 466,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -3853,7 +3767,7 @@
         210
       ],
       "flags": {},
-      "order": 300,
+      "order": 298,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3976,7 +3890,7 @@
         300
       ],
       "flags": {},
-      "order": 366,
+      "order": 363,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4104,7 +4018,7 @@
         120
       ],
       "flags": {},
-      "order": 405,
+      "order": 403,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4179,7 +4093,7 @@
         100
       ],
       "flags": {},
-      "order": 365,
+      "order": 362,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4249,7 +4163,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 430,
+      "order": 428,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4335,7 +4249,7 @@
         160
       ],
       "flags": {},
-      "order": 455,
+      "order": 453,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4396,7 +4310,7 @@
         140
       ],
       "flags": {},
-      "order": 456,
+      "order": 454,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -4457,7 +4371,7 @@
         594
       ],
       "flags": {},
-      "order": 467,
+      "order": 465,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
@@ -4606,7 +4520,7 @@
         210
       ],
       "flags": {},
-      "order": 299,
+      "order": 297,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4729,7 +4643,7 @@
         300
       ],
       "flags": {},
-      "order": 364,
+      "order": 361,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4857,7 +4771,7 @@
         120
       ],
       "flags": {},
-      "order": 403,
+      "order": 401,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4933,7 +4847,7 @@
         100
       ],
       "flags": {},
-      "order": 363,
+      "order": 360,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5003,7 +4917,7 @@
         149.99641275135173
       ],
       "flags": {},
-      "order": 429,
+      "order": 427,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -5090,7 +5004,7 @@
         160
       ],
       "flags": {},
-      "order": 452,
+      "order": 450,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5151,7 +5065,7 @@
         140
       ],
       "flags": {},
-      "order": 453,
+      "order": 451,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5310,7 +5224,7 @@
         960
       ],
       "flags": {},
-      "order": 466,
+      "order": 464,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-impact-pack",
@@ -5527,7 +5441,7 @@
         100
       ],
       "flags": {},
-      "order": 249,
+      "order": 247,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5597,7 +5511,7 @@
         149.9963990881705
       ],
       "flags": {},
-      "order": 306,
+      "order": 304,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -5682,7 +5596,7 @@
         160
       ],
       "flags": {},
-      "order": 374,
+      "order": 371,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5743,7 +5657,7 @@
         140
       ],
       "flags": {},
-      "order": 375,
+      "order": 372,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -5902,7 +5816,7 @@
         960
       ],
       "flags": {},
-      "order": 413,
+      "order": 411,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-impact-pack",
@@ -6121,7 +6035,7 @@
       ],
       "flags": {},
       "order": 19,
-      "mode": 0,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -6165,8 +6079,8 @@
         60
       ],
       "flags": {},
-      "order": 250,
-      "mode": 0,
+      "order": 248,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -6215,8 +6129,8 @@
         140
       ],
       "flags": {},
-      "order": 307,
-      "mode": 0,
+      "order": 305,
+      "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.49.3",
@@ -6272,7 +6186,7 @@
         757.316650390625
       ],
       "flags": {},
-      "order": 251,
+      "order": 249,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6341,7 +6255,7 @@
         757.3120541605274
       ],
       "flags": {},
-      "order": 309,
+      "order": 307,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6410,7 +6324,7 @@
         754.316650390625
       ],
       "flags": {},
-      "order": 378,
+      "order": 375,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6479,7 +6393,7 @@
         757.3120541605275
       ],
       "flags": {},
-      "order": 415,
+      "order": 413,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6548,7 +6462,7 @@
         754.3166503906249
       ],
       "flags": {},
-      "order": 436,
+      "order": 434,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6617,7 +6531,7 @@
         754.3120541605277
       ],
       "flags": {},
-      "order": 462,
+      "order": 460,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6686,8 +6600,8 @@
         754.3166503906249
       ],
       "flags": {},
-      "order": 470,
-      "mode": 0,
+      "order": 468,
+      "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "577e87957d6904adbad9375caeb44fce7abaebf4",
@@ -6754,7 +6668,7 @@
         220
       ],
       "flags": {},
-      "order": 476,
+      "order": 474,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -6829,7 +6743,7 @@
         870
       ],
       "flags": {},
-      "order": 319,
+      "order": 317,
       "mode": 0,
       "properties": {
         "controls": [
@@ -6878,7 +6792,7 @@
           {
             "key": "Final upscale",
             "label": "Final upscale",
-            "enabled": true,
+            "enabled": false,
             "disableMode": "bypass",
             "invert": false
           }
@@ -6955,7 +6869,7 @@
         280
       ],
       "flags": {},
-      "order": 464,
+      "order": 462,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -7047,7 +6961,7 @@
         520
       ],
       "flags": {},
-      "order": 302,
+      "order": 300,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -7212,7 +7126,7 @@
         180
       ],
       "flags": {},
-      "order": 372,
+      "order": 369,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -7288,7 +7202,7 @@
         870
       ],
       "flags": {},
-      "order": 263,
+      "order": 261,
       "mode": 0,
       "properties": {
         "controls": [
@@ -7337,7 +7251,7 @@
           {
             "key": "110",
             "label": "110: Review Final Upscale",
-            "enabled": true,
+            "enabled": false,
             "disableMode": "bypass",
             "invert": false
           }
@@ -7417,7 +7331,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 245,
+      "order": 243,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7465,7 +7379,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 243,
+      "order": 241,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7513,7 +7427,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 244,
+      "order": 242,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7561,7 +7475,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 310,
+      "order": 308,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7609,7 +7523,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 246,
+      "order": 244,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7657,7 +7571,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 241,
+      "order": 239,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7705,7 +7619,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 242,
+      "order": 240,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7753,7 +7667,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 355,
+      "order": 352,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7801,7 +7715,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 327,
+      "order": 325,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7849,7 +7763,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 304,
+      "order": 302,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7897,7 +7811,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 433,
+      "order": 431,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7945,7 +7859,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 311,
+      "order": 309,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -7993,7 +7907,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 313,
+      "order": 311,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8041,7 +7955,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 357,
+      "order": 354,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8089,7 +8003,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 358,
+      "order": 355,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8137,7 +8051,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 359,
+      "order": 356,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8185,7 +8099,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 399,
+      "order": 396,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8233,7 +8147,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 314,
+      "order": 312,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8281,7 +8195,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 316,
+      "order": 314,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8329,7 +8243,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 324,
+      "order": 322,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8377,7 +8291,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 368,
+      "order": 365,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8425,7 +8339,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 369,
+      "order": 366,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8473,7 +8387,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 370,
+      "order": 367,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8521,7 +8435,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 407,
+      "order": 405,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8569,7 +8483,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 325,
+      "order": 323,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8617,7 +8531,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 321,
+      "order": 319,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8665,7 +8579,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 330,
+      "order": 328,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8713,7 +8627,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 331,
+      "order": 329,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8761,7 +8675,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 332,
+      "order": 330,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8809,7 +8723,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 308,
+      "order": 306,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8857,7 +8771,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 377,
+      "order": 374,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8905,7 +8819,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 414,
+      "order": 412,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -8953,7 +8867,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 435,
+      "order": 433,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9001,7 +8915,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 461,
+      "order": 459,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9049,7 +8963,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 469,
+      "order": 467,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9097,7 +9011,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 305,
+      "order": 303,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9145,7 +9059,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 412,
+      "order": 410,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9193,7 +9107,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 264,
+      "order": 262,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9241,7 +9155,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 247,
+      "order": 245,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9289,7 +9203,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 265,
+      "order": 263,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9337,7 +9251,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 312,
+      "order": 310,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9385,7 +9299,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 315,
+      "order": 313,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9433,7 +9347,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 317,
+      "order": 315,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9481,7 +9395,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 318,
+      "order": 316,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9529,7 +9443,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 326,
+      "order": 324,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9577,7 +9491,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 322,
+      "order": 320,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9625,7 +9539,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 323,
+      "order": 321,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9673,7 +9587,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 328,
+      "order": 326,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9721,7 +9635,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 329,
+      "order": 327,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9769,7 +9683,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 480,
+      "order": 478,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9817,7 +9731,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 472,
+      "order": 470,
       "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9865,7 +9779,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 478,
+      "order": 476,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9913,7 +9827,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 474,
+      "order": 472,
       "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -9961,7 +9875,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 473,
+      "order": 471,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -10009,7 +9923,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 434,
+      "order": 432,
       "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -10057,8 +9971,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 376,
-      "mode": 0,
+      "order": 373,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "SetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -10135,92 +10049,6 @@
       }
     },
     {
-      "id": 174,
-      "type": "GetNode",
-      "pos": [
-        3495.2587236835566,
-        -803.5593802504341
-      ],
-      "size": [
-        214,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 21,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "BASE_PROMPT_CARD",
-          "type": "BASE_PROMPT_CARD",
-          "links": [
-            192
-          ]
-        }
-      ],
-      "title": "Get_image_base_prompt",
-      "widgets_values": [
-        "image_base_prompt"
-      ],
-      "widgets_values_named": {
-        "Constant": "image_base_prompt"
-      }
-    },
-    {
-      "id": 175,
-      "type": "GetNode",
-      "pos": [
-        3494.175380177697,
-        -719.5593802504341
-      ],
-      "size": [
-        214,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 22,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "BASE_PROMPT_CARD",
-          "type": "BASE_PROMPT_CARD",
-          "links": [
-            193
-          ]
-        }
-      ],
-      "title": "Get_face_base_prompt",
-      "widgets_values": [
-        "face_base_prompt"
-      ],
-      "widgets_values_named": {
-        "Constant": "face_base_prompt"
-      }
-    },
-    {
       "id": 176,
       "type": "GetNode",
       "pos": [
@@ -10234,7 +10062,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 23,
+      "order": 21,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10277,7 +10105,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 24,
+      "order": 22,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10320,7 +10148,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 25,
+      "order": 23,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10363,7 +10191,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 26,
+      "order": 24,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10406,7 +10234,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 27,
+      "order": 25,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10449,7 +10277,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 28,
+      "order": 26,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10492,7 +10320,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 29,
+      "order": 27,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10535,7 +10363,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 30,
+      "order": 28,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10578,7 +10406,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 31,
+      "order": 29,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10621,7 +10449,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 32,
+      "order": 30,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10664,7 +10492,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 33,
+      "order": 31,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10707,7 +10535,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 34,
+      "order": 32,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10750,7 +10578,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 35,
+      "order": 33,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10793,7 +10621,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 36,
+      "order": 34,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10836,7 +10664,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 37,
+      "order": 35,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10879,7 +10707,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 38,
+      "order": 36,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10922,7 +10750,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 39,
+      "order": 37,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -10965,7 +10793,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 40,
+      "order": 38,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11008,7 +10836,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 41,
+      "order": 39,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11051,7 +10879,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 42,
+      "order": 40,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11094,7 +10922,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 43,
+      "order": 41,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11137,7 +10965,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 44,
+      "order": 42,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11180,7 +11008,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 45,
+      "order": 43,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11223,7 +11051,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 46,
+      "order": 44,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11266,7 +11094,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 47,
+      "order": 45,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11309,7 +11137,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 48,
+      "order": 46,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11352,7 +11180,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 49,
+      "order": 47,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11395,7 +11223,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 50,
+      "order": 48,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11438,7 +11266,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 51,
+      "order": 49,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11481,7 +11309,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 52,
+      "order": 50,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11524,7 +11352,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 53,
+      "order": 51,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11565,7 +11393,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 54,
+      "order": 52,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11608,7 +11436,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 55,
+      "order": 53,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11651,7 +11479,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 56,
+      "order": 54,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11694,7 +11522,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 57,
+      "order": 55,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11737,7 +11565,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 58,
+      "order": 56,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11780,7 +11608,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 59,
+      "order": 57,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11823,7 +11651,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 60,
+      "order": 58,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11866,7 +11694,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 61,
+      "order": 59,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11909,7 +11737,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 62,
+      "order": 60,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11952,7 +11780,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 63,
+      "order": 61,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -11995,7 +11823,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 64,
+      "order": 62,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12038,7 +11866,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 65,
+      "order": 63,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12081,7 +11909,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 66,
+      "order": 64,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12124,7 +11952,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 67,
+      "order": 65,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12167,7 +11995,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 68,
+      "order": 66,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12210,7 +12038,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 69,
+      "order": 67,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12253,7 +12081,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 70,
+      "order": 68,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12296,7 +12124,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 71,
+      "order": 69,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12339,7 +12167,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 72,
+      "order": 70,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12382,7 +12210,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 73,
+      "order": 71,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12425,7 +12253,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 74,
+      "order": 72,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12468,7 +12296,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 75,
+      "order": 73,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12511,7 +12339,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 76,
+      "order": 74,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12554,7 +12382,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 77,
+      "order": 75,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12597,7 +12425,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 78,
+      "order": 76,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12642,7 +12470,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 79,
+      "order": 77,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12686,7 +12514,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 80,
+      "order": 78,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12729,7 +12557,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 81,
+      "order": 79,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12772,8 +12600,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 82,
-      "mode": 0,
+      "order": 80,
+      "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
         "aux_id": "kijai/ComfyUI-KJNodes",
@@ -12815,7 +12643,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 83,
+      "order": 81,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12858,7 +12686,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 84,
+      "order": 82,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12901,7 +12729,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 85,
+      "order": 83,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12944,7 +12772,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 86,
+      "order": 84,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -12987,7 +12815,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 87,
+      "order": 85,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13030,7 +12858,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 88,
+      "order": 86,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13073,7 +12901,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 89,
+      "order": 87,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13116,7 +12944,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 90,
+      "order": 88,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13159,7 +12987,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 91,
+      "order": 89,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13202,7 +13030,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 92,
+      "order": 90,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13245,7 +13073,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 93,
+      "order": 91,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13288,7 +13116,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 94,
+      "order": 92,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13331,7 +13159,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 95,
+      "order": 93,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13374,7 +13202,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 96,
+      "order": 94,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13417,7 +13245,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 97,
+      "order": 95,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13460,7 +13288,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 98,
+      "order": 96,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13503,7 +13331,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 99,
+      "order": 97,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13546,7 +13374,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 100,
+      "order": 98,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13589,7 +13417,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 101,
+      "order": 99,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13632,7 +13460,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 102,
+      "order": 100,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13675,7 +13503,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 103,
+      "order": 101,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13718,7 +13546,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 104,
+      "order": 102,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13761,7 +13589,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 105,
+      "order": 103,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13804,7 +13632,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 106,
+      "order": 104,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13847,7 +13675,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 107,
+      "order": 105,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13890,7 +13718,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 108,
+      "order": 106,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13933,7 +13761,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 109,
+      "order": 107,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -13976,7 +13804,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 110,
+      "order": 108,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14019,7 +13847,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 111,
+      "order": 109,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14062,7 +13890,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 112,
+      "order": 110,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14105,7 +13933,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 113,
+      "order": 111,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14148,7 +13976,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 114,
+      "order": 112,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14191,7 +14019,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 115,
+      "order": 113,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14234,7 +14062,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 116,
+      "order": 114,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14277,7 +14105,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 117,
+      "order": 115,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14320,7 +14148,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 118,
+      "order": 116,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14363,7 +14191,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 119,
+      "order": 117,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14406,7 +14234,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 120,
+      "order": 118,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14449,7 +14277,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 121,
+      "order": 119,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14492,7 +14320,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 122,
+      "order": 120,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14535,7 +14363,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 123,
+      "order": 121,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14578,7 +14406,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 124,
+      "order": 122,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -14619,7 +14447,7 @@
         280
       ],
       "flags": {},
-      "order": 411,
+      "order": 409,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -14704,7 +14532,7 @@
         102
       ],
       "flags": {},
-      "order": 125,
+      "order": 123,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -14761,7 +14589,7 @@
         102
       ],
       "flags": {},
-      "order": 126,
+      "order": 124,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -14819,7 +14647,7 @@
         146
       ],
       "flags": {},
-      "order": 127,
+      "order": 125,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -14890,7 +14718,7 @@
         102
       ],
       "flags": {},
-      "order": 128,
+      "order": 126,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -14927,11 +14755,11 @@
       "title": "Face Control",
       "widgets_values": [
         true,
-        "very_strong"
+        "strong"
       ],
       "widgets_values_named": {
         "enabled": true,
-        "strength": "very_strong"
+        "strength": "strong"
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -14948,7 +14776,7 @@
         102
       ],
       "flags": {},
-      "order": 129,
+      "order": 127,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15006,7 +14834,7 @@
         110
       ],
       "flags": {},
-      "order": 252,
+      "order": 250,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15077,7 +14905,7 @@
         110
       ],
       "flags": {},
-      "order": 253,
+      "order": 251,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15148,7 +14976,7 @@
         110
       ],
       "flags": {},
-      "order": 254,
+      "order": 252,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15219,7 +15047,7 @@
         110
       ],
       "flags": {},
-      "order": 256,
+      "order": 254,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15290,7 +15118,7 @@
         110
       ],
       "flags": {},
-      "order": 258,
+      "order": 256,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15361,7 +15189,7 @@
         90
       ],
       "flags": {},
-      "order": 130,
+      "order": 128,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15386,11 +15214,11 @@
       ],
       "title": "Style Prompt",
       "widgets_values": [
-        "anime.yaml",
+        "fake3d.yaml",
         ""
       ],
       "widgets_values_named": {
-        "card": "anime.yaml",
+        "card": "fake3d.yaml",
         "card_picker": ""
       },
       "color": "#222",
@@ -15410,7 +15238,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 259,
+      "order": 257,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15456,7 +15284,7 @@
         300
       ],
       "flags": {},
-      "order": 131,
+      "order": 129,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15504,7 +15332,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 132,
+      "order": 130,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15553,7 +15381,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 133,
+      "order": 131,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15602,7 +15430,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 134,
+      "order": 132,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -15643,7 +15471,7 @@
         150
       ],
       "flags": {},
-      "order": 262,
+      "order": 260,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15710,7 +15538,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 135,
+      "order": 133,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -15751,7 +15579,7 @@
         150
       ],
       "flags": {},
-      "order": 261,
+      "order": 259,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15818,7 +15646,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 260,
+      "order": 258,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -15866,7 +15694,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 136,
+      "order": 134,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -15907,7 +15735,7 @@
         102
       ],
       "flags": {},
-      "order": 137,
+      "order": 135,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -15966,7 +15794,7 @@
         298
       ],
       "flags": {},
-      "order": 138,
+      "order": 136,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -16046,7 +15874,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 267,
+      "order": 265,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16094,7 +15922,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 268,
+      "order": 266,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16142,7 +15970,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 139,
+      "order": 137,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16185,7 +16013,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 140,
+      "order": 138,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16228,7 +16056,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 141,
+      "order": 139,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16271,7 +16099,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 142,
+      "order": 140,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16314,7 +16142,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 143,
+      "order": 141,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16357,7 +16185,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 144,
+      "order": 142,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16398,7 +16226,7 @@
         150
       ],
       "flags": {},
-      "order": 271,
+      "order": 269,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -16486,7 +16314,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 145,
+      "order": 143,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16529,7 +16357,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 146,
+      "order": 144,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16570,7 +16398,7 @@
         150
       ],
       "flags": {},
-      "order": 379,
+      "order": 376,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -16650,7 +16478,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 269,
+      "order": 267,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -16700,7 +16528,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 147,
+      "order": 145,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16746,7 +16574,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 148,
+      "order": 146,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -16790,7 +16618,7 @@
         46
       ],
       "flags": {},
-      "order": 272,
+      "order": 270,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16848,7 +16676,7 @@
         26
       ],
       "flags": {},
-      "order": 333,
+      "order": 331,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16901,7 +16729,7 @@
         26
       ],
       "flags": {},
-      "order": 334,
+      "order": 332,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -16954,7 +16782,7 @@
         46
       ],
       "flags": {},
-      "order": 273,
+      "order": 271,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-logicutils",
@@ -17012,7 +16840,7 @@
         461.193937309897
       ],
       "flags": {},
-      "order": 275,
+      "order": 273,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17053,10 +16881,10 @@
       ],
       "title": "Show Prompt Upscale",
       "widgets_values": [
-        "embedding:lazypos\nanime style, clean lineart, vibrant colors, detailed eyes, style-lora\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nbrown eyes\nperfect smooth skin, large eyelashes, dark skinned female, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nblack hair, straight hair, medium hair, beautifully styled hair, gold necklace\npink top, off shoulder, short sleeves, midriff, gold wrist band, white shorts, tiny shorts, cutoff shorts, covered nipples, navel\nwhite heels, platform heels, pink ankle warmers\nfrom front, full body, posing, sexy pose\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nnaga, nikke_naga\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, tanned skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nbrown hair, long hair, side ponytail, hair over one eye, bangs, hair ornament, hair ribbon, purple ribbon, purple scrunchie, bow\nschool uniform, white shirt, collared shirt, short sleeves, black choker, bracelet, scrunchie, jewelry, shirt tucked in, wrist scrunchie, blue skirt, pleated skirt, miniskirt, thigh strap, white socks, loose socks, necktie, blue necktie, breast pocket, bra visible through clothes\nlarge breasts\nwalking\nschool hallway, indoors, fluorescent lights, lockers"
       ],
       "widgets_values_named": {
-        "text_0": "embedding:lazypos\nanime style, clean lineart, vibrant colors, detailed eyes, style-lora\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nbrown eyes\nperfect smooth skin, large eyelashes, dark skinned female, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nblack hair, straight hair, medium hair, beautifully styled hair, gold necklace\npink top, off shoulder, short sleeves, midriff, gold wrist band, white shorts, tiny shorts, cutoff shorts, covered nipples, navel\nwhite heels, platform heels, pink ankle warmers\nfrom front, full body, posing, sexy pose\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "text_0": "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nnaga, nikke_naga\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, tanned skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nbrown hair, long hair, side ponytail, hair over one eye, bangs, hair ornament, hair ribbon, purple ribbon, purple scrunchie, bow\nschool uniform, white shirt, collared shirt, short sleeves, black choker, bracelet, scrunchie, jewelry, shirt tucked in, wrist scrunchie, blue skirt, pleated skirt, miniskirt, thigh strap, white socks, loose socks, necktie, blue necktie, breast pocket, bra visible through clothes\nlarge breasts\nwalking\nschool hallway, indoors, fluorescent lights, lockers"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -17075,7 +16903,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 425,
+      "order": 423,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17123,7 +16951,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 149,
+      "order": 147,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -17168,7 +16996,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 431,
+      "order": 429,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17216,7 +17044,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 150,
+      "order": 148,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -17259,7 +17087,7 @@
         458.3776156696508
       ],
       "flags": {},
-      "order": 274,
+      "order": 272,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17300,10 +17128,10 @@
       ],
       "title": "Show Prompt Base",
       "widgets_values": [
-        "embedding:lazypos\nanime style, clean lineart, vibrant colors, detailed eyes, style-lora\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nbrown eyes\nperfect smooth skin, large eyelashes, dark skinned female, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nblack hair, straight hair, medium hair, beautifully styled hair, gold necklace\npink top, off shoulder, short sleeves, midriff, gold wrist band, white shorts, tiny shorts, cutoff shorts, covered nipples, navel\nwhite heels, platform heels, pink ankle warmers\nfrom front, full body, posing, sexy pose\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nnaga, nikke_naga\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, tanned skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nbrown hair, long hair, side ponytail, hair over one eye, bangs, hair ornament, hair ribbon, purple ribbon, purple scrunchie, bow\nschool uniform, white shirt, collared shirt, short sleeves, black choker, bracelet, scrunchie, jewelry, shirt tucked in, wrist scrunchie, blue skirt, pleated skirt, miniskirt, thigh strap, white socks, loose socks, necktie, blue necktie, breast pocket, bra visible through clothes\nlarge breasts\nwalking\nschool hallway, indoors, fluorescent lights, lockers"
       ],
       "widgets_values_named": {
-        "text_0": "embedding:lazypos\nanime style, clean lineart, vibrant colors, detailed eyes, style-lora\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nIori\nbrown eyes\nperfect smooth skin, large eyelashes, dark skinned female, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nblack hair, straight hair, medium hair, beautifully styled hair, gold necklace\npink top, off shoulder, short sleeves, midriff, gold wrist band, white shorts, tiny shorts, cutoff shorts, covered nipples, navel\nwhite heels, platform heels, pink ankle warmers\nfrom front, full body, posing, sexy pose\nindoors, luxury living room, double height ceiling, floor to ceiling glass, city skyline twilight, white marble floors, sunken sofa"
+        "text_0": "embedding:lazypos\nCGI, polished 3d, stylized 3D, detailed, high quality\nDisneyStudioXL\n18yo, gorgeous, extremely beautiful face, 1girl, solo\nnaga, nikke_naga\nfrontal shot, from the front, cowboy shot, hips and upper body\nbrown eyes\nperfect smooth skin, tanned skin, detailed eyes, black pupils, mascara, long eyelashes, glossy lips\nsmile, closed mouth\nbrown hair, long hair, side ponytail, hair over one eye, bangs, hair ornament, hair ribbon, purple ribbon, purple scrunchie, bow\nschool uniform, white shirt, collared shirt, short sleeves, black choker, bracelet, scrunchie, jewelry, shirt tucked in, wrist scrunchie, blue skirt, pleated skirt, miniskirt, thigh strap, white socks, loose socks, necktie, blue necktie, breast pocket, bra visible through clothes\nlarge breasts\nwalking\nschool hallway, indoors, fluorescent lights, lockers"
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -17322,7 +17150,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 151,
+      "order": 149,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -17365,8 +17193,8 @@
         120
       ],
       "flags": {},
-      "order": 240,
-      "mode": 0,
+      "order": 238,
+      "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
         "ver": "577e87957d6904adbad9375caeb44fce7abaebf4",
@@ -17436,7 +17264,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 428,
+      "order": 426,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -17484,7 +17312,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 152,
+      "order": 150,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -17527,7 +17355,7 @@
         464.10938773398357
       ],
       "flags": {},
-      "order": 276,
+      "order": 274,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -17568,10 +17396,10 @@
       ],
       "title": "Show Prompt FD",
       "widgets_values": [
-        "anime style, clean lineart, vibrant colors, detailed eyes\nDisneyStudioXL\nface of Iori, brown eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin, large eyelashes, dark skinned female\nsmile, closed mouth\nextremely beautiful"
+        "CGI, polished 3d, stylized 3D, detailed, high quality\nDisneyStudioXL\nface of naga, nikke_naga, brown eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin, tanned skin\nsmile, closed mouth\nextremely beautiful"
       ],
       "widgets_values_named": {
-        "text_0": "anime style, clean lineart, vibrant colors, detailed eyes\nDisneyStudioXL\nface of Iori, brown eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin, large eyelashes, dark skinned female\nsmile, closed mouth\nextremely beautiful"
+        "text_0": "CGI, polished 3d, stylized 3D, detailed, high quality\nDisneyStudioXL\nface of naga, nikke_naga, brown eyes\nyoung girl, gorgeous, extremely beautiful\ndetailed eyes, round iris, round pupils, black pupils, long eyelashes, mascara, glossy lips, perfect smooth skin, tanned skin\nsmile, closed mouth\nextremely beautiful"
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -17588,7 +17416,7 @@
         90
       ],
       "flags": {},
-      "order": 277,
+      "order": 275,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -17658,7 +17486,7 @@
         280.0000000000001
       ],
       "flags": {},
-      "order": 475,
+      "order": 473,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -17760,7 +17588,7 @@
         1182
       ],
       "flags": {},
-      "order": 320,
+      "order": 318,
       "mode": 0,
       "properties": {
         "controls": [
@@ -17913,7 +17741,7 @@
         140
       ],
       "flags": {},
-      "order": 278,
+      "order": 276,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -17984,7 +17812,7 @@
         110
       ],
       "flags": {},
-      "order": 153,
+      "order": 151,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18039,7 +17867,7 @@
         88
       ],
       "flags": {},
-      "order": 380,
+      "order": 377,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18096,7 +17924,7 @@
         130
       ],
       "flags": {},
-      "order": 381,
+      "order": 378,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18145,7 +17973,7 @@
         70
       ],
       "flags": {},
-      "order": 337,
+      "order": 335,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18192,7 +18020,7 @@
         490
       ],
       "flags": {},
-      "order": 416,
+      "order": 414,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18275,7 +18103,7 @@
         70
       ],
       "flags": {},
-      "order": 437,
+      "order": 435,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18322,7 +18150,7 @@
         140
       ],
       "flags": {},
-      "order": 279,
+      "order": 277,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18393,7 +18221,7 @@
         110
       ],
       "flags": {},
-      "order": 154,
+      "order": 152,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18448,7 +18276,7 @@
         140
       ],
       "flags": {},
-      "order": 382,
+      "order": 379,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18505,7 +18333,7 @@
         130
       ],
       "flags": {},
-      "order": 383,
+      "order": 380,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18554,7 +18382,7 @@
         70
       ],
       "flags": {},
-      "order": 338,
+      "order": 336,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18601,7 +18429,7 @@
         490
       ],
       "flags": {},
-      "order": 417,
+      "order": 415,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18684,7 +18512,7 @@
         70
       ],
       "flags": {},
-      "order": 438,
+      "order": 436,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18731,7 +18559,7 @@
         140
       ],
       "flags": {},
-      "order": 280,
+      "order": 278,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18802,7 +18630,7 @@
         110
       ],
       "flags": {},
-      "order": 155,
+      "order": 153,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18857,7 +18685,7 @@
         140
       ],
       "flags": {},
-      "order": 384,
+      "order": 381,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18914,7 +18742,7 @@
         130
       ],
       "flags": {},
-      "order": 385,
+      "order": 382,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -18963,7 +18791,7 @@
         70
       ],
       "flags": {},
-      "order": 339,
+      "order": 337,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19010,7 +18838,7 @@
         490
       ],
       "flags": {},
-      "order": 418,
+      "order": 416,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19093,7 +18921,7 @@
         70
       ],
       "flags": {},
-      "order": 439,
+      "order": 437,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19140,7 +18968,7 @@
         140
       ],
       "flags": {},
-      "order": 281,
+      "order": 279,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19211,7 +19039,7 @@
         110
       ],
       "flags": {},
-      "order": 156,
+      "order": 154,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19266,7 +19094,7 @@
         88
       ],
       "flags": {},
-      "order": 386,
+      "order": 383,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19323,7 +19151,7 @@
         130
       ],
       "flags": {},
-      "order": 387,
+      "order": 384,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19372,7 +19200,7 @@
         70
       ],
       "flags": {},
-      "order": 340,
+      "order": 338,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19419,7 +19247,7 @@
         490
       ],
       "flags": {},
-      "order": 419,
+      "order": 417,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19502,7 +19330,7 @@
         70
       ],
       "flags": {},
-      "order": 440,
+      "order": 438,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19549,7 +19377,7 @@
         140
       ],
       "flags": {},
-      "order": 282,
+      "order": 280,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19620,7 +19448,7 @@
         110
       ],
       "flags": {},
-      "order": 157,
+      "order": 155,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19675,7 +19503,7 @@
         140
       ],
       "flags": {},
-      "order": 388,
+      "order": 385,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19732,7 +19560,7 @@
         130
       ],
       "flags": {},
-      "order": 389,
+      "order": 386,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19781,7 +19609,7 @@
         70
       ],
       "flags": {},
-      "order": 341,
+      "order": 339,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19828,7 +19656,7 @@
         490
       ],
       "flags": {},
-      "order": 420,
+      "order": 418,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19911,7 +19739,7 @@
         70
       ],
       "flags": {},
-      "order": 441,
+      "order": 439,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -19958,7 +19786,7 @@
         130
       ],
       "flags": {},
-      "order": 283,
+      "order": 281,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20029,7 +19857,7 @@
         90
       ],
       "flags": {},
-      "order": 158,
+      "order": 156,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20072,7 +19900,7 @@
         90
       ],
       "flags": {},
-      "order": 390,
+      "order": 387,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20121,7 +19949,7 @@
         110
       ],
       "flags": {},
-      "order": 159,
+      "order": 157,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20166,7 +19994,7 @@
         70
       ],
       "flags": {},
-      "order": 160,
+      "order": 158,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20208,7 +20036,7 @@
         220
       ],
       "flags": {},
-      "order": 391,
+      "order": 388,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20314,7 +20142,7 @@
         40
       ],
       "flags": {},
-      "order": 421,
+      "order": 419,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20355,7 +20183,7 @@
         490
       ],
       "flags": {},
-      "order": 442,
+      "order": 440,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20437,7 +20265,7 @@
         60
       ],
       "flags": {},
-      "order": 463,
+      "order": 461,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -20484,7 +20312,7 @@
         280
       ],
       "flags": {},
-      "order": 255,
+      "order": 253,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -20608,7 +20436,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 161,
+      "order": 159,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20653,7 +20481,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 162,
+      "order": 160,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20698,7 +20526,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 163,
+      "order": 161,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20743,7 +20571,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 335,
+      "order": 333,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -20788,7 +20616,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 336,
+      "order": 334,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -20833,7 +20661,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 164,
+      "order": 162,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20873,7 +20701,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 165,
+      "order": 163,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20913,7 +20741,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 166,
+      "order": 164,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20953,7 +20781,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 167,
+      "order": 165,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -20993,7 +20821,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 168,
+      "order": 166,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21033,7 +20861,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 169,
+      "order": 167,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21073,7 +20901,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 170,
+      "order": 168,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21113,7 +20941,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 171,
+      "order": 169,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21153,7 +20981,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 172,
+      "order": 170,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21193,7 +21021,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 173,
+      "order": 171,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21233,7 +21061,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 174,
+      "order": 172,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21274,7 +21102,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 175,
+      "order": 173,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21315,7 +21143,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 176,
+      "order": 174,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21360,7 +21188,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 177,
+      "order": 175,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21400,7 +21228,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 178,
+      "order": 176,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21440,7 +21268,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 179,
+      "order": 177,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21480,7 +21308,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 180,
+      "order": 178,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21520,7 +21348,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 181,
+      "order": 179,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21560,7 +21388,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 182,
+      "order": 180,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21600,7 +21428,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 183,
+      "order": 181,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21645,7 +21473,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 184,
+      "order": 182,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21690,7 +21518,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 185,
+      "order": 183,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21735,7 +21563,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 186,
+      "order": 184,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21780,7 +21608,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 187,
+      "order": 185,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21825,7 +21653,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 188,
+      "order": 186,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21863,7 +21691,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 189,
+      "order": 187,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21901,7 +21729,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 190,
+      "order": 188,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21939,7 +21767,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 191,
+      "order": 189,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -21977,7 +21805,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 192,
+      "order": 190,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22015,7 +21843,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 193,
+      "order": 191,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22053,7 +21881,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 194,
+      "order": 192,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -22089,7 +21917,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 195,
+      "order": 193,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22126,7 +21954,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 196,
+      "order": 194,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22166,7 +21994,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 197,
+      "order": 195,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22203,7 +22031,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 198,
+      "order": 196,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22243,7 +22071,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 199,
+      "order": 197,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22280,7 +22108,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 200,
+      "order": 198,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22320,7 +22148,7 @@
         61.99999999999983
       ],
       "flags": {},
-      "order": 201,
+      "order": 199,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22357,7 +22185,7 @@
         130
       ],
       "flags": {},
-      "order": 202,
+      "order": 200,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22399,7 +22227,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 203,
+      "order": 201,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22436,7 +22264,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 204,
+      "order": 202,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22476,7 +22304,7 @@
         120
       ],
       "flags": {},
-      "order": 408,
+      "order": 406,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -22551,7 +22379,7 @@
         180
       ],
       "flags": {},
-      "order": 409,
+      "order": 407,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -22638,7 +22466,7 @@
         140
       ],
       "flags": {},
-      "order": 290,
+      "order": 288,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22709,7 +22537,7 @@
         110
       ],
       "flags": {},
-      "order": 205,
+      "order": 203,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22764,7 +22592,7 @@
         140
       ],
       "flags": {},
-      "order": 392,
+      "order": 389,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22821,7 +22649,7 @@
         130
       ],
       "flags": {},
-      "order": 393,
+      "order": 390,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22870,7 +22698,7 @@
         70
       ],
       "flags": {},
-      "order": 348,
+      "order": 346,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -22917,7 +22745,7 @@
         490
       ],
       "flags": {},
-      "order": 422,
+      "order": 420,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23000,7 +22828,7 @@
         70
       ],
       "flags": {},
-      "order": 443,
+      "order": 441,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23049,7 +22877,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 206,
+      "order": 204,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23089,7 +22917,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 207,
+      "order": 205,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23129,7 +22957,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 208,
+      "order": 206,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23169,7 +22997,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 209,
+      "order": 207,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23214,7 +23042,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 210,
+      "order": 208,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23250,7 +23078,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 211,
+      "order": 209,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23287,7 +23115,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 212,
+      "order": 210,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23327,7 +23155,7 @@
         140
       ],
       "flags": {},
-      "order": 292,
+      "order": 290,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23398,7 +23226,7 @@
         110.00000000000139
       ],
       "flags": {},
-      "order": 213,
+      "order": 211,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23453,7 +23281,7 @@
         88
       ],
       "flags": {},
-      "order": 394,
+      "order": 391,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23510,7 +23338,7 @@
         130
       ],
       "flags": {},
-      "order": 395,
+      "order": 392,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23559,7 +23387,7 @@
         70
       ],
       "flags": {},
-      "order": 350,
+      "order": 348,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23606,7 +23434,7 @@
         490
       ],
       "flags": {},
-      "order": 423,
+      "order": 421,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23689,7 +23517,7 @@
         70
       ],
       "flags": {},
-      "order": 444,
+      "order": 442,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23738,7 +23566,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 214,
+      "order": 212,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23778,7 +23606,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 215,
+      "order": 213,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23818,7 +23646,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 216,
+      "order": 214,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23858,7 +23686,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 217,
+      "order": 215,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23903,7 +23731,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 218,
+      "order": 216,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -23939,7 +23767,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 219,
+      "order": 217,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -23976,7 +23804,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 220,
+      "order": 218,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24016,7 +23844,7 @@
         140
       ],
       "flags": {},
-      "order": 294,
+      "order": 292,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24087,7 +23915,7 @@
         110
       ],
       "flags": {},
-      "order": 221,
+      "order": 219,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24142,7 +23970,7 @@
         140
       ],
       "flags": {},
-      "order": 396,
+      "order": 393,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24199,7 +24027,7 @@
         130
       ],
       "flags": {},
-      "order": 397,
+      "order": 394,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24248,7 +24076,7 @@
         70
       ],
       "flags": {},
-      "order": 352,
+      "order": 350,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24295,7 +24123,7 @@
         490
       ],
       "flags": {},
-      "order": 424,
+      "order": 422,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24378,7 +24206,7 @@
         70
       ],
       "flags": {},
-      "order": 445,
+      "order": 443,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24427,7 +24255,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 222,
+      "order": 220,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -24467,7 +24295,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 223,
+      "order": 221,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -24507,7 +24335,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 224,
+      "order": 222,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -24547,7 +24375,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 225,
+      "order": 223,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -24592,7 +24420,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 226,
+      "order": 224,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -24628,7 +24456,7 @@
         61.998670619734966
       ],
       "flags": {},
-      "order": 227,
+      "order": 225,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24665,7 +24493,7 @@
         114.00145869688154
       ],
       "flags": {},
-      "order": 228,
+      "order": 226,
       "mode": 4,
       "properties": {
         "cnr_id": "comfy-core",
@@ -24705,7 +24533,7 @@
         262
       ],
       "flags": {},
-      "order": 342,
+      "order": 340,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24787,7 +24615,7 @@
         262
       ],
       "flags": {},
-      "order": 343,
+      "order": 341,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24869,7 +24697,7 @@
         262
       ],
       "flags": {},
-      "order": 344,
+      "order": 342,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -24951,7 +24779,7 @@
         262
       ],
       "flags": {},
-      "order": 345,
+      "order": 343,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25033,7 +24861,7 @@
         262
       ],
       "flags": {},
-      "order": 346,
+      "order": 344,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25115,7 +24943,7 @@
         262
       ],
       "flags": {},
-      "order": 347,
+      "order": 345,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25196,7 +25024,7 @@
         262
       ],
       "flags": {},
-      "order": 349,
+      "order": 347,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25278,7 +25106,7 @@
         262
       ],
       "flags": {},
-      "order": 351,
+      "order": 349,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25360,7 +25188,7 @@
         262
       ],
       "flags": {},
-      "order": 353,
+      "order": 351,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25444,7 +25272,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 229,
+      "order": 227,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -25487,7 +25315,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 230,
+      "order": 228,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -25525,7 +25353,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 231,
+      "order": 229,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -25559,7 +25387,7 @@
       "type": "GetNode",
       "pos": [
         3494.175380177697,
-        -761.5593802504341
+        -803.5593802504341
       ],
       "size": [
         210,
@@ -25568,7 +25396,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 232,
+      "order": 230,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -25606,7 +25434,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 233,
+      "order": 231,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -25644,7 +25472,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 234,
+      "order": 232,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -25680,7 +25508,7 @@
         340
       ],
       "flags": {},
-      "order": 284,
+      "order": 282,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25768,7 +25596,7 @@
         340
       ],
       "flags": {},
-      "order": 285,
+      "order": 283,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25856,7 +25684,7 @@
         340
       ],
       "flags": {},
-      "order": 286,
+      "order": 284,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -25944,7 +25772,7 @@
         340
       ],
       "flags": {},
-      "order": 287,
+      "order": 285,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26032,7 +25860,7 @@
         340
       ],
       "flags": {},
-      "order": 288,
+      "order": 286,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26120,7 +25948,7 @@
         340
       ],
       "flags": {},
-      "order": 289,
+      "order": 287,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26208,7 +26036,7 @@
         340
       ],
       "flags": {},
-      "order": 291,
+      "order": 289,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26296,7 +26124,7 @@
         340
       ],
       "flags": {},
-      "order": 293,
+      "order": 291,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26384,7 +26212,7 @@
         340
       ],
       "flags": {},
-      "order": 295,
+      "order": 293,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -26474,7 +26302,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 235,
+      "order": 233,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -26512,7 +26340,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 236,
+      "order": 234,
       "mode": 4,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -26550,7 +26378,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 237,
+      "order": 235,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -26586,7 +26414,7 @@
         235.34574370510785
       ],
       "flags": {},
-      "order": 448,
+      "order": 446,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26610,10 +26438,10 @@
       ],
       "title": "Applied Loras - sampler",
       "widgets_values": [
-        "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Fasd800\\Yuusha-hime_Miria.safetensors@1; character:Illustrious\\characters\\moai1088\\Iori_Minase_moai.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
+        "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Kinky_Caterpillar\\3D_CGI_Blender.safetensors@1; character:Illustrious\\characters\\Oktaze\\naga-il-v1.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
       ],
       "widgets_values_named": {
-        "text_0": "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Fasd800\\Yuusha-hime_Miria.safetensors@1; character:Illustrious\\characters\\moai1088\\Iori_Minase_moai.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
+        "text_0": "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Kinky_Caterpillar\\3D_CGI_Blender.safetensors@1; character:Illustrious\\characters\\Oktaze\\naga-il-v1.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -26630,7 +26458,7 @@
         200.78677755973263
       ],
       "flags": {},
-      "order": 451,
+      "order": 449,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26674,7 +26502,7 @@
         235.35000610351562
       ],
       "flags": {},
-      "order": 460,
+      "order": 458,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26698,10 +26526,10 @@
       ],
       "title": "Applied Loras - upscale",
       "widgets_values": [
-        "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Fasd800\\Yuusha-hime_Miria.safetensors@1; character:Illustrious\\characters\\moai1088\\Iori_Minase_moai.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
+        "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Kinky_Caterpillar\\3D_CGI_Blender.safetensors@1; character:Illustrious\\characters\\Oktaze\\naga-il-v1.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
       ],
       "widgets_values_named": {
-        "text_0": "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Fasd800\\Yuusha-hime_Miria.safetensors@1; character:Illustrious\\characters\\moai1088\\Iori_Minase_moai.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
+        "text_0": "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Kinky_Caterpillar\\3D_CGI_Blender.safetensors@1; character:Illustrious\\characters\\Oktaze\\naga-il-v1.safetensors@0.5; extra:Illustrious\\slider\\Akiseki\\il_saturation_slider_d1.safetensors@-1; extra:Illustrious\\slider\\Kojimbomber\\Breasts gravity slider IXLQ5_alpha16.0_rank32_full_last.safetensors@-1"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -26718,7 +26546,7 @@
         200.78677755973263
       ],
       "flags": {},
-      "order": 457,
+      "order": 455,
       "mode": 4,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26762,7 +26590,7 @@
         242.51863470026183
       ],
       "flags": {},
-      "order": 454,
+      "order": 452,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26786,10 +26614,10 @@
       ],
       "title": "Applied Loras - FD",
       "widgets_values": [
-        "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; character:Illustrious\\characters\\moai1088\\Iori_Minase_moai.safetensors@0.7"
+        "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Kinky_Caterpillar\\3D_CGI_Blender.safetensors@1; character:Illustrious\\characters\\Oktaze\\naga-il-v1.safetensors@0.5"
       ],
       "widgets_values_named": {
-        "text_0": "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; character:Illustrious\\characters\\moai1088\\Iori_Minase_moai.safetensors@0.7"
+        "text_0": "substrate:Illustrious\\style\\DigitalPastel\\All_Disney_Princess_-_Illustrious.safetensors@0.3; substrate:Illustrious\\style\\YeiYeiArt\\DisneyStudios_style-12IL.safetensors@0.2; substrate:Illustrious\\style\\ArsMachina\\3DFairytalesIllustrious.safetensors@0.2; style:Illustrious\\style\\Kinky_Caterpillar\\3D_CGI_Blender.safetensors@1; character:Illustrious\\characters\\Oktaze\\naga-il-v1.safetensors@0.5"
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -26806,7 +26634,7 @@
         41.8053066873166
       ],
       "flags": {},
-      "order": 479,
+      "order": 477,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -26830,10 +26658,10 @@
       ],
       "title": "Save Path",
       "widgets_values": [
-        "D:/ai_galleries3/collection/iori~/steinillustrious_V173_3DMIXY_Yuusha-hime_Miria~/default/50495139956532_2N2N4_ED.png"
+        "D:/ai_galleries3/illustrious/character/naga1/steinillustrious_V173_3DMIXY_3D_CGI_Blender_1_default_50495139956539_2N2N3_nofinal.png"
       ],
       "widgets_values_named": {
-        "text_0": "D:/ai_galleries3/collection/iori~/steinillustrious_V173_3DMIXY_Yuusha-hime_Miria~/default/50495139956532_2N2N4_ED.png"
+        "text_0": "D:/ai_galleries3/illustrious/character/naga1/steinillustrious_V173_3DMIXY_3D_CGI_Blender_1_default_50495139956539_2N2N3_nofinal.png"
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -26850,7 +26678,7 @@
         662
       ],
       "flags": {},
-      "order": 257,
+      "order": 255,
       "mode": 0,
       "properties": {
         "controls": [
@@ -26929,7 +26757,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 238,
+      "order": 236,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -26972,7 +26800,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 400,
+      "order": 397,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27043,7 +26871,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 402,
+      "order": 400,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27114,7 +26942,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 410,
+      "order": 408,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27185,7 +27013,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 406,
+      "order": 404,
       "mode": 4,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27256,7 +27084,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 404,
+      "order": 402,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27325,7 +27153,7 @@
         58
       ],
       "flags": {},
-      "order": 239,
+      "order": 237,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -27350,6 +27178,47 @@
       },
       "color": "#222",
       "bgcolor": "#000"
+    },
+    {
+      "id": 553,
+      "type": "ShowText|pysssss",
+      "pos": [
+        5650,
+        -449.58554607928886
+      ],
+      "size": [
+        379.9999999999997,
+        194.1695781881657
+      ],
+      "flags": {},
+      "order": 398,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 820
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "embedding:Smooth_Negative-neg, embedding:lazyneg\nlowres, worst quality, bad quality, bad anatomy, sketch, jpeg artifacts, signature, watermark, artist name, censored, bystander, logo, lineart, outline, red_lips, deformed eyes, blurry eyes, white pupils, droopy eyes, tarame, upside down, tan lines"
+      ],
+      "widgets_values_named": {
+        "text_undefined": "embedding:Smooth_Negative-neg, embedding:lazyneg\nlowres, worst quality, bad quality, bad anatomy, sketch, jpeg artifacts, signature, watermark, artist name, censored, bystander, logo, lineart, outline, red_lips, deformed eyes, blurry eyes, white pupils, droopy eyes, tarame, upside down, tan lines"
+      }
     }
   ],
   "links": [
@@ -27360,14 +27229,6 @@
       2,
       1,
       "SCENE_SELECTION"
-    ],
-    [
-      2,
-      7,
-      0,
-      9,
-      2,
-      "PROMPT_PARTS"
     ],
     [
       6,
@@ -28520,22 +28381,6 @@
       2,
       0,
       "INT"
-    ],
-    [
-      192,
-      174,
-      0,
-      9,
-      0,
-      "BASE_PROMPT_CARD"
-    ],
-    [
-      193,
-      175,
-      0,
-      9,
-      1,
-      "BASE_PROMPT_CARD"
     ],
     [
       194,
@@ -30786,6 +30631,14 @@
       "LORA_STACK"
     ],
     [
+      816,
+      548,
+      0,
+      114,
+      1,
+      "COMBO"
+    ],
+    [
       724,
       511,
       1,
@@ -32114,12 +31967,12 @@
       "STRING"
     ],
     [
-      816,
-      548,
+      820,
+      51,
+      3,
+      553,
       0,
-      114,
-      1,
-      "COMBO"
+      "STRING"
     ]
   ],
   "groups": [
@@ -32139,7 +31992,7 @@
     },
     {
       "id": 2,
-      "title": "Prompt assembly",
+      "title": "Prompt parts assembly",
       "bounding": [
         3477.8333358764658,
         -1046.9256628252876,
@@ -32451,10 +32304,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.9229599817706456,
+      "scale": 1.116781577942489,
       "offset": [
-        -375.6413932915834,
-        1279.4784884279338
+        -1662.93275526333,
+        946.5031857640024
       ]
     },
     "frontendVersion": "1.61.21",
@@ -32629,5 +32482,26 @@
       "494": 0
     }
   },
-  "version": 0.4
+  "version": 0.4,
+  "seed_widgets": {
+    "2": 0,
+    "15": 0,
+    "40": 0,
+    "66": 0,
+    "75": 1,
+    "83": 0,
+    "93": 3,
+    "100": 3,
+    "113": 0,
+    "279": 4,
+    "355": 0,
+    "362": 0,
+    "369": 0,
+    "376": 0,
+    "390": 0,
+    "399": 0,
+    "466": 0,
+    "480": 0,
+    "494": 0
+  }
 }

@@ -662,6 +662,7 @@ class FillNegativePrompt:
                 "card": ("BASE_PROMPT_CARD",),
                 "use_smooth_negative": ("BOOLEAN", {"default": False}),
                 "use_lazyneg": ("BOOLEAN", {"default": False}),
+                "custom_negative": ("STRING", {"default": "", "multiline": True}),
             },
             "optional": {
                 "character_card": ("CHARACTER_CARD",),
@@ -678,6 +679,7 @@ class FillNegativePrompt:
         card: dict[str, Any],
         use_smooth_negative: bool = False,
         use_lazyneg: bool = False,
+        custom_negative: str = "",
         character_card: dict[str, Any] | None = None,
     ) -> tuple[str, str]:
         template = _card_prompt(card, "Negative")
@@ -687,6 +689,7 @@ class FillNegativePrompt:
             use_smooth_negative=bool(use_smooth_negative),
             use_lazyneg=bool(use_lazyneg),
         )
+        negative = _join_prompt(negative, _as_text(custom_negative))
         return (negative, template)
 
 

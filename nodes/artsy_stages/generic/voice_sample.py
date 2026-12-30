@@ -175,6 +175,7 @@ class CompressMaximizeAudio:
                 "ratio": ("FLOAT", {"default": 4.0, "min": 1.0, "max": 20.0, "step": 0.5}),
                 "makeup_db": ("FLOAT", {"default": 6.0, "min": 0.0, "max": 24.0, "step": 0.5}),
                 "ceiling_db": ("FLOAT", {"default": -1.0, "min": -12.0, "max": 0.0, "step": 0.1}),
+                "release_ms": ("FLOAT", {"default": 50.0, "min": 5.0, "max": 500.0, "step": 5.0}),
             },
         }
 
@@ -191,6 +192,7 @@ class CompressMaximizeAudio:
         ratio: float = 4.0,
         makeup_db: float = 6.0,
         ceiling_db: float = -1.0,
+        release_ms: float = 50.0,
     ) -> tuple[dict]:
         if not _as_bool(enabled):
             return (audio,)
@@ -201,6 +203,7 @@ class CompressMaximizeAudio:
                 ratio=float(ratio),
                 makeup_db=float(makeup_db),
                 ceiling_db=float(ceiling_db),
+                release_ms=float(release_ms),
             ),
         )
 

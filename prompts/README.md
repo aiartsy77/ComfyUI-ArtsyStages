@@ -6,7 +6,7 @@ Reusable prompt material for ArtsyStages and related generation work.
 
 ```
 prompts/
-  llm/                         System prompts for LLM helpers (fill in later)
+  llm/                         System prompts for LLM helpers
   comfyui/
     minimax_h3/                MiniMax H3 video prompt templates
       t2va/                    Text to audio-video
@@ -28,4 +28,4 @@ prompts/
 
 ## Current focus
 
-MiniMax H3 templates live in `comfyui/minimax_h3/`. LLM helper prompts will go in `llm/` when those tasks are defined.
+MiniMax H3 video templates live in `comfyui/minimax_h3/`. LLM helper prompts live in `llm/`.

@@ -16,6 +16,7 @@ from ..shared.favorites import path_is_favorite, update_favorite_paths
 CARD_EXTENSIONS = {".yaml", ".yml"}
 FAVORITES_PATH = PACK_ROOT / "data" / "voice_card_favorites.json"
 GENDERS = ("male", "female")
+SAMPLE_KINDS = ("source", "cloned", "generated")
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
 _SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -24,6 +25,7 @@ VOICE_CARD_TEMPLATE: dict[str, Any] = {
     "character": "",
     "project": "",
     "gender": "female",
+    "sample_kind": "source",
     "audio": "",
     "transcript": "",
     "tags": [],
@@ -234,6 +236,7 @@ def summarize_voice_card(relative_path: str) -> dict[str, Any]:
         "character": path_character,
         "project": path_project,
         "gender": "",
+        "sample_kind": "source",
         "audio": "",
         "transcript": "",
         "tags": [],
@@ -252,6 +255,7 @@ def summarize_voice_card(relative_path: str) -> dict[str, Any]:
                 "character": card.get("character") or path_character,
                 "project": card.get("project") or path_project,
                 "gender": card["gender"],
+                "sample_kind": card["sample_kind"],
                 "audio": card["audio"],
                 "transcript": card["transcript"],
                 "tags": card.get("tags") or [],
@@ -303,11 +307,15 @@ def normalize_voice_card(card: dict[str, Any] | None, *, fallback_id: str = "", 
     gender = _as_text(raw.get("gender")).lower()
     if gender not in GENDERS:
         gender = "female"
+    sample_kind = _as_text(raw.get("sample_kind")).lower()
+    if sample_kind not in SAMPLE_KINDS:
+        sample_kind = "source"
     return {
         "id": ident,
         "character": character,
         "project": project,
         "gender": gender,
+        "sample_kind": sample_kind,
         "audio": _as_text(raw.get("audio")).replace("\\", "/"),
         "transcript": _as_text(raw.get("transcript")),
         "tags": _as_str_list(raw.get("tags")),
@@ -368,6 +376,7 @@ def build_voice_card_payload(
     audio_path: str,
     transcript: str,
     gender: str,
+    sample_kind: str,
     tags: str,
     notes: str = "",
 ) -> dict[str, Any]:
@@ -382,6 +391,7 @@ def build_voice_card_payload(
             "character": char,
             "project": sanitize_folder_segment(project_text, label="Project folder") if project_text else "",
             "gender": gender,
+            "sample_kind": sample_kind,
             "audio": storage_audio_path(audio_path),
             "transcript": transcript,
             "tags": merged_tags,
@@ -432,6 +442,13 @@ class SaveVoiceCard:
                     list(GENDERS),
                     {"default": "female", "tooltip": "Speaker gender for downstream voice templates."},
                 ),
+                "sample_kind": (
+                    list(SAMPLE_KINDS),
+                    {
+                        "default": "source",
+                        "tooltip": "source: recorded clip; cloned: AI voice clone; generated: other AI speech.",
+                    },
+                ),
                 "tags": (
                     "STRING",
                     {
@@ -468,6 +485,7 @@ class SaveVoiceCard:
         character: str,
         card_id: str,
         gender: str = "female",
+        sample_kind: str = "source",
         tags: str = "normal",
         overwrite: bool = False,
         project: str = "",
@@ -480,6 +498,7 @@ class SaveVoiceCard:
             audio_path=audio_path,
             transcript=transcript,
             gender=gender,
+            sample_kind=sample_kind,
             tags=tags,
             notes=notes,
         )
@@ -507,12 +526,12 @@ class SelectVoiceCard:
             },
         }
 
-    RETURN_TYPES = ("AUDIO", "STRING", "STRING", "STRING", "STRING", "STRING")
-    RETURN_NAMES = ("audio", "transcript", "gender", "character", "project", "card_path")
+    RETURN_TYPES = ("AUDIO", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING")
+    RETURN_NAMES = ("audio", "transcript", "gender", "sample_kind", "character", "project", "card_path")
     FUNCTION = "select"
     CATEGORY = "artsy_stages/audio"
 
-    def select(self, card: str, force_mono: bool = True) -> tuple[dict, str, str, str, str, str]:
+    def select(self, card: str, force_mono: bool = True) -> tuple[dict, str, str, str, str, str, str]:
         stored = card.replace("\\", "/")
         loaded = load_voice_card(stored)
         audio_path = resolve_audio_path_from_card(loaded["audio"])
@@ -523,6 +542,7 @@ class SelectVoiceCard:
             audio,
             loaded["transcript"],
             loaded["gender"],
+            loaded["sample_kind"],
             loaded.get("character") or "",
             loaded.get("project") or "",
             stored,
