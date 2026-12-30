@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "image_krea_2_face_upscale.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_krea_2_cards_face_upscale.json"
 DEFAULT_CARD = "hyphoria_krea2.yaml"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}
 LOADER_ID = 23

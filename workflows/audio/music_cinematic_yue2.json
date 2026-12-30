@@ -1,0 +1,3252 @@
+{
+  "id": "ec8e4104-b2b5-4b50-91d4-76daa51a63cf",
+  "revision": 0,
+  "last_node_id": 51,
+  "last_link_id": 44,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40.0,
+        -280.0
+      ],
+      "size": [
+        700.0,
+        220.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Instructions",
+      "widgets_values": [
+        "YuE2 cinematic score: write Style and structure tags, keep ABC planning on, then queue.\nStyle holds mood, tempo, orchestra or electronic color, and sparse or no drums.\nLyrics are section tags only. Start from [instrumental] and do not add sung words.\nInstrumental LoRA is on CLIP. Two Steps From Hell LoRAs start at 0; raise them for epic trailer color.\nGroups talk through KJ Get/Set. Mastering is optional: Normalize and Limit start disabled."
+      ],
+      "widgets_values_named": {
+        "text": "YuE2 cinematic score: write Style and structure tags, keep ABC planning on, then queue.\nStyle holds mood, tempo, orchestra or electronic color, and sparse or no drums.\nLyrics are section tags only. Start from [instrumental] and do not add sung words.\nInstrumental LoRA is on CLIP. Two Steps From Hell LoRAs start at 0; raise them for epic trailer color.\nGroups talk through KJ Get/Set. Mastering is optional: Normalize and Limit start disabled."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        50.0,
+        40.0
+      ],
+      "size": [
+        560.0,
+        220.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Style",
+      "widgets_values": [
+        "Instrumental cinematic orchestral score, slow 68 BPM, D minor. Warm strings, solo piano, low cello drones, sparse woodwinds, wide film mix. Moody and melodic, gentle development, no drums, no heavy rhythm, no singing, no choir, purely instrumental."
+      ],
+      "widgets_values_named": {
+        "value": "Instrumental cinematic orchestral score, slow 68 BPM, D minor. Warm strings, solo piano, low cello drones, sparse woodwinds, wide film mix. Moody and melodic, gentle development, no drums, no heavy rhythm, no singing, no choir, purely instrumental."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        50.0,
+        290.0
+      ],
+      "size": [
+        560.0,
+        180.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Lyrics",
+      "widgets_values": [
+        "[instrumental]\n\n[intro]\n\n[build]\n\n[climax]\n\n[outro]"
+      ],
+      "widgets_values_named": {
+        "value": "[instrumental]\n\n[intro]\n\n[build]\n\n[climax]\n\n[outro]"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveFloat",
+      "pos": [
+        50.0,
+        500.0
+      ],
+      "size": [
+        240.0,
+        80.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveFloat",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Max duration (seconds)",
+      "widgets_values": [
+        60.0
+      ],
+      "widgets_values_named": {
+        "value": 60.0
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "SeedNode",
+      "pos": [
+        320.0,
+        495.0
+      ],
+      "size": [
+        270.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "SeedNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Seed",
+      "widgets_values": [
+        0,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        50.0,
+        610.0
+      ],
+      "size": [
+        240.0,
+        80.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "ABC planning",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 7,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "style",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_style",
+      "widgets_values": [
+        "style"
+      ],
+      "widgets_values_named": {
+        "Constant": "style"
+      }
+    },
+    {
+      "id": 8,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        120.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "lyrics",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_lyrics",
+      "widgets_values": [
+        "lyrics"
+      ],
+      "widgets_values_named": {
+        "Constant": "lyrics"
+      }
+    },
+    {
+      "id": 9,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        200.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "max_duration",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "Set_max_duration",
+      "widgets_values": [
+        "max_duration"
+      ],
+      "widgets_values_named": {
+        "Constant": "max_duration"
+      }
+    },
+    {
+      "id": 10,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        280.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "seed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "Set_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 11,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        360.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "abc_planning",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "Set_abc_planning",
+      "widgets_values": [
+        "abc_planning"
+      ],
+      "widgets_values_named": {
+        "Constant": "abc_planning"
+      }
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [
+        50.0,
+        940.0
+      ],
+      "size": [
+        560.0,
+        120.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "LoRA notes",
+      "widgets_values": [
+        "Instrumental LoRA: CLIP 1.0, MODEL 0.\nOptional epic trailer: TSFH AR CLIP ~0.5, TSFH NAR MODEL ~0.375.\nLeave TSFH at 0 for moody underscore without heavy trailer drums."
+      ],
+      "widgets_values_named": {
+        "text": "Instrumental LoRA: CLIP 1.0, MODEL 0.\nOptional epic trailer: TSFH AR CLIP ~0.5, TSFH NAR MODEL ~0.375.\nLeave TSFH at 0 for moody underscore without heavy trailer drums."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        50.0,
+        1090.0
+      ],
+      "size": [
+        520.0,
+        100.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "Load YuE2",
+      "widgets_values": [
+        "audio\\yue2_3b_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "audio\\yue2_3b_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 14,
+      "type": "LoraLoader",
+      "pos": [
+        50.0,
+        1220.0
+      ],
+      "size": [
+        520.0,
+        140.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "LoraLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "Instrumental LoRA (CLIP)",
+      "widgets_values": [
+        "yue2\\ar_lora_inst_v3abc_comfyui.safetensors",
+        0.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "yue2\\ar_lora_inst_v3abc_comfyui.safetensors",
+        "strength_model": 0.0,
+        "strength_clip": 1.0
+      }
+    },
+    {
+      "id": 15,
+      "type": "LoraLoader",
+      "pos": [
+        50.0,
+        1390.0
+      ],
+      "size": [
+        520.0,
+        140.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "LoraLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "TSFH AR LoRA (optional CLIP)",
+      "widgets_values": [
+        "yue2\\yue2-steps-from-hell\\adapter-ar-195\\lora.safetensors",
+        0.0,
+        0.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "yue2\\yue2-steps-from-hell\\adapter-ar-195\\lora.safetensors",
+        "strength_model": 0.0,
+        "strength_clip": 0.0
+      }
+    },
+    {
+      "id": 16,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        50.0,
+        1560.0
+      ],
+      "size": [
+        520.0,
+        100.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "TSFH NAR LoRA (optional MODEL)",
+      "widgets_values": [
+        "yue2\\yue2-steps-from-hell\\adapter-nar-194\\lora.safetensors",
+        0.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "yue2\\yue2-steps-from-hell\\adapter-nar-194\\lora.safetensors",
+        "strength_model": 0.0
+      }
+    },
+    {
+      "id": 17,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        1090.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "model",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": []
+        }
+      ],
+      "title": "Set_model",
+      "widgets_values": [
+        "model"
+      ],
+      "widgets_values_named": {
+        "Constant": "model"
+      }
+    },
+    {
+      "id": 18,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        1170.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "clip",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": []
+        }
+      ],
+      "title": "Set_clip",
+      "widgets_values": [
+        "clip"
+      ],
+      "widgets_values_named": {
+        "Constant": "clip"
+      }
+    },
+    {
+      "id": 19,
+      "type": "SetNode",
+      "pos": [
+        660.0,
+        1250.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "vae",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": []
+        }
+      ],
+      "title": "Set_vae",
+      "widgets_values": [
+        "vae"
+      ],
+      "widgets_values_named": {
+        "Constant": "vae"
+      }
+    },
+    {
+      "id": 20,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Get_clip",
+      "widgets_values": [
+        "clip"
+      ],
+      "widgets_values_named": {
+        "Constant": "clip"
+      }
+    },
+    {
+      "id": 21,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        120.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Get_style",
+      "widgets_values": [
+        "style"
+      ],
+      "widgets_values_named": {
+        "Constant": "style"
+      }
+    },
+    {
+      "id": 22,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        200.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "Get_lyrics",
+      "widgets_values": [
+        "lyrics"
+      ],
+      "widgets_values_named": {
+        "Constant": "lyrics"
+      }
+    },
+    {
+      "id": 23,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        280.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 24,
+      "type": "YuE2GenerateABC",
+      "pos": [
+        1300.0,
+        40.0
+      ],
+      "size": [
+        420.0,
+        420.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "YuE2GenerateABC",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        },
+        {
+          "name": "style",
+          "type": "STRING",
+          "widget": {
+            "name": "style"
+          },
+          "link": 15
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "widget": {
+            "name": "lyrics"
+          },
+          "link": 16
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 17
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "max_abc_tokens",
+          "type": "INT",
+          "widget": {
+            "name": "max_abc_tokens"
+          },
+          "link": null
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temperature"
+          },
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "widget": {
+            "name": "top_p"
+          },
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "widget": {
+            "name": "top_k"
+          },
+          "link": null
+        },
+        {
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "widget": {
+            "name": "repetition_penalty"
+          },
+          "link": null
+        },
+        {
+          "name": "penalty_window",
+          "type": "INT",
+          "widget": {
+            "name": "penalty_window"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "abc",
+          "type": "STRING",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Plan ABC score",
+      "widgets_values": [
+        "",
+        "",
+        0,
+        "fixed",
+        "full",
+        8192,
+        0.7,
+        0.9,
+        30,
+        1.005,
+        100
+      ],
+      "widgets_values_named": {
+        "style": "",
+        "lyrics": "",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "mode": "full",
+        "max_abc_tokens": 8192,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100
+      }
+    },
+    {
+      "id": 25,
+      "type": "GetNode",
+      "pos": [
+        1760.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "Get_abc_planning",
+      "widgets_values": [
+        "abc_planning"
+      ],
+      "widgets_values_named": {
+        "Constant": "abc_planning"
+      }
+    },
+    {
+      "id": 26,
+      "type": "PrimitiveString",
+      "pos": [
+        1760.0,
+        120.0
+      ],
+      "size": [
+        280.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveString",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "Empty ABC",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      }
+    },
+    {
+      "id": 27,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1760.0,
+        220.0
+      ],
+      "size": [
+        280.0,
+        110.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ComfySwitchNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 18
+        },
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 19
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "ABC on/off",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 28,
+      "type": "PreviewAny",
+      "pos": [
+        1760.0,
+        360.0
+      ],
+      "size": [
+        400.0,
+        280.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAny",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "Preview ABC"
+    },
+    {
+      "id": 29,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        520.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "title": "Get_clip",
+      "widgets_values": [
+        "clip"
+      ],
+      "widgets_values_named": {
+        "Constant": "clip"
+      }
+    },
+    {
+      "id": 30,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        600.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Get_style",
+      "widgets_values": [
+        "style"
+      ],
+      "widgets_values_named": {
+        "Constant": "style"
+      }
+    },
+    {
+      "id": 31,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        680.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "Get_lyrics",
+      "widgets_values": [
+        "lyrics"
+      ],
+      "widgets_values_named": {
+        "Constant": "lyrics"
+      }
+    },
+    {
+      "id": 32,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        760.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 33,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        840.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "title": "Get_max_duration",
+      "widgets_values": [
+        "max_duration"
+      ],
+      "widgets_values_named": {
+        "Constant": "max_duration"
+      }
+    },
+    {
+      "id": 34,
+      "type": "YuE2GenerateMusic",
+      "pos": [
+        1300.0,
+        520.0
+      ],
+      "size": [
+        420.0,
+        440.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "YuE2GenerateMusic",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 22
+        },
+        {
+          "name": "style",
+          "type": "STRING",
+          "widget": {
+            "name": "style"
+          },
+          "link": 23
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "widget": {
+            "name": "lyrics"
+          },
+          "link": 24
+        },
+        {
+          "name": "abc",
+          "type": "STRING",
+          "widget": {
+            "name": "abc"
+          },
+          "link": 25
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 26
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "max_duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_duration"
+          },
+          "link": 27
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temperature"
+          },
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "widget": {
+            "name": "top_p"
+          },
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "widget": {
+            "name": "top_k"
+          },
+          "link": null
+        },
+        {
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "widget": {
+            "name": "repetition_penalty"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg_scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg_scale"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            28,
+            33
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "links": [
+            29,
+            30
+          ]
+        }
+      ],
+      "title": "Generate music tokens",
+      "widgets_values": [
+        "",
+        "",
+        "",
+        0,
+        "fixed",
+        "full",
+        60.0,
+        1.0,
+        0.95,
+        100,
+        1.2,
+        1.0
+      ],
+      "widgets_values_named": {
+        "style": "",
+        "lyrics": "",
+        "abc": "",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "mode": "full",
+        "max_duration": 60.0,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "cfg_scale": 1.0
+      }
+    },
+    {
+      "id": 35,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1760.0,
+        680.0
+      ],
+      "size": [
+        240.0,
+        40.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ConditioningZeroOut",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "title": "Zero negative"
+    },
+    {
+      "id": 36,
+      "type": "PreviewAny",
+      "pos": [
+        1760.0,
+        750.0
+      ],
+      "size": [
+        280.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAny",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Generated seconds"
+    },
+    {
+      "id": 37,
+      "type": "EmptyYuE2LatentAudio",
+      "pos": [
+        1300.0,
+        1000.0
+      ],
+      "size": [
+        280.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "EmptyYuE2LatentAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": 30
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "title": "Empty YuE2 latent",
+      "widgets_values": [
+        60.0,
+        1
+      ],
+      "widgets_values_named": {
+        "seconds": 60.0,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 38,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        1000.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "title": "Get_model",
+      "widgets_values": [
+        "model"
+      ],
+      "widgets_values_named": {
+        "Constant": "model"
+      }
+    },
+    {
+      "id": 39,
+      "type": "GetNode",
+      "pos": [
+        1040.0,
+        1080.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "title": "Get_seed",
+      "widgets_values": [
+        "seed"
+      ],
+      "widgets_values_named": {
+        "Constant": "seed"
+      }
+    },
+    {
+      "id": 40,
+      "type": "KSampler",
+      "pos": [
+        1620.0,
+        1000.0
+      ],
+      "size": [
+        320.0,
+        280.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 31
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 32
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 33
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 34
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 35
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "Sample score",
+      "widgets_values": [
+        0,
+        "fixed",
+        32,
+        1.0,
+        "dpm_2",
+        "sgm_uniform",
+        1.0
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 32,
+        "cfg": 1.0,
+        "sampler_name": "dpm_2",
+        "scheduler": "sgm_uniform",
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 41,
+      "type": "GetNode",
+      "pos": [
+        1980.0,
+        1000.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "title": "Get_vae",
+      "widgets_values": [
+        "vae"
+      ],
+      "widgets_values_named": {
+        "Constant": "vae"
+      }
+    },
+    {
+      "id": 42,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1980.0,
+        1080.0
+      ],
+      "size": [
+        240.0,
+        60.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "VAEDecodeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 36
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "title": "Decode audio"
+    },
+    {
+      "id": 43,
+      "type": "SetNode",
+      "pos": [
+        2260.0,
+        1080.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "generated_audio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Set_generated_audio",
+      "widgets_values": [
+        "generated_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "generated_audio"
+      }
+    },
+    {
+      "id": 44,
+      "type": "GetNode",
+      "pos": [
+        2620.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "title": "Get_generated_audio",
+      "widgets_values": [
+        "generated_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "generated_audio"
+      }
+    },
+    {
+      "id": 45,
+      "type": "ArtsyStages_NormalizeAudio",
+      "pos": [
+        2880.0,
+        40.0
+      ],
+      "size": [
+        300.0,
+        180.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_NormalizeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            40
+          ]
+        },
+        {
+          "name": "applied_gain_db",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "Normalize (optional)",
+      "widgets_values": [
+        false,
+        "peak",
+        -1.0,
+        24.0,
+        24.0
+      ],
+      "widgets_values_named": {
+        "enabled": false,
+        "mode": "peak",
+        "target_db": -1.0,
+        "max_boost_db": 24.0,
+        "max_cut_db": 24.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 46,
+      "type": "ArtsyStages_LimitAudio",
+      "pos": [
+        2880.0,
+        250.0
+      ],
+      "size": [
+        300.0,
+        130.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_LimitAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "Limit (optional)",
+      "widgets_values": [
+        false,
+        -1.0,
+        0.0
+      ],
+      "widgets_values_named": {
+        "enabled": false,
+        "ceiling_db": -1.0,
+        "lookahead_ms": 0.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 47,
+      "type": "ArtsyStages_MeasureAudioLevels",
+      "pos": [
+        2880.0,
+        410.0
+      ],
+      "size": [
+        300.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_MeasureAudioLevels",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            42
+          ]
+        },
+        {
+          "name": "peak_db",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "rms_db",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "Measure levels",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 48,
+      "type": "SetNode",
+      "pos": [
+        3220.0,
+        410.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "final_audio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Set_final_audio",
+      "widgets_values": [
+        "final_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "final_audio"
+      }
+    },
+    {
+      "id": 49,
+      "type": "GetNode",
+      "pos": [
+        2620.0,
+        620.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            43,
+            44
+          ]
+        }
+      ],
+      "title": "Get_final_audio",
+      "widgets_values": [
+        "final_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "final_audio"
+      }
+    },
+    {
+      "id": 50,
+      "type": "PreviewAudio",
+      "pos": [
+        2880.0,
+        620.0
+      ],
+      "size": [
+        320.0,
+        120.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Preview"
+    },
+    {
+      "id": 51,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        2880.0,
+        780.0
+      ],
+      "size": [
+        420.0,
+        140.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 44
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save cinematic score",
+      "widgets_values": [
+        "audio/music/cinematic_yue2",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/music/cinematic_yue2",
+        "format": "flac"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      4,
+      0,
+      9,
+      0,
+      "FLOAT"
+    ],
+    [
+      4,
+      5,
+      0,
+      10,
+      0,
+      "INT"
+    ],
+    [
+      5,
+      6,
+      0,
+      11,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      6,
+      13,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      13,
+      1,
+      14,
+      1,
+      "CLIP"
+    ],
+    [
+      8,
+      14,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      14,
+      1,
+      15,
+      1,
+      "CLIP"
+    ],
+    [
+      10,
+      15,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      16,
+      0,
+      17,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      15,
+      1,
+      18,
+      0,
+      "CLIP"
+    ],
+    [
+      13,
+      13,
+      2,
+      19,
+      0,
+      "VAE"
+    ],
+    [
+      14,
+      20,
+      0,
+      24,
+      0,
+      "CLIP"
+    ],
+    [
+      15,
+      21,
+      0,
+      24,
+      1,
+      "STRING"
+    ],
+    [
+      16,
+      22,
+      0,
+      24,
+      2,
+      "STRING"
+    ],
+    [
+      17,
+      23,
+      0,
+      24,
+      3,
+      "INT"
+    ],
+    [
+      18,
+      25,
+      0,
+      27,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      19,
+      26,
+      0,
+      27,
+      1,
+      "STRING"
+    ],
+    [
+      20,
+      24,
+      0,
+      27,
+      2,
+      "STRING"
+    ],
+    [
+      21,
+      27,
+      0,
+      28,
+      0,
+      "STRING"
+    ],
+    [
+      22,
+      29,
+      0,
+      34,
+      0,
+      "CLIP"
+    ],
+    [
+      23,
+      30,
+      0,
+      34,
+      1,
+      "STRING"
+    ],
+    [
+      24,
+      31,
+      0,
+      34,
+      2,
+      "STRING"
+    ],
+    [
+      25,
+      28,
+      0,
+      34,
+      3,
+      "STRING"
+    ],
+    [
+      26,
+      32,
+      0,
+      34,
+      4,
+      "INT"
+    ],
+    [
+      27,
+      33,
+      0,
+      34,
+      6,
+      "FLOAT"
+    ],
+    [
+      28,
+      34,
+      0,
+      35,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      29,
+      34,
+      1,
+      36,
+      0,
+      "FLOAT"
+    ],
+    [
+      30,
+      34,
+      1,
+      37,
+      0,
+      "FLOAT"
+    ],
+    [
+      31,
+      38,
+      0,
+      40,
+      0,
+      "MODEL"
+    ],
+    [
+      32,
+      39,
+      0,
+      40,
+      1,
+      "INT"
+    ],
+    [
+      33,
+      34,
+      0,
+      40,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      35,
+      0,
+      40,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      35,
+      37,
+      0,
+      40,
+      8,
+      "LATENT"
+    ],
+    [
+      36,
+      40,
+      0,
+      42,
+      0,
+      "LATENT"
+    ],
+    [
+      37,
+      41,
+      0,
+      42,
+      1,
+      "VAE"
+    ],
+    [
+      38,
+      42,
+      0,
+      43,
+      0,
+      "AUDIO"
+    ],
+    [
+      39,
+      44,
+      0,
+      45,
+      0,
+      "AUDIO"
+    ],
+    [
+      40,
+      45,
+      0,
+      46,
+      0,
+      "AUDIO"
+    ],
+    [
+      41,
+      46,
+      0,
+      47,
+      0,
+      "AUDIO"
+    ],
+    [
+      42,
+      47,
+      0,
+      48,
+      0,
+      "AUDIO"
+    ],
+    [
+      43,
+      49,
+      0,
+      50,
+      0,
+      "AUDIO"
+    ],
+    [
+      44,
+      49,
+      0,
+      51,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Prompt",
+      "bounding": [
+        20,
+        0,
+        920,
+        760
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Model",
+      "bounding": [
+        20,
+        900,
+        920,
+        800
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Generate",
+      "bounding": [
+        1000,
+        0,
+        1500,
+        1320
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Master",
+      "bounding": [
+        2580,
+        0,
+        920,
+        540
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Preview and save",
+      "bounding": [
+        2580,
+        580,
+        920,
+        400
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        80,
+        320
+      ]
+    },
+    "frontendVersion": "1.61.21"
+  },
+  "version": 0.4
+}

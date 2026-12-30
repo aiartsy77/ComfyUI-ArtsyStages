@@ -1,4 +1,4 @@
-"""Patch sampler_polish_upscale_face_eye.json with alternate upscale backend groups."""
+"""Patch gen_illustrious_cards_polish_upscale_face_eye.json with alternate upscale backend groups."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "sampler_polish_upscale_face_eye.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_illustrious_cards_polish_upscale_face_eye.json"
 
 NODE_UPSCALE_CONTROL = 282
 NODE_USDU = 75

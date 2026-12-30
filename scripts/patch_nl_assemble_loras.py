@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "image_krea_2_face_upscale.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_krea_2_cards_face_upscale.json"
 ASSEMBLE_TYPE = "ArtsyStages_AssembleNaturalLanguageCharacterPrompt"
 STYLE_LORAS_TYPE = "ArtsyStages_SelectKrea2StyleLoras"
 APPLY_LORAS_TYPE = "ArtsyStages_ApplyLoraStack"

@@ -8,11 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = [
-    ROOT / "workflows" / "image" / "sampler_polish_upscale_face_eye.json",
-    ROOT / "workflows" / "image" / "sampler_upscale_face.json",
-    ROOT / "workflows" / "image" / "image_krea_2_face_upscale.json",
-    ROOT / "workflows" / "image" / "basic_example.json",
-    ROOT / "workflows" / "image" / "prompt_and_loras.json",
+    ROOT / "workflows" / "image" / "generate" / "gen_illustrious_cards_polish_upscale_face_eye.json",
+    ROOT / "workflows" / "image" / "generate" / "gen_illustrious_cards_upscale_face.json",
+    ROOT / "workflows" / "image" / "generate" / "gen_krea_2_cards_face_upscale.json",
+    ROOT / "workflows" / "image" / "examples" / "basic_example.json",
+    ROOT / "workflows" / "image" / "examples" / "prompt_and_loras.json",
 ]
 WEIGHT_NAMES = frozenset({"character_weight", "clothing_weight"})
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}

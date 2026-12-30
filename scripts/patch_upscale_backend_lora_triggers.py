@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "sampler_polish_upscale_face_eye.json"
+DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_illustrious_cards_polish_upscale_face_eye.json"
 
 # lora node id -> (Get_upscale_prompt id, encoder id, encoder input name)
 GROUP_WIRING = [

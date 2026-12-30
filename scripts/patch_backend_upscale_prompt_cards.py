@@ -1,4 +1,4 @@
-"""Wire backend-specific upscale prompt resolving in sampler_polish_upscale_face_eye.json."""
+"""Wire backend-specific upscale prompt resolving in gen_illustrious_cards_polish_upscale_face_eye.json."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "sampler_polish_upscale_face_eye.json"
+DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_illustrious_cards_polish_upscale_face_eye.json"
 CONTROL_NODE = 282
 SCENE_GET = 204
 CHARACTER_GET = 205

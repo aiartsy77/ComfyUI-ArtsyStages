@@ -7,7 +7,7 @@ import sys
 from copy import deepcopy
 from pathlib import Path
 
-DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "sampler_polish_upscale_face_eye.json"
+DEFAULT_WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_illustrious_cards_polish_upscale_face_eye.json"
 
 # group title -> ApplyLoraStack node id (Krea 2 already customized by the user)
 BACKEND_GROUPS = [

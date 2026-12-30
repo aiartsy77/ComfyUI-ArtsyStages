@@ -26,7 +26,8 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
 ## Preferences
 - Write clear Python code following ComfyUI custom node conventions, but avoid redundant empty lines within function bodies.
 - Prefer simple, maintainable solutions over clever ones.
-- Always update the example workflow in /workflows when adding new nodes that affect the pipeline.
+- Always update the relevant workflow under `/workflows` when adding new nodes that affect the pipeline.
+- Follow the image workflow layout in `docs/image-workflow-layout.md`.
 - Use type hints.
 - Keep nodes focused (single responsibility).
 - Use underscores in package/folder names (e.g. `artsy_stages`).
@@ -41,8 +42,15 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
   - `nodes/util/` — generic utility nodes (e.g. **Resolution**), not tied to a single workflow backend
 - Put new nodes in the subfolder that matches their primary workflow; shared helpers stay in `shared/`.
 - Workflows go under `workflows/` in subfolders: `image/`, `audio/`, `video/`.
+- Image workflows use two axes: **intent** (`generate` vs `edit`) and **prompt source** (`cards` vs `manual`).
+  - `workflows/image/generate/` — new image from a prompt. Polish/upscale/face/eye stay here.
+  - `workflows/image/edit/` — starts from an existing image (inpaint, resample, reference change).
+  - `workflows/image/examples/` — demo and node-test graphs only.
+  - Filename: `<intent>_<model>_<prompt-source>[_<task-or-stages>].json` with intent `gen` or `edit`. Keep that prefix on the filename.
+  - `cards` = prompt assembled from cards/settings. `manual` = user types the prompt. A free-text extra on a card graph is still `cards`.
+  - Companion `.md` files use the same stem. Full rules: `docs/image-workflow-layout.md`.
 - Prefer starting with fewer files and splitting later once interfaces stabilize.
 
 ## Large workflow reference
-- The main pipeline `workflows/image/sampler_polish_upscale_face_eye.json` is very large (~30k lines). **Before editing that JSON**, read `workflows/image/sampler_polish_upscale_face_eye.md` for group layout, KJ `Set`/`Get` bus names, upscale Illustrious vs backend prompt paths, anchor node ids, and `scripts/patch_*.py` playbooks.
+- The main pipeline `workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.json` is very large (~30k lines). **Before editing that JSON**, read `workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md` for group layout, KJ `Set`/`Get` bus names, upscale Illustrious vs backend prompt paths, anchor node ids, and `scripts/patch_*.py` playbooks.
 - Prefer **patch scripts** under `scripts/` over hand-editing links and `last_link_id` in the workflow file.

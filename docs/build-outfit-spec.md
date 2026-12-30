@@ -6,7 +6,7 @@
 
 Compose an outfit from dropdowns → one **YAML string** mirroring widget state (not prose). No clothing cards, LoRAs, or prompt compilation in this node.
 
-**First workflow:** `image_krea_2_face_upscale.json` — Scene composition group (other workflows wire the same `yaml` output when needed).
+**First workflow:** `gen_krea_2_cards_face_upscale.json` — Scene composition group (other workflows wire the same `yaml` output when needed).
 
 ## Out of scope (v1)
 

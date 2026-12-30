@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "image_krea_2_face_upscale.json"
+WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "image" / "generate" / "gen_krea_2_cards_face_upscale.json"
 FACE_DETAILER_ID = 49
 FACE_NEG_ENCODE_ID = 48
 SAMPLER_NAME_LINK = 137

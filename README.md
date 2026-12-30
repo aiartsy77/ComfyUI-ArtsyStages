@@ -42,7 +42,7 @@ User-specific data (favorites, etc.) is stored under `data/` when present.
 ```text
 nodes/artsy_stages/     Python nodes and HTTP APIs for card pickers
 js/                     ComfyUI frontend extensions (pickers, stage UI)
-workflows/              ComfyUI workflow JSON (`image/`, `audio/`, `video/`)
+workflows/              ComfyUI workflow JSON (`image/generate`, `image/edit`, `image/examples`, `audio/`, `video/`)
 scripts/                Patch helpers for large workflow graphs (prefer over hand-editing links)
 cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
@@ -59,26 +59,36 @@ config.yaml             Pack paths and save naming
 
 | File | Purpose |
 |------|---------|
-| **Image** (`workflows/image/`) | |
+| **Image generate** (`workflows/image/generate/`) | |
+| `gen_illustrious_cards_upscale_face.json` | Shorter Illustrious card pipeline: sampler, upscale, face |
+| `gen_krea_2_cards_face_upscale.json` | Krea 2 card txt2img, optional face + pixel upscale ([notes](workflows/image/generate/gen_krea_2_cards_face_upscale.md)) |
+| `gen_illustrious_cards_polish_upscale_face_eye.json` | Full Illustrious multi-stage pipeline with alternate upscale backends ([notes](workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md)) |
+| **Image edit** (`workflows/image/edit/`) | *(empty — add inpaint, resample, and reference-edit graphs here)* |
+| **Image examples** (`workflows/image/examples/`) | |
 | `basic_example.json` | Cards → prompt parts → sampler → review/save |
 | `prompt_and_loras.json` | Prompt and LoRA assembly |
 | `review_image.json` | Stage review node |
-| `sampler_upscale_face.json` | Shorter upscale + face path |
-| `image_krea_2_face_upscale.json` | Krea 2 txt2img, checkpoint cards, text prompts, optional face + pixel upscale ([notes](workflows/image/image_krea_2_face_upscale.md)) |
-| `sampler_polish_upscale_face_eye.json` | Full multi-stage pipeline with alternate upscale backends |
 | **Audio** (`workflows/audio/`) | |
 | `voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise, **gain → normalize → compress → limit**, save voice clips to `source_samples/<name>` under `paths.source_root`, then **Save Voice Card** YAML under `paths.voice_cards` |
 | `drama3_t8_voice_clone.json` | T8 Drama 3 reference clone (`workflow_reference.json` adapted): **Select Voice Card** → `T8DramaReference` (audio + transcript + name), generate, decode, save audio. Requires [Comfyui-Drama-3](https://github.com/T8mars/Comfyui-Drama-3) |
+| `music_minimax_music_3.json` | MiniMax Music 3 caption + lyrics → sample → optional master → save ([notes](workflows/audio/music_minimax_music_3.md)) |
+| `music_cinematic_yue2.json` | YuE2 cinematic score with instrumental LoRA, ABC planning, optional trailer LoRAs ([notes](workflows/audio/music_cinematic_yue2.md)) |
+| `sfx_stable_audio_3.json` | Stable Audio 3 Small SFX prompt → sample → preview/save ([notes](workflows/audio/sfx_stable_audio_3.md)) |
 | *(node)* **Select Voice Card** | Picker dialog (filter by sample kind) → `AUDIO`, transcript, gender, sample_kind, character, project, card path |
 | **Video** (`workflows/video/`) | *(empty — add MiniMax / Ref2VA graphs here)* |
 
-The main image graph is very large (~30k lines). Before editing it, read **`workflows/image/sampler_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
+Image workflows are named by intent (`gen` / `edit`) and prompt source (`cards` / `manual`). See [image workflow layout](docs/image-workflow-layout.md).
+
+The main image graph is very large (~30k lines). Before editing it, read **`workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md`** for group layout, KJ `Set`/`Get` bus names, upscale paths, and patch-script playbooks. Prefer running or extending scripts under `scripts/` over manual link surgery in the JSON.
 
 ### Typical external nodes
 
 Full pipelines rely on standard ComfyUI nodes plus community packs, for example:
 
 - **KJNodes** — `SetNode` / `GetNode` variable busses  
+- **MiniMax Music 3** — song/beat music workflow (`music_minimax_music_3.json`)  
+- **YuE2** — cinematic scoring workflow (`music_cinematic_yue2.json`)  
+- **Stable Audio 3** — sound-effect workflow (`sfx_stable_audio_3.json`)  
 - **ComfyUI-Impact-Pack** (or equivalent) — face detailer, detectors  
 - **Ultimate SD Upscale** — tiled upscale stages  
 - **MiniMax / Flux / other loaders** — as wired in the upscale backend groups  
@@ -90,15 +100,16 @@ Exact versions depend on how you built your ComfyUI install; open the workflow i
 
 - Node mappings: `nodes/artsy_stages/__init__.py`  
 - Card APIs: `nodes/artsy_stages/*_api.py` and matching `js/*_picker.js`  
-- When adding nodes that affect the pipeline, update the relevant workflow under `workflows/image/`, `workflows/audio/`, or `workflows/video/`  
+- When adding nodes that affect the pipeline, update the relevant workflow under `workflows/image/generate/`, `workflows/image/edit/`, `workflows/audio/`, or `workflows/video/`  
 - Python style: type hints, focused nodes, minimal diff; see `.cursorrules` for project conventions  
 
 ## Related docs
 
 - [Scene cards plan](docs/scene-cards-plan.md) — poses, expressions, perspectives as individual YAML cards  
-- [Non-Illustrious image workflows](docs/non-illustrious-image-workflow-plan.md) — basic sampler + face + pixel-upscale templates, no cards or LoRAs  
+- [Image workflow layout](docs/image-workflow-layout.md) — generate vs edit folders and filename tokens  
+- [Non-Illustrious image workflows](docs/non-illustrious-image-workflow-plan.md) — composed generate templates for Krea 2 and similar checkpoints  
 - [Prompt book](prompts/README.md) — layout for ComfyUI and LLM prompt templates  
-- [Main workflow reference](workflows/image/sampler_polish_upscale_face_eye.md) — graph structure and upscale invariants  
+- [Main workflow reference](workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md) — graph structure and upscale invariants  
 
 ## License
 

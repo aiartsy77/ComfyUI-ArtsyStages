@@ -1,4 +1,4 @@
-# sampler_polish_upscale_face_eye.json — agent reference
+# gen_illustrious_cards_polish_upscale_face_eye.json — agent reference
 
 Companion to the full ComfyUI workflow JSON (~30k lines). Use this for **structure and invariants**; use `scripts/patch_*.py` for **mechanical edits**. Node and link IDs **drift** when the graph is edited in ComfyUI—re-verify IDs in JSON or scripts before relying on them.
 
@@ -15,7 +15,7 @@ Companion to the full ComfyUI workflow JSON (~30k lines). Use this for **structu
 
 End-to-end **character pipeline**: scene/cards → sampler → optional base polish → **upscale** (Illustrious SDXL **or** one of several alternate checkpoints) → upscale polish → face → eye → optional final upscale → save, with **per-stage review** toggles and metadata via ArtsyStages save nodes.
 
-Smaller workflows in the same folder (`basic_example.json`, `sampler_upscale_face.json`) exercise subsets of this graph.
+Smaller graphs live beside this pipeline: `gen_illustrious_cards_upscale_face.json` is a shorter generate path, and `workflows/image/examples/` holds demo graphs (`basic_example.json`, `prompt_and_loras.json`, `review_image.json`).
 
 ---
 
@@ -184,7 +184,7 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 
 1. Change **node behavior** in `nodes/artsy_stages/*.py`.  
 2. Change **graph wiring** via an existing or new `scripts/patch_*.py` (copy `add_link`, `node_by_id` helpers).  
-3. Run script against `workflows/image/sampler_polish_upscale_face_eye.json`.  
+3. Run script against `workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.json`.  
 4. Reload ComfyUI; smoke-test Illustrious + one alternate backend.  
 5. Update **this file** if bus names, anchor ids, or invariants changed.
 
@@ -202,7 +202,7 @@ Ids are **hints**; search JSON by `title` or `Node name for S&R` after edits.
 ## Optional: refresh snapshot ids
 
 ```bash
-python -c "import json; p='workflows/image/sampler_polish_upscale_face_eye.json'; d=json.load(open(p,encoding='utf-8')); print('last_node_id',d['last_node_id'],'last_link_id',d['last_link_id'])"
+python -c "import json; p='workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.json'; d=json.load(open(p,encoding='utf-8')); print('last_node_id',d['last_node_id'],'last_link_id',d['last_link_id'])"
 ```
 
 After large saves in ComfyUI, grep anchor titles (e.g. `"Backend Upscale Prompt"`) to confirm ids still match the table above.

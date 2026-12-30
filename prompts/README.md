@@ -28,4 +28,4 @@ prompts/
 
 ## Current focus
 
-MiniMax H3 video templates live in `comfyui/minimax_h3/`. LLM helper prompts live in `llm/`.
+MiniMax H3 video templates live in `comfyui/minimax_h3/`. LLM helper prompts live in `llm/`. Cursor project skills for MiniMax H3 Image prompting live in `.cursor/skills/`.

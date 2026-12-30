@@ -1,4 +1,4 @@
-# image_krea_2_face_upscale.json
+# gen_krea_2_cards_face_upscale.json
 
 **Krea 2** workflow: Krea 2 YAML cards (base prompt, style prompt, style LoRA, checkpoint) → txt2img → optional face detail → optional pixel upscale → save. No Illustrious scene compose.
 
@@ -32,7 +32,7 @@ python scripts/patch_image_krea_2_prompt_assembly.py
 | Review | Review Sampler, Review Face, Review Final |
 | Save | Generic metadata chain, then gallery path from those properties |
 
-Cross-group values use KJ `SetNode` / `GetNode`. See [the workflow plan](../docs/non-illustrious-image-workflow-plan.md) for bus names and shared nodes.
+Cross-group values use KJ `SetNode` / `GetNode`. See [the workflow plan](../../../docs/non-illustrious-image-workflow-plan.md) for bus names and shared nodes. Layout and naming: [image workflow layout](../../../docs/image-workflow-layout.md).
 
 ## Card folders
 

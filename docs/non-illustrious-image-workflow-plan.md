@@ -1,6 +1,6 @@
 # Non-Illustrious image workflows
 
-Use this when adding a base sampler workflow for a checkpoint other than Illustrious (Krea 2, MOSS, Flux, MiniMax H3 Image, and so on). Keep each model in its own workflow. Do not grow `sampler_polish_upscale_face_eye.json` into a universal generator.
+Use this when adding a **composed generate** workflow for a checkpoint other than Illustrious (Krea 2, MOSS, Flux, MiniMax H3 Image, and so on). Keep each model in its own workflow. Do not grow `gen_illustrious_cards_polish_upscale_face_eye.json` into a universal generator. Naming and folders: [image workflow layout](image-workflow-layout.md).
 
 ## Rules
 
@@ -148,11 +148,11 @@ Illustrious **Resolve Save Path** reads `save_illustrious` instead.
 
 ### Illustrious pipelines
 
-Keep **Resolve Save Labels** / **Resolve Save Path** on `sampler_polish_upscale_face_eye.json` and other card-driven workflows. **Save Image** supports both payload styles.
+Keep **Resolve Save Labels** / **Resolve Save Path** on `gen_illustrious_cards_polish_upscale_face_eye.json` and other card-driven workflows. **Save Image** supports both payload styles.
 
 ### Krea template
 
-`workflows/image/image_krea_2_face_upscale.json` is patched with the full property chain above. Re-apply after manual edits if needed:
+`workflows/image/generate/gen_krea_2_cards_face_upscale.json` is patched with the full property chain above. Re-apply after manual edits if needed:
 
 ```bash
 python scripts/patch_image_krea_2_generic_save.py
@@ -250,7 +250,7 @@ Krea 2 style LoRA cards mirror files under ComfyUI `models/loras/krea2/style/` (
 
 Copy this when adding a model.
 
-- [ ] File: `workflows/image/image_<id>_face_upscale.json`
+- [ ] File: `workflows/image/generate/gen_<id>_cards_face_upscale.json`
 - [ ] Groups: Prompt assembly, Prompts, Sampler, Face detailer, Pixel upscale, Review, Save
 - [ ] No Illustrious scene compose; use model-native card folders under `cards/<family>/`
 - [ ] Checkpoint card picker + override in Prompts; family set for this model
@@ -268,6 +268,6 @@ Copy this when adding a model.
 
 ## Current template
 
-Krea 2: `workflows/image/image_krea_2_face_upscale.json`  
+Krea 2: `workflows/image/generate/gen_krea_2_cards_face_upscale.json`  
 Rebuild: `python scripts/build_image_krea_2_workflow.py`  
-Notes: `workflows/image/image_krea_2_face_upscale.md`
+Notes: `workflows/image/generate/gen_krea_2_cards_face_upscale.md`
