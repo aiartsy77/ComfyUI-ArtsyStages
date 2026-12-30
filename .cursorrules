@@ -51,6 +51,18 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
   - Companion `.md` files use the same stem. Full rules: `docs/image-workflow-layout.md`.
 - Prefer starting with fewer files and splitting later once interfaces stabilize.
 
+## Workflow graph layout (required)
+When adding or changing nodes in a production workflow, **layout is part of the change** — do not drop nodes at default `(0,0)` or let groups overlap.
+
+- Read **`docs/image-workflow-layout.md`** (naming + **graph layout** section) before editing workflows.
+- Prefer **`scripts/build_*_workflow.py`** builders or **`scripts/patch_*.py`** over hand-editing workflow JSON (links, `last_link_id`, positions).
+- **Groups:** one group per pipeline stage; leave ~**40px+** padding inside bounds; first row of nodes starts ~**50px below** the group top (clear the title bar); size `bounding` so every child node fits with margin.
+- **Placement:** stages flow **left → right**; **Review** before **Save**; keep frequently edited globals (e.g. **Seed**, **Resolution**) outside groups when the workflow already does — place them beside Review, not buried inside Input.
+- **Wiring:** use KJ **SetNode** / **GetNode** buses for any value that would otherwise draw a wire **across** group borders; keep links inside the group that owns the logic.
+- **After layout changes:** re-run the builder, update the companion `.md` groups table, and refresh `*.agent.json` if present.
+
+Reference layouts: `scripts/build_image_minimax_h3_image_manual_workflow.py`, `scripts/build_image_minimax_h3_image_character_sheet_workflow.py`.
+
 ## Large workflow reference
 - The main pipeline `workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.json` is very large (~30k lines). **Before editing that JSON**, read `workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md` for group layout, KJ `Set`/`Get` bus names, upscale Illustrious vs backend prompt paths, anchor node ids, and `scripts/patch_*.py` playbooks.
 - Prefer **patch scripts** under `scripts/` over hand-editing links and `last_link_id` in the workflow file.

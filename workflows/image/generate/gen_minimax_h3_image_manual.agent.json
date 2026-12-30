@@ -6,11 +6,11 @@
   "default_comfy_url": "http://127.0.0.1:8188",
   "text_only_default": true,
   "nodes": {
-    "prompt": { "id": 2, "title": "Prompt", "widget": "value" },
-    "seed": { "id": 3, "title": "Seed", "widget": "seed" },
-    "project": { "id": 4, "title": "Project (optional)", "widget": "value" },
+    "prompt": { "id": 10, "title": "Prompt", "widget": "value" },
+    "seed": { "id": 2, "title": "Seed", "widget": "seed" },
+    "project": { "id": 11, "title": "Project (optional)", "widget": "value" },
     "resolution": {
-      "id": 5,
+      "id": 4,
       "title": "Output size",
       "widgets": {
         "mode": "mode",
@@ -18,12 +18,12 @@
         "ratio": "ratio"
       }
     },
-    "conditioning": { "id": 16, "title": "H3 conditioning" },
+    "conditioning": { "id": 43, "title": "H3 conditioning" },
     "reference_images": [
-      { "id": 7, "title": "Picture 1 (optional)", "widget": "image" },
-      { "id": 8, "title": "Picture 2 (optional)", "widget": "image" },
-      { "id": 9, "title": "Picture 3 (optional)", "widget": "image" },
-      { "id": 10, "title": "Picture 4 (optional)", "widget": "image" }
+      { "id": 17, "title": "Picture 1 (optional)", "widget": "image" },
+      { "id": 19, "title": "Picture 2 (optional)", "widget": "image" },
+      { "id": 21, "title": "Picture 3 (optional)", "widget": "image" },
+      { "id": 23, "title": "Picture 4 (optional)", "widget": "image" }
     ]
   },
   "notes": "Node ids match scripts/build_image_minimax_h3_image_manual_workflow.py. Re-run the builder and refresh this file if the graph layout changes."

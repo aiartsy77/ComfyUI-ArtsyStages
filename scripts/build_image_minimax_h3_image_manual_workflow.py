@@ -28,10 +28,11 @@ DEFAULT_PROMPT = (
 )
 
 INSTRUCTIONS = (
-    "MiniMax H3 Image: write a complete English description in Prompt, set resolution, queue.\n"
+    "MiniMax H3 Image: write a complete English description in Prompt; set Seed and Output size (left column), then queue.\n"
+    "Review pauses before save so you can accept or stop. Get/Set buses keep wires inside each group.\n"
     "LoRAs: pick up to six files on Manual Image LoRAs; triggers from metadata and Extra append to the prompt.\n"
     "Text-to-image: leave reference Load Image nodes empty. With references: use Picture 1–4 and <Picture n> in the prompt.\n"
-    "Save: profile minimax_h3_image — mode default (gallery root), project, or prompt. Use Resolve Manual Image Save Path for simpler naming.\n"
+    "Save: profile minimax_h3_image — mode default (gallery root), project, or prompt.\n"
     "Override gallery root on Resolve Generic Save Path when needed. PNG embeds prompt and seed from the save chain.\n"
     "Sampler: euler / simple, 6 steps, CFG 1. Models: diffusion_models/minimax, text_encoders (minimax), vae."
 )
@@ -80,6 +81,13 @@ def artsy_props(name: str) -> dict:
     return props(name, cnr="", aux=ARTSY)
 
 
+def kj_props(name: str, previous: str = "") -> dict:
+    data = props(name, cnr="", aux="kijai/ComfyUI-KJNodes")
+    if previous:
+        data["previousName"] = previous
+    return data
+
+
 class Builder:
     def __init__(self) -> None:
         self.nodes: list[dict] = []
@@ -100,6 +108,7 @@ class Builder:
         inputs: list | None = None,
         outputs: list | None = None,
         color: tuple[str, str] | None = None,
+        collapsed: bool = False,
     ) -> int:
         self.nid += 1
         node = {
@@ -107,7 +116,7 @@ class Builder:
             "type": type_,
             "pos": [float(pos[0]), float(pos[1])],
             "size": [float(size[0]), float(size[1])],
-            "flags": {},
+            "flags": {"collapsed": True} if collapsed else {},
             "order": 0,
             "mode": 0,
             "properties": properties or props(type_),
@@ -181,9 +190,40 @@ class Builder:
             widgets_named={"seed": 0, "control_after_generate": "randomize"},
             inputs=[{"name": "seed", "type": "INT", "widget": {"name": "seed"}, "link": None}],
             outputs=[{"name": "seed", "type": "INT", "links": []}],
+            color=("#1b4669", "#29699c"),
         )
 
-    def graph(self, groups: list[dict], *, scale: float = 0.85, offset: list[float] | None = None) -> dict:
+    def add_set(self, name: str, typ: str, pos: tuple[float, float], color: tuple[str, str] | None = None) -> int:
+        return self.add_node(
+            "SetNode",
+            pos,
+            (210, 60),
+            title=f"Set_{name}",
+            widgets=[name],
+            widgets_named={"Constant": name},
+            properties=kj_props("SetNode", previous=name),
+            inputs=[{"name": typ, "type": typ, "link": None}],
+            outputs=[{"name": typ, "type": typ, "links": None}],
+            color=color,
+            collapsed=True,
+        )
+
+    def add_get(self, name: str, typ: str, pos: tuple[float, float], color: tuple[str, str] | None = None) -> int:
+        return self.add_node(
+            "GetNode",
+            pos,
+            (210, 60),
+            title=f"Get_{name}",
+            widgets=[name],
+            widgets_named={"Constant": name},
+            properties=kj_props("GetNode"),
+            inputs=[],
+            outputs=[{"name": typ, "type": typ, "links": []}],
+            color=color,
+            collapsed=True,
+        )
+
+    def graph(self, groups: list[dict], *, scale: float = 0.55, offset: list[float] | None = None) -> dict:
         return {
             "id": str(uuid.uuid4()),
             "revision": 0,
@@ -255,13 +295,18 @@ def _add_save_prop(
 
 def build() -> dict:
     b = Builder()
-    b.add_note("Instructions", INSTRUCTIONS, (40, -320), (660, 260))
-    prompt = b.add_text("Prompt", DEFAULT_PROMPT, (50, 40), (560, 320))
-    seed = b.add_seed((50, 400))
-    project = b.add_text("Project (optional)", "", (50, 510), (280, 90))
+    bus_seed = ("#1b4669", "#29699c")
+    bus_lora = ("#323", "#535")
+    bus_image = ("#2a363b", "#3f5159")
+
+    b.add_note("Instructions", INSTRUCTIONS, (760, -400), (920, 280))
+
+    # --- Left column: Seed & resolution (ungrouped), then Review (leftmost flow) ---
+    seed = b.add_seed((80, 80))
+    set_seed = b.add_set("seed", "INT", (380, 80), color=bus_seed)
     resolution = b.add_node(
         "ArtsyStages_BaseResolution",
-        (50, 630),
+        (80, 220),
         (300, 298),
         title="Output size",
         widgets=["", "megapixels", 2048, 2048, 1, 4, "1:1", 1, "32"],
@@ -281,11 +326,43 @@ def build() -> dict:
             {"name": "height", "type": "INT", "links": []},
             {"name": "upscale_by", "type": "FLOAT", "links": None},
         ],
+        color=("#222", "#000"),
     )
+    set_width = b.add_set("width", "INT", (400, 480))
+    set_height = b.add_set("height", "INT", (400, 560))
+    get_image = b.add_get("image", "IMAGE", (100, 680), color=bus_image)
+    review = b.add_node(
+        "ArtsyStages_ReviewImage",
+        (80, 780),
+        (540, 780),
+        title="Review image",
+        widgets=["pause", "(from input)", False, False, "image", ""],
+        widgets_named={
+            "mode": "pause",
+            "loaded_image": "(from input)",
+            "skip_pause": False,
+            "compare": False,
+            "upload": "image",
+            "review_preview": "",
+        },
+        properties=artsy_props("ArtsyStages_ReviewImage"),
+        inputs=[
+            {"name": "image", "shape": 7, "type": "IMAGE", "link": None},
+            {"name": "previous_image", "shape": 7, "type": "IMAGE", "link": None},
+        ],
+        outputs=[{"name": "image", "type": "IMAGE", "links": []}],
+        color=("#322", "#533"),
+    )
+    set_approved = b.add_set("image_approved", "IMAGE", (80, 1580), color=bus_image)
+
+    # --- Input ---
+    prompt = b.add_text("Prompt", DEFAULT_PROMPT, (780, 80), (560, 320))
+    project = b.add_text("Project (optional)", "", (780, 440), (300, 100))
+    set_project = b.add_set("project", "STRING", (1120, 440))
     loras = b.add_node(
         "ArtsyStages_ManualImageLoras",
-        (360, 510),
-        (420, 420),
+        (780, 580),
+        (440, 470),
         title="H3 Image LoRAs",
         widgets=LORA_WIDGETS,
         widgets_named=LORA_WIDGETS_NAMED,
@@ -297,27 +374,33 @@ def build() -> dict:
             {"name": "prompt", "type": "STRING", "links": []},
             {"name": "summary", "type": "STRING", "links": []},
         ],
-        color=("#323", "#535"),
+        color=bus_lora,
     )
-    ref_positions = [(50, 990), (320, 990), (50, 1170), (320, 1170)]
+    set_loras = b.add_set("loras", "LORA_STACK", (780, 1100), color=bus_lora)
+    set_prompt = b.add_set("prompt", "STRING", (1040, 1100))
+    set_lora_summary = b.add_set("lora_summary", "STRING", (780, 1220))
     ref_nodes: list[int] = []
-    for i, pos in enumerate(ref_positions, start=1):
+    set_pics: list[int] = []
+    for index, x in enumerate((780, 1060, 1340, 1620), start=1):
+        y_ref = 1300
         ref_nodes.append(
             b.add_node(
                 "LoadImage",
-                pos,
-                (240, 314),
-                title=f"Picture {i} (optional)",
+                (x, y_ref),
+                (260, 330),
+                title=f"Picture {index} (optional)",
                 widgets=["", "image"],
                 widgets_named={"image": ""},
                 outputs=[{"name": "IMAGE", "type": "IMAGE", "links": []}],
             )
         )
+        set_pics.append(b.add_set(f"picture_{index}", "IMAGE", (x, y_ref + 380), color=bus_image))
 
+    # --- Models & LoRAs ---
     unet = b.add_node(
         "UNETLoader",
-        (700, 40),
-        (420, 90),
+        (1960, 80),
+        (440, 100),
         title="Load H3 Image DiT",
         widgets=[H3_UNET, "default"],
         widgets_named={"unet_name": H3_UNET, "weight_dtype": "default"},
@@ -325,8 +408,8 @@ def build() -> dict:
     )
     sigma = b.add_node(
         "MiniMaxH3SigmaShift",
-        (700, 160),
-        (280, 90),
+        (1960, 220),
+        (300, 100),
         widgets=[12, 3],
         widgets_named={"shift_video": 12, "shift_audio": 3},
         properties=props("MiniMaxH3SigmaShift"),
@@ -335,8 +418,8 @@ def build() -> dict:
     )
     clip = b.add_node(
         "CLIPLoader",
-        (700, 280),
-        (420, 110),
+        (1960, 360),
+        (440, 120),
         title="Load H3 CLIP",
         widgets=[H3_CLIP, "minimax", "default"],
         widgets_named={"clip_name": H3_CLIP, "type": "minimax", "device": "default"},
@@ -344,17 +427,19 @@ def build() -> dict:
     )
     vae = b.add_node(
         "VAELoader",
-        (700, 420),
-        (320, 70),
+        (1960, 520),
+        (340, 80),
         title="Load H3 VAE",
         widgets=[H3_VAE],
         widgets_named={"vae_name": H3_VAE},
         outputs=[{"name": "VAE", "type": "VAE", "links": []}],
     )
+    set_vae = b.add_set("vae", "VAE", (1960, 640))
+    get_loras = b.add_get("loras", "LORA_STACK", (1960, 760), color=bus_lora)
     apply_loras = b.add_node(
         "ArtsyStages_ApplyLoraStack",
-        (700, 520),
-        (320, 150),
+        (1960, 880),
+        (340, 160),
         title="Apply LoRA stack",
         widgets=["image", True],
         widgets_named={"stage": "image", "enabled": True},
@@ -370,12 +455,25 @@ def build() -> dict:
             {"name": "applied", "type": "STRING", "links": []},
             {"name": "missing", "type": "STRING", "links": []},
         ],
-        color=("#323", "#535"),
+        color=bus_lora,
     )
+    set_clip = b.add_set("clip", "CLIP", (1960, 1080))
+    set_model = b.add_set("model", "MODEL", (1960, 1200))
+
+    # --- Sample ---
+    get_prompt_cond = b.add_get("prompt", "STRING", (2760, 80))
+    get_width = b.add_get("width", "INT", (2760, 180))
+    get_height = b.add_get("height", "INT", (2760, 280))
+    get_clip = b.add_get("clip", "CLIP", (2760, 380))
+    get_vae_cond = b.add_get("vae", "VAE", (2760, 480))
+    get_pics = [
+        b.add_get(f"picture_{index}", "IMAGE", (2760, 580 + index * 100), color=bus_image)
+        for index in range(1, 5)
+    ]
     cond = b.add_node(
         "MiniMaxH3ImageConditioning",
-        (1180, 40),
-        (400, 280),
+        (3040, 80),
+        (420, 300),
         title="H3 conditioning",
         widgets=["", 0, 0],
         widgets_named={"prompt": "", "width": 0, "height": 0},
@@ -388,15 +486,17 @@ def build() -> dict:
     )
     zero = b.add_node(
         "ConditioningZeroOut",
-        (1180, 360),
-        (280, 50),
+        (3040, 440),
+        (300, 60),
         inputs=[{"name": "conditioning", "type": "CONDITIONING", "link": None}],
         outputs=[{"name": "CONDITIONING", "type": "CONDITIONING", "links": []}],
     )
+    get_model = b.add_get("model", "MODEL", (3560, 80))
+    get_seed_sample = b.add_get("seed", "INT", (3560, 180), color=bus_seed)
     sampler = b.add_node(
         "KSampler",
-        (1620, 40),
-        (330, 480),
+        (3560, 280),
+        (340, 500),
         widgets=[0, "fixed", 6, 1.0, "euler", "simple", 1.0],
         widgets_named={
             "seed": 0,
@@ -416,10 +516,11 @@ def build() -> dict:
         ],
         outputs=[{"name": "LATENT", "type": "LATENT", "links": []}],
     )
+    get_vae_decode = b.add_get("vae", "VAE", (3560, 820))
     decode = b.add_node(
         "VAEDecode",
-        (2000, 40),
-        (210, 46),
+        (3560, 940),
+        (220, 60),
         inputs=[
             {"name": "samples", "type": "LATENT", "link": None},
             {"name": "vae", "type": "VAE", "link": None},
@@ -428,29 +529,38 @@ def build() -> dict:
     )
     preview = b.add_node(
         "PreviewImage",
-        (2000, 120),
-        (320, 280),
+        (3840, 940),
+        (320, 300),
         inputs=[{"name": "images", "type": "IMAGE", "link": None}],
         outputs=[],
     )
+    set_image = b.add_set("image", "IMAGE", (3560, 1060), color=bus_image)
+
+    # --- Save ---
     empty_labels = b.add_node(
         "ArtsyStages_EmptySaveLabels",
-        (2380, 420),
-        (240, 60),
+        (4340, 80),
+        (260, 70),
         title="Empty save labels",
         properties=artsy_props("ArtsyStages_EmptySaveLabels"),
         outputs=[{"name": "labels", "type": "SAVE_LABELS", "links": []}],
         color=("#223", "#335"),
+        collapsed=True,
     )
-    save_model = _add_save_prop(b, "model", (2380, 510), widget_value="minimax_h3_image")
-    save_seed = _add_save_prop(b, "seed", (2380, 630))
-    save_prompt = _add_save_prop(b, "prompt", (2380, 750))
-    save_project = _add_save_prop(b, "project", (2380, 870))
-    save_loras = _add_save_prop(b, "loras", (2380, 990))
+    save_model = _add_save_prop(b, "model", (4340, 190), widget_value="minimax_h3_image")
+    save_seed = _add_save_prop(b, "seed", (4340, 310))
+    save_prompt = _add_save_prop(b, "prompt", (4340, 430))
+    save_project = _add_save_prop(b, "project", (4340, 550))
+    save_loras = _add_save_prop(b, "loras", (4340, 670))
+    get_seed_save = b.add_get("seed", "INT", (4340, 790), color=bus_seed)
+    get_prompt_save = b.add_get("prompt", "STRING", (4340, 890))
+    get_project_save = b.add_get("project", "STRING", (4340, 990))
+    get_lora_summary = b.add_get("lora_summary", "STRING", (4340, 1090))
+    get_approved = b.add_get("image_approved", "IMAGE", (4340, 1200), color=bus_image)
     resolve_path = b.add_node(
         "ArtsyStages_ResolveGenericSavePath",
-        (2720, 420),
-        (340, 210),
+        (4720, 80),
+        (360, 210),
         title="Resolve save path",
         widgets=["minimax_h3_image", "default", "", "", ""],
         widgets_named={
@@ -471,8 +581,8 @@ def build() -> dict:
     )
     save = b.add_node(
         "ArtsyStages_SaveImage",
-        (2720, 680),
-        (360, 200),
+        (4720, 340),
+        (380, 220),
         title="Save",
         widgets=["increment"],
         widgets_named={"on_conflict": "increment"},
@@ -490,67 +600,64 @@ def build() -> dict:
         color=("#223", "#335"),
     )
 
+    b.add_link(seed, 0, set_seed, 0, "INT")
+    b.add_link(resolution, 0, set_width, 0, "INT")
+    b.add_link(resolution, 1, set_height, 0, "INT")
     b.add_link(prompt, 0, loras, 0, "STRING")
-    b.add_link(loras, 0, apply_loras, 2, "LORA_STACK")
+    b.add_link(loras, 0, set_loras, 0, "LORA_STACK")
+    b.add_link(loras, 2, set_prompt, 0, "STRING")
+    b.add_link(loras, 3, set_lora_summary, 0, "STRING")
+    b.add_link(project, 0, set_project, 0, "STRING")
+    for ref, setter in zip(ref_nodes, set_pics):
+        b.add_link(ref, 0, setter, 0, "IMAGE")
     b.add_link(unet, 0, apply_loras, 0, "MODEL")
     b.add_link(clip, 0, apply_loras, 1, "CLIP")
+    b.add_link(get_loras, 0, apply_loras, 2, "LORA_STACK")
     b.add_link(apply_loras, 0, sigma, 0, "MODEL")
-    b.add_link(apply_loras, 1, cond, 0, "CLIP")
-    b.add_link(loras, 2, cond, 1, "STRING")
-    b.add_link(resolution, 0, cond, 2, "INT")
-    b.add_link(resolution, 1, cond, 3, "INT")
-    b.add_link(vae, 0, cond, 4, "VAE")
-    for slot, ref in enumerate(ref_nodes, start=6):
-        b.add_link(ref, 0, cond, slot, "IMAGE")
+    b.add_link(apply_loras, 1, set_clip, 0, "CLIP")
+    b.add_link(sigma, 0, set_model, 0, "MODEL")
+    b.add_link(vae, 0, set_vae, 0, "VAE")
+    b.add_link(get_clip, 0, cond, 0, "CLIP")
+    b.add_link(get_prompt_cond, 0, cond, 1, "STRING")
+    b.add_link(get_width, 0, cond, 2, "INT")
+    b.add_link(get_height, 0, cond, 3, "INT")
+    b.add_link(get_vae_cond, 0, cond, 4, "VAE")
+    for slot, getter in enumerate(get_pics, start=6):
+        b.add_link(getter, 0, cond, slot, "IMAGE")
     b.add_link(cond, 0, zero, 0, "CONDITIONING")
+    b.add_link(get_model, 0, sampler, 0, "MODEL")
+    b.add_link(get_seed_sample, 0, sampler, 1, "INT")
     b.add_link(cond, 0, sampler, 2, "CONDITIONING")
     b.add_link(zero, 0, sampler, 3, "CONDITIONING")
     b.add_link(cond, 1, sampler, 4, "LATENT")
-    b.add_link(seed, 0, sampler, 1, "INT")
     b.add_link(sampler, 0, decode, 0, "LATENT")
-    b.add_link(vae, 0, decode, 1, "VAE")
+    b.add_link(get_vae_decode, 0, decode, 1, "VAE")
     b.add_link(decode, 0, preview, 0, "IMAGE")
-    b.add_link(decode, 0, save, 0, "IMAGE")
+    b.add_link(decode, 0, set_image, 0, "IMAGE")
+    b.add_link(get_image, 0, review, 0, "IMAGE")
+    b.add_link(review, 0, set_approved, 0, "IMAGE")
     b.add_link(empty_labels, 0, save_model, 2, "SAVE_LABELS")
     b.add_link(save_model, 0, save_seed, 2, "SAVE_LABELS")
-    b.add_link(seed, 0, save_seed, 4, "INT")
+    b.add_link(get_seed_save, 0, save_seed, 4, "INT")
     b.add_link(save_seed, 0, save_prompt, 2, "SAVE_LABELS")
-    b.add_link(loras, 2, save_prompt, 3, "STRING")
+    b.add_link(get_prompt_save, 0, save_prompt, 3, "STRING")
     b.add_link(save_prompt, 0, save_project, 2, "SAVE_LABELS")
-    b.add_link(project, 0, save_project, 3, "STRING")
+    b.add_link(get_project_save, 0, save_project, 3, "STRING")
     b.add_link(save_project, 0, save_loras, 2, "SAVE_LABELS")
-    b.add_link(loras, 3, save_loras, 3, "STRING")
+    b.add_link(get_lora_summary, 0, save_loras, 3, "STRING")
     b.add_link(save_loras, 0, resolve_path, 0, "SAVE_LABELS")
+    b.add_link(get_approved, 0, save, 0, "IMAGE")
     b.add_link(resolve_path, 0, save, 1, "STRING")
     b.add_link(save_loras, 0, save, 2, "SAVE_LABELS")
 
     groups = [
-        {
-            "title": "Input",
-            "bounding": [30, -20, 790, 1520],
-            "color": "#3f789e",
-            "font_size": 24,
-        },
-        {
-            "title": "Models & LoRAs",
-            "bounding": [680, 10, 460, 680],
-            "color": "#8A8",
-            "font_size": 24,
-        },
-        {
-            "title": "Sample",
-            "bounding": [1160, 10, 1180, 780],
-            "color": "#a1309b",
-            "font_size": 24,
-        },
-        {
-            "title": "Save",
-            "bounding": [2360, 380, 740, 540],
-            "color": "#b58b2a",
-            "font_size": 24,
-        },
+        {"title": "Review", "bounding": [40, 640, 620, 1020], "color": "#3f789e", "font_size": 24},
+        {"title": "Input", "bounding": [740, 40, 1180, 1760], "color": "#3f789e", "font_size": 24},
+        {"title": "Models & LoRAs", "bounding": [1900, 40, 560, 1300], "color": "#8A8", "font_size": 24},
+        {"title": "Sample", "bounding": [2680, 40, 1520, 1260], "color": "#a1309b", "font_size": 24},
+        {"title": "Save", "bounding": [4260, 40, 880, 1320], "color": "#b58b2a", "font_size": 24},
     ]
-    return b.graph(groups)
+    return b.graph(groups, offset=[20, 80])
 
 
 def main() -> None:

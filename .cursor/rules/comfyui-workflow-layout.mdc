@@ -1,0 +1,29 @@
+---
+description: ComfyUI workflow JSON layout — groups, padding, Set/Get buses, builders
+globs: workflows/**/*.json,scripts/build_*workflow*.py,scripts/patch_*.py,workflows/**/*.md
+alwaysApply: false
+---
+
+# ComfyUI workflow graph layout
+
+Applies when editing workflow JSON, workflow `.md` notes, or `scripts/build_*_workflow.py` / `scripts/patch_*.py`.
+
+## Non-negotiables
+
+1. **Do not** add nodes at default positions or shrink/expand logic without updating **group `bounding`** and **node `pos`**.
+2. **Do not** run wires across groups — add KJ **SetNode** / **GetNode** pairs (see `build_image_minimax_h3_image_manual_workflow.py`).
+3. **Do not** hand-edit `links` / `last_link_id` in large JSON when a **builder** or **patch script** exists for that file.
+
+## Layout rules
+
+- Stages **left → right**: Review (if any) → Input → Models → Sample → … → Save.
+- **~40px+** padding inside groups; first nodes **~50px below** group top (title bar).
+- **~120–200px** gap between adjacent group columns.
+- Globals users touch every run (**Seed**, **Resolution**) may stay **outside** groups beside Review — match sibling workflows in the same family.
+
+## When done
+
+- Re-run the builder or patch script; commit generated JSON with the script.
+- Update stem `.md` **Groups** table and `*.agent.json` node ids if the graph or automation changed.
+
+Full naming and checklist: `docs/image-workflow-layout.md` (Graph layout section). Project summary: `.cursorrules` (Workflow graph layout).

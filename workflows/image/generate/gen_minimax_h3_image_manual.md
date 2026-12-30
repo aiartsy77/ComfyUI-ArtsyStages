@@ -12,10 +12,14 @@ python scripts/build_image_minimax_h3_image_manual_workflow.py
 
 | Group | Role |
 |-------|------|
-| Input | **Prompt**, **Seed**, **Project** (optional, for save mode `project`), **Output size**, **H3 Image LoRAs**, optional **Picture 1–4** |
+| *(ungrouped, left column)* | **Seed**, **Output size** — Set nodes publish width/height/seed to the rest of the graph |
+| Review | **Review image** (pause before save) — image arrives via `Get_image` / `Set_image` bus from Sample |
+| Input | **Prompt**, **Project** (optional), **H3 Image LoRAs**, optional **Picture 1–4** |
 | Models & LoRAs | H3 loaders → **Apply LoRA Stack** → sigma shift |
 | Sample | Conditioning, KSampler (6 steps, CFG 1), decode, preview |
 | Save | Metadata chain (`prompt`, `seed`, `loras`, …) → **Resolve Generic Save Path** → **Save Image** (PNG metadata) |
+
+Get/Set (KJNodes) buses keep wires inside each group instead of crossing the layout.
 
 ## Usage
 
