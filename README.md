@@ -16,11 +16,15 @@ The pack is built to grow into a broader production workspace (video, audio, pro
 ## Installation
 
 1. Clone or copy this folder into ComfyUI’s `custom_nodes` directory (for example `ComfyUI/custom_nodes/ComfyUI-ArtsyStages`).
-2. Install Python dependencies from the pack root:
+2. Install Python dependencies with **ComfyUI’s Python** (not a separate system `pip`). On **Windows portable**, from `ComfyUI\custom_nodes`:
 
-   ```bash
-   pip install -r requirements.txt
+   ```powershell
+   ..\..\python_embeded\python.exe -m pip install -r ComfyUI-ArtsyStages\requirements.txt
    ```
+
+   Same layout from the bundle root: `python_embeded\python.exe -m pip install -r ComfyUI\custom_nodes\ComfyUI-ArtsyStages\requirements.txt`
+
+   Other setups: `path\to\your\python.exe -m pip install -r requirements.txt` from this pack folder.
 
 3. Restart ComfyUI so nodes under **ArtsyStages/** appear in the menu.
 4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, `paths.source_root`, `save_illustrious.gallery_root`, and `save_krea2.gallery_root`.
@@ -73,7 +77,7 @@ config.yaml             Pack paths and save naming
 | **Audio** (`workflows/audio/`) | |
 | `voice_sample.json` | ComfyUI Load Audio / Load Video, trim/denoise, **gain → normalize → compress → limit**, save voice clips to `source_samples/<name>` under `paths.source_root`, then **Save Voice Card** YAML under `paths.voice_cards` |
 | `drama3_t8_voice_clone.json` | T8 Drama 3 reference clone (`workflow_reference.json` adapted): **Select Voice Card** → `T8DramaReference` (audio + transcript + name), generate, decode, save audio. Requires [Comfyui-Drama-3](https://github.com/T8mars/Comfyui-Drama-3) |
-| `drama3_t8_voice_dub.json` | Reference voice card + **source** sample (second card or **Load Audio** → transcribe): generate the source words in the reference timbre ([notes](workflows/audio/drama3_t8_voice_dub.md)) |
+| `seedvc_voice_convert.json` | **Seed-VC** timbre transfer: source performance keeps timing/delivery; target **Voice Card** supplies identity ([notes](workflows/audio/seedvc_voice_convert.md)). Requires [ComfyUI-Timbre-Transfer](https://github.com/ethanfel/ComfyUI-Timbre-Transfer) |
 | `drama3_t8_voice_design.json` | T8 Drama 3 **text-description** voice: **Scene** with `characters` + sample script (no reference audio) → master → **Save Voice Sample** / **Save Voice Card** (`generated`). ([notes](workflows/audio/drama3_t8_voice_design.md)) |
 | `music_minimax_music_3.json` | MiniMax Music 3 caption + lyrics → sample → optional master → save ([notes](workflows/audio/music_minimax_music_3.md)) |
 | `music_cinematic_yue2.json` | YuE2 cinematic score with instrumental LoRA, ABC planning, optional trailer LoRAs ([notes](workflows/audio/music_cinematic_yue2.md)) |

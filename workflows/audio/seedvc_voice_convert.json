@@ -1,0 +1,856 @@
+{
+  "id": "82b6dc1d-bba4-490b-80b6-4fe1b58bfb97",
+  "revision": 0,
+  "last_node_id": 13,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        481.3830786282846,
+        -200.4973772860957
+      ],
+      "size": [
+        780,
+        240
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Instructions",
+      "widgets_values": [
+        "Seed-VC voice conversion: keep the source performance (timing, delivery, pitch); swap timbre to the target voice.\nSource performance: full clip to convert (Load Audio). Wire video extract nodes here if needed.\nTarget voice: Select Voice Card — 10–20 s clean speech from voice_sample.json.\nlength_adjust 1.0 preserves timing. auto_f0_adjust off keeps source pitch; enable for cross-gender.\nStereo restore keeps ambience from the source recording around the converted voice.\nRequires ComfyUI-Timbre-Transfer (ethanfel). Install deps with ComfyUI's Python (Windows portable, from ComfyUI\\custom_nodes: ..\\..\\python_embeded\\python.exe -m pip install -r …). Models auto-download to models/seed_vc on first run."
+      ],
+      "widgets_values_named": {
+        "text": "Seed-VC voice conversion: keep the source performance (timing, delivery, pitch); swap timbre to the target voice.\nSource performance: full clip to convert (Load Audio). Wire video extract nodes here if needed.\nTarget voice: Select Voice Card — 10–20 s clean speech from voice_sample.json.\nlength_adjust 1.0 preserves timing. auto_f0_adjust off keeps source pitch; enable for cross-gender.\nStereo restore keeps ambience from the source recording around the converted voice.\nRequires ComfyUI-Timbre-Transfer (ethanfel). Install deps with ComfyUI's Python (Windows portable, from ComfyUI\\custom_nodes: ..\\..\\python_embeded\\python.exe -m pip install -r …). Models auto-download to models/seed_vc on first run."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "SeedVCModelLoader",
+      "pos": [
+        40,
+        10
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SeedVCModelLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "SEEDVC_MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Seed-VC 44.1k (auto-download)",
+      "widgets_values": [
+        "auto",
+        "auto",
+        true
+      ],
+      "widgets_values_named": {
+        "device": "auto",
+        "precision": "auto",
+        "download_missing": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "LoadAudio",
+      "pos": [
+        39.999999999999936,
+        281.95801609020714
+      ],
+      "size": [
+        340,
+        180
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "LoadAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2,
+            6,
+            7
+          ]
+        }
+      ],
+      "title": "Source performance (keep timing)",
+      "widgets_values": [
+        "normal_1.wav",
+        null
+      ],
+      "widgets_values_named": {
+        "audio": "normal_1.wav",
+        "upload": null
+      }
+    },
+    {
+      "id": 4,
+      "type": "ArtsyStages_SelectVoiceCard",
+      "pos": [
+        40,
+        519.0520633633648
+      ],
+      "size": [
+        400,
+        234
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_SelectVoiceCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            3,
+            8
+          ]
+        },
+        {
+          "name": "transcript",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "gender",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "sample_kind",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "character",
+          "type": "STRING",
+          "slot_index": 4,
+          "links": null
+        },
+        {
+          "name": "project",
+          "type": "STRING",
+          "slot_index": 5,
+          "links": null
+        },
+        {
+          "name": "card_path",
+          "type": "STRING",
+          "slot_index": 6,
+          "links": null
+        }
+      ],
+      "title": "Target voice (timbre)",
+      "widgets_values": [
+        "cameron/note_sure.yaml",
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "card": "cameron/note_sure.yaml",
+        "voice_card_picker": "",
+        "force_mono": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAudio",
+      "pos": [
+        39.999999999999986,
+        814.1461106365225
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "title": "Preview source",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 6,
+      "type": "PreviewAudio",
+      "pos": [
+        429.6659047554599,
+        360
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "title": "Preview target reference",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 7,
+      "type": "SeedNode",
+      "pos": [
+        481.3830786282846,
+        728.4071311619251
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "SeedNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 8,
+      "type": "SeedVCVoiceConversion",
+      "pos": [
+        850.209816077625,
+        227.47466038637026
+      ],
+      "size": [
+        430,
+        650
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SeedVCVoiceConversion",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "source_audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "name": "target_voice",
+          "type": "AUDIO",
+          "link": 3
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 4
+        },
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "SEEDVC_MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Seed-VC voice conversion",
+      "widgets_values": [
+        1,
+        30,
+        0.7,
+        20,
+        false,
+        0,
+        1,
+        0,
+        "randomize",
+        0,
+        true,
+        -1
+      ],
+      "widgets_values_named": {
+        "timbre_strength": 1,
+        "diffusion_steps": 30,
+        "cfg_rate": 0.7,
+        "reference_seconds": 20,
+        "auto_f0_adjust": false,
+        "pitch_shift": 0,
+        "length_adjust": 1,
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "output_gain_db": 0,
+        "peak_protection": true,
+        "peak_ceiling_db": -1
+      }
+    },
+    {
+      "id": 9,
+      "type": "SeedVCRestoreOriginalStereo",
+      "pos": [
+        1407.7389445530202,
+        253.61013910762102
+      ],
+      "size": [
+        470,
+        500
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SeedVCRestoreOriginalStereo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "converted_mono",
+          "type": "AUDIO",
+          "link": 5
+        },
+        {
+          "name": "original_stereo",
+          "type": "AUDIO",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stereo_audio",
+          "type": "AUDIO",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "stereo_report",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Restore source stereo width",
+      "widgets_values": [
+        100,
+        100,
+        100,
+        18000,
+        true,
+        -1
+      ],
+      "widgets_values_named": {
+        "stereo_width_percent": 100,
+        "center_leak_reduction_percent": 100,
+        "side_highpass_hz": 100,
+        "side_lowpass_hz": 18000,
+        "peak_protection": true,
+        "peak_ceiling_db": -1
+      }
+    },
+    {
+      "id": 10,
+      "type": "ArtsyStages_MeasureAudioLevels",
+      "pos": [
+        1933.4965579365387,
+        241.64282818700738
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_MeasureAudioLevels",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "peak_db",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "rms_db",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "Measure levels",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 11,
+      "type": "ArtsyStages_LimitAudio",
+      "pos": [
+        1933.4965579365387,
+        378.00014254587916
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "6cf6d6964a97e13d08d73358bb7b83cf290eb9e9",
+        "Node name for S&R": "ArtsyStages_LimitAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            11,
+            12
+          ]
+        }
+      ],
+      "title": "Limit (optional)",
+      "widgets_values": [
+        false,
+        -1,
+        0
+      ],
+      "widgets_values_named": {
+        "enabled": false,
+        "ceiling_db": -1,
+        "lookahead_ms": 0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 12,
+      "type": "PreviewAudio",
+      "pos": [
+        1933.4965579365387,
+        554.3574569047513
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "title": "Preview converted",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 13,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        1933.4965579365387,
+        700.7147712636232
+      ],
+      "size": [
+        430.00000000000017,
+        176.75988912274696
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save converted audio",
+      "widgets_values": [
+        "audio/voice/seedvc_convert",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/voice/seedvc_convert",
+        "format": "flac"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      8,
+      3,
+      "SEEDVC_MODEL"
+    ],
+    [
+      2,
+      3,
+      0,
+      8,
+      0,
+      "AUDIO"
+    ],
+    [
+      3,
+      4,
+      0,
+      8,
+      1,
+      "AUDIO"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      2,
+      "INT"
+    ],
+    [
+      5,
+      8,
+      0,
+      9,
+      0,
+      "AUDIO"
+    ],
+    [
+      6,
+      3,
+      0,
+      9,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      3,
+      0,
+      5,
+      0,
+      "AUDIO"
+    ],
+    [
+      8,
+      4,
+      0,
+      6,
+      0,
+      "AUDIO"
+    ],
+    [
+      9,
+      9,
+      0,
+      10,
+      0,
+      "AUDIO"
+    ],
+    [
+      10,
+      10,
+      0,
+      11,
+      0,
+      "AUDIO"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      0,
+      "AUDIO"
+    ],
+    [
+      12,
+      11,
+      0,
+      13,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Model",
+      "bounding": [
+        20,
+        -61.01576947428681,
+        400.5837754232206,
+        239.26449179184294
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Source and target",
+      "bounding": [
+        20,
+        200,
+        780,
+        729.1840715806447
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Seed-VC convert",
+      "bounding": [
+        819.3318095109199,
+        147.47466038637026,
+        529.0753255311804,
+        781.7094111942745
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Stereo and save",
+      "bounding": [
+        1376.1421706805736,
+        147.4746603863703,
+        1020.0608586435519,
+        781.7094111942745
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9438000000000015,
+      "offset": [
+        274.22450957959626,
+        433.64485119776054
+      ]
+    },
+    "frontendVersion": "1.61.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
