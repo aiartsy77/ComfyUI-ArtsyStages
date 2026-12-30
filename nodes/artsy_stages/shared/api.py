@@ -24,7 +24,7 @@ _ROUTES_REGISTERED = False
 CHARACTER_ROUTE_SPECS: tuple[tuple[str, str], ...] = (
     ("/artsy_stages/character_cards", DEFAULT_CHARACTER_PROFILE),
     ("/artsy_stages/krea2_character_cards", "krea2"),
-    ("/artsy_stages/minimax_h3_character_cards", "minimax_h3"),
+    ("/artsy_stages/minimax_h3_image_character_cards", "minimax_h3_image"),
 )
 
 

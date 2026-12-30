@@ -1,5 +1,5 @@
 {
-  "id": "885a6ccd-1a11-43da-990f-f1eaa2143537",
+  "id": "67023d67-8225-4451-b428-1b106960a588",
   "revision": 0,
   "last_node_id": 67,
   "last_link_id": 55,
@@ -8,12 +8,12 @@
       "id": 1,
       "type": "Note",
       "pos": [
-        80,
-        -520
+        80.0,
+        -520.0
       ],
       "size": [
-        1100,
-        320
+        1100.0,
+        320.0
       ],
       "flags": {},
       "order": 0,
@@ -37,15 +37,15 @@
       "id": 2,
       "type": "Note",
       "pos": [
-        1240,
-        -520
+        1240.0,
+        -520.0
       ],
       "size": [
-        560,
-        200
+        560.0,
+        200.0
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Note"
@@ -66,28 +66,47 @@
       "id": 3,
       "type": "ArtsyStages_CharacterSheetPrompt",
       "pos": [
-        80,
-        80
+        80.0,
+        80.0
       ],
       "size": [
-        720,
-        1180
+        720.0,
+        1180.0
       ],
       "flags": {},
-      "order": 2,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_CharacterSheetPrompt",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "reference_notes",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "reference_notes"
+          },
+          "link": null
+        },
+        {
+          "name": "override_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "override_prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
           "name": "prompt",
@@ -97,6 +116,7 @@
           ]
         }
       ],
+      "title": "Character Sheet Prompt",
       "widgets_values": [
         "woman",
         "none",
@@ -140,15 +160,15 @@
       "id": 4,
       "type": "ShowText|pysssss",
       "pos": [
-        80,
-        1320
+        80.0,
+        1320.0
       ],
       "size": [
-        720,
-        220
+        720.0,
+        220.0
       ],
       "flags": {},
-      "order": 49,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -175,21 +195,27 @@
           "links": null
         }
       ],
-      "title": "Assembled prompt"
+      "title": "Assembled prompt",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text_undefined": ""
+      }
     },
     {
       "id": 5,
       "type": "SeedNode",
       "pos": [
-        880,
-        80
+        880.0,
+        80.0
       ],
       "size": [
-        270,
-        90
+        270.0,
+        90.0
       ],
       "flags": {},
-      "order": 3,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -201,7 +227,16 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
           "name": "seed",
@@ -211,6 +246,7 @@
           ]
         }
       ],
+      "title": "Seed",
       "widgets_values": [
         0,
         "randomize"
@@ -226,28 +262,28 @@
       "id": 6,
       "type": "SetNode",
       "pos": [
-        880,
-        230
+        880.0,
+        230.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 34,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "seed"
       },
       "inputs": [
@@ -278,15 +314,15 @@
       "id": 7,
       "type": "PrimitiveStringMultiline",
       "pos": [
-        880,
-        360
+        880.0,
+        360.0
       ],
       "size": [
-        300,
-        100
+        300.0,
+        100.0
       ],
       "flags": {},
-      "order": 4,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -298,7 +334,16 @@
           "input_ue_unconnectable": {}
         }
       },
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
           "name": "STRING",
@@ -322,28 +367,28 @@
       "id": 8,
       "type": "SetNode",
       "pos": [
-        880,
-        520
+        880.0,
+        520.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 35,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "project"
       },
       "inputs": [
@@ -372,26 +417,26 @@
       "id": 9,
       "type": "ArtsyStages_BaseResolution",
       "pos": [
-        880,
-        640
+        880.0,
+        640.0
       ],
       "size": [
-        320,
-        310
+        320.0,
+        310.0
       ],
       "flags": {},
-      "order": 5,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_BaseResolution",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [],
       "outputs": [
@@ -445,28 +490,28 @@
       "id": 10,
       "type": "SetNode",
       "pos": [
-        880,
-        1010
+        880.0,
+        1010.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 36,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "width"
       },
       "inputs": [
@@ -495,28 +540,28 @@
       "id": 11,
       "type": "SetNode",
       "pos": [
-        1140,
-        1010
+        1140.0,
+        1010.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 37,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "height"
       },
       "inputs": [
@@ -545,26 +590,26 @@
       "id": 12,
       "type": "ArtsyStages_ManualImageLoras",
       "pos": [
-        880,
-        1130
+        880.0,
+        1130.0
       ],
       "size": [
-        440,
-        470
+        440.0,
+        470.0
       ],
       "flags": {},
-      "order": 33,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_ManualImageLoras",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
         {
@@ -606,32 +651,32 @@
       "title": "H3 Image LoRAs",
       "widgets_values": [
         "",
-        1,
+        1.0,
         "",
-        1,
+        1.0,
         "",
-        1,
+        1.0,
         "",
-        1,
+        1.0,
         "",
-        1,
+        1.0,
         "",
-        1,
+        1.0,
         ""
       ],
       "widgets_values_named": {
         "lora_1": "",
-        "weight_1": 1,
+        "weight_1": 1.0,
         "lora_2": "",
-        "weight_2": 1,
+        "weight_2": 1.0,
         "lora_3": "",
-        "weight_3": 1,
+        "weight_3": 1.0,
         "lora_4": "",
-        "weight_4": 1,
+        "weight_4": 1.0,
         "lora_5": "",
-        "weight_5": 1,
+        "weight_5": 1.0,
         "lora_6": "",
-        "weight_6": 1,
+        "weight_6": 1.0,
         "extra": ""
       },
       "color": "#323",
@@ -641,28 +686,28 @@
       "id": 13,
       "type": "SetNode",
       "pos": [
-        880,
-        1660
+        880.0,
+        1660.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 48,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "loras"
       },
       "inputs": [
@@ -693,28 +738,28 @@
       "id": 14,
       "type": "SetNode",
       "pos": [
-        1140,
-        1660
+        1140.0,
+        1660.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 50,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "prompt"
       },
       "inputs": [
@@ -743,28 +788,28 @@
       "id": 15,
       "type": "SetNode",
       "pos": [
-        880,
-        1780
+        880.0,
+        1780.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 51,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "lora_summary"
       },
       "inputs": [
@@ -793,15 +838,15 @@
       "id": 16,
       "type": "LoadImage",
       "pos": [
-        100,
-        2060.0621064695524
+        100.0,
+        2140.0
       ],
       "size": [
-        280,
-        340
+        280.0,
+        340.0
       ],
       "flags": {},
-      "order": 6,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -842,28 +887,28 @@
       "id": 17,
       "type": "SetNode",
       "pos": [
-        100,
-        2460.0621064695524
+        100.0,
+        2540.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 38,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "picture_1"
       },
       "inputs": [
@@ -894,15 +939,15 @@
       "id": 18,
       "type": "LoadImage",
       "pos": [
-        460,
-        2060.0621064695524
+        460.0,
+        2140.0
       ],
       "size": [
-        280,
-        340
+        280.0,
+        340.0
       ],
       "flags": {},
-      "order": 7,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -943,28 +988,28 @@
       "id": 19,
       "type": "SetNode",
       "pos": [
-        460,
-        2460.0621064695524
+        460.0,
+        2540.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 39,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "picture_2"
       },
       "inputs": [
@@ -995,15 +1040,15 @@
       "id": 20,
       "type": "LoadImage",
       "pos": [
-        820,
-        2060.0621064695524
+        820.0,
+        2140.0
       ],
       "size": [
-        280,
-        340
+        280.0,
+        340.0
       ],
       "flags": {},
-      "order": 8,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1044,28 +1089,28 @@
       "id": 21,
       "type": "SetNode",
       "pos": [
-        820,
-        2460.0621064695524
+        820.0,
+        2540.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 40,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "picture_3"
       },
       "inputs": [
@@ -1096,15 +1141,15 @@
       "id": 22,
       "type": "LoadImage",
       "pos": [
-        1180,
-        2060.0621064695524
+        1180.0,
+        2140.0
       ],
       "size": [
-        280,
-        340
+        280.0,
+        340.0
       ],
       "flags": {},
-      "order": 9,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1145,28 +1190,28 @@
       "id": 23,
       "type": "SetNode",
       "pos": [
-        1180,
-        2460.0621064695524
+        1180.0,
+        2540.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 41,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "picture_4"
       },
       "inputs": [
@@ -1197,15 +1242,15 @@
       "id": 24,
       "type": "UNETLoader",
       "pos": [
-        1660,
-        80
+        1760.0,
+        80.0
       ],
       "size": [
-        440,
-        100
+        440.0,
+        100.0
       ],
       "flags": {},
-      "order": 10,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1241,15 +1286,15 @@
       "id": 25,
       "type": "MiniMaxH3SigmaShift",
       "pos": [
-        1660,
-        260
+        1760.0,
+        260.0
       ],
       "size": [
-        300,
-        100
+        300.0,
+        100.0
       ],
       "flags": {},
-      "order": 52,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1290,15 +1335,15 @@
       "id": 26,
       "type": "CLIPLoader",
       "pos": [
-        1660,
-        440
+        1760.0,
+        440.0
       ],
       "size": [
-        440,
-        120
+        440.0,
+        120.0
       ],
       "flags": {},
-      "order": 11,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1336,15 +1381,15 @@
       "id": 27,
       "type": "VAELoader",
       "pos": [
-        1660,
-        640
+        1760.0,
+        640.0
       ],
       "size": [
-        340,
-        80
+        340.0,
+        80.0
       ],
       "flags": {},
-      "order": 12,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -1378,28 +1423,28 @@
       "id": 28,
       "type": "SetNode",
       "pos": [
-        1660,
-        780
+        1760.0,
+        780.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 42,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "vae"
       },
       "inputs": [
@@ -1428,28 +1473,28 @@
       "id": 29,
       "type": "GetNode",
       "pos": [
-        1660,
-        900
+        1760.0,
+        900.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 13,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1475,26 +1520,26 @@
       "id": 30,
       "type": "ArtsyStages_ApplyLoraStack",
       "pos": [
-        1660,
-        1020
+        1760.0,
+        1020.0
       ],
       "size": [
-        340,
-        160
+        340.0,
+        160.0
       ],
       "flags": {},
-      "order": 43,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_ApplyLoraStack",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
         {
@@ -1555,28 +1600,28 @@
       "id": 31,
       "type": "SetNode",
       "pos": [
-        1660,
-        1240
+        1760.0,
+        1240.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 53,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "clip"
       },
       "inputs": [
@@ -1605,28 +1650,28 @@
       "id": 32,
       "type": "SetNode",
       "pos": [
-        1660,
-        1360
+        1760.0,
+        1360.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 57,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "model"
       },
       "inputs": [
@@ -1655,28 +1700,28 @@
       "id": 33,
       "type": "GetNode",
       "pos": [
-        2360,
-        80
+        2560.0,
+        80.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 14,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1700,28 +1745,28 @@
       "id": 34,
       "type": "GetNode",
       "pos": [
-        2360,
-        180
+        2560.0,
+        180.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 15,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1745,28 +1790,28 @@
       "id": 35,
       "type": "GetNode",
       "pos": [
-        2360,
-        280
+        2560.0,
+        280.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 16,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1790,28 +1835,28 @@
       "id": 36,
       "type": "GetNode",
       "pos": [
-        2360,
-        380
+        2560.0,
+        380.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 17,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1835,28 +1880,28 @@
       "id": 37,
       "type": "GetNode",
       "pos": [
-        2360,
-        480
+        2560.0,
+        480.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 18,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1880,28 +1925,28 @@
       "id": 38,
       "type": "GetNode",
       "pos": [
-        2360,
-        580
+        2560.0,
+        580.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 19,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1927,28 +1972,28 @@
       "id": 39,
       "type": "GetNode",
       "pos": [
-        2360,
-        680
+        2560.0,
+        680.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 20,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -1974,28 +2019,28 @@
       "id": 40,
       "type": "GetNode",
       "pos": [
-        2360,
-        780
+        2560.0,
+        780.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 21,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -2021,28 +2066,28 @@
       "id": 41,
       "type": "GetNode",
       "pos": [
-        2360,
-        880
+        2560.0,
+        880.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 22,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -2068,15 +2113,15 @@
       "id": 42,
       "type": "MiniMaxH3ImageConditioning",
       "pos": [
-        2640,
-        80
+        2840.0,
+        80.0
       ],
       "size": [
-        420,
-        340
+        420.0,
+        340.0
       ],
       "flags": {},
-      "order": 44,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2193,15 +2238,15 @@
       "id": 43,
       "type": "ConditioningZeroOut",
       "pos": [
-        2640,
-        500
+        2840.0,
+        500.0
       ],
       "size": [
-        300,
-        60
+        300.0,
+        60.0
       ],
       "flags": {},
-      "order": 54,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2234,28 +2279,28 @@
       "id": 44,
       "type": "GetNode",
       "pos": [
-        3160,
-        80
+        3360.0,
+        80.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 23,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -2279,28 +2324,28 @@
       "id": 45,
       "type": "GetNode",
       "pos": [
-        3160,
-        180
+        3360.0,
+        180.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 24,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -2326,15 +2371,15 @@
       "id": 46,
       "type": "KSampler",
       "pos": [
-        3160,
-        280
+        3360.0,
+        280.0
       ],
       "size": [
-        340,
-        500
+        340.0,
+        500.0
       ],
       "flags": {},
-      "order": 58,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2389,47 +2434,47 @@
         0,
         "fixed",
         6,
-        1,
+        1.0,
         "euler",
         "simple",
-        1
+        1.0
       ],
       "widgets_values_named": {
         "seed": 0,
         "control_after_generate": "fixed",
         "steps": 6,
-        "cfg": 1,
+        "cfg": 1.0,
         "sampler_name": "euler",
         "scheduler": "simple",
-        "denoise": 1
+        "denoise": 1.0
       }
     },
     {
       "id": 47,
       "type": "GetNode",
       "pos": [
-        3160,
-        840
+        3360.0,
+        840.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 25,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -2453,15 +2498,15 @@
       "id": 48,
       "type": "VAEDecode",
       "pos": [
-        3160,
-        960
+        3360.0,
+        960.0
       ],
       "size": [
-        220,
-        60
+        220.0,
+        60.0
       ],
       "flags": {},
-      "order": 60,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2499,28 +2544,28 @@
       "id": 49,
       "type": "SetNode",
       "pos": [
-        3160,
-        1100
+        3360.0,
+        1100.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 62,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "image"
       },
       "inputs": [
@@ -2551,28 +2596,28 @@
       "id": 50,
       "type": "GetNode",
       "pos": [
-        -676.4149484720303,
-        79.99999999999994
+        4000.0,
+        80.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 26,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -2598,26 +2643,26 @@
       "id": 51,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        -676.4149484720303,
-        199.99999999999994
+        4000.0,
+        200.0
       ],
       "size": [
-        591.3413206350042,
-        787.0864108285388
+        540.0,
+        780.0
       ],
       "flags": {},
-      "order": 45,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_ReviewImage",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
         {
@@ -2664,28 +2709,28 @@
       "id": 52,
       "type": "SetNode",
       "pos": [
-        -676.4149484720303,
-        1040
+        4000.0,
+        1040.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 55,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "SetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
         },
+        "aux_id": "kijai/ComfyUI-KJNodes",
         "previousName": "image_approved"
       },
       "inputs": [
@@ -2716,28 +2761,28 @@
       "id": 53,
       "type": "ArtsyStages_EmptySaveLabels",
       "pos": [
-        3700,
-        80
+        4780.0,
+        80.0
       ],
       "size": [
-        260,
-        70
+        260.0,
+        70.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 27,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_EmptySaveLabels",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [],
       "outputs": [
@@ -2757,30 +2802,46 @@
       "id": 54,
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
-        3700,
-        190
+        4780.0,
+        190.0
       ],
       "size": [
-        300,
-        114
+        300.0,
+        100.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 46,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_AddSaveProperty",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "widget": {
+            "name": "key"
+          },
+          "link": null
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
         {
           "name": "labels",
           "shape": 7,
@@ -2837,30 +2898,46 @@
       "id": 55,
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
-        3700,
-        300
+        4780.0,
+        300.0
       ],
       "size": [
-        300,
-        114
+        300.0,
+        100.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 56,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_AddSaveProperty",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "widget": {
+            "name": "key"
+          },
+          "link": null
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
         {
           "name": "labels",
           "shape": 7,
@@ -2904,11 +2981,11 @@
       "title": "workflow_id",
       "widgets_values": [
         "workflow_id",
-        "gen_minimax_h3_manual_character_sheet"
+        "gen_minimax_h3_image_manual_character_sheet"
       ],
       "widgets_values_named": {
         "key": "workflow_id",
-        "value": "gen_minimax_h3_manual_character_sheet"
+        "value": "gen_minimax_h3_image_manual_character_sheet"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -2917,30 +2994,46 @@
       "id": 56,
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
-        3700,
-        410
+        4780.0,
+        410.0
       ],
       "size": [
-        300,
-        114
+        300.0,
+        100.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 59,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_AddSaveProperty",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "widget": {
+            "name": "key"
+          },
+          "link": null
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
         {
           "name": "labels",
           "shape": 7,
@@ -2997,30 +3090,46 @@
       "id": 57,
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
-        3700,
-        520
+        4780.0,
+        520.0
       ],
       "size": [
-        300,
-        114
+        300.0,
+        100.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 61,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_AddSaveProperty",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "widget": {
+            "name": "key"
+          },
+          "link": null
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
         {
           "name": "labels",
           "shape": 7,
@@ -3077,30 +3186,46 @@
       "id": 58,
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
-        3700,
-        630
+        4780.0,
+        630.0
       ],
       "size": [
-        300,
-        114
+        300.0,
+        100.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 63,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_AddSaveProperty",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "widget": {
+            "name": "key"
+          },
+          "link": null
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
         {
           "name": "labels",
           "shape": 7,
@@ -3157,30 +3282,46 @@
       "id": 59,
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
-        3700,
-        740
+        4780.0,
+        740.0
       ],
       "size": [
-        300,
-        114
+        300.0,
+        100.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 64,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_AddSaveProperty",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "widget": {
+            "name": "key"
+          },
+          "link": null
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
         {
           "name": "labels",
           "shape": 7,
@@ -3237,28 +3378,28 @@
       "id": 60,
       "type": "GetNode",
       "pos": [
-        3700,
-        860
+        4780.0,
+        860.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 28,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -3285,28 +3426,28 @@
       "id": 61,
       "type": "GetNode",
       "pos": [
-        3700,
-        960
+        4780.0,
+        960.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 29,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -3330,28 +3471,28 @@
       "id": 62,
       "type": "GetNode",
       "pos": [
-        3700,
-        1060
+        4780.0,
+        1060.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 30,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -3375,28 +3516,28 @@
       "id": 63,
       "type": "GetNode",
       "pos": [
-        3700,
-        1160
+        4780.0,
+        1160.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 31,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -3420,26 +3561,26 @@
       "id": 64,
       "type": "ArtsyStages_ResolveManualImageSavePath",
       "pos": [
-        4079.9999999999995,
-        80
+        5160.0,
+        80.0
       ],
       "size": [
-        360,
-        300
+        360.0,
+        300.0
       ],
       "flags": {},
-      "order": 47,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_ResolveManualImageSavePath",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
         {
@@ -3496,28 +3637,28 @@
       "id": 65,
       "type": "GetNode",
       "pos": [
-        4079.9999999999995,
-        440
+        5160.0,
+        440.0
       ],
       "size": [
-        210,
-        60
+        210.0,
+        60.0
       ],
       "flags": {
         "collapsed": true
       },
-      "order": 32,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
         "cnr_id": "",
         "ver": "0.49.3",
+        "Node name for S&R": "GetNode",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "kijai/ComfyUI-KJNodes"
       },
       "inputs": [],
       "outputs": [
@@ -3543,26 +3684,26 @@
       "id": 66,
       "type": "ArtsyStages_SaveImage",
       "pos": [
-        4079.9999999999995,
-        560
+        5160.0,
+        560.0
       ],
       "size": [
-        380,
-        220
+        380.0,
+        220.0
       ],
       "flags": {},
-      "order": 65,
+      "order": 0,
       "mode": 0,
       "properties": {
-        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "cnr_id": "",
         "ver": "0.49.3",
         "Node name for S&R": "ArtsyStages_SaveImage",
-        "cnr_id": "",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
           "input_ue_unconnectable": {}
-        }
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
       },
       "inputs": [
         {
@@ -3616,15 +3757,15 @@
       "id": 67,
       "type": "ShowText|pysssss",
       "pos": [
-        -692.1554662248672,
-        1130
+        5160.0,
+        840.0
       ],
       "size": [
-        591.3413206350042,
-        159.99999999999994
+        380.0,
+        140.0
       ],
       "flags": {},
-      "order": 66,
+      "order": 0,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -3651,10 +3792,24 @@
           "links": null
         }
       ],
-      "title": "Saved path"
+      "title": "Saved path",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text_undefined": ""
+      }
     }
   ],
   "links": [
+    [
+      1,
+      3,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
     [
       2,
       12,
@@ -3808,6 +3963,78 @@
       "VAE"
     ],
     [
+      21,
+      36,
+      0,
+      42,
+      0,
+      "CLIP"
+    ],
+    [
+      22,
+      33,
+      0,
+      42,
+      1,
+      "STRING"
+    ],
+    [
+      23,
+      34,
+      0,
+      42,
+      2,
+      "INT"
+    ],
+    [
+      24,
+      35,
+      0,
+      42,
+      3,
+      "INT"
+    ],
+    [
+      25,
+      37,
+      0,
+      42,
+      4,
+      "VAE"
+    ],
+    [
+      26,
+      38,
+      0,
+      42,
+      6,
+      "IMAGE"
+    ],
+    [
+      27,
+      39,
+      0,
+      42,
+      7,
+      "IMAGE"
+    ],
+    [
+      28,
+      40,
+      0,
+      42,
+      8,
+      "IMAGE"
+    ],
+    [
+      29,
+      41,
+      0,
+      42,
+      9,
+      "IMAGE"
+    ],
+    [
       30,
       42,
       0,
@@ -3830,6 +4057,30 @@
       46,
       1,
       "INT"
+    ],
+    [
+      33,
+      42,
+      0,
+      46,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      43,
+      0,
+      46,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      35,
+      42,
+      1,
+      46,
+      4,
+      "LATENT"
     ],
     [
       36,
@@ -3856,6 +4107,14 @@
       "IMAGE"
     ],
     [
+      39,
+      50,
+      0,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
       40,
       51,
       0,
@@ -3868,7 +4127,7 @@
       53,
       0,
       54,
-      0,
+      2,
       "SAVE_LABELS"
     ],
     [
@@ -3876,7 +4135,7 @@
       54,
       0,
       55,
-      0,
+      2,
       "SAVE_LABELS"
     ],
     [
@@ -3884,7 +4143,7 @@
       55,
       0,
       56,
-      0,
+      2,
       "SAVE_LABELS"
     ],
     [
@@ -3892,7 +4151,7 @@
       60,
       0,
       56,
-      2,
+      4,
       "INT"
     ],
     [
@@ -3900,7 +4159,7 @@
       56,
       0,
       57,
-      0,
+      2,
       "SAVE_LABELS"
     ],
     [
@@ -3908,7 +4167,7 @@
       61,
       0,
       57,
-      1,
+      3,
       "STRING"
     ],
     [
@@ -3916,7 +4175,7 @@
       57,
       0,
       58,
-      0,
+      2,
       "SAVE_LABELS"
     ],
     [
@@ -3924,7 +4183,7 @@
       62,
       0,
       58,
-      1,
+      3,
       "STRING"
     ],
     [
@@ -3932,7 +4191,7 @@
       58,
       0,
       59,
-      0,
+      2,
       "SAVE_LABELS"
     ],
     [
@@ -3940,8 +4199,16 @@
       63,
       0,
       59,
-      1,
+      3,
       "STRING"
+    ],
+    [
+      51,
+      60,
+      0,
+      64,
+      0,
+      "INT"
     ],
     [
       52,
@@ -3960,145 +4227,24 @@
       "STRING"
     ],
     [
-      55,
-      66,
-      1,
-      67,
-      0,
-      "STRING"
-    ],
-    [
-      21,
-      36,
-      0,
-      42,
-      0,
-      "CLIP"
-    ],
-    [
-      22,
-      33,
-      0,
-      42,
-      1,
-      "STRING"
-    ],
-    [
-      23,
-      34,
-      0,
-      42,
-      2,
-      "INT"
-    ],
-    [
-      24,
-      35,
-      0,
-      42,
-      3,
-      "INT"
-    ],
-    [
-      25,
-      37,
-      0,
-      42,
-      4,
-      "VAE"
-    ],
-    [
-      26,
-      38,
-      0,
-      42,
-      6,
-      "IMAGE"
-    ],
-    [
-      27,
-      39,
-      0,
-      42,
-      7,
-      "IMAGE"
-    ],
-    [
-      28,
-      40,
-      0,
-      42,
-      8,
-      "IMAGE"
-    ],
-    [
-      29,
-      41,
-      0,
-      42,
-      9,
-      "IMAGE"
-    ],
-    [
-      1,
-      3,
-      0,
-      12,
-      0,
-      "STRING"
-    ],
-    [
-      33,
-      42,
-      0,
-      46,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      34,
-      43,
-      0,
-      46,
-      3,
-      "CONDITIONING"
-    ],
-    [
-      35,
-      42,
-      1,
-      46,
-      4,
-      "LATENT"
-    ],
-    [
-      39,
-      50,
-      0,
-      51,
-      0,
-      "IMAGE"
-    ],
-    [
-      51,
-      60,
-      0,
-      64,
-      0,
-      "INT"
-    ],
-    [
       54,
       59,
       0,
       66,
       2,
       "SAVE_LABELS"
+    ],
+    [
+      55,
+      66,
+      1,
+      67,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
     {
-      "id": 1,
       "title": "Sheet prompt",
       "bounding": [
         40,
@@ -4107,92 +4253,74 @@
         1900
       ],
       "color": "#3f789e",
-      "flags": {}
+      "font_size": 24
     },
     {
-      "id": 2,
       "title": "References",
       "bounding": [
         40,
-        1980.0621064695524,
+        2060,
         1480,
         600
       ],
       "color": "#3f789e",
-      "flags": {}
+      "font_size": 24
     },
     {
-      "id": 3,
       "title": "Models & LoRAs",
       "bounding": [
-        1580,
+        1680,
         0,
         620,
         1480
       ],
       "color": "#8A8",
-      "flags": {}
+      "font_size": 24
     },
     {
-      "id": 4,
       "title": "Sample",
       "bounding": [
-        2260,
-        -3.552713678800501e-15,
+        2460,
+        0,
         1320,
         1220
       ],
       "color": "#a1309b",
-      "flags": {}
+      "font_size": 24
     },
     {
-      "id": 5,
       "title": "Review",
       "bounding": [
-        -736.4149484720303,
-        -3.552713678800501e-15,
-        736.4149484720303,
-        1386.5497978341928
+        3940,
+        0,
+        660,
+        1160
       ],
       "color": "#3f789e",
-      "flags": {}
+      "font_size": 24
     },
     {
-      "id": 6,
       "title": "Save",
       "bounding": [
-        3640,
-        2.6645352591003757e-15,
+        4720,
+        0,
         880,
         1280
       ],
       "color": "#b58b2a",
-      "flags": {}
+      "font_size": 24
     }
   ],
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.7972024500000015,
+      "scale": 0.45,
       "offset": [
-        272.50504087722607,
-        679.7330396500952
+        40,
+        120
       ]
     },
-    "frontendVersion": "1.61.21",
-    "linkPresentation": {
-      "55": {
-        "hidden": true
-      }
-    },
-    "VHS_latentpreview": false,
-    "VHS_latentpreviewrate": 0,
-    "VHS_MetadataImage": true,
-    "VHS_KeepIntermediate": true
+    "frontendVersion": "1.61.21"
   },
-  "version": 0.4,
-  "seed_widgets": {
-    "5": 0,
-    "46": 0
-  }
+  "version": 0.4
 }

@@ -1,4 +1,4 @@
-"""Build workflows/image/generate/gen_minimax_h3_manual.json — MiniMax H3 Image manual prompt T2I + optional references."""
+"""Build workflows/image/generate/gen_minimax_h3_image_manual.json — MiniMax H3 Image manual prompt T2I + optional references."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_manual.json"
+OUT = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_image_manual.json"
 
 VER = "0.49.3"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}

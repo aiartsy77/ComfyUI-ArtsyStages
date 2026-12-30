@@ -1,11 +1,11 @@
-# gen_minimax_h3_manual_character_sheet.json
+# gen_minimax_h3_image_manual_character_sheet.json
 
-**MiniMax H3 Image** workflow for a square six-panel character reference sheet. Copied from `gen_minimax_h3_manual`, with sheet prompt fields, optional reference pictures, review-before-save, and a `character_sheets` save folder.
+**MiniMax H3 Image** workflow for a square six-panel character reference sheet. Copied from `gen_minimax_h3_image_manual`, with sheet prompt fields, optional reference pictures, review-before-save, and a `character_sheets` save folder.
 
 Rebuild the graph after intentional edits to the builder:
 
 ```bash
-python scripts/build_image_minimax_h3_character_sheet_workflow.py
+python scripts/build_image_minimax_h3_image_character_sheet_workflow.py
 ```
 
 Restart ComfyUI after updating the pack so **Character Sheet Prompt** is registered.
@@ -60,7 +60,7 @@ Picture 1–4 are not tied to identity, clothing, or footwear. Load whatever ref
 
 Profile **`minimax_h3_image`**. Files go to `{gallery_root}/character_sheets/{datetime}_{seed}.png`.
 
-Embedded metadata includes `prompt`, `seed`, `loras`, `model`, `project`, and `workflow_id` (`gen_minimax_h3_manual_character_sheet`).
+Embedded metadata includes `prompt`, `seed`, `loras`, `model`, `project`, and `workflow_id` (`gen_minimax_h3_image_manual_character_sheet`).
 
 ## Requirements
 

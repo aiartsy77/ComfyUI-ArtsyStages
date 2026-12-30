@@ -1,11 +1,11 @@
-# gen_minimax_h3_manual.json
+# gen_minimax_h3_image_manual.json
 
 **MiniMax H3 Image** manual-prompt workflow: text-to-image at a chosen resolution, or image generation/editing with up to four optional reference images.
 
 Rebuild the graph after intentional edits to the builder:
 
 ```bash
-python scripts/build_image_minimax_h3_manual_workflow.py
+python scripts/build_image_minimax_h3_image_manual_workflow.py
 ```
 
 ## Groups
@@ -91,9 +91,9 @@ To generate from a written prompt without opening the UI:
 2. From the repo root:
 
 ```bash
-python scripts/queue_gen_minimax_h3_manual.py --prompt-file my_prompt.txt --ratio 3:4 --megapixels 4 --wait
+python scripts/queue_gen_minimax_h3_image_manual.py --prompt-file my_prompt.txt --ratio 3:4 --megapixels 4 --wait
 ```
 
 `--text-only` is the default: optional **Picture 1–4** nodes are disconnected so empty or edit-only filenames are not required. Pass `--reference-image` (ComfyUI input filename) to enable references.
 
-Parameter manifest (node ids for automation): `gen_minimax_h3_manual.agent.json`. Cursor skill: **minimax-h3-image-agent**.
+Parameter manifest (node ids for automation): `gen_minimax_h3_image_manual.agent.json`. Cursor skill: **minimax-h3-image-agent**.

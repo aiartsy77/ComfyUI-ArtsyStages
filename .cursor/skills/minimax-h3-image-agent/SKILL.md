@@ -1,18 +1,18 @@
 ---
 name: minimax-h3-image-agent
-description: Write a MiniMax H3 Image prompt and queue local ComfyUI gen_minimax_h3_manual. Use when the user wants you to generate an H3 image end-to-end (prompt plus ComfyUI run), or after they approve a prompt from minimax-h3-image-t2i.
+description: Write a MiniMax H3 Image prompt and queue local ComfyUI gen_minimax_h3_image_manual. Use when the user wants you to generate an H3 image end-to-end (prompt plus ComfyUI run), or after they approve a prompt from minimax-h3-image-t2i.
 ---
 
 # MiniMax H3 Image — prompt and ComfyUI queue
 
-Two steps: write a complete English H3 Image prompt, then queue `workflows/image/generate/gen_minimax_h3_manual.json` on the user's local ComfyUI.
+Two steps: write a complete English H3 Image prompt, then queue `workflows/image/generate/gen_minimax_h3_image_manual.json` on the user's local ComfyUI.
 
 For prompt-writing rules, follow the project skill **minimax-h3-image-t2i** (or `prompts/llm/minimax_h3_image_t2i.md`). This skill adds the ComfyUI trigger.
 
 ## Prerequisites
 
 - ComfyUI is running and reachable at `COMFYUI_URL`, or `http://127.0.0.1:8188`.
-- MiniMax H3 Image weights and **ComfyUI-ArtsyStages** nodes match the workflow (see `workflows/image/generate/gen_minimax_h3_manual.md`).
+- MiniMax H3 Image weights and **ComfyUI-ArtsyStages** nodes match the workflow (see `workflows/image/generate/gen_minimax_h3_image_manual.md`).
 
 ## Agent workflow
 
@@ -23,13 +23,13 @@ For prompt-writing rules, follow the project skill **minimax-h3-image-t2i** (or 
 
 ```bash
 # Write the prompt to a temp file, then:
-python scripts/queue_gen_minimax_h3_manual.py --prompt-file path/to/prompt.txt --ratio 3:4 --megapixels 4 --wait
+python scripts/queue_gen_minimax_h3_image_manual.py --prompt-file path/to/prompt.txt --ratio 3:4 --megapixels 4 --wait
 ```
 
 Or inline (escape carefully on Windows PowerShell; prompt files are safer):
 
 ```bash
-python scripts/queue_gen_minimax_h3_manual.py --prompt "..." --ratio 1:1 --wait
+python scripts/queue_gen_minimax_h3_image_manual.py --prompt "..." --ratio 1:1 --wait
 ```
 
 5. Report `prompt_id`, `seed`, and any output paths from `--wait`. If ComfyUI is down, say so and leave the prompt for manual paste.
@@ -48,9 +48,9 @@ python scripts/queue_gen_minimax_h3_manual.py --prompt "..." --ratio 1:1 --wait
 | `--wait` | Poll until finished and print saved paths |
 | `--dry-run` | Emit API JSON without queueing |
 
-Stable node ids and manifest: `workflows/image/generate/gen_minimax_h3_manual.agent.json`.
+Stable node ids and manifest: `workflows/image/generate/gen_minimax_h3_image_manual.agent.json`.
 
 ## References
 
-- Workflow notes: `workflows/image/generate/gen_minimax_h3_manual.md`
+- Workflow notes: `workflows/image/generate/gen_minimax_h3_image_manual.md`
 - Converter: `scripts/comfy_workflow_api.py`

@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 PACK_ROOT = Path(__file__).resolve().parents[1]
-CARDS = PACK_ROOT / "cards" / "minimax_h3"
+CARDS = PACK_ROOT / "cards" / "minimax_h3_image"
 LORA_ROOT = Path(r"D:/ai/ComfyUI_windows_portable/ComfyUI/models/loras")
 
 
@@ -80,7 +80,7 @@ locations:
     - ""
 
 tags:
-  - minimax_h3
+  - minimax_h3_image
   - character
 notes: "{notes}"
 """

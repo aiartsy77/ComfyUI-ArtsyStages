@@ -38,11 +38,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "krea2_style_cards": "/cards/krea2/styles",
         "krea2_location_cards": "/cards/krea2/locations",
         "krea2_character_cards": "/cards/krea2/characters",
-        "minimax_h3_checkpoint_cards": "/cards/minimax_h3/checkpoints",
-        "minimax_h3_base_prompt_cards": "/cards/minimax_h3/base_prompts",
-        "minimax_h3_style_prompt_cards": "/cards/minimax_h3/style_prompts",
-        "minimax_h3_style_cards": "/cards/minimax_h3/styles",
-        "minimax_h3_character_cards": "/cards/minimax_h3/characters",
+        "minimax_h3_image_checkpoint_cards": "/cards/minimax_h3_image/checkpoints",
+        "minimax_h3_image_base_prompt_cards": "/cards/minimax_h3_image/base_prompts",
+        "minimax_h3_image_style_prompt_cards": "/cards/minimax_h3_image/style_prompts",
+        "minimax_h3_image_style_cards": "/cards/minimax_h3_image/styles",
+        "minimax_h3_image_character_cards": "/cards/minimax_h3_image/characters",
         "voice_cards": "/cards/voices",
         "openpose": "",
         "source_root": "/sources",
@@ -272,12 +272,27 @@ def get_character_card_quick_filter_tags() -> list[str]:
     return list(DEFAULT_CONFIG["character_card_picker"]["quick_filter_tags"])
 
 
+_PATH_KEY_LEGACY: dict[str, str] = {
+    "minimax_h3_image_checkpoint_cards": "minimax_h3_checkpoint_cards",
+    "minimax_h3_image_base_prompt_cards": "minimax_h3_base_prompt_cards",
+    "minimax_h3_image_style_prompt_cards": "minimax_h3_style_prompt_cards",
+    "minimax_h3_image_style_cards": "minimax_h3_style_cards",
+    "minimax_h3_image_character_cards": "minimax_h3_character_cards",
+}
+
+
 def get_path_setting(key: str) -> str:
     """Return a configured path string for the given paths key."""
     config = load_config()
     paths = config.get("paths", {})
     default = DEFAULT_CONFIG["paths"].get(key, "")
-    raw = paths.get(key, default)
+    raw = paths.get(key)
+    if raw is None:
+        legacy = _PATH_KEY_LEGACY.get(key)
+        if legacy:
+            raw = paths.get(legacy)
+    if raw is None:
+        raw = default
     return str(raw)
 
 

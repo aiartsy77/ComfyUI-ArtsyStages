@@ -227,27 +227,27 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "display_name": "Load Krea 2 Style Prompt Card",
         "favorites_file": "krea2_style_prompt_card_favorites.json",
     },
-    "minimax_h3_base_prompt": {
-        "path_key": "minimax_h3_base_prompt_cards",
+    "minimax_h3_image_base_prompt": {
+        "path_key": "minimax_h3_image_base_prompt_cards",
         "template_file": "base_prompt_card.yaml",
         "default_kind": "image",
         "kinds": {"image", "face", "negative", "eye"},
         "label": "MiniMax H3 base prompt",
         "output_type": "BASE_PROMPT_CARD",
-        "node_class": "ArtsyStages_LoadMinimaxH3BasePromptCard",
-        "display_name": "Load MiniMax H3 Base Prompt Card",
-        "favorites_file": "minimax_h3_base_prompt_card_favorites.json",
+        "node_class": "ArtsyStages_LoadMinimaxH3ImageBasePromptCard",
+        "display_name": "Load MiniMax H3 Image Base Prompt Card",
+        "favorites_file": "minimax_h3_image_base_prompt_card_favorites.json",
     },
-    "minimax_h3_style_prompt": {
-        "path_key": "minimax_h3_style_prompt_cards",
+    "minimax_h3_image_style_prompt": {
+        "path_key": "minimax_h3_image_style_prompt_cards",
         "template_file": "style_prompt_card.yaml",
         "default_kind": "prompt",
         "kinds": {"prompt"},
         "label": "MiniMax H3 style prompt",
         "output_type": "STYLE_PROMPT_CARD",
-        "node_class": "ArtsyStages_LoadMinimaxH3StylePromptCard",
-        "display_name": "Load MiniMax H3 Style Prompt Card",
-        "favorites_file": "minimax_h3_style_prompt_card_favorites.json",
+        "node_class": "ArtsyStages_LoadMinimaxH3ImageStylePromptCard",
+        "display_name": "Load MiniMax H3 Image Style Prompt Card",
+        "favorites_file": "minimax_h3_image_style_prompt_card_favorites.json",
     },
     "extra": {
         "path_key": "extra_cards",
@@ -263,8 +263,8 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
 }
 
 FACING_VALUES = {"front", "rear", "side", "three_quarter"}
-BASE_PROMPT_CARD_TYPES = {"base_prompt", "krea2_base_prompt", "minimax_h3_base_prompt"}
-STYLE_PROMPT_CARD_TYPES = {"style_prompt", "krea2_style_prompt", "minimax_h3_style_prompt"}
+BASE_PROMPT_CARD_TYPES = {"base_prompt", "krea2_base_prompt", "minimax_h3_image_base_prompt"}
+STYLE_PROMPT_CARD_TYPES = {"style_prompt", "krea2_style_prompt", "minimax_h3_image_style_prompt"}
 PROMPT_ONLY_CARD_TYPES = {"expression", "extra"} | STYLE_PROMPT_CARD_TYPES
 
 
@@ -1035,7 +1035,7 @@ def _make_load_node(card_type: str) -> type:
     """Create a Load * Card node class for one scene card type."""
     info = card_type_info(card_type)
     output_type = info["output_type"]
-    emit_id = card_type in {"krea2_style_prompt", "minimax_h3_style_prompt"}
+    emit_id = card_type in {"krea2_style_prompt", "minimax_h3_image_style_prompt"}
 
     class LoadSceneCard:
         """ComfyUI node that loads a YAML scene card into a dictionary."""
@@ -1118,8 +1118,8 @@ LoadBasePromptCard = _make_load_node("base_prompt")
 LoadStylePromptCard = _make_load_node("style_prompt")
 LoadKrea2BasePromptCard = _make_load_node("krea2_base_prompt")
 LoadKrea2StylePromptCard = _make_load_node("krea2_style_prompt")
-LoadMinimaxH3BasePromptCard = _make_load_node("minimax_h3_base_prompt")
-LoadMinimaxH3StylePromptCard = _make_load_node("minimax_h3_style_prompt")
+LoadMinimaxH3ImageBasePromptCard = _make_load_node("minimax_h3_image_base_prompt")
+LoadMinimaxH3ImageStylePromptCard = _make_load_node("minimax_h3_image_style_prompt")
 LoadGenericPerspectiveCard = _make_load_node("generic_perspective")
 LoadGenericExpressionCard = _make_load_node("generic_expression")
 LoadGenericPoseCard = _make_load_node("generic_pose")
@@ -1132,8 +1132,8 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadStylePromptCard": LoadStylePromptCard,
     "ArtsyStages_LoadKrea2BasePromptCard": LoadKrea2BasePromptCard,
     "ArtsyStages_LoadKrea2StylePromptCard": LoadKrea2StylePromptCard,
-    "ArtsyStages_LoadMinimaxH3BasePromptCard": LoadMinimaxH3BasePromptCard,
-    "ArtsyStages_LoadMinimaxH3StylePromptCard": LoadMinimaxH3StylePromptCard,
+    "ArtsyStages_LoadMinimaxH3ImageBasePromptCard": LoadMinimaxH3ImageBasePromptCard,
+    "ArtsyStages_LoadMinimaxH3ImageStylePromptCard": LoadMinimaxH3ImageStylePromptCard,
     "ArtsyStages_LoadGenericPerspectiveCard": LoadGenericPerspectiveCard,
     "ArtsyStages_LoadGenericExpressionCard": LoadGenericExpressionCard,
     "ArtsyStages_LoadGenericPoseCard": LoadGenericPoseCard,
@@ -1147,8 +1147,8 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadStylePromptCard": "Load Style Prompt Card",
     "ArtsyStages_LoadKrea2BasePromptCard": "Load Krea 2 Base Prompt Card",
     "ArtsyStages_LoadKrea2StylePromptCard": "Load Krea 2 Style Prompt Card",
-    "ArtsyStages_LoadMinimaxH3BasePromptCard": "Load MiniMax H3 Base Prompt Card",
-    "ArtsyStages_LoadMinimaxH3StylePromptCard": "Load MiniMax H3 Style Prompt Card",
+    "ArtsyStages_LoadMinimaxH3ImageBasePromptCard": "Load MiniMax H3 Image Base Prompt Card",
+    "ArtsyStages_LoadMinimaxH3ImageStylePromptCard": "Load MiniMax H3 Image Style Prompt Card",
     "ArtsyStages_LoadGenericPerspectiveCard": "Load Generic Perspective Card",
     "ArtsyStages_LoadGenericExpressionCard": "Load Generic Expression Card",
     "ArtsyStages_LoadGenericPoseCard": "Load Generic Pose Card",

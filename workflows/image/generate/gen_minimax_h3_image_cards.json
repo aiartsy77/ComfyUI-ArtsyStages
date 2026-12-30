@@ -1,5 +1,5 @@
 {
-  "id": "8886b1c0-4f66-4ee4-9296-845e91bc65de",
+  "id": "6aec1109-13e4-46e6-8241-63a89ae2d9b6",
   "revision": 0,
   "last_node_id": 83,
   "last_link_id": 82,
@@ -186,7 +186,7 @@
     },
     {
       "id": 5,
-      "type": "ArtsyStages_SelectMinimaxH3Character",
+      "type": "ArtsyStages_SelectMinimaxH3ImageCharacter",
       "pos": [
         560.0,
         40.0
@@ -201,7 +201,7 @@
       "properties": {
         "cnr_id": "",
         "ver": "0.49.3",
-        "Node name for S&R": "ArtsyStages_SelectMinimaxH3Character",
+        "Node name for S&R": "ArtsyStages_SelectMinimaxH3ImageCharacter",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
@@ -456,7 +456,7 @@
     },
     {
       "id": 8,
-      "type": "ArtsyStages_LoadMinimaxH3BasePromptCard",
+      "type": "ArtsyStages_LoadMinimaxH3ImageBasePromptCard",
       "pos": [
         560.0,
         560.0
@@ -471,7 +471,7 @@
       "properties": {
         "cnr_id": "",
         "ver": "0.49.3",
-        "Node name for S&R": "ArtsyStages_LoadMinimaxH3BasePromptCard",
+        "Node name for S&R": "ArtsyStages_LoadMinimaxH3ImageBasePromptCard",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
@@ -1255,7 +1255,7 @@
     },
     {
       "id": 21,
-      "type": "ArtsyStages_SelectMinimaxH3CheckpointCard",
+      "type": "ArtsyStages_SelectMinimaxH3ImageCheckpointCard",
       "pos": [
         1760.0,
         40.0
@@ -1270,7 +1270,7 @@
       "properties": {
         "cnr_id": "",
         "ver": "0.49.3",
-        "Node name for S&R": "ArtsyStages_SelectMinimaxH3CheckpointCard",
+        "Node name for S&R": "ArtsyStages_SelectMinimaxH3ImageCheckpointCard",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
@@ -1302,7 +1302,7 @@
           "links": []
         }
       ],
-      "title": "Select MiniMax H3 Checkpoint Card",
+      "title": "Select MiniMax H3 Image Checkpoint Card",
       "widgets_values": [
         "minimax_h3_image_int8.yaml"
       ],
@@ -1410,7 +1410,7 @@
     },
     {
       "id": 23,
-      "type": "ArtsyStages_SelectMinimaxH3StyleLoras",
+      "type": "ArtsyStages_SelectMinimaxH3ImageStyleLoras",
       "pos": [
         2160.0,
         40.0
@@ -1425,7 +1425,7 @@
       "properties": {
         "cnr_id": "",
         "ver": "0.49.3",
-        "Node name for S&R": "ArtsyStages_SelectMinimaxH3StyleLoras",
+        "Node name for S&R": "ArtsyStages_SelectMinimaxH3ImageStyleLoras",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
@@ -1479,7 +1479,7 @@
     },
     {
       "id": 24,
-      "type": "ArtsyStages_LoadMinimaxH3StylePromptCard",
+      "type": "ArtsyStages_LoadMinimaxH3ImageStylePromptCard",
       "pos": [
         2160.0,
         230.0
@@ -1494,7 +1494,7 @@
       "properties": {
         "cnr_id": "",
         "ver": "0.49.3",
-        "Node name for S&R": "ArtsyStages_LoadMinimaxH3StylePromptCard",
+        "Node name for S&R": "ArtsyStages_LoadMinimaxH3ImageStylePromptCard",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "8.0.1",
@@ -3981,11 +3981,11 @@
       "title": "workflow_id",
       "widgets_values": [
         "workflow_id",
-        "gen_minimax_h3_cards"
+        "gen_minimax_h3_image_cards"
       ],
       "widgets_values_named": {
         "key": "workflow_id",
-        "value": "gen_minimax_h3_cards"
+        "value": "gen_minimax_h3_image_cards"
       },
       "color": "#223",
       "bgcolor": "#335"

@@ -14,9 +14,9 @@ import {
 } from "./picker_ui.js";
 
 const NODE_CLASS = "ArtsyStages_SelectCheckpointCard";
-const MINIMAX_H3_NODE_CLASS = "ArtsyStages_SelectMinimaxH3CheckpointCard";
+const MINIMAX_H3_IMAGE_NODE_CLASS = "ArtsyStages_SelectMinimaxH3ImageCheckpointCard";
 const FIXED_CHECKPOINT_FAMILIES = {
-  [MINIMAX_H3_NODE_CLASS]: "minimax_h3_image",
+  [MINIMAX_H3_IMAGE_NODE_CLASS]: "minimax_h3_image",
 };
 const STYLE_ID = "artsy-stages-character-card-css";
 
@@ -37,8 +37,8 @@ function checkpointFamilyForNode(node) {
 }
 
 function checkpointPathHint(family) {
-  if (family === "minimax_h3_image" || family === "minimax_h3") {
-    return "paths.minimax_h3_checkpoint_cards: /cards/minimax_h3/checkpoints";
+  if (family === "minimax_h3_image") {
+    return "paths.minimax_h3_image_checkpoint_cards: /cards/minimax_h3_image/checkpoints";
   }
   return "paths.checkpoint_cards: /cards/checkpoints";
 }
@@ -481,9 +481,9 @@ function isCheckpointNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
   return (
     names.includes(NODE_CLASS)
-    || names.includes(MINIMAX_H3_NODE_CLASS)
+    || names.includes(MINIMAX_H3_IMAGE_NODE_CLASS)
     || names.includes("SelectCheckpointCard")
-    || names.includes("SelectMinimaxH3CheckpointCard")
+    || names.includes("SelectMinimaxH3ImageCheckpointCard")
   );
 }
 

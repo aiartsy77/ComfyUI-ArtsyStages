@@ -1,17 +1,17 @@
-# gen_minimax_h3_cards.json
+# gen_minimax_h3_image_cards.json
 
 **MiniMax H3 Image** cards workflow: YAML character / style LoRA / style prompt / checkpoint cards plus natural-language compose scene → H3 sample → review → save.
 
 Rebuild the graph after intentional edits to the builder:
 
 ```bash
-python scripts/build_image_minimax_h3_cards_workflow.py
+python scripts/build_image_minimax_h3_image_cards_workflow.py
 ```
 
 Regenerate YAML cards from the local H3 LoRA library:
 
 ```bash
-python scripts/generate_minimax_h3_cards.py
+python scripts/generate_minimax_h3_image_cards.py
 ```
 
 ## Groups
@@ -19,8 +19,8 @@ python scripts/generate_minimax_h3_cards.py
 | Group | Role |
 |-------|------|
 | Review | Leftmost. **Review Sampler** pauses on `Get_sampler_image`, then writes `reviewed_sampler_image` |
-| Character scene composition | **Select MiniMax H3 Character**, **Compose Scene (Natural Language)**, **Resolve Scene (Natural Language)**, H3 base prompt card, extra detail, seed, output size, **Assemble Character Prompt (Natural Language)**, **Append LoRA Triggers** |
-| Select checkpoint and styles | **Select MiniMax H3 Checkpoint Card**, sampler overrides, **Select MiniMax H3 Style LoRAs**, H3 style prompt card |
+| Character scene composition | **Select MiniMax H3 Image Character**, **Compose Scene (Natural Language)**, **Resolve Scene (Natural Language)**, H3 base prompt card, extra detail, seed, output size, **Assemble Character Prompt (Natural Language)**, **Append LoRA Triggers** |
+| Select checkpoint and styles | **Select MiniMax H3 Image Checkpoint Card**, sampler overrides, **Select MiniMax H3 Image Style LoRAs**, H3 style prompt card |
 | Sample | **Load Checkpoint Card** (DiT / CLIP / VAE) → **Apply LoRA Stack** → **MiniMaxH3SigmaShift** → **MiniMaxH3ImageConditioning** → KSampler (euler / simple, 6 steps, CFG 1) → decode |
 | Resolve file name and metadata and save | Generic metadata chain → **Resolve Generic Save Path** → **Save Image** |
 
@@ -28,13 +28,13 @@ Cross-group values use KJ `SetNode` / `GetNode`. Layout and naming: [image workf
 
 ## Card folders
 
-Under `cards/minimax_h3/` (see `config.yaml` `paths.*`):
+Under `cards/minimax_h3_image/` (see `config.yaml` `paths.*`):
 
 | Folder | Purpose |
 |--------|---------|
-| `characters/` | Natural-language character cards + `models/loras/minimax_h3_image/characters/…` LoRAs; **Select MiniMax H3 Character** |
-| `styles/` | Style LoRA cards (`models/loras/minimax_h3_image/style/…`); **Select MiniMax H3 Style LoRAs** |
-| `style_prompts/` | Natural-language style phrases; **Load MiniMax H3 Style Prompt Card** |
+| `characters/` | Natural-language character cards + `models/loras/minimax_h3_image/characters/…` LoRAs; **Select MiniMax H3 Image Character** |
+| `styles/` | Style LoRA cards (`models/loras/minimax_h3_image/style/…`); **Select MiniMax H3 Image Style LoRAs** |
+| `style_prompts/` | Natural-language style phrases; **Load MiniMax H3 Image Style Prompt Card** |
 | `base_prompts/` | Templates with `<style_prompt>`, `<perspective>`, and `<extra>` (male / female) |
 | `checkpoints/` | H3 Image DiT checkpoint cards (`family: minimax_h3_image`, `loader: minimax_h3`) |
 

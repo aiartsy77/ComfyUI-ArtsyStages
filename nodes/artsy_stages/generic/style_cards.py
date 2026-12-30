@@ -71,11 +71,11 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "label": "Krea 2 style",
         "favorites_file": "krea2_style_card_favorites.json",
     },
-    "minimax_h3_style": {
-        "path_key": "minimax_h3_style_cards",
+    "minimax_h3_image_style": {
+        "path_key": "minimax_h3_image_style_cards",
         "template_file": "style_card.yaml",
         "label": "MiniMax H3 style",
-        "favorites_file": "minimax_h3_style_card_favorites.json",
+        "favorites_file": "minimax_h3_image_style_card_favorites.json",
     },
 }
 
@@ -137,7 +137,7 @@ def card_type_info(card_type: str) -> dict[str, Any]:
 
 def is_style_lora_card_type(card_type: str) -> bool:
     """Return True for single-LoRA style card libraries."""
-    return card_type in {"style", "krea2_style", "minimax_h3_style"}
+    return card_type in {"style", "krea2_style", "minimax_h3_image_style"}
 
 
 def resolve_style_card_preview_image(card_type: str, relative_path: str) -> Path:
@@ -1033,10 +1033,10 @@ SelectKrea2StyleLoras = _make_select_style_loras_node(
     "ArtsyStages_SelectKrea2StyleLoras",
     "Select Krea 2 Style LoRAs",
 )
-SelectMinimaxH3StyleLoras = _make_select_style_loras_node(
-    "minimax_h3_style",
-    "ArtsyStages_SelectMinimaxH3StyleLoras",
-    "Select MiniMax H3 Style LoRAs",
+SelectMinimaxH3ImageStyleLoras = _make_select_style_loras_node(
+    "minimax_h3_image_style",
+    "ArtsyStages_SelectMinimaxH3ImageStyleLoras",
+    "Select MiniMax H3 Image Style LoRAs",
 )
 
 
@@ -1044,12 +1044,12 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadSubstrateCard": LoadSubstrateCard,
     "ArtsyStages_SelectIllustriousStyleLoras": SelectIllustriousStyleLoras,
     "ArtsyStages_SelectKrea2StyleLoras": SelectKrea2StyleLoras,
-    "ArtsyStages_SelectMinimaxH3StyleLoras": SelectMinimaxH3StyleLoras,
+    "ArtsyStages_SelectMinimaxH3ImageStyleLoras": SelectMinimaxH3ImageStyleLoras,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadSubstrateCard": "Load Substrate Card",
     "ArtsyStages_SelectIllustriousStyleLoras": "Select Illustrious Style LoRAs",
     "ArtsyStages_SelectKrea2StyleLoras": "Select Krea 2 Style LoRAs",
-    "ArtsyStages_SelectMinimaxH3StyleLoras": "Select MiniMax H3 Style LoRAs",
+    "ArtsyStages_SelectMinimaxH3ImageStyleLoras": "Select MiniMax H3 Image Style LoRAs",
 }

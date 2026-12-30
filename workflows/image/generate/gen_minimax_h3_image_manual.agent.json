@@ -1,7 +1,7 @@
 {
-  "workflow_id": "gen_minimax_h3_manual",
-  "workflow_path": "workflows/image/generate/gen_minimax_h3_manual.json",
-  "queue_script": "scripts/queue_gen_minimax_h3_manual.py",
+  "workflow_id": "gen_minimax_h3_image_manual",
+  "workflow_path": "workflows/image/generate/gen_minimax_h3_image_manual.json",
+  "queue_script": "scripts/queue_gen_minimax_h3_image_manual.py",
   "comfy_url_env": "COMFYUI_URL",
   "default_comfy_url": "http://127.0.0.1:8188",
   "text_only_default": true,
@@ -26,5 +26,5 @@
       { "id": 10, "title": "Picture 4 (optional)", "widget": "image" }
     ]
   },
-  "notes": "Node ids match scripts/build_image_minimax_h3_manual_workflow.py. Re-run the builder and refresh this file if the graph layout changes."
+  "notes": "Node ids match scripts/build_image_minimax_h3_image_manual_workflow.py. Re-run the builder and refresh this file if the graph layout changes."
 }

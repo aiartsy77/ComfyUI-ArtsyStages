@@ -25,11 +25,11 @@ paths:
   krea2_style_cards: /cards/krea2/styles
   krea2_location_cards: /cards/krea2/locations
   krea2_character_cards: /cards/krea2/characters
-  minimax_h3_checkpoint_cards: /cards/minimax_h3/checkpoints
-  minimax_h3_base_prompt_cards: /cards/minimax_h3/base_prompts
-  minimax_h3_style_prompt_cards: /cards/minimax_h3/style_prompts
-  minimax_h3_style_cards: /cards/minimax_h3/styles
-  minimax_h3_character_cards: /cards/minimax_h3/characters
+  minimax_h3_image_checkpoint_cards: /cards/minimax_h3_image/checkpoints
+  minimax_h3_image_base_prompt_cards: /cards/minimax_h3_image/base_prompts
+  minimax_h3_image_style_prompt_cards: /cards/minimax_h3_image/style_prompts
+  minimax_h3_image_style_cards: /cards/minimax_h3_image/styles
+  minimax_h3_image_character_cards: /cards/minimax_h3_image/characters
   voice_cards: /cards/voices
   openpose: "D:/ai/ai-data/controlnet_poses"
   # Audio/video sources for voice sampling and other media workflows.

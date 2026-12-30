@@ -86,7 +86,7 @@ class AssembleNaturalLanguageCharacterPrompt:
                 ),
                 "style_loras": (
                     "LORA_STACK",
-                    {"tooltip": "Style LoRAs from Select Illustrious Style LoRAs, Select Krea 2 Style LoRAs, or Select MiniMax H3 Style LoRAs."},
+                    {"tooltip": "Style LoRAs from Select Illustrious Style LoRAs, Select Krea 2 Style LoRAs, or Select MiniMax H3 Image Style LoRAs."},
                 ),
                 "style_prompt_card": ("STYLE_PROMPT_CARD",),
                 "style_prompt_override": (

@@ -80,12 +80,12 @@ CHARACTER_PROFILES: dict[str, dict[str, str]] = {
         "configured_path_hint": "/cards/krea2/characters",
         "template_file": "templates/krea2/character_card.yaml",
     },
-    "minimax_h3": {
-        "path_key": "minimax_h3_character_cards",
-        "favorites_file": "minimax_h3_character_card_favorites.json",
-        "catalog_key": "minimax_h3_character_cards",
-        "configured_path_hint": "/cards/minimax_h3/characters",
-        "template_file": "templates/minimax_h3/character_card.yaml",
+    "minimax_h3_image": {
+        "path_key": "minimax_h3_image_character_cards",
+        "favorites_file": "minimax_h3_image_character_card_favorites.json",
+        "catalog_key": "minimax_h3_image_character_cards",
+        "configured_path_hint": "/cards/minimax_h3_image/characters",
+        "template_file": "templates/minimax_h3_image/character_card.yaml",
     },
 }
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
@@ -94,6 +94,8 @@ _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
 def character_profile_info(profile: str) -> dict[str, str]:
     """Return path and catalog metadata for a character card library."""
     key = (profile or DEFAULT_CHARACTER_PROFILE).strip()
+    if key == "minimax_h3":
+        key = "minimax_h3_image"
     if key not in CHARACTER_PROFILES:
         raise ValueError(f"Unknown character profile: {profile}")
     return CHARACTER_PROFILES[key]

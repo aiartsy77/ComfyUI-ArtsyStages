@@ -33,6 +33,6 @@ locations:
     - ""
 
 tags:
-  - minimax_h3
+  - minimax_h3_image
   - character
 notes: "Natural-language fields; LoRA files live under models/loras/minimax_h3_image/characters/"

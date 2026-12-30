@@ -211,10 +211,9 @@ def _pick_named_choice(value: str, choices: tuple[str, ...], *, fallback: str) -
 
 CHECKPOINT_FAMILY_PATH_KEYS: dict[str, str] = {
     "krea_2": "checkpoint_cards",
-    "minimax_h3_image": "minimax_h3_checkpoint_cards",
-    "minimax_h3": "minimax_h3_checkpoint_cards",
+    "minimax_h3_image": "minimax_h3_image_checkpoint_cards",
 }
-CHECKPOINT_PATH_KEYS = ("checkpoint_cards", "minimax_h3_checkpoint_cards")
+CHECKPOINT_PATH_KEYS = ("checkpoint_cards", "minimax_h3_image_checkpoint_cards")
 
 
 def checkpoint_path_key(family: str = "") -> str:

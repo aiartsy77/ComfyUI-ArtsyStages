@@ -1,4 +1,4 @@
-"""Build workflows/image/generate/gen_minimax_h3_manual_character_sheet.json."""
+"""Build workflows/image/generate/gen_minimax_h3_image_manual_character_sheet.json."""
 
 from __future__ import annotations
 
@@ -24,8 +24,8 @@ DEFAULT_EXPRESSION_PROFILE = _PROMPT_MOD.DEFAULT_EXPRESSION_PROFILE
 DEFAULT_FOOTWEAR = _PROMPT_MOD.DEFAULT_FOOTWEAR
 DEFAULT_STYLE = _PROMPT_MOD.DEFAULT_STYLE
 
-OUT = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_manual_character_sheet.json"
-WORKFLOW_ID = "gen_minimax_h3_manual_character_sheet"
+OUT = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_image_manual_character_sheet.json"
+WORKFLOW_ID = "gen_minimax_h3_image_manual_character_sheet"
 
 VER = "0.49.3"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}

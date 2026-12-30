@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue gen_minimax_h3_manual on a running ComfyUI server (/prompt API)."""
+"""Queue gen_minimax_h3_image_manual on a running ComfyUI server (/prompt API)."""
 
 from __future__ import annotations
 
@@ -24,8 +24,8 @@ from comfy_workflow_api import (  # noqa: E402
     workflow_to_prompt,
 )
 
-MANIFEST = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_manual.agent.json"
-WORKFLOW = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_manual.json"
+MANIFEST = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_image_manual.agent.json"
+WORKFLOW = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_image_manual.json"
 
 
 def _post_json(url: str, payload: dict, timeout: float = 120.0) -> dict:

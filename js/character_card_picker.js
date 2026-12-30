@@ -21,7 +21,7 @@ import {
 
 const ILLUSTRIOUS_NODE_CLASS = "ArtsyStages_LoadCharacterCard";
 const KREA2_NODE_CLASS = "ArtsyStages_SelectKrea2Character";
-const MINIMAX_H3_NODE_CLASS = "ArtsyStages_SelectMinimaxH3Character";
+const MINIMAX_H3_IMAGE_NODE_CLASS = "ArtsyStages_SelectMinimaxH3ImageCharacter";
 
 const PICKER_CONFIGS = {
   [ILLUSTRIOUS_NODE_CLASS]: {
@@ -42,13 +42,13 @@ const PICKER_CONFIGS = {
     pathKey: "krea2_character_cards",
     templateHint: "Natural-language traits, body, and clothing plus a krea2/characters LoRA path in lora.",
   },
-  [MINIMAX_H3_NODE_CLASS]: {
-    nodeClass: MINIMAX_H3_NODE_CLASS,
-    apiBase: "/artsy_stages/minimax_h3_character_cards",
+  [MINIMAX_H3_IMAGE_NODE_CLASS]: {
+    nodeClass: MINIMAX_H3_IMAGE_NODE_CLASS,
+    apiBase: "/artsy_stages/minimax_h3_image_character_cards",
     dialogTitle: "Select MiniMax H3 character",
     emptyDetail: "Click to choose a MiniMax H3 character card",
-    configuredPathHint: "/cards/minimax_h3/characters",
-    pathKey: "minimax_h3_character_cards",
+    configuredPathHint: "/cards/minimax_h3_image/characters",
+    pathKey: "minimax_h3_image_character_cards",
     templateHint: "Natural-language traits, body, and clothing plus a minimax_h3_image/characters LoRA path in lora.",
   },
 };
@@ -94,8 +94,8 @@ function pickerConfigForNode(node) {
   if (names.includes(KREA2_NODE_CLASS)) {
     return PICKER_CONFIGS[KREA2_NODE_CLASS];
   }
-  if (names.includes(MINIMAX_H3_NODE_CLASS)) {
-    return PICKER_CONFIGS[MINIMAX_H3_NODE_CLASS];
+  if (names.includes(MINIMAX_H3_IMAGE_NODE_CLASS)) {
+    return PICKER_CONFIGS[MINIMAX_H3_IMAGE_NODE_CLASS];
   }
   return PICKER_CONFIGS[ILLUSTRIOUS_NODE_CLASS];
 }
@@ -903,7 +903,7 @@ function isCardNode(node) {
   return (
     names.includes(ILLUSTRIOUS_NODE_CLASS)
     || names.includes(KREA2_NODE_CLASS)
-    || names.includes(MINIMAX_H3_NODE_CLASS)
+    || names.includes(MINIMAX_H3_IMAGE_NODE_CLASS)
     || names.includes("LoadCharacterCard")
   );
 }

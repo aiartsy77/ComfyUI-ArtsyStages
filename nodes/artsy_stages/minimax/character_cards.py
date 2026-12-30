@@ -32,10 +32,10 @@ def _character_lora_stem(lora: str) -> str:
     return _sanitize_segment(Path(raw).stem or raw, "none")
 
 
-MINIMAX_H3_CHARACTER_PROFILE = "minimax_h3"
+MINIMAX_H3_CHARACTER_PROFILE = "minimax_h3_image"
 
 
-class SelectMinimaxH3Character:
+class SelectMinimaxH3ImageCharacter:
     """Load a MiniMax H3 Image YAML character card (natural-language traits + character LoRA)."""
 
     @classmethod
@@ -125,9 +125,9 @@ class SelectMinimaxH3Character:
 
 
 NODE_CLASS_MAPPINGS: dict[str, type] = {
-    "ArtsyStages_SelectMinimaxH3Character": SelectMinimaxH3Character,
+    "ArtsyStages_SelectMinimaxH3ImageCharacter": SelectMinimaxH3ImageCharacter,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
-    "ArtsyStages_SelectMinimaxH3Character": "Select MiniMax H3 Character",
+    "ArtsyStages_SelectMinimaxH3ImageCharacter": "Select MiniMax H3 Image Character",
 }

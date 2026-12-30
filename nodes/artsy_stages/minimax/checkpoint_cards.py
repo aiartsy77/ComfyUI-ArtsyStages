@@ -9,8 +9,8 @@ from ..krea2.checkpoint_cards import SelectCheckpointCard, load_checkpoint_card,
 MINIMAX_H3_CHECKPOINT_FAMILY = "minimax_h3_image"
 
 
-class SelectMinimaxH3CheckpointCard:
-    """Pick a MiniMax H3 Image checkpoint card from cards/minimax_h3/checkpoints."""
+class SelectMinimaxH3ImageCheckpointCard:
+    """Pick a MiniMax H3 Image checkpoint card from cards/minimax_h3_image/checkpoints."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -47,9 +47,9 @@ class SelectMinimaxH3CheckpointCard:
 
 
 NODE_CLASS_MAPPINGS = {
-    "ArtsyStages_SelectMinimaxH3CheckpointCard": SelectMinimaxH3CheckpointCard,
+    "ArtsyStages_SelectMinimaxH3ImageCheckpointCard": SelectMinimaxH3ImageCheckpointCard,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "ArtsyStages_SelectMinimaxH3CheckpointCard": "Select MiniMax H3 Checkpoint Card",
+    "ArtsyStages_SelectMinimaxH3ImageCheckpointCard": "Select MiniMax H3 Image Checkpoint Card",
 }

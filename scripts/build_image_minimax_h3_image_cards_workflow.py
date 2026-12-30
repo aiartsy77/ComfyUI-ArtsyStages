@@ -1,4 +1,4 @@
-"""Build workflows/image/generate/gen_minimax_h3_cards.json — MiniMax H3 Image card generate workflow."""
+"""Build workflows/image/generate/gen_minimax_h3_image_cards.json — MiniMax H3 Image card generate workflow."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_cards.json"
+OUT = ROOT / "workflows" / "image" / "generate" / "gen_minimax_h3_image_cards.json"
 
 VER = "0.49.3"
 UE = {"widget_ue_connectable": {}, "version": "8.0.1", "input_ue_unconnectable": {}}
@@ -284,13 +284,13 @@ def build() -> dict:
 
     # --- Character scene composition ---
     character = b.add_node(
-        "ArtsyStages_SelectMinimaxH3Character",
+        "ArtsyStages_SelectMinimaxH3ImageCharacter",
         (560, 40),
         (360, 180),
         title="Select Character",
         widgets=[CHARACTER_CARD, False, 1.0],
         widgets_named={"card": CHARACTER_CARD, "override_weight": False, "weight": 1.0},
-        properties=artsy_props("ArtsyStages_SelectMinimaxH3Character"),
+        properties=artsy_props("ArtsyStages_SelectMinimaxH3ImageCharacter"),
         inputs=[
             {"name": "card", "type": "STRING", "widget": {"name": "card"}, "link": None},
             {"name": "override_weight", "type": "BOOLEAN", "widget": {"name": "override_weight"}, "link": None},
@@ -347,7 +347,7 @@ def build() -> dict:
     )
     base_card = load_card_node(
         b,
-        "ArtsyStages_LoadMinimaxH3BasePromptCard",
+        "ArtsyStages_LoadMinimaxH3ImageBasePromptCard",
         "Base Prompt",
         BASE_CARD,
         (560, 560),
@@ -463,13 +463,13 @@ def build() -> dict:
 
     # --- Select checkpoint and styles ---
     select_ckpt = b.add_node(
-        "ArtsyStages_SelectMinimaxH3CheckpointCard",
+        "ArtsyStages_SelectMinimaxH3ImageCheckpointCard",
         (1760, 40),
         (360, 140),
-        title="Select MiniMax H3 Checkpoint Card",
+        title="Select MiniMax H3 Image Checkpoint Card",
         widgets=[CHECKPOINT_CARD],
         widgets_named={"card": CHECKPOINT_CARD},
-        properties=artsy_props("ArtsyStages_SelectMinimaxH3CheckpointCard"),
+        properties=artsy_props("ArtsyStages_SelectMinimaxH3ImageCheckpointCard"),
         inputs=[
             {"name": "card", "type": "STRING", "widget": {"name": "card"}, "link": None},
         ],
@@ -506,13 +506,13 @@ def build() -> dict:
         ],
     )
     style_loras = b.add_node(
-        "ArtsyStages_SelectMinimaxH3StyleLoras",
+        "ArtsyStages_SelectMinimaxH3ImageStyleLoras",
         (2160, 40),
         (360, 160),
         title="Select Style LoRAs",
         widgets=["[]"],
         widgets_named={"selection": "[]"},
-        properties=artsy_props("ArtsyStages_SelectMinimaxH3StyleLoras"),
+        properties=artsy_props("ArtsyStages_SelectMinimaxH3ImageStyleLoras"),
         inputs=[{"name": "selection", "type": "STRING", "widget": {"name": "selection"}, "link": None}],
         outputs=[
             {"name": "selection", "type": "STYLE_SELECTION", "links": []},
@@ -523,7 +523,7 @@ def build() -> dict:
     )
     style_prompt = load_card_node(
         b,
-        "ArtsyStages_LoadMinimaxH3StylePromptCard",
+        "ArtsyStages_LoadMinimaxH3ImageStylePromptCard",
         "Style Prompt",
         STYLE_PROMPT_CARD,
         (2160, 230),
@@ -713,7 +713,7 @@ def build() -> dict:
         color=("#223", "#335"),
     )
     save_model = _add_save_prop(b, "model", (3040, 1130), widget_value="minimax_h3_image")
-    save_workflow = _add_save_prop(b, "workflow_id", (3040, 1250), widget_value="gen_minimax_h3_cards")
+    save_workflow = _add_save_prop(b, "workflow_id", (3040, 1250), widget_value="gen_minimax_h3_image_cards")
     save_checkpoint = _add_save_prop(b, "checkpoint", (3040, 1370))
     save_seed = _add_save_prop(b, "seed", (3040, 1490))
     save_character = _add_save_prop(b, "character", (3380, 1130))

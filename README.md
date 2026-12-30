@@ -52,9 +52,9 @@ cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
   upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
   krea2/                Krea 2 checkpoints, base prompts, style prompts, style LoRAs, locations, character cards
-  minimax_h3/           MiniMax H3 Image checkpoints, base/style prompts, style LoRAs, character cards
+  minimax_h3_image/     MiniMax H3 Image checkpoints, base/style prompts, style LoRAs, character cards
 templates/illustrious/ Empty card templates for the editor
-templates/minimax_h3/  MiniMax H3 Image character card template
+templates/minimax_h3_image/  MiniMax H3 Image character card template
 templates/checkpoints/ Empty checkpoint card template
 prompts/                Reusable prompt books (e.g. MiniMax H3 video templates)
 docs/                   Design notes (e.g. scene cards plan)
@@ -68,9 +68,9 @@ config.yaml             Pack paths and save naming
 | **Image generate** (`workflows/image/generate/`) | |
 | `gen_illustrious_cards_upscale_face.json` | Shorter Illustrious card pipeline: sampler, upscale, face |
 | `gen_krea_2_cards_face_upscale.json` | Krea 2 card txt2img, optional face + pixel upscale ([notes](workflows/image/generate/gen_krea_2_cards_face_upscale.md)) |
-| `gen_minimax_h3_cards.json` | MiniMax H3 Image cards: character, style LoRA, style prompt, compose scene ([notes](workflows/image/generate/gen_minimax_h3_cards.md)) |
-| `gen_minimax_h3_manual.json` | MiniMax H3 Image manual prompt T2I + optional reference images ([notes](workflows/image/generate/gen_minimax_h3_manual.md)) |
-| `gen_minimax_h3_manual_character_sheet.json` | MiniMax H3 Image six-panel character reference sheet ([notes](workflows/image/generate/gen_minimax_h3_manual_character_sheet.md)) |
+| `gen_minimax_h3_image_cards.json` | MiniMax H3 Image cards: character, style LoRA, style prompt, compose scene ([notes](workflows/image/generate/gen_minimax_h3_image_cards.md)) |
+| `gen_minimax_h3_image_manual.json` | MiniMax H3 Image manual prompt T2I + optional reference images ([notes](workflows/image/generate/gen_minimax_h3_image_manual.md)) |
+| `gen_minimax_h3_image_manual_character_sheet.json` | MiniMax H3 Image six-panel character reference sheet ([notes](workflows/image/generate/gen_minimax_h3_image_manual_character_sheet.md)) |
 | `gen_illustrious_cards_polish_upscale_face_eye.json` | Full Illustrious multi-stage pipeline with alternate upscale backends ([notes](workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md)) |
 | **Image edit** (`workflows/image/edit/`) | *(empty — add inpaint, resample, and reference-edit graphs here)* |
 | **Image examples** (`workflows/image/examples/`) | |

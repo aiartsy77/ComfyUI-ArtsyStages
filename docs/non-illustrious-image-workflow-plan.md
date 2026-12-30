@@ -79,7 +79,7 @@ Krea 2 sample prompts should read as one or two plain sentences: medium, subject
 
 **MiniMax H3 Image:** own template. Use `MiniMaxH3ImageConditioning`, not plain CLIP txt2img. Do not feed the H3 chain into `FaceDetailer`.
 
-The cards generate graph is `workflows/image/generate/gen_minimax_h3_cards.json`. It uses H3-native YAML under `cards/minimax_h3/` plus the shared natural-language compose / resolve / assemble nodes and generic pose, perspective, and expression cards. Groups are Review (leftmost), Character scene composition, Select checkpoint and styles, Sample, and Save. Notes: `workflows/image/generate/gen_minimax_h3_cards.md`.
+The cards generate graph is `workflows/image/generate/gen_minimax_h3_image_cards.json`. It uses H3-native YAML under `cards/minimax_h3_image/` plus the shared natural-language compose / resolve / assemble nodes and generic pose, perspective, and expression cards. Groups are Review (leftmost), Character scene composition, Select checkpoint and styles, Sample, and Save. Notes: `workflows/image/generate/gen_minimax_h3_image_cards.md`.
 
 ## Face detailer
 

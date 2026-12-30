@@ -26,7 +26,7 @@ const STYLE_IDS = {
 const SUBSTRATE_NODE = "ArtsyStages_LoadSubstrateCard";
 const STYLE_NODE = "ArtsyStages_SelectIllustriousStyleLoras";
 const KREA2_STYLE_NODE = "ArtsyStages_SelectKrea2StyleLoras";
-const MINIMAX_H3_STYLE_NODE = "ArtsyStages_SelectMinimaxH3StyleLoras";
+const MINIMAX_H3_IMAGE_STYLE_NODE = "ArtsyStages_SelectMinimaxH3ImageStyleLoras";
 const STAGE_SETTINGS_NODE = "ArtsyStages_StageSettings";
 const STYLE_LORA_LOOK_FILTERS = new Set(["2d", "3d", "realistic"]);
 const STYLE_LORA_SORT_OPTIONS = [
@@ -72,14 +72,14 @@ async function apiJson(path, options) {
 }
 
 function isStyleLoraCardType(cardType) {
-  return cardType === "style" || cardType === "krea2_style" || cardType === "minimax_h3_style";
+  return cardType === "style" || cardType === "krea2_style" || cardType === "minimax_h3_image_style";
 }
 
 function cardTypeLabel(cardType) {
   if (cardType === "krea2_style") {
     return "Krea 2 style";
   }
-  if (cardType === "minimax_h3_style") {
+  if (cardType === "minimax_h3_image_style") {
     return "MiniMax H3 style";
   }
   return cardType === "style" ? "Style" : "Substrate";
@@ -1605,8 +1605,8 @@ app.registerExtension({
     if (className === KREA2_STYLE_NODE) {
       attachStyleSelector(node, "selection", "krea2_style");
     }
-    if (className === MINIMAX_H3_STYLE_NODE) {
-      attachStyleSelector(node, "selection", "minimax_h3_style");
+    if (className === MINIMAX_H3_IMAGE_STYLE_NODE) {
+      attachStyleSelector(node, "selection", "minimax_h3_image_style");
     }
     if (className === STAGE_SETTINGS_NODE) {
       attachStageSettingsPickers(node);
@@ -1623,8 +1623,8 @@ app.registerExtension({
     if (className === KREA2_STYLE_NODE) {
       attachStyleSelector(node, "selection", "krea2_style");
     }
-    if (className === MINIMAX_H3_STYLE_NODE) {
-      attachStyleSelector(node, "selection", "minimax_h3_style");
+    if (className === MINIMAX_H3_IMAGE_STYLE_NODE) {
+      attachStyleSelector(node, "selection", "minimax_h3_image_style");
     }
     if (className === STAGE_SETTINGS_NODE) {
       attachStageSettingsPickers(node);

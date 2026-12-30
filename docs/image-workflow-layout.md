@@ -23,7 +23,7 @@ Keep the intent prefix on the filename so copies in ComfyUI still show generate 
 | Token | Values |
 |-------|--------|
 | intent | `gen` or `edit` |
-| model | `illustrious`, `krea_2`, `moss`, `minimax_h3`, … |
+| model | `illustrious`, `krea_2`, `moss`, `minimax_h3_image`, … |
 | prompt source | `cards` (prompt assembled from cards and settings) or `manual` (user types the sampler prompt) |
 | generate suffix | stage list, e.g. `face_upscale`, `polish_upscale_face_eye` |
 | edit suffix | method: `inpaint`, `resample`, `reference` |
@@ -38,11 +38,11 @@ Companion `.md` files use the same stem as the JSON. Save metadata `workflow_id`
 workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.json
 workflows/image/generate/gen_krea_2_cards_face_upscale.json
 workflows/image/generate/gen_krea_2_manual.json
-workflows/image/generate/gen_minimax_h3_cards.json
-workflows/image/generate/gen_minimax_h3_manual_character_sheet.json
+workflows/image/generate/gen_minimax_h3_image_cards.json
+workflows/image/generate/gen_minimax_h3_image_manual_character_sheet.json
 workflows/image/edit/edit_krea_2_manual_inpaint.json
 workflows/image/edit/edit_illustrious_manual_resample.json
-workflows/image/edit/edit_minimax_h3_manual_reference.json
+workflows/image/edit/edit_minimax_h3_image_manual_reference.json
 ```
 
 Composed edit is allowed: cards can fill what to change while the user still supplies a source image, for example `edit_krea_2_cards_inpaint.json`.
