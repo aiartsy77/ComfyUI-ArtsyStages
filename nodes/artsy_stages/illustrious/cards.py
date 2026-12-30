@@ -78,6 +78,14 @@ CHARACTER_PROFILES: dict[str, dict[str, str]] = {
         "favorites_file": "krea2_character_card_favorites.json",
         "catalog_key": "krea2_character_cards",
         "configured_path_hint": "/cards/krea2/characters",
+        "template_file": "templates/krea2/character_card.yaml",
+    },
+    "minimax_h3": {
+        "path_key": "minimax_h3_character_cards",
+        "favorites_file": "minimax_h3_character_card_favorites.json",
+        "catalog_key": "minimax_h3_character_cards",
+        "configured_path_hint": "/cards/minimax_h3/characters",
+        "template_file": "templates/minimax_h3/character_card.yaml",
     },
 }
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
@@ -277,10 +285,11 @@ def apply_character_overrides(
 
 def get_template_yaml(profile: str = DEFAULT_CHARACTER_PROFILE) -> str:
     """Return the character card template YAML text."""
-    if character_profile_info(profile)["path_key"] == "krea2_character_cards":
-        krea_template = PACK_ROOT / "templates" / "krea2" / "character_card.yaml"
-        if krea_template.is_file():
-            return krea_template.read_text(encoding="utf-8")
+    template_rel = character_profile_info(profile).get("template_file") or ""
+    if template_rel:
+        profile_template = PACK_ROOT / template_rel
+        if profile_template.is_file():
+            return profile_template.read_text(encoding="utf-8")
     template_path = get_card_template_path("character_card.yaml")
     if template_path.is_file():
         return template_path.read_text(encoding="utf-8")
@@ -494,8 +503,8 @@ def _build_character_catalog(*, profile: str, include_template: bool) -> dict[st
         "directory": str(get_character_cards_dir(profile)),
         "config_file": str(PACK_ROOT / "config.yaml"),
         "template_file": str(
-            PACK_ROOT / "templates" / "krea2" / "character_card.yaml"
-            if profile == "krea2"
+            PACK_ROOT / character_profile_info(profile)["template_file"]
+            if character_profile_info(profile).get("template_file")
             else get_card_template_path("character_card.yaml")
         ),
         "cards": cards,

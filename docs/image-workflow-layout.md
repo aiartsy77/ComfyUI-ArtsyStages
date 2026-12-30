@@ -38,6 +38,7 @@ Companion `.md` files use the same stem as the JSON. Save metadata `workflow_id`
 workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.json
 workflows/image/generate/gen_krea_2_cards_face_upscale.json
 workflows/image/generate/gen_krea_2_manual.json
+workflows/image/generate/gen_minimax_h3_cards.json
 workflows/image/generate/gen_minimax_h3_manual_character_sheet.json
 workflows/image/edit/edit_krea_2_manual_inpaint.json
 workflows/image/edit/edit_illustrious_manual_resample.json

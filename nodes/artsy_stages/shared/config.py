@@ -38,6 +38,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "krea2_style_cards": "/cards/krea2/styles",
         "krea2_location_cards": "/cards/krea2/locations",
         "krea2_character_cards": "/cards/krea2/characters",
+        "minimax_h3_checkpoint_cards": "/cards/minimax_h3/checkpoints",
+        "minimax_h3_base_prompt_cards": "/cards/minimax_h3/base_prompts",
+        "minimax_h3_style_prompt_cards": "/cards/minimax_h3/style_prompts",
+        "minimax_h3_style_cards": "/cards/minimax_h3/styles",
+        "minimax_h3_character_cards": "/cards/minimax_h3/characters",
         "voice_cards": "/cards/voices",
         "openpose": "",
         "source_root": "/sources",
@@ -47,6 +52,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "loader": "krea2",
             "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
             "vae": "qwen_image_vae.safetensors",
+        },
+        "minimax_h3_image": {
+            "loader": "minimax_h3",
+            "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "vae": "minimax_h3_image_vae_fp16.safetensors",
         },
     },
     "save_illustrious": {
@@ -134,6 +144,22 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "prompt": {
                 "path": "",
                 "filename": "{prompt_key}_{seed}",
+            },
+            "collection": {
+                "path": "{character}/{tag}",
+                "filename": "{tag}_{seed}",
+            },
+            "character": {
+                "path": "{character}",
+                "filename": "{tag}_{seed}",
+            },
+            "catalog": {
+                "path": "{tag}",
+                "filename": "{character}_{tag}_{seed}",
+            },
+            "explore": {
+                "path": "",
+                "filename": "{character}_{tag}_{seed}",
             },
         },
     },

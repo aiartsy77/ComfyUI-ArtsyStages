@@ -58,7 +58,7 @@ class AssembleNaturalLanguageCharacterPrompt:
             "optional": {
                 "character_card": (
                     "CHARACTER_CARD",
-                    {"tooltip": "Krea 2 or Illustrious character card. Trait YAML and clothing inputs override card fields when connected."},
+                    {"tooltip": "Krea 2, MiniMax H3, or Illustrious character card. Trait YAML and clothing inputs override card fields when connected."},
                 ),
                 "character_yaml": (
                     "STRING",
@@ -86,7 +86,7 @@ class AssembleNaturalLanguageCharacterPrompt:
                 ),
                 "style_loras": (
                     "LORA_STACK",
-                    {"tooltip": "Style LoRAs from Select Illustrious Style LoRAs / Select Krea 2 Style LoRAs."},
+                    {"tooltip": "Style LoRAs from Select Illustrious Style LoRAs, Select Krea 2 Style LoRAs, or Select MiniMax H3 Style LoRAs."},
                 ),
                 "style_prompt_card": ("STYLE_PROMPT_CARD",),
                 "style_prompt_override": (

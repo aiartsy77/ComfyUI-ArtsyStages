@@ -1,0 +1,30 @@
+{
+  "workflow_id": "gen_minimax_h3_manual",
+  "workflow_path": "workflows/image/generate/gen_minimax_h3_manual.json",
+  "queue_script": "scripts/queue_gen_minimax_h3_manual.py",
+  "comfy_url_env": "COMFYUI_URL",
+  "default_comfy_url": "http://127.0.0.1:8188",
+  "text_only_default": true,
+  "nodes": {
+    "prompt": { "id": 2, "title": "Prompt", "widget": "value" },
+    "seed": { "id": 3, "title": "Seed", "widget": "seed" },
+    "project": { "id": 4, "title": "Project (optional)", "widget": "value" },
+    "resolution": {
+      "id": 5,
+      "title": "Output size",
+      "widgets": {
+        "mode": "mode",
+        "megapixels": "megapixels",
+        "ratio": "ratio"
+      }
+    },
+    "conditioning": { "id": 16, "title": "H3 conditioning" },
+    "reference_images": [
+      { "id": 7, "title": "Picture 1 (optional)", "widget": "image" },
+      { "id": 8, "title": "Picture 2 (optional)", "widget": "image" },
+      { "id": 9, "title": "Picture 3 (optional)", "widget": "image" },
+      { "id": 10, "title": "Picture 4 (optional)", "widget": "image" }
+    ]
+  },
+  "notes": "Node ids match scripts/build_image_minimax_h3_manual_workflow.py. Re-run the builder and refresh this file if the graph layout changes."
+}

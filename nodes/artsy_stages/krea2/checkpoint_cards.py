@@ -209,14 +209,45 @@ def _pick_named_choice(value: str, choices: tuple[str, ...], *, fallback: str) -
     return by_lower.get(clean.lower(), fallback if fallback in choices else choices[0])
 
 
-def get_checkpoint_cards_dir() -> Path:
-    """Return the configured checkpoint cards directory."""
-    return get_configured_dir("checkpoint_cards")
+CHECKPOINT_FAMILY_PATH_KEYS: dict[str, str] = {
+    "krea_2": "checkpoint_cards",
+    "minimax_h3_image": "minimax_h3_checkpoint_cards",
+    "minimax_h3": "minimax_h3_checkpoint_cards",
+}
+CHECKPOINT_PATH_KEYS = ("checkpoint_cards", "minimax_h3_checkpoint_cards")
 
 
-def get_checkpoint_cards_path_setting() -> str:
-    """Return the configured checkpoint cards path string."""
-    return get_path_setting("checkpoint_cards")
+def checkpoint_path_key(family: str = "") -> str:
+    """Return the config path key for a checkpoint card family."""
+    key = _as_text(family).lower().replace("-", "_")
+    return CHECKPOINT_FAMILY_PATH_KEYS.get(key, "checkpoint_cards")
+
+
+def get_checkpoint_cards_dir(family: str = "") -> Path:
+    """Return the configured checkpoint cards directory for a family."""
+    return get_configured_dir(checkpoint_path_key(family))
+
+
+def get_checkpoint_cards_path_setting(family: str = "") -> str:
+    """Return the configured checkpoint cards path string for a family."""
+    return get_path_setting(checkpoint_path_key(family))
+
+
+def _checkpoint_search_dirs(family: str = "") -> list[Path]:
+    """Return checkpoint card directories to search for a family."""
+    wanted = _as_text(family)
+    if wanted:
+        return [get_checkpoint_cards_dir(wanted)]
+    dirs: list[Path] = []
+    seen: set[Path] = set()
+    for path_key in CHECKPOINT_PATH_KEYS:
+        directory = get_configured_dir(path_key)
+        resolved = directory.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        dirs.append(directory)
+    return dirs
 
 
 def empty_checkpoint_card() -> dict[str, Any]:
@@ -251,9 +282,9 @@ def get_template_yaml() -> str:
     return dump_checkpoint_card(empty_checkpoint_card())
 
 
-def list_checkpoint_card_files() -> list[str]:
+def list_checkpoint_card_files(family: str = "") -> list[str]:
     """Return YAML card paths from the configured directory, including subfolders."""
-    directory = get_checkpoint_cards_dir().resolve()
+    directory = get_checkpoint_cards_dir(family).resolve()
     names = [
         _posix_relative(path, directory)
         for path in directory.rglob("*")
@@ -263,9 +294,9 @@ def list_checkpoint_card_files() -> list[str]:
     return names
 
 
-def list_checkpoint_card_folders() -> list[str]:
+def list_checkpoint_card_folders(family: str = "") -> list[str]:
     """Return subfolder paths under the checkpoint cards directory."""
-    directory = get_checkpoint_cards_dir().resolve()
+    directory = get_checkpoint_cards_dir(family).resolve()
     folders = [
         _posix_relative(path, directory)
         for path in directory.rglob("*")
@@ -275,20 +306,31 @@ def list_checkpoint_card_folders() -> list[str]:
     return folders
 
 
-def resolve_checkpoint_card_path(relative_path: str, *, must_exist: bool = True) -> Path:
-    """Resolve a card path inside the configured checkpoint cards directory."""
+def resolve_checkpoint_card_path(
+    relative_path: str,
+    *,
+    must_exist: bool = True,
+    family: str = "",
+) -> Path:
+    """Resolve a card path inside a checkpoint cards directory."""
     raw = (relative_path or "").strip().replace("\\", "/")
     if not raw:
         raise ValueError("Checkpoint card path is empty.")
-    cards_dir = get_checkpoint_cards_dir().resolve()
-    card_path = (cards_dir / raw).resolve()
-    if not card_path.is_relative_to(cards_dir):
-        raise ValueError(f"Checkpoint card path escapes the cards directory: {raw}")
-    if card_path.suffix.lower() not in CARD_EXTENSIONS:
+    if Path(raw).suffix.lower() not in CARD_EXTENSIONS:
         raise ValueError("Checkpoint cards must use a .yaml or .yml extension.")
-    if must_exist and not card_path.is_file():
-        raise FileNotFoundError(f"Checkpoint card not found: {card_path}")
-    return card_path
+    dirs = _checkpoint_search_dirs(family)
+    missing: Path | None = None
+    for cards_dir in dirs:
+        root = cards_dir.resolve()
+        card_path = (root / raw).resolve()
+        if not card_path.is_relative_to(root):
+            raise ValueError(f"Checkpoint card path escapes the cards directory: {raw}")
+        if card_path.is_file() or not must_exist:
+            return card_path
+        missing = card_path
+    if must_exist:
+        raise FileNotFoundError(f"Checkpoint card not found: {missing or raw}")
+    return (dirs[0].resolve() / raw).resolve()
 
 
 def sanitize_checkpoint_card_relative_path(folder: str, filename: str) -> str:
@@ -356,8 +398,8 @@ def normalize_checkpoint_card(card: dict[str, Any] | None, *, fallback_id: str =
     scheduler = _as_text(raw.get("scheduler")) or "simple"
     family_defaults = get_checkpoint_family_defaults(family)
     default_loader = _as_text(family_defaults.get("loader")).lower()
-    if loader == "checkpoint" and default_loader == "krea2":
-        loader = "krea2"
+    if loader == "checkpoint" and default_loader in {"krea2", "minimax_h3"}:
+        loader = default_loader
     text_encoder = _as_text(raw.get("text_encoder")) or _as_text(family_defaults.get("text_encoder"))
     vae = _as_text(raw.get("vae")) or _as_text(family_defaults.get("vae"))
     return {
@@ -377,16 +419,16 @@ def normalize_checkpoint_card(card: dict[str, Any] | None, *, fallback_id: str =
     }
 
 
-def load_checkpoint_card(filename: str | Path) -> dict[str, Any]:
+def load_checkpoint_card(filename: str | Path, *, family: str = "") -> dict[str, Any]:
     """Load a checkpoint card YAML file and fill missing keys from the template."""
-    card_path = resolve_checkpoint_card_path(str(filename))
+    card_path = resolve_checkpoint_card_path(str(filename), family=family)
     loaded = _read_yaml_mapping(card_path)
     return normalize_checkpoint_card(loaded, fallback_id=card_path.stem)
 
 
-def read_checkpoint_card_text(relative_path: str) -> str:
+def read_checkpoint_card_text(relative_path: str, *, family: str = "") -> str:
     """Return the raw YAML text of a checkpoint card."""
-    return resolve_checkpoint_card_path(relative_path).read_text(encoding="utf-8")
+    return resolve_checkpoint_card_path(relative_path, family=family).read_text(encoding="utf-8")
 
 
 def validate_checkpoint_card(card: dict[str, Any], *, relative_path: str = "") -> dict[str, Any]:
@@ -403,12 +445,20 @@ def validate_checkpoint_card(card: dict[str, Any], *, relative_path: str = "") -
     return normalized
 
 
-def save_checkpoint_card_yaml(relative_path: str, yaml_text: str, *, overwrite: bool = False) -> str:
+def save_checkpoint_card_yaml(
+    relative_path: str,
+    yaml_text: str,
+    *,
+    overwrite: bool = False,
+    family: str = "",
+) -> str:
     """Validate and write checkpoint card YAML, preserving the pasted text after validation."""
     parsed = parse_checkpoint_card_yaml(yaml_text)
-    card_path = resolve_checkpoint_card_path(relative_path, must_exist=False)
+    card_family = family or _as_text(parsed.get("family"))
+    card_path = resolve_checkpoint_card_path(relative_path, must_exist=False, family=card_family)
+    cards_dir = get_checkpoint_cards_dir(card_family)
     stored_path = (
-        _posix_relative(card_path, get_checkpoint_cards_dir())
+        _posix_relative(card_path, cards_dir)
         if card_path.exists()
         else relative_path.replace("\\", "/")
     )
@@ -418,21 +468,28 @@ def save_checkpoint_card_yaml(relative_path: str, yaml_text: str, *, overwrite: 
     card_path.parent.mkdir(parents=True, exist_ok=True)
     text = yaml_text if yaml_text.endswith("\n") else f"{yaml_text}\n"
     card_path.write_text(text, encoding="utf-8")
-    return _posix_relative(card_path, get_checkpoint_cards_dir())
+    return _posix_relative(card_path, cards_dir)
 
 
-def save_checkpoint_card(relative_path: str, card: dict[str, Any], *, overwrite: bool = False) -> str:
+def save_checkpoint_card(
+    relative_path: str,
+    card: dict[str, Any],
+    *,
+    overwrite: bool = False,
+    family: str = "",
+) -> str:
     """Write a normalized checkpoint card YAML file and return its relative path."""
     if not isinstance(card, dict):
         raise ValueError("Checkpoint card data must be a mapping.")
     stored_path = relative_path.replace("\\", "/")
     normalized = validate_checkpoint_card(card, relative_path=stored_path)
-    card_path = resolve_checkpoint_card_path(relative_path, must_exist=False)
+    card_family = family or _as_text(normalized.get("family"))
+    card_path = resolve_checkpoint_card_path(relative_path, must_exist=False, family=card_family)
     if card_path.exists() and not overwrite:
         raise FileExistsError(f"Checkpoint card already exists: {relative_path}")
     card_path.parent.mkdir(parents=True, exist_ok=True)
     card_path.write_text(dump_checkpoint_card(normalized), encoding="utf-8")
-    return _posix_relative(card_path, get_checkpoint_cards_dir())
+    return _posix_relative(card_path, get_checkpoint_cards_dir(card_family))
 
 
 def load_favorite_paths() -> set[str]:
@@ -455,10 +512,10 @@ def save_favorite_paths(paths: set[str]) -> None:
     FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
-def set_checkpoint_card_favorite(relative_path: str, favorite: bool) -> bool:
+def set_checkpoint_card_favorite(relative_path: str, favorite: bool, *, family: str = "") -> bool:
     """Mark or unmark a card as favorite. Returns the stored favorite state."""
-    card_path = resolve_checkpoint_card_path(relative_path)
-    stored = _posix_relative(card_path, get_checkpoint_cards_dir())
+    resolve_checkpoint_card_path(relative_path, family=family)
+    stored = relative_path.replace("\\", "/")
     favorites = update_favorite_paths(
         load_favorite_paths(),
         stored=stored,
@@ -469,10 +526,10 @@ def set_checkpoint_card_favorite(relative_path: str, favorite: bool) -> bool:
     return path_is_favorite(stored, favorites)
 
 
-def delete_checkpoint_card(relative_path: str) -> str:
+def delete_checkpoint_card(relative_path: str, *, family: str = "") -> str:
     """Delete a checkpoint card file and drop it from favorites."""
-    card_path = resolve_checkpoint_card_path(relative_path)
-    stored = _posix_relative(card_path, get_checkpoint_cards_dir())
+    card_path = resolve_checkpoint_card_path(relative_path, family=family)
+    stored = relative_path.replace("\\", "/")
     card_path.unlink()
     favorites = update_favorite_paths(
         load_favorite_paths(),
@@ -484,7 +541,7 @@ def delete_checkpoint_card(relative_path: str) -> str:
     return stored
 
 
-def summarize_checkpoint_card(relative_path: str) -> dict[str, Any]:
+def summarize_checkpoint_card(relative_path: str, *, family: str = "") -> dict[str, Any]:
     """Return list metadata for one checkpoint card, including invalid files."""
     favorites = load_favorite_paths()
     folder = str(Path(relative_path).parent.as_posix())
@@ -509,7 +566,7 @@ def summarize_checkpoint_card(relative_path: str) -> dict[str, Any]:
         "notes": "",
     }
     try:
-        card = load_checkpoint_card(relative_path)
+        card = load_checkpoint_card(relative_path, family=family)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         summary["error"] = str(exc)
         return summary
@@ -535,14 +592,14 @@ def _build_checkpoint_catalog(*, include_template: bool = True, family: str = ""
     """Build the uncached checkpoint card catalog payload."""
     wanted = _as_text(family)
     cards = []
-    for path in list_checkpoint_card_files():
-        summary = summarize_checkpoint_card(path)
+    for path in list_checkpoint_card_files(wanted):
+        summary = summarize_checkpoint_card(path, family=wanted)
         if wanted and _as_text(summary.get("family")) != wanted:
             continue
         cards.append(summary)
     return {
-        "directory": str(get_checkpoint_cards_dir()),
-        "configured_path": get_checkpoint_cards_path_setting(),
+        "directory": str(get_checkpoint_cards_dir(wanted)),
+        "configured_path": get_checkpoint_cards_path_setting(wanted),
         "config_file": str(PACK_ROOT / "config.yaml"),
         "template_file": str(get_checkpoint_template_path()),
         "cards": cards,
@@ -652,12 +709,40 @@ def _load_krea2_card_models(resolved: dict[str, Any]) -> tuple[Any, Any, Any, st
     return (model, clip, vae, ckpt_name.replace("\\", "/"))
 
 
+def _load_minimax_h3_card_models(resolved: dict[str, Any]) -> tuple[Any, Any, Any, str]:
+    """Load MiniMax H3 Image DiT, CLIP, and VAE from a checkpoint card."""
+    from nodes import CLIPLoader, UNETLoader, VAELoader
+
+    unet_name = resolve_comfy_model_name(
+        "diffusion_models",
+        resolved["checkpoint"],
+        label="Diffusion model",
+    )
+    te_name = resolve_comfy_model_name("text_encoders", resolved["text_encoder"], label="Text encoder")
+    vae_name = resolve_comfy_model_name("vae", resolved["vae"], label="VAE")
+    model = UNETLoader().load_unet(unet_name, "default")[0]
+    clip = CLIPLoader().load_clip(te_name, type="minimax")[0]
+    vae = VAELoader().load_vae(vae_name)[0]
+    if model is None:
+        raise RuntimeError(f"Failed to load MiniMax H3 Image DiT '{unet_name}'.")
+    if clip is None:
+        raise RuntimeError(
+            f"Failed to load MiniMax H3 text encoder '{te_name}'. "
+            "Use CLIPLoader type minimax with a Qwen3-VL H3 encoder in models/text_encoders."
+        )
+    if vae is None:
+        raise RuntimeError(f"Failed to load MiniMax H3 Image VAE '{vae_name}'.")
+    return (model, clip, vae, unet_name.replace("\\", "/"))
+
+
 def load_checkpoint_card_models(card: dict[str, Any] | None) -> tuple[Any, Any, Any, str]:
     """Load MODEL, CLIP, and VAE from a checkpoint card."""
     resolved = normalize_checkpoint_card(card)
     loader = resolved.get("loader") or "checkpoint"
     if loader == "krea2":
         return _load_krea2_card_models(resolved)
+    if loader == "minimax_h3":
+        return _load_minimax_h3_card_models(resolved)
     if loader != "checkpoint":
         raise ValueError(f"Unsupported checkpoint card loader: {loader}")
     ckpt_name = resolve_comfy_checkpoint_name(resolved["checkpoint"])
@@ -667,8 +752,8 @@ def load_checkpoint_card_models(card: dict[str, Any] | None) -> tuple[Any, Any, 
     if clip is None:
         raise RuntimeError(
             f"Checkpoint '{ckpt_name}' did not provide a text encoder. "
-            "Krea 2 DiT files need loader: krea2 with text_encoder and vae on the card "
-            "(see config.yaml checkpoint_defaults.krea_2)."
+            "Krea 2 DiT files need loader: krea2; MiniMax H3 Image files need loader: minimax_h3 "
+            "with text_encoder and vae on the card (see config.yaml checkpoint_defaults)."
         )
     if vae is None:
         raise RuntimeError(f"Checkpoint '{ckpt_name}' did not provide a VAE.")
@@ -693,7 +778,7 @@ class SelectCheckpointCard:
     CATEGORY = "ArtsyStages/Cards"
 
     def select(self, family: str = "", card: str = "") -> tuple[dict[str, Any], str]:
-        loaded = load_checkpoint_card(card)
+        loaded = load_checkpoint_card(card, family=family)
         wanted = _as_text(family)
         if wanted and loaded.get("family") and loaded["family"] != wanted:
             raise ValueError(f"Checkpoint card family is {loaded['family']}, expected {wanted}.")
@@ -707,14 +792,14 @@ class SelectCheckpointCard:
     @classmethod
     def IS_CHANGED(cls, family: str = "", card: str = "") -> float:
         try:
-            return resolve_checkpoint_card_path(card).stat().st_mtime
+            return resolve_checkpoint_card_path(card, family=family).stat().st_mtime
         except (OSError, ValueError):
             return 0.0
 
     @classmethod
     def VALIDATE_INPUTS(cls, family: str = "", card: str = "") -> bool | str:
         try:
-            resolve_checkpoint_card_path(card)
+            resolve_checkpoint_card_path(card, family=family)
         except (OSError, ValueError) as exc:
             return str(exc)
         return True

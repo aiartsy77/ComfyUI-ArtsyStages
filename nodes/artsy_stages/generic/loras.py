@@ -538,6 +538,35 @@ class ScaleLoraStackWeights:
         return (scale_lora_weights(loras, character_weight, clothing_weight),)
 
 
+class AppendLoraTriggers:
+    """Append LoRA stack trigger words to a prompt when they are not already present."""
+
+    @classmethod
+    def INPUT_TYPES(cls) -> dict[str, Any]:
+        return {
+            "required": {
+                "prompt": ("STRING", {"forceInput": True, "default": ""}),
+                "loras": ("LORA_STACK",),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("prompt", "triggers")
+    FUNCTION = "append"
+    CATEGORY = "ArtsyStages/LoRAs"
+
+    def append(self, prompt: str, loras: dict[str, Any]) -> tuple[str, str]:
+        stack = enrich_lora_stack_triggers(loras)
+        triggers = lora_stack_trigger_text(stack)
+        existing = _as_text(prompt).lower()
+        missing = [
+            part.strip()
+            for part in triggers.split(",")
+            if part.strip() and part.strip().lower() not in existing
+        ]
+        return (append_prompt_line(prompt, ", ".join(missing)), triggers)
+
+
 class ApplyLoraStack:
     """Apply an ArtsyStages LoRA stack to MODEL and CLIP."""
 
@@ -577,6 +606,7 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_ManualImageLoras": ManualImageLoras,
     "ArtsyStages_UpscaleBackendLoras": UpscaleBackendLoras,
     "ArtsyStages_ScaleLoraStackWeights": ScaleLoraStackWeights,
+    "ArtsyStages_AppendLoraTriggers": AppendLoraTriggers,
     "ArtsyStages_ApplyLoraStack": ApplyLoraStack,
 }
 
@@ -584,5 +614,6 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_ManualImageLoras": "Manual Image LoRAs",
     "ArtsyStages_UpscaleBackendLoras": "Upscale Backend LoRAs",
     "ArtsyStages_ScaleLoraStackWeights": "Scale LoRA Stack Weights",
+    "ArtsyStages_AppendLoraTriggers": "Append LoRA Triggers",
     "ArtsyStages_ApplyLoraStack": "Apply LoRA Stack",
 }

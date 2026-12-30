@@ -14,7 +14,34 @@ import {
 } from "./picker_ui.js";
 
 const NODE_CLASS = "ArtsyStages_SelectCheckpointCard";
+const MINIMAX_H3_NODE_CLASS = "ArtsyStages_SelectMinimaxH3CheckpointCard";
+const FIXED_CHECKPOINT_FAMILIES = {
+  [MINIMAX_H3_NODE_CLASS]: "minimax_h3_image",
+};
 const STYLE_ID = "artsy-stages-character-card-css";
+
+function checkpointFamilyForNode(node) {
+  const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
+  for (const [nodeClass, family] of Object.entries(FIXED_CHECKPOINT_FAMILIES)) {
+    if (names.includes(nodeClass)) {
+      return family;
+    }
+  }
+  const familyWidget = node.widgets?.find((widget) => widget.name === "family");
+  const fromWidget = familyWidget ? String(familyWidget.value || "").trim() : "";
+  if (fromWidget) {
+    return fromWidget;
+  }
+  const named = node.widgets_values_named?.family;
+  return named ? String(named).trim() : "";
+}
+
+function checkpointPathHint(family) {
+  if (family === "minimax_h3_image" || family === "minimax_h3") {
+    return "paths.minimax_h3_checkpoint_cards: /cards/minimax_h3/checkpoints";
+  }
+  return "paths.checkpoint_cards: /cards/checkpoints";
+}
 
 function loadStyles() {
   if (document.getElementById(STYLE_ID)) {
@@ -65,7 +92,7 @@ function cardDetail(card) {
   return `${card.checkpoint || card.path} · ${card.sampler || "?"}/${card.scheduler || "?"} · ${card.steps || "?"} steps · CFG ${card.cfg ?? "?"}`;
 }
 
-function openYamlEditor({ title, path, folder, filename, yamlText, overwrite, onSaved }) {
+function openYamlEditor({ title, path, folder, filename, yamlText, overwrite, family, onSaved }) {
   const backdrop = document.createElement("div");
   backdrop.className = "artsy-modal-backdrop artsy-editor-backdrop";
   const editor = document.createElement("div");
@@ -112,7 +139,7 @@ function openYamlEditor({ title, path, folder, filename, yamlText, overwrite, on
       const saved = await apiJson("/artsy_stages/checkpoint_cards/item", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, family: family || "" }),
       });
       close();
       onSaved(saved.path, saved.card);
@@ -135,6 +162,9 @@ function attachPicker(node) {
   const cardWidget = node.widgets?.find((widget) => widget.name === "card");
   const familyWidget = node.widgets?.find((widget) => widget.name === "family");
   hideWidget(cardWidget);
+  if (familyWidget && checkpointFamilyForNode(node)) {
+    hideWidget(familyWidget);
+  }
 
   const root = document.createElement("div");
   root.className = "artsy-card-choice-host";
@@ -154,7 +184,7 @@ function attachPicker(node) {
   let pickerOpen = false;
 
   const selectedPath = () => (cardWidget ? String(cardWidget.value || "") : "");
-  const selectedFamily = () => (familyWidget ? String(familyWidget.value || "").trim() : "");
+  const selectedFamily = () => checkpointFamilyForNode(node);
   const selectedCard = () => (catalog.cards || []).find((card) => card.path === selectedPath());
   const catalogUrl = () => {
     const family = selectedFamily();
@@ -256,7 +286,7 @@ function attachPicker(node) {
         `<code>${catalog.config_file || "config.yaml"}</code>`,
         "",
         "Set:",
-        "<code>paths.checkpoint_cards: /cards/checkpoints</code>",
+        `<code>${checkpointPathHint(selectedFamily())}</code>`,
         "",
         `Current setting: <code>${catalog.configured_path || "/cards/checkpoints"}</code>`,
         `Resolved folder: <code>${catalog.directory || ""}</code>`,
@@ -300,7 +330,7 @@ function attachPicker(node) {
             toggle: (_card, favorite) => apiJson("/artsy_stages/checkpoint_cards/favorite", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ path: card.path, favorite }),
+              body: JSON.stringify({ path: card.path, favorite, family: selectedFamily() }),
             }),
             onChanged: () => modal.render(),
             onError: (error) => {
@@ -338,6 +368,7 @@ function attachPicker(node) {
         filename: "new_checkpoint.yaml",
         yamlText: catalog.template_yaml || "",
         overwrite: false,
+        family: selectedFamily(),
         onSaved: async (path) => {
           await refreshCatalog(modal, { refresh: true });
           setSelectedPath(path, modal);
@@ -351,7 +382,9 @@ function attachPicker(node) {
         return;
       }
       try {
-        const item = await apiJson(`/artsy_stages/checkpoint_cards/item?path=${encodeURIComponent(path)}`);
+        const family = selectedFamily();
+        const familyQuery = family ? `&family=${encodeURIComponent(family)}` : "";
+        const item = await apiJson(`/artsy_stages/checkpoint_cards/item?path=${encodeURIComponent(path)}${familyQuery}`);
         const parts = path.split("/");
         const filename = parts.pop();
         openYamlEditor({
@@ -361,6 +394,7 @@ function attachPicker(node) {
           filename,
           yamlText: item.yaml || "",
           overwrite: true,
+          family: selectedFamily(),
           onSaved: async () => {
             await refreshCatalog(modal, { refresh: true });
           },
@@ -388,7 +422,7 @@ function attachPicker(node) {
         await apiJson("/artsy_stages/checkpoint_cards/delete", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ path }),
+          body: JSON.stringify({ path, family: selectedFamily() }),
         });
         if (cardWidget) {
           cardWidget.value = "";
@@ -445,7 +479,12 @@ function attachPicker(node) {
 
 function isCheckpointNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
-  return names.includes(NODE_CLASS) || names.includes("SelectCheckpointCard");
+  return (
+    names.includes(NODE_CLASS)
+    || names.includes(MINIMAX_H3_NODE_CLASS)
+    || names.includes("SelectCheckpointCard")
+    || names.includes("SelectMinimaxH3CheckpointCard")
+  );
 }
 
 app.registerExtension({

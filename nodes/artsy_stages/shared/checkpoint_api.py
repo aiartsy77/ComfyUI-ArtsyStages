@@ -62,8 +62,9 @@ def register_checkpoint_routes() -> None:
     @routes.get("/artsy_stages/checkpoint_cards/item")
     async def get_checkpoint_card_item(request: Any) -> Any:
         relative_path = str(request.rel_url.query.get("path", "")).strip()
+        family = str(request.rel_url.query.get("family", "")).strip()
         try:
-            card = load_checkpoint_card(relative_path)
+            card = load_checkpoint_card(relative_path, family=family)
         except FileNotFoundError as exc:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
@@ -71,7 +72,7 @@ def register_checkpoint_routes() -> None:
         return web.json_response({
             "path": relative_path.replace("\\", "/"),
             "card": card,
-            "yaml": read_checkpoint_card_text(relative_path),
+            "yaml": read_checkpoint_card_text(relative_path, family=family),
         })
 
     @routes.post("/artsy_stages/checkpoint_cards/preview")
@@ -109,16 +110,23 @@ def register_checkpoint_routes() -> None:
         relative_path = str(payload.get("path") or "").strip()
         folder = str(payload.get("folder") or "").strip()
         filename = str(payload.get("filename") or "").strip()
+        family = str(payload.get("family") or "").strip()
         try:
             if not relative_path:
                 relative_path = sanitize_checkpoint_card_relative_path(folder, filename)
             if isinstance(yaml_text, str):
-                saved = save_checkpoint_card_yaml(relative_path, yaml_text, overwrite=overwrite)
+                saved = save_checkpoint_card_yaml(
+                    relative_path,
+                    yaml_text,
+                    overwrite=overwrite,
+                    family=family,
+                )
             else:
                 saved = save_checkpoint_card(
                     relative_path,
                     card if isinstance(card, dict) else {},
                     overwrite=overwrite,
+                    family=family,
                 )
         except FileExistsError as exc:
             return _json_error(web, str(exc), 409)
@@ -127,8 +135,8 @@ def register_checkpoint_routes() -> None:
         invalidate_catalog("checkpoint_cards")
         return web.json_response({
             "path": saved,
-            "card": load_checkpoint_card(saved),
-            "yaml": read_checkpoint_card_text(saved),
+            "card": load_checkpoint_card(saved, family=family),
+            "yaml": read_checkpoint_card_text(saved, family=family),
         })
 
     @routes.post("/artsy_stages/checkpoint_cards/favorite")
@@ -140,9 +148,10 @@ def register_checkpoint_routes() -> None:
         if not isinstance(payload, dict):
             return _json_error(web, "Request body must be a JSON object.")
         relative_path = str(payload.get("path") or "").strip()
+        family = str(payload.get("family") or "").strip()
         favorite = bool(payload.get("favorite", False))
         try:
-            state = set_checkpoint_card_favorite(relative_path, favorite)
+            state = set_checkpoint_card_favorite(relative_path, favorite, family=family)
         except FileNotFoundError as exc:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:
@@ -159,8 +168,9 @@ def register_checkpoint_routes() -> None:
         if not isinstance(payload, dict):
             return _json_error(web, "Request body must be a JSON object.")
         relative_path = str(payload.get("path") or "").strip()
+        family = str(payload.get("family") or "").strip()
         try:
-            deleted = delete_checkpoint_card(relative_path)
+            deleted = delete_checkpoint_card(relative_path, family=family)
         except FileNotFoundError as exc:
             return _json_error(web, str(exc), 404)
         except (OSError, ValueError) as exc:

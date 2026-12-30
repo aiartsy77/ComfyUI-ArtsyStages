@@ -28,6 +28,8 @@ const LOAD_NODES = {
   ArtsyStages_LoadStylePromptCard: "style_prompt",
   ArtsyStages_LoadKrea2BasePromptCard: "krea2_base_prompt",
   ArtsyStages_LoadKrea2StylePromptCard: "krea2_style_prompt",
+  ArtsyStages_LoadMinimaxH3BasePromptCard: "minimax_h3_base_prompt",
+  ArtsyStages_LoadMinimaxH3StylePromptCard: "minimax_h3_style_prompt",
   ArtsyStages_LoadGenericPerspectiveCard: "generic_perspective",
   ArtsyStages_LoadGenericExpressionCard: "generic_expression",
   ArtsyStages_LoadGenericPoseCard: "generic_pose",
@@ -109,11 +111,23 @@ function sceneCardRole(cardType) {
 }
 
 function cardTypeLabel(cardType) {
-  if (cardType === "base_prompt" || cardType === "krea2_base_prompt") {
-    return cardType === "krea2_base_prompt" ? "Krea 2 base prompt" : "Base prompt";
+  if (cardType === "base_prompt" || cardType === "krea2_base_prompt" || cardType === "minimax_h3_base_prompt") {
+    if (cardType === "krea2_base_prompt") {
+      return "Krea 2 base prompt";
+    }
+    if (cardType === "minimax_h3_base_prompt") {
+      return "MiniMax H3 base prompt";
+    }
+    return "Base prompt";
   }
-  if (cardType === "style_prompt" || cardType === "krea2_style_prompt") {
-    return cardType === "krea2_style_prompt" ? "Krea 2 style prompt" : "Style prompt";
+  if (cardType === "style_prompt" || cardType === "krea2_style_prompt" || cardType === "minimax_h3_style_prompt") {
+    if (cardType === "krea2_style_prompt") {
+      return "Krea 2 style prompt";
+    }
+    if (cardType === "minimax_h3_style_prompt") {
+      return "MiniMax H3 style prompt";
+    }
+    return "Style prompt";
   }
   if (sceneCardRole(cardType) === "pose") {
     return "Pose";

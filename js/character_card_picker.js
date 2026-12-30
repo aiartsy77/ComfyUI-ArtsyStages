@@ -21,6 +21,7 @@ import {
 
 const ILLUSTRIOUS_NODE_CLASS = "ArtsyStages_LoadCharacterCard";
 const KREA2_NODE_CLASS = "ArtsyStages_SelectKrea2Character";
+const MINIMAX_H3_NODE_CLASS = "ArtsyStages_SelectMinimaxH3Character";
 
 const PICKER_CONFIGS = {
   [ILLUSTRIOUS_NODE_CLASS]: {
@@ -29,6 +30,7 @@ const PICKER_CONFIGS = {
     dialogTitle: "Select character card",
     emptyDetail: "Click to choose, filter, or manage cards",
     configuredPathHint: "/cards/illustrious/characters",
+    pathKey: "character_cards",
     templateHint: "from character_card.yaml: id, name, lora, trigger, tags, traits, body, clothing, accessories, extra, and locations.",
   },
   [KREA2_NODE_CLASS]: {
@@ -37,7 +39,17 @@ const PICKER_CONFIGS = {
     dialogTitle: "Select Krea 2 character",
     emptyDetail: "Click to choose a Krea 2 character card",
     configuredPathHint: "/cards/krea2/characters",
+    pathKey: "krea2_character_cards",
     templateHint: "Natural-language traits, body, and clothing plus a krea2/characters LoRA path in lora.",
+  },
+  [MINIMAX_H3_NODE_CLASS]: {
+    nodeClass: MINIMAX_H3_NODE_CLASS,
+    apiBase: "/artsy_stages/minimax_h3_character_cards",
+    dialogTitle: "Select MiniMax H3 character",
+    emptyDetail: "Click to choose a MiniMax H3 character card",
+    configuredPathHint: "/cards/minimax_h3/characters",
+    pathKey: "minimax_h3_character_cards",
+    templateHint: "Natural-language traits, body, and clothing plus a minimax_h3_image/characters LoRA path in lora.",
   },
 };
 
@@ -81,6 +93,9 @@ function pickerConfigForNode(node) {
   const names = [node?.comfyClass, node?.type, node?.constructor?.comfyClass];
   if (names.includes(KREA2_NODE_CLASS)) {
     return PICKER_CONFIGS[KREA2_NODE_CLASS];
+  }
+  if (names.includes(MINIMAX_H3_NODE_CLASS)) {
+    return PICKER_CONFIGS[MINIMAX_H3_NODE_CLASS];
   }
   return PICKER_CONFIGS[ILLUSTRIOUS_NODE_CLASS];
 }
@@ -578,7 +593,7 @@ function attachPicker(node) {
         `<code>${catalog.config_file || "config.yaml"}</code>`,
         "",
         "Set:",
-        `<code>paths.${pickerConfig.nodeClass === KREA2_NODE_CLASS ? "krea2_character_cards" : "character_cards"}: ${pickerConfig.configuredPathHint}</code>`,
+        `<code>paths.${pickerConfig.pathKey || "character_cards"}: ${pickerConfig.configuredPathHint}</code>`,
         "",
         `Current setting: <code>${catalog.configured_path || pickerConfig.configuredPathHint}</code>`,
         `Resolved folder: <code>${catalog.directory || ""}</code>`,
@@ -888,6 +903,7 @@ function isCardNode(node) {
   return (
     names.includes(ILLUSTRIOUS_NODE_CLASS)
     || names.includes(KREA2_NODE_CLASS)
+    || names.includes(MINIMAX_H3_NODE_CLASS)
     || names.includes("LoadCharacterCard")
   );
 }

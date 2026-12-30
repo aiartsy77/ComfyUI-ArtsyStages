@@ -227,6 +227,28 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
         "display_name": "Load Krea 2 Style Prompt Card",
         "favorites_file": "krea2_style_prompt_card_favorites.json",
     },
+    "minimax_h3_base_prompt": {
+        "path_key": "minimax_h3_base_prompt_cards",
+        "template_file": "base_prompt_card.yaml",
+        "default_kind": "image",
+        "kinds": {"image", "face", "negative", "eye"},
+        "label": "MiniMax H3 base prompt",
+        "output_type": "BASE_PROMPT_CARD",
+        "node_class": "ArtsyStages_LoadMinimaxH3BasePromptCard",
+        "display_name": "Load MiniMax H3 Base Prompt Card",
+        "favorites_file": "minimax_h3_base_prompt_card_favorites.json",
+    },
+    "minimax_h3_style_prompt": {
+        "path_key": "minimax_h3_style_prompt_cards",
+        "template_file": "style_prompt_card.yaml",
+        "default_kind": "prompt",
+        "kinds": {"prompt"},
+        "label": "MiniMax H3 style prompt",
+        "output_type": "STYLE_PROMPT_CARD",
+        "node_class": "ArtsyStages_LoadMinimaxH3StylePromptCard",
+        "display_name": "Load MiniMax H3 Style Prompt Card",
+        "favorites_file": "minimax_h3_style_prompt_card_favorites.json",
+    },
     "extra": {
         "path_key": "extra_cards",
         "template_file": "extra_card.yaml",
@@ -241,6 +263,9 @@ CARD_TYPES: dict[str, dict[str, Any]] = {
 }
 
 FACING_VALUES = {"front", "rear", "side", "three_quarter"}
+BASE_PROMPT_CARD_TYPES = {"base_prompt", "krea2_base_prompt", "minimax_h3_base_prompt"}
+STYLE_PROMPT_CARD_TYPES = {"style_prompt", "krea2_style_prompt", "minimax_h3_style_prompt"}
+PROMPT_ONLY_CARD_TYPES = {"expression", "extra"} | STYLE_PROMPT_CARD_TYPES
 
 
 def _as_text(value: Any) -> str:
@@ -343,9 +368,9 @@ def empty_scene_card(card_type: str, kind: str | None = None) -> dict[str, Any]:
         if chosen == "view":
             card["kind"] = "view"
         return card
-    if card_type in {"expression", "style_prompt", "krea2_style_prompt", "extra"}:
+    if card_type in PROMPT_ONLY_CARD_TYPES:
         return copy.deepcopy(EXPRESSION_PROMPT_TEMPLATE)
-    if card_type in {"base_prompt", "krea2_base_prompt"}:
+    if card_type in BASE_PROMPT_CARD_TYPES:
         card = copy.deepcopy(BASE_PROMPT_TEMPLATE)
         if chosen in {"image", "face"}:
             card["kind"] = chosen
@@ -479,7 +504,7 @@ def infer_kind(card_type: str, loaded: dict[str, Any]) -> str:
         return kind
     if _as_str_list(loaded.get("members")):
         return "group"
-    if card_type in {"base_prompt", "krea2_base_prompt"}:
+    if card_type in BASE_PROMPT_CARD_TYPES:
         target = _as_text(loaded.get("target") or loaded.get("kind")).lower()
         return target if target in info["kinds"] else info["default_kind"]
     if card_type in {"generic_pose", "generic_expression", "generic_perspective"}:
@@ -508,7 +533,7 @@ def normalize_scene_card(card_type: str, loaded: dict[str, Any], *, fallback_id:
         card["members"] = _as_str_list(source.get("members"))
         return card
     card["prompt"] = _as_text(source.get("prompt"))
-    if card_type in {"base_prompt", "krea2_base_prompt"}:
+    if card_type in BASE_PROMPT_CARD_TYPES:
         if card_type == "base_prompt":
             card["upscale_backend"] = _as_text(source.get("upscale_backend"))
         return card
@@ -521,7 +546,7 @@ def normalize_scene_card(card_type: str, loaded: dict[str, Any], *, fallback_id:
         card["visible"] = _normalize_visible(source.get("visible"), PERSPECTIVE_VIEW_TEMPLATE["visible"])
         card["framing"] = _normalize_framing(source.get("framing"), PERSPECTIVE_VIEW_TEMPLATE["framing"])
         return card
-    if card_type in {"expression", "style_prompt", "krea2_style_prompt", "extra"}:
+    if card_type in PROMPT_ONLY_CARD_TYPES:
         return card
     card["lora"] = _as_text(source.get("lora"))
     card["trigger"] = _as_text(source.get("trigger"))
@@ -581,7 +606,7 @@ def dump_scene_card(card_type: str, card: dict[str, Any]) -> str:
         lines.extend(_yaml_list("tags", normalized.get("tags") or []))
         lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
         return "\n".join(lines) + "\n"
-    if card_type in {"base_prompt", "krea2_base_prompt"}:
+    if card_type in BASE_PROMPT_CARD_TYPES:
         lines.append(f"prompt: {_yaml_block(normalized['prompt'])}")
         lines.extend(_yaml_list("tags", normalized.get("tags") or []))
         lines.append(f"notes: {_yaml_scalar(normalized['notes'])}")
@@ -751,7 +776,7 @@ def validate_scene_card(
         if normalized["kind"] != "group" and not normalized.get("prompt"):
             raise ValueError("Prompt is empty.")
         return normalized
-    if card_type not in {"pose", "style_prompt", "krea2_style_prompt"} and not normalized.get("prompt"):
+    if card_type not in {"pose"} | STYLE_PROMPT_CARD_TYPES and not normalized.get("prompt"):
         raise ValueError("Prompt is empty.")
     if card_type == "pose":
         if normalized["kind"] == "lora" and not normalized["lora"]:
@@ -1010,7 +1035,7 @@ def _make_load_node(card_type: str) -> type:
     """Create a Load * Card node class for one scene card type."""
     info = card_type_info(card_type)
     output_type = info["output_type"]
-    emit_id = card_type == "krea2_style_prompt"
+    emit_id = card_type in {"krea2_style_prompt", "minimax_h3_style_prompt"}
 
     class LoadSceneCard:
         """ComfyUI node that loads a YAML scene card into a dictionary."""
@@ -1093,6 +1118,8 @@ LoadBasePromptCard = _make_load_node("base_prompt")
 LoadStylePromptCard = _make_load_node("style_prompt")
 LoadKrea2BasePromptCard = _make_load_node("krea2_base_prompt")
 LoadKrea2StylePromptCard = _make_load_node("krea2_style_prompt")
+LoadMinimaxH3BasePromptCard = _make_load_node("minimax_h3_base_prompt")
+LoadMinimaxH3StylePromptCard = _make_load_node("minimax_h3_style_prompt")
 LoadGenericPerspectiveCard = _make_load_node("generic_perspective")
 LoadGenericExpressionCard = _make_load_node("generic_expression")
 LoadGenericPoseCard = _make_load_node("generic_pose")
@@ -1105,6 +1132,8 @@ NODE_CLASS_MAPPINGS: dict[str, type] = {
     "ArtsyStages_LoadStylePromptCard": LoadStylePromptCard,
     "ArtsyStages_LoadKrea2BasePromptCard": LoadKrea2BasePromptCard,
     "ArtsyStages_LoadKrea2StylePromptCard": LoadKrea2StylePromptCard,
+    "ArtsyStages_LoadMinimaxH3BasePromptCard": LoadMinimaxH3BasePromptCard,
+    "ArtsyStages_LoadMinimaxH3StylePromptCard": LoadMinimaxH3StylePromptCard,
     "ArtsyStages_LoadGenericPerspectiveCard": LoadGenericPerspectiveCard,
     "ArtsyStages_LoadGenericExpressionCard": LoadGenericExpressionCard,
     "ArtsyStages_LoadGenericPoseCard": LoadGenericPoseCard,
@@ -1118,6 +1147,8 @@ NODE_DISPLAY_NAME_MAPPINGS: dict[str, str] = {
     "ArtsyStages_LoadStylePromptCard": "Load Style Prompt Card",
     "ArtsyStages_LoadKrea2BasePromptCard": "Load Krea 2 Base Prompt Card",
     "ArtsyStages_LoadKrea2StylePromptCard": "Load Krea 2 Style Prompt Card",
+    "ArtsyStages_LoadMinimaxH3BasePromptCard": "Load MiniMax H3 Base Prompt Card",
+    "ArtsyStages_LoadMinimaxH3StylePromptCard": "Load MiniMax H3 Style Prompt Card",
     "ArtsyStages_LoadGenericPerspectiveCard": "Load Generic Perspective Card",
     "ArtsyStages_LoadGenericExpressionCard": "Load Generic Expression Card",
     "ArtsyStages_LoadGenericPoseCard": "Load Generic Pose Card",

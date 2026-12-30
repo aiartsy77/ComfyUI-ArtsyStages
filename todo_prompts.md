@@ -40,10 +40,13 @@ Please add a workflow for generating MOSS images, similar to the krea 2 workflow
 
 ## minimax h3
 
+todo:
+- refpacks
+- use hourglass node
+- sparse (attention?)
+- lightpseed lora's
+- turbo loras 4step & 8step
+- pika (model/lora's)
+- Motion Context Nexus
+
 ## minimax h3 image
-
-Please add a cards workflow for Minimax H3 Image. It should support:
-- cards for characters, using character lora's for minimax h3 image
-- cards for style, using character lora's for minimax h3 image
-
-Please use the reusable nodes we have for natural language prompt generation

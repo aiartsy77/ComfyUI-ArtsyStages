@@ -82,3 +82,18 @@ Wire **seed** when **include seed** is enabled. Connect **full_path** to **Save 
 
 - ComfyUI 0.45+ with built-in MiniMax H3 Image nodes
 - **ComfyUI-ArtsyStages** for `ArtsyStages_BaseResolution`
+
+## Agent / API queue (Cursor)
+
+To generate from a written prompt without opening the UI:
+
+1. Run ComfyUI locally (default API `http://127.0.0.1:8188`, or set `COMFYUI_URL`).
+2. From the repo root:
+
+```bash
+python scripts/queue_gen_minimax_h3_manual.py --prompt-file my_prompt.txt --ratio 3:4 --megapixels 4 --wait
+```
+
+`--text-only` is the default: optional **Picture 1–4** nodes are disconnected so empty or edit-only filenames are not required. Pass `--reference-image` (ComfyUI input filename) to enable references.
+
+Parameter manifest (node ids for automation): `gen_minimax_h3_manual.agent.json`. Cursor skill: **minimax-h3-image-agent**.

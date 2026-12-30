@@ -11,7 +11,7 @@ The pack is built to grow into a broader production workspace (video, audio, pro
 - **Prompt pipeline** — Named parts (`<character>`, `<hair>`, `<clothing>`, …), LoRA stack ordering, negatives with optional embeddings, stage-specific overrides.
 - **Stages** — Seed, resolution, checkpoint selection, per-stage strength, polish/upscale/face/eye toggles and settings.
 - **Upscale backends** — Illustrious SDXL upscale path plus alternate checkpoints (Krea, Flux, MOSS, MiniMax H3 Image, etc.) with separate prompt cards and backend-specific LoRA slots.
-- **Save** — Illustrious gallery modes from `save_illustrious` (`collection`, `character`, `catalog`, …) plus a generic chain (`Empty Save Labels` → `Add Save Property` → `Resolve Generic Save Path`) that writes metadata properties onto the PNG and can use Krea 2 modes from `save_krea2`.
+- **Save** — Illustrious gallery modes from `save_illustrious` (`collection`, `character`, `catalog`, …) plus a generic chain (`Empty Save Labels` → `Add Save Property` → `Resolve Generic Save Path`) that writes metadata properties onto the PNG and can use Krea 2 modes from `save_krea2` or MiniMax H3 Image modes from `save_minimax_h3_image`.
 
 ## Installation
 
@@ -27,7 +27,7 @@ The pack is built to grow into a broader production workspace (video, audio, pro
    Other setups: `path\to\your\python.exe -m pip install -r requirements.txt` from this pack folder.
 
 3. Restart ComfyUI so nodes under **ArtsyStages/** appear in the menu.
-4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, `paths.source_root`, `save_illustrious.gallery_root`, and `save_krea2.gallery_root`.
+4. Edit `config.yaml` for your machine: card folder paths, OpenPose image directory, `paths.source_root`, `save_illustrious.gallery_root`, `save_krea2.gallery_root`, and `save_minimax_h3_image.gallery_root`.
 
 Paths in `config.yaml` may be absolute or **pack-relative** (a leading `/` is resolved under this repository, not the filesystem root).
 
@@ -52,7 +52,9 @@ cards/
   illustrious/          Illustrious tag-style cards and image-stage base prompts
   upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
   krea2/                Krea 2 checkpoints, base prompts, style prompts, style LoRAs, locations, character cards
+  minimax_h3/           MiniMax H3 Image checkpoints, base/style prompts, style LoRAs, character cards
 templates/illustrious/ Empty card templates for the editor
+templates/minimax_h3/  MiniMax H3 Image character card template
 templates/checkpoints/ Empty checkpoint card template
 prompts/                Reusable prompt books (e.g. MiniMax H3 video templates)
 docs/                   Design notes (e.g. scene cards plan)
@@ -66,6 +68,7 @@ config.yaml             Pack paths and save naming
 | **Image generate** (`workflows/image/generate/`) | |
 | `gen_illustrious_cards_upscale_face.json` | Shorter Illustrious card pipeline: sampler, upscale, face |
 | `gen_krea_2_cards_face_upscale.json` | Krea 2 card txt2img, optional face + pixel upscale ([notes](workflows/image/generate/gen_krea_2_cards_face_upscale.md)) |
+| `gen_minimax_h3_cards.json` | MiniMax H3 Image cards: character, style LoRA, style prompt, compose scene ([notes](workflows/image/generate/gen_minimax_h3_cards.md)) |
 | `gen_minimax_h3_manual.json` | MiniMax H3 Image manual prompt T2I + optional reference images ([notes](workflows/image/generate/gen_minimax_h3_manual.md)) |
 | `gen_minimax_h3_manual_character_sheet.json` | MiniMax H3 Image six-panel character reference sheet ([notes](workflows/image/generate/gen_minimax_h3_manual_character_sheet.md)) |
 | `gen_illustrious_cards_polish_upscale_face_eye.json` | Full Illustrious multi-stage pipeline with alternate upscale backends ([notes](workflows/image/generate/gen_illustrious_cards_polish_upscale_face_eye.md)) |
