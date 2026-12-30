@@ -1,0 +1,2209 @@
+{
+  "id": "9655137a-6b74-4475-8eaa-754c98e5f044",
+  "revision": 0,
+  "last_node_id": 34,
+  "last_link_id": 27,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40.0,
+        -300.0
+      ],
+      "size": [
+        640.0,
+        260.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Instructions",
+      "widgets_values": [
+        "Design a new voice from text (no reference clip): Voice description maps each role name to timbre (Characters field on Scene). Sample script is what they say (Role: spoken words); names must match.\nLeave references empty. Drama 3 synthesizes the voice from the character description only.\nTune seed on the Scene node to explore variants; rerun until the timbre fits.\nMaster chain matches voice_sample (gain \u2192 normalize \u2192 compress \u2192 limit), then Save Voice Sample and Save Voice Card with sample_kind generated.\nModels: checkpoints/audio/drama3-t8-fp8.safetensors and codec. Requires Comfyui-Drama-3."
+      ],
+      "widgets_values_named": {
+        "text": "Design a new voice from text (no reference clip): Voice description maps each role name to timbre (Characters field on Scene). Sample script is what they say (Role: spoken words); names must match.\nLeave references empty. Drama 3 synthesizes the voice from the character description only.\nTune seed on the Scene node to explore variants; rerun until the timbre fits.\nMaster chain matches voice_sample (gain \u2192 normalize \u2192 compress \u2192 limit), then Save Voice Sample and Save Voice Card with sample_kind generated.\nModels: checkpoints/audio/drama3-t8-fp8.safetensors and codec. Requires Comfyui-Drama-3."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        50.0,
+        40.0
+      ],
+      "size": [
+        560.0,
+        200.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Voice description (characters)",
+      "widgets_values": [
+        "- Narrator: Adult woman, warm mid-range alto, clear studio diction, gentle confidence, neutral American accent, no gravel or breathiness."
+      ],
+      "widgets_values_named": {
+        "value": "- Narrator: Adult woman, warm mid-range alto, clear studio diction, gentle confidence, neutral American accent, no gravel or breathiness."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        50.0,
+        280.0
+      ],
+      "size": [
+        560.0,
+        120.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Sample script",
+      "widgets_values": [
+        "Narrator: The stars above whisper secrets only the night can keep."
+      ],
+      "widgets_values_named": {
+        "value": "Narrator: The stars above whisper secrets only the night can keep."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveString",
+      "pos": [
+        50.0,
+        440.0
+      ],
+      "size": [
+        280.0,
+        80.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveString",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Voice character folder",
+      "widgets_values": [
+        "narrator"
+      ],
+      "widgets_values_named": {
+        "value": "narrator"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveString",
+      "pos": [
+        50.0,
+        560.0
+      ],
+      "size": [
+        280.0,
+        80.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PrimitiveString",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Voice sample file name",
+      "widgets_values": [
+        "designed"
+      ],
+      "widgets_values_named": {
+        "value": "designed"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 6,
+      "type": "SetNode",
+      "pos": [
+        680.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "voice_description",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_voice_description",
+      "widgets_values": [
+        "voice_description"
+      ],
+      "widgets_values_named": {
+        "Constant": "voice_description"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SetNode",
+      "pos": [
+        680.0,
+        140.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "sample_script",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_sample_script",
+      "widgets_values": [
+        "sample_script"
+      ],
+      "widgets_values_named": {
+        "Constant": "sample_script"
+      }
+    },
+    {
+      "id": 8,
+      "type": "SetNode",
+      "pos": [
+        680.0,
+        240.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "voice_character",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_voice_character",
+      "widgets_values": [
+        "voice_character"
+      ],
+      "widgets_values_named": {
+        "Constant": "voice_character"
+      }
+    },
+    {
+      "id": 9,
+      "type": "SetNode",
+      "pos": [
+        680.0,
+        340.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "voice_sample_name",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_voice_sample_name",
+      "widgets_values": [
+        "voice_sample_name"
+      ],
+      "widgets_values_named": {
+        "Constant": "voice_sample_name"
+      }
+    },
+    {
+      "id": 10,
+      "type": "T8DramaLoader",
+      "pos": [
+        50.0,
+        820.0
+      ],
+      "size": [
+        370.0,
+        430.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "0.49.3",
+        "Node name for S&R": "T8DramaLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_ENGINE",
+          "type": "DRAMA3_T8_ENGINE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 \u00b7 Load models",
+      "widgets_values": [
+        "audio\\drama3-t8-fp8.safetensors",
+        "drama3-codec.safetensors",
+        12,
+        "torch",
+        "",
+        "",
+        "",
+        "",
+        "full",
+        "auto",
+        true,
+        "ram"
+      ],
+      "widgets_values_named": {
+        "model": "audio\\drama3-t8-fp8.safetensors",
+        "codec": "drama3-codec.safetensors",
+        "expert_cache_gb": 12,
+        "gdn_backend": "torch",
+        "model_path": "",
+        "codec_path": "",
+        "text_head_path": "",
+        "line_head_path": "",
+        "scene_head_mode": "full",
+        "moe_backend": "auto",
+        "cuda_graph": true,
+        "expert_placement": "ram"
+      }
+    },
+    {
+      "id": 11,
+      "type": "SetNode",
+      "pos": [
+        480.0,
+        900.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "drama_engine",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "DRAMA3_T8_ENGINE",
+          "type": "DRAMA3_T8_ENGINE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_ENGINE",
+          "type": "DRAMA3_T8_ENGINE",
+          "links": []
+        }
+      ],
+      "title": "Set_drama_engine",
+      "widgets_values": [
+        "drama_engine"
+      ],
+      "widgets_values_named": {
+        "Constant": "drama_engine"
+      }
+    },
+    {
+      "id": 12,
+      "type": "GetNode",
+      "pos": [
+        980.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_ENGINE",
+          "type": "DRAMA3_T8_ENGINE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Get_drama_engine",
+      "widgets_values": [
+        "drama_engine"
+      ],
+      "widgets_values_named": {
+        "Constant": "drama_engine"
+      }
+    },
+    {
+      "id": 13,
+      "type": "GetNode",
+      "pos": [
+        980.0,
+        140.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Get_sample_script",
+      "widgets_values": [
+        "sample_script"
+      ],
+      "widgets_values_named": {
+        "Constant": "sample_script"
+      }
+    },
+    {
+      "id": 14,
+      "type": "GetNode",
+      "pos": [
+        980.0,
+        240.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Get_voice_description",
+      "widgets_values": [
+        "voice_description"
+      ],
+      "widgets_values_named": {
+        "Constant": "voice_description"
+      }
+    },
+    {
+      "id": 15,
+      "type": "T8DramaScene",
+      "pos": [
+        1280.0,
+        40.0
+      ],
+      "size": [
+        410.0,
+        600.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "0.49.3",
+        "Node name for S&R": "T8DramaScene",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "drama3_t8_seed_control": "fixed"
+      },
+      "inputs": [
+        {
+          "name": "engine",
+          "type": "DRAMA3_T8_ENGINE",
+          "link": 6
+        },
+        {
+          "name": "script",
+          "type": "STRING",
+          "widget": {
+            "name": "script"
+          },
+          "link": 7
+        },
+        {
+          "name": "scene",
+          "type": "STRING",
+          "widget": {
+            "name": "scene"
+          },
+          "link": null
+        },
+        {
+          "name": "characters",
+          "type": "STRING",
+          "widget": {
+            "name": "characters"
+          },
+          "link": 8
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "max_frames",
+          "type": "INT",
+          "widget": {
+            "name": "max_frames"
+          },
+          "link": null
+        },
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "DRAMA3_T8_REFERENCES",
+          "link": null
+        },
+        {
+          "name": "seed_text",
+          "type": "STRING",
+          "widget": {
+            "name": "seed_text"
+          },
+          "link": null
+        },
+        {
+          "name": "generation_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "generation_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "split_long_text",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "split_long_text"
+          },
+          "link": null
+        },
+        {
+          "name": "chunk_bytes",
+          "type": "INT",
+          "widget": {
+            "name": "chunk_bytes"
+          },
+          "link": null
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temperature"
+          },
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "widget": {
+            "name": "top_p"
+          },
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "widget": {
+            "name": "top_k"
+          },
+          "link": null
+        },
+        {
+          "name": "opening_retries",
+          "type": "INT",
+          "widget": {
+            "name": "opening_retries"
+          },
+          "link": null
+        },
+        {
+          "name": "sampling_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampling_preset"
+          },
+          "link": null
+        },
+        {
+          "name": "session",
+          "shape": 7,
+          "type": "DRAMA3_T8_SESSION",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_SESSION",
+          "type": "DRAMA3_T8_SESSION",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 \u00b7 Scene (voice from description)",
+      "widgets_values": [
+        "Narrator: The stars above whisper secrets only the night can keep.",
+        "",
+        "- Narrator: Adult woman, warm mid-range alto, clear studio diction, gentle confidence, neutral American accent, no gravel or breathiness.",
+        42,
+        "fixed",
+        240,
+        "",
+        "together",
+        false,
+        300,
+        0.7,
+        0.7,
+        30,
+        0,
+        "custom"
+      ],
+      "widgets_values_named": {
+        "script": "Narrator: The stars above whisper secrets only the night can keep.",
+        "scene": "",
+        "characters": "- Narrator: Adult woman, warm mid-range alto, clear studio diction, gentle confidence, neutral American accent, no gravel or breathiness.",
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "max_frames": 240,
+        "seed_text": "",
+        "generation_mode": "together",
+        "split_long_text": false,
+        "chunk_bytes": 300,
+        "temperature": 0.7,
+        "top_p": 0.7,
+        "top_k": 30,
+        "opening_retries": 0,
+        "sampling_preset": "custom"
+      }
+    },
+    {
+      "id": 16,
+      "type": "GetNode",
+      "pos": [
+        1740.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "DRAMA3_T8_ENGINE",
+          "type": "DRAMA3_T8_ENGINE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "Get_drama_engine",
+      "widgets_values": [
+        "drama_engine"
+      ],
+      "widgets_values_named": {
+        "Constant": "drama_engine"
+      }
+    },
+    {
+      "id": 17,
+      "type": "T8DramaDecode",
+      "pos": [
+        1740.0,
+        120.0
+      ],
+      "size": [
+        370.0,
+        260.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-drama3-t8",
+        "ver": "0.49.3",
+        "Node name for S&R": "T8DramaDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "engine",
+          "type": "DRAMA3_T8_ENGINE",
+          "link": 10
+        },
+        {
+          "name": "session",
+          "type": "DRAMA3_T8_SESSION",
+          "link": 9
+        },
+        {
+          "name": "take_index",
+          "type": "INT",
+          "widget": {
+            "name": "take_index"
+          },
+          "link": null
+        },
+        {
+          "name": "all_takes",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "all_takes"
+          },
+          "link": null
+        },
+        {
+          "name": "shorten_long_pauses",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "shorten_long_pauses"
+          },
+          "link": null
+        },
+        {
+          "name": "max_pause_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_pause_seconds"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            11,
+            12
+          ]
+        },
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "T8 Drama 3 \u00b7 Decode audio",
+      "widgets_values": [
+        -1,
+        false,
+        false,
+        0.75
+      ],
+      "widgets_values_named": {
+        "take_index": -1,
+        "all_takes": false,
+        "shorten_long_pauses": false,
+        "max_pause_seconds": 0.75
+      }
+    },
+    {
+      "id": 18,
+      "type": "PreviewAudio",
+      "pos": [
+        1740.0,
+        420.0
+      ],
+      "size": [
+        370.0,
+        88.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Preview (raw decode)"
+    },
+    {
+      "id": 19,
+      "type": "SetNode",
+      "pos": [
+        2160.0,
+        120.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "generated_audio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Set_generated_audio",
+      "widgets_values": [
+        "generated_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "generated_audio"
+      }
+    },
+    {
+      "id": 20,
+      "type": "SetNode",
+      "pos": [
+        2160.0,
+        220.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "generated_transcript",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Set_generated_transcript",
+      "widgets_values": [
+        "generated_transcript"
+      ],
+      "widgets_values_named": {
+        "Constant": "generated_transcript"
+      }
+    },
+    {
+      "id": 21,
+      "type": "GetNode",
+      "pos": [
+        2580.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Get_generated_audio",
+      "widgets_values": [
+        "generated_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "generated_audio"
+      }
+    },
+    {
+      "id": 22,
+      "type": "ArtsyStages_AudioGain",
+      "pos": [
+        2580.0,
+        140.0
+      ],
+      "size": [
+        300.0,
+        150.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_AudioGain",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Gain",
+      "widgets_values": [
+        true,
+        6.0
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "gain_db": 6.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 23,
+      "type": "ArtsyStages_NormalizeAudio",
+      "pos": [
+        2920.0,
+        140.0
+      ],
+      "size": [
+        300.0,
+        150.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_NormalizeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "Normalize",
+      "widgets_values": [
+        true,
+        "peak",
+        0.0,
+        24.0,
+        24.0
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "mode": "peak",
+        "target_db": 0.0,
+        "max_boost_db": 24.0,
+        "max_cut_db": 24.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 24,
+      "type": "ArtsyStages_CompressAudio",
+      "pos": [
+        3260.0,
+        140.0
+      ],
+      "size": [
+        300.0,
+        150.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_CompressAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "Compress",
+      "widgets_values": [
+        true,
+        -12.0,
+        4.0,
+        2.0,
+        50.0
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "threshold_db": -12.0,
+        "ratio": 4.0,
+        "makeup_db": 2.0,
+        "release_ms": 50.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 25,
+      "type": "ArtsyStages_LimitAudio",
+      "pos": [
+        3600.0,
+        140.0
+      ],
+      "size": [
+        300.0,
+        150.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_LimitAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "Limit",
+      "widgets_values": [
+        true,
+        -0.1,
+        0.5
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "ceiling_db": -0.1,
+        "lookahead_ms": 0.5
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 26,
+      "type": "SetNode",
+      "pos": [
+        3940.0,
+        140.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "final_audio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Set_final_audio",
+      "widgets_values": [
+        "final_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "final_audio"
+      }
+    },
+    {
+      "id": 27,
+      "type": "GetNode",
+      "pos": [
+        4280.0,
+        40.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            19,
+            22
+          ]
+        }
+      ],
+      "title": "Get_final_audio",
+      "widgets_values": [
+        "final_audio"
+      ],
+      "widgets_values_named": {
+        "Constant": "final_audio"
+      }
+    },
+    {
+      "id": 28,
+      "type": "GetNode",
+      "pos": [
+        4280.0,
+        140.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            24,
+            27
+          ]
+        }
+      ],
+      "title": "Get_generated_transcript",
+      "widgets_values": [
+        "generated_transcript"
+      ],
+      "widgets_values_named": {
+        "Constant": "generated_transcript"
+      }
+    },
+    {
+      "id": 29,
+      "type": "GetNode",
+      "pos": [
+        4280.0,
+        240.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            21,
+            25
+          ]
+        }
+      ],
+      "title": "Get_voice_character",
+      "widgets_values": [
+        "voice_character"
+      ],
+      "widgets_values_named": {
+        "Constant": "voice_character"
+      }
+    },
+    {
+      "id": 30,
+      "type": "GetNode",
+      "pos": [
+        4280.0,
+        340.0
+      ],
+      "size": [
+        220.0,
+        60.0
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            20,
+            26
+          ]
+        }
+      ],
+      "title": "Get_voice_sample_name",
+      "widgets_values": [
+        "voice_sample_name"
+      ],
+      "widgets_values_named": {
+        "Constant": "voice_sample_name"
+      }
+    },
+    {
+      "id": 31,
+      "type": "ArtsyStages_SaveVoiceSample",
+      "pos": [
+        4620.0,
+        40.0
+      ],
+      "size": [
+        360.0,
+        160.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_SaveVoiceSample",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 19
+        },
+        {
+          "name": "sample_name",
+          "type": "STRING",
+          "widget": {
+            "name": "sample_name"
+          },
+          "link": 20
+        },
+        {
+          "name": "directory",
+          "shape": 7,
+          "type": "STRING",
+          "link": 21
+        },
+        {
+          "name": "file_path",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Save Voice Sample",
+      "widgets_values": [
+        "designed",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "sample_name": "designed",
+        "format": "flac"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 32,
+      "type": "PreviewAudio",
+      "pos": [
+        4620.0,
+        240.0
+      ],
+      "size": [
+        360.0,
+        88.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Preview (mastered)"
+    },
+    {
+      "id": 33,
+      "type": "ArtsyStages_SaveVoiceCard",
+      "pos": [
+        5020.0,
+        40.0
+      ],
+      "size": [
+        420.0,
+        520.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "ArtsyStages_SaveVoiceCard",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        },
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages"
+      },
+      "inputs": [
+        {
+          "name": "audio_path",
+          "type": "STRING",
+          "link": 23
+        },
+        {
+          "name": "transcript",
+          "type": "STRING",
+          "widget": {
+            "name": "transcript"
+          },
+          "link": 24
+        },
+        {
+          "name": "character",
+          "type": "STRING",
+          "widget": {
+            "name": "character"
+          },
+          "link": 25
+        },
+        {
+          "name": "card_id",
+          "type": "STRING",
+          "widget": {
+            "name": "card_id"
+          },
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "card_path",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "yaml",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Save Voice Card",
+      "widgets_values": [
+        "",
+        "narrator",
+        "designed",
+        "female",
+        "generated",
+        "normal",
+        true,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "transcript": "",
+        "character": "narrator",
+        "card_id": "designed",
+        "gender": "female",
+        "sample_kind": "generated",
+        "tags": "normal",
+        "overwrite": true,
+        "project": "",
+        "notes": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 34,
+      "type": "PreviewAny",
+      "pos": [
+        5020.0,
+        600.0
+      ],
+      "size": [
+        420.0,
+        200.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.49.3",
+        "Node name for S&R": "PreviewAny",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Generated transcript"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      4,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      5,
+      0,
+      9,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      10,
+      0,
+      11,
+      0,
+      "DRAMA3_T8_ENGINE"
+    ],
+    [
+      6,
+      12,
+      0,
+      15,
+      0,
+      "DRAMA3_T8_ENGINE"
+    ],
+    [
+      7,
+      13,
+      0,
+      15,
+      1,
+      "STRING"
+    ],
+    [
+      8,
+      14,
+      0,
+      15,
+      3,
+      "STRING"
+    ],
+    [
+      9,
+      15,
+      0,
+      17,
+      1,
+      "DRAMA3_T8_SESSION"
+    ],
+    [
+      10,
+      16,
+      0,
+      17,
+      0,
+      "DRAMA3_T8_ENGINE"
+    ],
+    [
+      11,
+      17,
+      0,
+      18,
+      0,
+      "AUDIO"
+    ],
+    [
+      12,
+      17,
+      0,
+      19,
+      0,
+      "AUDIO"
+    ],
+    [
+      13,
+      17,
+      1,
+      20,
+      0,
+      "STRING"
+    ],
+    [
+      14,
+      21,
+      0,
+      22,
+      0,
+      "AUDIO"
+    ],
+    [
+      15,
+      22,
+      0,
+      23,
+      0,
+      "AUDIO"
+    ],
+    [
+      16,
+      23,
+      0,
+      24,
+      0,
+      "AUDIO"
+    ],
+    [
+      17,
+      24,
+      0,
+      25,
+      0,
+      "AUDIO"
+    ],
+    [
+      18,
+      25,
+      0,
+      26,
+      0,
+      "AUDIO"
+    ],
+    [
+      19,
+      27,
+      0,
+      31,
+      0,
+      "AUDIO"
+    ],
+    [
+      20,
+      30,
+      0,
+      31,
+      1,
+      "STRING"
+    ],
+    [
+      21,
+      29,
+      0,
+      31,
+      2,
+      "STRING"
+    ],
+    [
+      22,
+      27,
+      0,
+      32,
+      0,
+      "AUDIO"
+    ],
+    [
+      23,
+      31,
+      1,
+      33,
+      0,
+      "STRING"
+    ],
+    [
+      24,
+      28,
+      0,
+      33,
+      1,
+      "STRING"
+    ],
+    [
+      25,
+      29,
+      0,
+      33,
+      2,
+      "STRING"
+    ],
+    [
+      26,
+      30,
+      0,
+      33,
+      3,
+      "STRING"
+    ],
+    [
+      27,
+      28,
+      0,
+      34,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Prompt",
+      "bounding": [
+        20,
+        -40,
+        920,
+        720
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Model",
+      "bounding": [
+        20,
+        760,
+        920,
+        520
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Generate",
+      "bounding": [
+        960,
+        -40,
+        1300,
+        560
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Master",
+      "bounding": [
+        2540,
+        -40,
+        1500,
+        360
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Preview and save",
+      "bounding": [
+        4100,
+        -40,
+        1400,
+        880
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [
+        120,
+        280
+      ]
+    },
+    "frontendVersion": "1.61.21",
+    "linkPresentation": {
+      "5": {
+        "hidden": true
+      },
+      "6": {
+        "hidden": true
+      },
+      "10": {
+        "hidden": true
+      }
+    }
+  },
+  "version": 0.4
+}
