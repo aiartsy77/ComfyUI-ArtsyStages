@@ -54,8 +54,10 @@ You are helping build a modular ComfyUI custom node pack and a multi-stage high-
 ## Workflow graph layout (required)
 When adding or changing nodes in a production workflow, **layout is part of the change** — do not drop nodes at default `(0,0)` or let groups overlap.
 
+- Users often **re-export from ComfyUI** after hand-tuning node/group positions. **`scripts/build_*` fully replaces layout**; **`scripts/patch_*`** may add nodes at fixed coords and rewire by id.
+- **Warning (required):** Before running any `scripts/build_*` or `scripts/patch_*`, or editing workflow JSON `pos` / `size` / group `bounding`, you **must tell the user** if the action would change positions or sizes of nodes or groups **not explicitly in scope** for the task. Do not proceed without confirmation unless the assignment explicitly includes that layout work.
 - Read **`docs/image-workflow-layout.md`** (naming + **graph layout** section) before editing workflows.
-- Prefer **`scripts/build_*_workflow.py`** builders or **`scripts/patch_*.py`** over hand-editing workflow JSON (links, `last_link_id`, positions).
+- Prefer **`scripts/build_*_workflow.py`** builders or **`scripts/patch_*.py`** over hand-editing workflow JSON (links, `last_link_id`, positions) when (re)building from scratch — not as a default over an export-tuned graph.
 - **Groups:** one group per pipeline stage; leave ~**40px+** padding inside bounds; first row of nodes starts ~**50px below** the group top (clear the title bar); size `bounding` so every child node fits with margin.
 - **Placement:** stages flow **left → right**; **Review** before **Save**; keep frequently edited globals (e.g. **Seed**, **Resolution**) outside groups when the workflow already does — place them beside Review, not buried inside Input.
 - **Wiring:** use KJ **SetNode** / **GetNode** buses for any value that would otherwise draw a wire **across** group borders; keep links inside the group that owns the logic.
