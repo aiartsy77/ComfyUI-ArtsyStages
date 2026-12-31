@@ -33,13 +33,13 @@ Paths in `config.yaml` may be absolute or **pack-relative** (a leading `/` is re
 
 ## Configuration
 
-`config.yaml` controls where cards and galleries live. Illustrious card libraries default to `cards/illustrious/…`; non-Illustrious upscale prompt templates default to `cards/upscale/`; checkpoint cards default to `cards/checkpoints/`.
+`config.yaml` controls where cards and galleries live. Card libraries default under `data/cards/` (for example `data/cards/illustrious/characters`, `data/cards/generic/poses`, `data/cards/krea2/checkpoints`). Voice sample audio is written under `data/source_audio/` (`paths.source_root`).
 
-Empty schemas for new cards are in `templates/illustrious/` (for example `character_card.yaml`). They are not used as generation data—your libraries under `cards/` are.
+Empty schemas for new cards are in `templates/illustrious/` (for example `character_card.yaml`). They are not used as generation data—your libraries under `data/cards/` are.
 
-User-specific data (favorites, etc.) is stored under `data/` when present.
+Picker favorites are JSON under `data/favorites/` (`illustrious/`, `generic/`, plus `krea2/` and `minimax_h3_image/` for those workflows). The whole `data/` tree is gitignored so local libraries and favorites stay on your machine.
 
-> **Note:** `cards/` is listed in `.gitignore` so large local card libraries are not forced into git. Track them separately or adjust `.gitignore` if you want card YAML in the repository.
+If you still have pack-root `cards/` or `sources/` folders from an older layout, path resolution falls back to them until you move content into `data/cards/` and `data/source_audio/`.
 
 ## Repository layout
 
@@ -48,11 +48,10 @@ nodes/artsy_stages/     Python nodes and HTTP APIs for card pickers
 js/                     ComfyUI frontend extensions (pickers, stage UI)
 workflows/              ComfyUI workflow JSON (`image/generate`, `image/edit`, `image/examples`, `audio/`, `video/`)
 scripts/                Patch helpers for large workflow graphs (prefer over hand-editing links)
-cards/
-  illustrious/          Illustrious tag-style cards and image-stage base prompts
-  upscale/              Upscale backend prompt YAML (UPSCALE_*.yaml)
-  krea2/                Krea 2 checkpoints, base prompts, style prompts, style LoRAs, locations, character cards
-  minimax_h3_image/     MiniMax H3 Image checkpoints, base/style prompts, style LoRAs, character cards
+data/
+  cards/                YAML card libraries (illustrious, generic, upscale, krea2, minimax_h3_image, voices, …)
+  source_audio/         Voice/video source clips for sampling workflows (`source_samples/…`)
+  favorites/            Per-picker favorite lists (illustrious, generic, krea2, minimax_h3_image)
 templates/illustrious/ Empty card templates for the editor
 templates/minimax_h3_image/  MiniMax H3 Image character card template
 templates/checkpoints/ Empty checkpoint card template

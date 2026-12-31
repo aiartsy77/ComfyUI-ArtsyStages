@@ -24,7 +24,7 @@ const PICKER_CONFIGS = {
     dialogTitle: "Select location",
     emptyName: "Character locations",
     emptyDetail: "Click to choose a location card, or keep the character card list",
-    configuredPathHint: "/cards/illustrious/locations",
+    configuredPathHint: "/data/cards/illustrious/locations",
     showCharacterButton: true,
     kindFilters: [
       ["", "All"],
@@ -47,7 +47,7 @@ const PICKER_CONFIGS = {
     dialogTitle: "Select Krea 2 location",
     emptyName: "None",
     emptyDetail: "No location card",
-    configuredPathHint: "/cards/krea2/locations",
+    configuredPathHint: "/data/cards/krea2/locations",
     showCharacterButton: false,
     allowNone: true,
     kindFilters: [

@@ -5,20 +5,29 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ...shared.config import PACK_ROOT
-from ...shared.favorites import path_is_favorite, update_favorite_paths
+from ...shared.favorites import (
+    card_favorites_json_path,
+    favorites_store_for_type_key,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 from .paths import resolve_scene_card_path
 from .registry import card_type_info, get_scene_cards_dir
 from .util import posix_relative
 
 def favorites_path(card_type: str) -> Path:
     """Return the favorites JSON path for a scene card type."""
-    return PACK_ROOT / "data" / card_type_info(card_type)["favorites_file"]
+    info = card_type_info(card_type)
+    store = favorites_store_for_type_key(card_type)
+    return resolve_favorites_json_path(store, info["favorites_file"])
 
 
 def load_favorite_paths(card_type: str) -> set[str]:
     """Load favorite card paths from disk."""
-    path = favorites_path(card_type)
+    info = card_type_info(card_type)
+    store = favorites_store_for_type_key(card_type)
+    path = resolve_favorites_json_path(store, info["favorites_file"])
     if not path.is_file():
         return set()
     try:
@@ -32,7 +41,9 @@ def load_favorite_paths(card_type: str) -> set[str]:
 
 def save_favorite_paths(card_type: str, paths: set[str]) -> None:
     """Persist favorite card paths."""
-    path = favorites_path(card_type)
+    info = card_type_info(card_type)
+    store = favorites_store_for_type_key(card_type)
+    path = card_favorites_json_path(store, info["favorites_file"])
     path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
     path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")

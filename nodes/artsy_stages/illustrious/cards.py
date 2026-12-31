@@ -19,7 +19,13 @@ from ..shared.config import (
 )
 from ..shared.lora_library import folder_creator
 from .character_franchise_tags import normalize_tag_list
-from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import (
+    card_favorites_json_path,
+    favorites_store_for_type_key,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 from ..generic.loras import (
     build_lora_file_index,
     build_lora_lookup,
@@ -71,20 +77,20 @@ CHARACTER_PROFILES: dict[str, dict[str, str]] = {
         "path_key": "character_cards",
         "favorites_file": "character_card_favorites.json",
         "catalog_key": "character_cards",
-        "configured_path_hint": "/cards/illustrious/characters",
+        "configured_path_hint": "/data/cards/illustrious/characters",
     },
     "krea2": {
         "path_key": "krea2_character_cards",
         "favorites_file": "krea2_character_card_favorites.json",
         "catalog_key": "krea2_character_cards",
-        "configured_path_hint": "/cards/krea2/characters",
+        "configured_path_hint": "/data/cards/krea2/characters",
         "template_file": "templates/krea2/character_card.yaml",
     },
     "minimax_h3_image": {
         "path_key": "minimax_h3_image_character_cards",
         "favorites_file": "minimax_h3_image_character_card_favorites.json",
         "catalog_key": "minimax_h3_image_character_cards",
-        "configured_path_hint": "/cards/minimax_h3_image/characters",
+        "configured_path_hint": "/data/cards/minimax_h3_image/characters",
         "template_file": "templates/minimax_h3_image/character_card.yaml",
     },
 }
@@ -116,7 +122,8 @@ def get_character_cards_path_setting(profile: str = DEFAULT_CHARACTER_PROFILE) -
 def favorites_path(profile: str = DEFAULT_CHARACTER_PROFILE) -> Path:
     """Return the favorites JSON path for a character card library."""
     info = character_profile_info(profile)
-    return PACK_ROOT / "data" / info["favorites_file"]
+    store = favorites_store_for_type_key(profile)
+    return resolve_favorites_json_path(store, info["favorites_file"])
 
 
 def empty_character_card() -> dict[str, Any]:
@@ -381,7 +388,9 @@ def load_favorite_paths(profile: str = DEFAULT_CHARACTER_PROFILE) -> set[str]:
 
 def save_favorite_paths(paths: set[str], *, profile: str = DEFAULT_CHARACTER_PROFILE) -> None:
     """Persist favorite card paths."""
-    fav_path = favorites_path(profile)
+    info = character_profile_info(profile)
+    store = favorites_store_for_type_key(profile)
+    fav_path = card_favorites_json_path(store, info["favorites_file"])
     fav_path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
     fav_path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")

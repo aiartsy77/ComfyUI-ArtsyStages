@@ -16,36 +16,36 @@ CHECKPOINT_TEMPLATE_DIR = PACK_ROOT / "templates" / "checkpoints"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "paths": {
-        "character_cards": "/cards/illustrious/characters",
-        "archetype_cards": "/cards/illustrious/archetypes",
-        "clothing_cards": "/cards/illustrious/clothing",
-        "location_cards": "/cards/illustrious/locations",
-        "perspective_cards": "/cards/illustrious/perspectives",
-        "expression_cards": "/cards/illustrious/expressions",
-        "pose_cards": "/cards/illustrious/poses",
-        "generic_pose_cards": "/cards/generic/poses",
-        "generic_perspective_cards": "/cards/generic/perspectives",
-        "generic_expression_cards": "/cards/generic/expressions",
-        "base_prompt_cards": "/cards/illustrious/base_prompts",
-        "style_prompt_cards": "/cards/illustrious/style_prompts",
-        "extra_cards": "/cards/illustrious/extras",
-        "substrate_cards": "/cards/illustrious/substrates",
-        "style_cards": "/cards/illustrious/styles",
-        "upscale_prompt_cards": "/cards/upscale",
-        "checkpoint_cards": "/cards/krea2/checkpoints",
-        "krea2_base_prompt_cards": "/cards/krea2/base_prompts",
-        "krea2_style_prompt_cards": "/cards/krea2/style_prompts",
-        "krea2_style_cards": "/cards/krea2/styles",
-        "krea2_location_cards": "/cards/krea2/locations",
-        "krea2_character_cards": "/cards/krea2/characters",
-        "minimax_h3_image_checkpoint_cards": "/cards/minimax_h3_image/checkpoints",
-        "minimax_h3_image_base_prompt_cards": "/cards/minimax_h3_image/base_prompts",
-        "minimax_h3_image_style_prompt_cards": "/cards/minimax_h3_image/style_prompts",
-        "minimax_h3_image_style_cards": "/cards/minimax_h3_image/styles",
-        "minimax_h3_image_character_cards": "/cards/minimax_h3_image/characters",
-        "voice_cards": "/cards/voices",
+        "character_cards": "/data/cards/illustrious/characters",
+        "archetype_cards": "/data/cards/illustrious/archetypes",
+        "clothing_cards": "/data/cards/illustrious/clothing",
+        "location_cards": "/data/cards/illustrious/locations",
+        "perspective_cards": "/data/cards/illustrious/perspectives",
+        "expression_cards": "/data/cards/illustrious/expressions",
+        "pose_cards": "/data/cards/illustrious/poses",
+        "generic_pose_cards": "/data/cards/generic/poses",
+        "generic_perspective_cards": "/data/cards/generic/perspectives",
+        "generic_expression_cards": "/data/cards/generic/expressions",
+        "base_prompt_cards": "/data/cards/illustrious/base_prompts",
+        "style_prompt_cards": "/data/cards/illustrious/style_prompts",
+        "extra_cards": "/data/cards/illustrious/extras",
+        "substrate_cards": "/data/cards/illustrious/substrates",
+        "style_cards": "/data/cards/illustrious/styles",
+        "upscale_prompt_cards": "/data/cards/upscale",
+        "checkpoint_cards": "/data/cards/krea2/checkpoints",
+        "krea2_base_prompt_cards": "/data/cards/krea2/base_prompts",
+        "krea2_style_prompt_cards": "/data/cards/krea2/style_prompts",
+        "krea2_style_cards": "/data/cards/krea2/styles",
+        "krea2_location_cards": "/data/cards/krea2/locations",
+        "krea2_character_cards": "/data/cards/krea2/characters",
+        "minimax_h3_image_checkpoint_cards": "/data/cards/minimax_h3_image/checkpoints",
+        "minimax_h3_image_base_prompt_cards": "/data/cards/minimax_h3_image/base_prompts",
+        "minimax_h3_image_style_prompt_cards": "/data/cards/minimax_h3_image/style_prompts",
+        "minimax_h3_image_style_cards": "/data/cards/minimax_h3_image/styles",
+        "minimax_h3_image_character_cards": "/data/cards/minimax_h3_image/characters",
+        "voice_cards": "/data/cards/voices",
         "openpose": "",
-        "source_root": "/sources",
+        "source_root": "/data/source_audio",
     },
     "checkpoint_defaults": {
         "krea_2": {
@@ -218,6 +218,18 @@ def load_config() -> dict[str, Any]:
     return _deep_merge(DEFAULT_CONFIG, data if data is not None else {})
 
 
+def _legacy_pack_relative(relative: str) -> str | None:
+    """Map new default data/ paths to former pack-root folders when present on disk."""
+    norm = relative.replace("\\", "/").strip("/")
+    if norm.startswith("data/cards/"):
+        return "cards/" + norm[len("data/cards/") :]
+    if norm == "data/source_audio":
+        return "sources"
+    if norm.startswith("data/source_audio/"):
+        return "sources/" + norm[len("data/source_audio/") :]
+    return None
+
+
 def resolve_user_path(raw: str) -> Path:
     """Resolve a user path as absolute-if-present, otherwise pack-relative."""
     text = (raw or "").strip()
@@ -227,9 +239,17 @@ def resolve_user_path(raw: str) -> Path:
     # Keep real absolute locations (including missing Windows drive paths).
     if expanded.is_absolute() and (expanded.exists() or bool(expanded.drive)):
         return expanded.resolve() if expanded.exists() else expanded
-    # "/cards/characters" and "cards/characters" both live under the pack root.
+    # "/data/cards/…" and "data/cards/…" both live under the pack root.
     relative = text.lstrip("/\\")
-    return (PACK_ROOT / relative).resolve()
+    resolved = (PACK_ROOT / relative).resolve()
+    if resolved.exists():
+        return resolved
+    legacy_rel = _legacy_pack_relative(relative)
+    if legacy_rel:
+        legacy = (PACK_ROOT / legacy_rel).resolve()
+        if legacy.exists():
+            return legacy
+    return resolved
 
 
 def get_style_lora_quick_filter_tags() -> list[str]:

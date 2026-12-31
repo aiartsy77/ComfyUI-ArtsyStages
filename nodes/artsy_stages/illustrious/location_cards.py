@@ -13,7 +13,13 @@ import yaml
 
 from .cards import empty_character_card
 from ..shared.config import PACK_ROOT, get_card_template_path, get_configured_dir, get_path_setting
-from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import (
+    card_favorites_json_path,
+    favorites_store_for_type_key,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 from ..generic.loras import format_lora_tag, parse_lora_tags, strip_lora_tags
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
@@ -24,13 +30,13 @@ LOCATION_PROFILES: dict[str, dict[str, str]] = {
         "path_key": "location_cards",
         "favorites_file": "location_card_favorites.json",
         "catalog_key": "location_cards",
-        "configured_path_hint": "/cards/illustrious/locations",
+        "configured_path_hint": "/data/cards/illustrious/locations",
     },
     "krea2": {
         "path_key": "krea2_location_cards",
         "favorites_file": "krea2_location_card_favorites.json",
         "catalog_key": "krea2_location_cards",
-        "configured_path_hint": "/cards/krea2/locations",
+        "configured_path_hint": "/data/cards/krea2/locations",
     },
 }
 _SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
@@ -119,7 +125,9 @@ def location_profile_info(profile: str) -> dict[str, str]:
 
 def favorites_path(profile: str = DEFAULT_LOCATION_PROFILE) -> Path:
     """Return the favorites JSON path for a location card library."""
-    return PACK_ROOT / "data" / location_profile_info(profile)["favorites_file"]
+    info = location_profile_info(profile)
+    store = favorites_store_for_type_key(profile)
+    return resolve_favorites_json_path(store, info["favorites_file"])
 
 
 def get_location_cards_dir(profile: str = DEFAULT_LOCATION_PROFILE) -> Path:
@@ -400,7 +408,9 @@ def load_favorite_paths(profile: str = DEFAULT_LOCATION_PROFILE) -> set[str]:
 
 def save_favorite_paths(paths: set[str], profile: str = DEFAULT_LOCATION_PROFILE) -> None:
     """Persist favorite card paths."""
-    path = favorites_path(profile)
+    info = location_profile_info(profile)
+    store = favorites_store_for_type_key(profile)
+    path = card_favorites_json_path(store, info["favorites_file"])
     path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
     path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")

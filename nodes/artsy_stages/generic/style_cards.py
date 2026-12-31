@@ -17,7 +17,13 @@ from ..shared.config import (
     get_path_setting,
     get_style_lora_quick_filter_tags,
 )
-from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import (
+    card_favorites_json_path,
+    favorites_store_for_type_key,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 from .loras import (
     STYLE_TRIGGER_PLACEMENTS,
     empty_lora_stack,
@@ -574,12 +580,16 @@ def save_style_card(
 
 def favorites_path(card_type: str) -> Path:
     """Return the favorites JSON path for a substrate or style card type."""
-    return PACK_ROOT / "data" / card_type_info(card_type)["favorites_file"]
+    info = card_type_info(card_type)
+    store = favorites_store_for_type_key(card_type)
+    return resolve_favorites_json_path(store, info["favorites_file"])
 
 
 def load_favorite_paths(card_type: str) -> set[str]:
     """Load favorite card paths from disk."""
-    path = favorites_path(card_type)
+    info = card_type_info(card_type)
+    store = favorites_store_for_type_key(card_type)
+    path = resolve_favorites_json_path(store, info["favorites_file"])
     if not path.is_file():
         return set()
     try:
@@ -593,7 +603,9 @@ def load_favorite_paths(card_type: str) -> set[str]:
 
 def save_favorite_paths(card_type: str, paths: set[str]) -> None:
     """Persist favorite card paths."""
-    path = favorites_path(card_type)
+    info = card_type_info(card_type)
+    store = favorites_store_for_type_key(card_type)
+    path = card_favorites_json_path(store, info["favorites_file"])
     path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
     path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")

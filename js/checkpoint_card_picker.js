@@ -38,9 +38,9 @@ function checkpointFamilyForNode(node) {
 
 function checkpointPathHint(family) {
   if (family === "minimax_h3_image") {
-    return "paths.minimax_h3_image_checkpoint_cards: /cards/minimax_h3_image/checkpoints";
+    return "paths.minimax_h3_image_checkpoint_cards: /data/cards/minimax_h3_image/checkpoints";
   }
-  return "paths.checkpoint_cards: /cards/checkpoints";
+  return "paths.checkpoint_cards: /data/cards/krea2/checkpoints";
 }
 
 function loadStyles() {
@@ -288,7 +288,7 @@ function attachPicker(node) {
         "Set:",
         `<code>${checkpointPathHint(selectedFamily())}</code>`,
         "",
-        `Current setting: <code>${catalog.configured_path || "/cards/checkpoints"}</code>`,
+        `Current setting: <code>${catalog.configured_path || "/data/cards/krea2/checkpoints"}</code>`,
         `Resolved folder: <code>${catalog.directory || ""}</code>`,
         "",
         "Add .yaml/.yml cards, or click <b>New card</b>.",

@@ -15,11 +15,17 @@ from .cards import (
     _apply_defaults,
     empty_character_card,
 )
-from ..shared.config import PACK_ROOT, get_archetype_cards_dir, get_archetype_cards_path_setting, get_card_template_path
-from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..shared.config import get_archetype_cards_dir, get_archetype_cards_path_setting, get_card_template_path
+from ..shared.favorites import (
+    ILLUSTRIOUS_FAVORITES_STORE,
+    card_favorites_json_path,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
-FAVORITES_PATH = PACK_ROOT / "data" / "archetype_card_favorites.json"
+ARCHETYPE_FAVORITES_FILE = "archetype_card_favorites.json"
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
 _IDENTITY_KEYS = frozenset({"id", "name", "lora", "trigger", "prefix"})
 
@@ -261,10 +267,11 @@ def save_archetype_card(
 
 
 def load_favorite_paths() -> set[str]:
-    if not FAVORITES_PATH.is_file():
+    path = resolve_favorites_json_path(ILLUSTRIOUS_FAVORITES_STORE, ARCHETYPE_FAVORITES_FILE)
+    if not path.is_file():
         return set()
     try:
-        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
     if not isinstance(data, list):
@@ -273,9 +280,10 @@ def load_favorite_paths() -> set[str]:
 
 
 def save_favorite_paths(paths: set[str]) -> None:
-    FAVORITES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    path = card_favorites_json_path(ILLUSTRIOUS_FAVORITES_STORE, ARCHETYPE_FAVORITES_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
-    FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
 def set_archetype_card_favorite(relative_path: str, favorite: bool) -> bool:

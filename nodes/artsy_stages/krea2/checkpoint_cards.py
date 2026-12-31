@@ -16,10 +16,16 @@ from ..shared.config import (
     get_configured_dir,
     get_path_setting,
 )
-from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import (
+    KREA2_FAVORITES_STORE,
+    card_favorites_json_path,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
-FAVORITES_PATH = PACK_ROOT / "data" / "checkpoint_card_favorites.json"
+CHECKPOINT_FAVORITES_FILE = "checkpoint_card_favorites.json"
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
 _SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 FALLBACK_SAMPLERS = (
@@ -493,10 +499,11 @@ def save_checkpoint_card(
 
 def load_favorite_paths() -> set[str]:
     """Load favorite card paths from disk."""
-    if not FAVORITES_PATH.is_file():
+    path = resolve_favorites_json_path(KREA2_FAVORITES_STORE, CHECKPOINT_FAVORITES_FILE)
+    if not path.is_file():
         return set()
     try:
-        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
     if not isinstance(data, list):
@@ -506,9 +513,10 @@ def load_favorite_paths() -> set[str]:
 
 def save_favorite_paths(paths: set[str]) -> None:
     """Persist favorite card paths."""
-    FAVORITES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    path = card_favorites_json_path(KREA2_FAVORITES_STORE, CHECKPOINT_FAVORITES_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
-    FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
 def set_checkpoint_card_favorite(relative_path: str, favorite: bool, *, family: str = "") -> bool:

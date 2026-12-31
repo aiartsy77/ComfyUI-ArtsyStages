@@ -11,10 +11,16 @@ import yaml
 
 from ..shared.audio_io import ensure_mono, load_audio_file
 from ..shared.config import PACK_ROOT, get_configured_dir, get_path_setting, get_source_root
-from ..shared.favorites import path_is_favorite, update_favorite_paths
+from ..shared.favorites import (
+    GENERIC_FAVORITES_STORE,
+    card_favorites_json_path,
+    path_is_favorite,
+    resolve_favorites_json_path,
+    update_favorite_paths,
+)
 
 CARD_EXTENSIONS = {".yaml", ".yml"}
-FAVORITES_PATH = PACK_ROOT / "data" / "voice_card_favorites.json"
+VOICE_FAVORITES_FILE = "voice_card_favorites.json"
 GENDERS = ("male", "female")
 SAMPLE_KINDS = ("source", "cloned", "generated")
 _SAFE_SEGMENT = re.compile(r"[^A-Za-z0-9._ -]+")
@@ -193,10 +199,11 @@ def list_voice_card_files() -> list[str]:
 
 
 def load_favorite_paths() -> set[str]:
-    if not FAVORITES_PATH.is_file():
+    path = resolve_favorites_json_path(GENERIC_FAVORITES_STORE, VOICE_FAVORITES_FILE)
+    if not path.is_file():
         return set()
     try:
-        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
     if not isinstance(data, list):
@@ -205,9 +212,10 @@ def load_favorite_paths() -> set[str]:
 
 
 def save_favorite_paths(paths: set[str]) -> None:
-    FAVORITES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    path = card_favorites_json_path(GENERIC_FAVORITES_STORE, VOICE_FAVORITES_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paths, key=str.lower)
-    FAVORITES_PATH.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
 
 
 def set_voice_card_favorite(relative_path: str, favorite: bool) -> bool:
