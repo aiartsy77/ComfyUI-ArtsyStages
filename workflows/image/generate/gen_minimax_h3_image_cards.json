@@ -1,15 +1,15 @@
 {
   "id": "6aec1109-13e4-46e6-8241-63a89ae2d9b6",
   "revision": 0,
-  "last_node_id": 90,
-  "last_link_id": 86,
+  "last_node_id": 108,
+  "last_link_id": 109,
   "nodes": [
     {
       "id": 1,
       "type": "Note",
       "pos": [
-        -587.8787407993261,
-        -202.42425335340295
+        -437.287694895301,
+        -301.1273841921341
       ],
       "size": [
         420,
@@ -37,8 +37,8 @@
       "id": 2,
       "type": "GetNode",
       "pos": [
-        60,
-        90
+        84.38523843007326,
+        90.30433098631914
       ],
       "size": [
         214,
@@ -80,15 +80,15 @@
       "id": 3,
       "type": "ArtsyStages_ReviewImage",
       "pos": [
-        60,
-        133.26666259765622
+        84.38523843007326,
+        133.57099358397537
       ],
       "size": [
-        385.09345754960367,
-        746.7283497774774
+        385.5979268440445,
+        796.7333374023439
       ],
       "flags": {},
-      "order": 39,
+      "order": 40,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -148,8 +148,8 @@
       "id": 4,
       "type": "SetNode",
       "pos": [
-        60,
-        960
+        84.38523843007326,
+        973.5709935839755
       ],
       "size": [
         234.67272033691407,
@@ -158,7 +158,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 58,
+      "order": 60,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -196,8 +196,8 @@
       "id": 5,
       "type": "ArtsyStages_SelectMinimaxH3ImageCharacter",
       "pos": [
-        567.3966676877327,
-        90
+        570.4716646359748,
+        -471.87143992396375
       ],
       "size": [
         360,
@@ -243,16 +243,16 @@
       ],
       "title": "Select Character",
       "widgets_values": [
-        "fu.yaml",
+        "lynda.yaml",
         "",
         true,
-        0.5
+        0.4999999999999996
       ],
       "widgets_values_named": {
-        "card": "fu.yaml",
+        "card": "lynda.yaml",
         "card_picker": "",
         "override_weight": true,
-        "weight": 0.5
+        "weight": 0.4999999999999996
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -261,12 +261,12 @@
       "id": 6,
       "type": "ArtsyStages_ComposeNaturalScene",
       "pos": [
-        567.3966676877327,
-        344.1333312988281
+        568.8222047893642,
+        -228.09793982880745
       ],
       "size": [
         360,
-        324.99999999999994
+        345.71966240734366
       ],
       "flags": {},
       "order": 3,
@@ -299,16 +299,16 @@
       ],
       "title": "Compose Scene",
       "widgets_values": [
-        "HAND_ON_HIP",
-        "FRONT_FULL",
-        "CALM",
+        "HIP_COCK",
+        "FRONT_COWBOY_SHOT",
+        "RANDOM_CALM_SEDUCTIVE_SMILE",
         "",
         ""
       ],
       "widgets_values_named": {
-        "pose": "HAND_ON_HIP",
-        "perspective": "FRONT_FULL",
-        "expression": "CALM",
+        "pose": "HIP_COCK",
+        "perspective": "FRONT_COWBOY_SHOT",
+        "expression": "RANDOM_CALM_SEDUCTIVE_SMILE",
         "extra": "",
         "scene_compose": ""
       },
@@ -319,15 +319,15 @@
       "id": 7,
       "type": "ArtsyStages_ResolveNaturalScene",
       "pos": [
-        2500.794149902373,
-        -776.5956728753595
+        2738.26468211695,
+        -494.82931582492733
       ],
       "size": [
         340,
         186
       ],
       "flags": {},
-      "order": 50,
+      "order": 51,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -407,8 +407,8 @@
       "id": 8,
       "type": "ArtsyStages_LoadMinimaxH3ImageBasePromptCard",
       "pos": [
-        2198.079489109584,
-        -402.51814533844697
+        2212.780771021243,
+        -398.82931582492733
       ],
       "size": [
         340,
@@ -451,62 +451,18 @@
       "bgcolor": "#000"
     },
     {
-      "id": 9,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        568.7888719646573,
-        743.2666625976562
-      ],
-      "size": [
-        360,
-        140
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.49.3",
-        "Node name for S&R": "PrimitiveStringMultiline",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            13
-          ]
-        }
-      ],
-      "title": "Extra",
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "value": ""
-      },
-      "color": "#332922",
-      "bgcolor": "#593930"
-    },
-    {
       "id": 10,
       "type": "ArtsyStages_Seed",
       "pos": [
-        628.7888719646573,
-        -525.8899081853336
+        565.5147197489815,
+        -1039.1952901561447
       ],
       "size": [
-        240,
+        320,
         82
       ],
       "flags": {},
-      "order": 6,
+      "order": 5,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -530,12 +486,12 @@
         }
       ],
       "widgets_values": [
-        488484960659251,
-        "fixed"
+        602742747772370,
+        "randomize"
       ],
       "widgets_values_named": {
-        "seed": 488484960659251,
-        "control_after_generate": "fixed"
+        "seed": 602742747772370,
+        "control_after_generate": "randomize"
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -544,15 +500,15 @@
       "id": 11,
       "type": "ArtsyStages_BaseResolution",
       "pos": [
-        628.7888719646573,
-        -379.59632180323877
+        565.5147197489815,
+        -892.9017037740498
       ],
       "size": [
         320,
         298
       ],
       "flags": {},
-      "order": 7,
+      "order": 6,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -594,9 +550,9 @@
         2048,
         2048,
         1,
-        8,
-        "3:4",
-        1,
+        10,
+        "2:3",
+        10,
         "32"
       ],
       "widgets_values_named": {
@@ -605,9 +561,9 @@
         "width": 2048,
         "height": 2048,
         "upscale_by": 1,
-        "megapixels": 8,
-        "ratio": "3:4",
-        "upscale_megapixels": 1,
+        "megapixels": 10,
+        "ratio": "2:3",
+        "upscale_megapixels": 10,
         "multiple": "32"
       },
       "color": "#2a363b",
@@ -617,15 +573,15 @@
       "id": 12,
       "type": "ArtsyStages_AssembleNaturalLanguageCharacterPrompt",
       "pos": [
-        2186.3237239228915,
-        -210.4657701124711
+        2289.333336370439,
+        -198.7354238398833
       ],
       "size": [
         420,
         360
       ],
       "flags": {},
-      "order": 68,
+      "order": 69,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -675,6 +631,15 @@
           "link": 10
         },
         {
+          "name": "character_yaml",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "character_yaml"
+          },
+          "link": 106
+        },
+        {
           "name": "clothing",
           "shape": 7,
           "type": "CLOTHING_CARD",
@@ -705,7 +670,7 @@
           "widget": {
             "name": "extra"
           },
-          "link": 13
+          "link": 108
         }
       ],
       "outputs": [
@@ -771,15 +736,15 @@
       "id": 13,
       "type": "ArtsyStages_AppendLoraTriggers",
       "pos": [
-        2653.981543190008,
-        -210.4657701124711
+        2756.9911556375555,
+        -198.7354238398833
       ],
       "size": [
         320,
         80
       ],
       "flags": {},
-      "order": 72,
+      "order": 73,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -825,8 +790,8 @@
       "id": 14,
       "type": "SetNode",
       "pos": [
-        2799.2550696694025,
-        -40.17218373037633
+        2902.26468211695,
+        -28.44183745778855
       ],
       "size": [
         214,
@@ -835,7 +800,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 76,
+      "order": 78,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -873,8 +838,8 @@
       "id": 15,
       "type": "SetNode",
       "pos": [
-        2799.2550696694025,
-        28.84200154201301
+        2902.26468211695,
+        40.57234781460079
       ],
       "size": [
         214,
@@ -883,7 +848,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 73,
+      "order": 74,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -921,8 +886,8 @@
       "id": 16,
       "type": "SetNode",
       "pos": [
-        978.12609604324,
-        88
+        981.2010929914815,
+        -473.87143992396375
       ],
       "size": [
         214,
@@ -931,7 +896,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 40,
+      "order": 41,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -969,8 +934,8 @@
       "id": 17,
       "type": "SetNode",
       "pos": [
-        978.12609604324,
-        158
+        981.2010929914815,
+        -403.87143992396375
       ],
       "size": [
         214,
@@ -979,7 +944,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 41,
+      "order": 42,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1017,8 +982,8 @@
       "id": 18,
       "type": "SetNode",
       "pos": [
-        915.9254538052763,
-        -497.8899081853334
+        912.40629548029,
+        -1011.1952901561447
       ],
       "size": [
         214,
@@ -1027,7 +992,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 42,
+      "order": 43,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1065,8 +1030,8 @@
       "id": 19,
       "type": "SetNode",
       "pos": [
-        998.510045804832,
-        -367.59632180323865
+        935.2358935891561,
+        -880.9017037740497
       ],
       "size": [
         214,
@@ -1075,7 +1040,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 43,
+      "order": 44,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1113,8 +1078,8 @@
       "id": 20,
       "type": "SetNode",
       "pos": [
-        998.510045804832,
-        -297.5963218032383
+        935.2358935891561,
+        -810.9017037740493
       ],
       "size": [
         214,
@@ -1123,7 +1088,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 44,
+      "order": 45,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1161,15 +1126,15 @@
       "id": 21,
       "type": "ArtsyStages_SelectMinimaxH3ImageCheckpointCard",
       "pos": [
-        559.3094227644316,
-        1216.809728412908
+        565.5147197489815,
+        648.9067211615088
       ],
       "size": [
         360,
         140
       ],
       "flags": {},
-      "order": 8,
+      "order": 7,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1212,15 +1177,15 @@
       "id": 22,
       "type": "ArtsyStages_OverrideCheckpointSettings",
       "pos": [
-        977.9833374023438,
-        1216.809728412908
+        984.1886343868936,
+        648.9067211615088
       ],
       "size": [
         360,
         360
       ],
       "flags": {},
-      "order": 45,
+      "order": 46,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1285,7 +1250,7 @@
         }
       ],
       "widgets_values": [
-        true,
+        false,
         "lcm",
         false,
         "simple",
@@ -1295,7 +1260,7 @@
         6
       ],
       "widgets_values_named": {
-        "override_sampler": true,
+        "override_sampler": false,
         "sampler": "lcm",
         "override_scheduler": false,
         "scheduler": "simple",
@@ -1309,15 +1274,15 @@
       "id": 23,
       "type": "ArtsyStages_SelectMinimaxH3ImageStyleLoras",
       "pos": [
-        563.7714195132413,
-        1404.809728412908
+        569.9767164977912,
+        836.9067211615088
       ],
       "size": [
         360,
-        154
+        246
       ],
       "flags": {},
-      "order": 9,
+      "order": 8,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1357,13 +1322,14 @@
           ]
         }
       ],
-      "title": "Select Style LoRAs",
       "widgets_values": [
         "[]",
+        "prepend prompt",
         ""
       ],
       "widgets_values_named": {
         "selection": "[]",
+        "style_trigger_placement": "prepend prompt",
         "selection_selector": ""
       },
       "color": "#222",
@@ -1373,15 +1339,15 @@
       "id": 24,
       "type": "ArtsyStages_LoadMinimaxH3ImageStylePromptCard",
       "pos": [
-        563.7714195132413,
-        1606.809728412908
+        565.5147197489815,
+        1145.829309234653
       ],
       "size": [
         340,
         104
       ],
       "flags": {},
-      "order": 10,
+      "order": 9,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -1411,13 +1377,12 @@
           ]
         }
       ],
-      "title": "Style Prompt",
       "widgets_values": [
-        "photographic.yaml",
+        "hero_shooter_cg.yaml",
         ""
       ],
       "widgets_values_named": {
-        "card": "photographic.yaml",
+        "card": "hero_shooter_cg.yaml",
         "card_picker": ""
       },
       "color": "#222",
@@ -1427,8 +1392,8 @@
       "id": 25,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1244.809728412908
+        1417.8719094894996,
+        676.9067211615088
       ],
       "size": [
         214,
@@ -1437,7 +1402,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 59,
+      "order": 61,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1475,8 +1440,8 @@
       "id": 26,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1314.809728412908
+        1417.8719094894996,
+        746.9067211615088
       ],
       "size": [
         214,
@@ -1485,7 +1450,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 60,
+      "order": 62,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1523,8 +1488,8 @@
       "id": 27,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1384.809728412908
+        1417.8719094894996,
+        816.9067211615092
       ],
       "size": [
         214,
@@ -1533,7 +1498,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 61,
+      "order": 63,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1571,8 +1536,8 @@
       "id": 28,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1454.8097284129046
+        1417.8719094894996,
+        886.9067211615053
       ],
       "size": [
         214,
@@ -1581,7 +1546,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 62,
+      "order": 64,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1619,8 +1584,8 @@
       "id": 29,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1524.8097284129046
+        1417.8719094894996,
+        956.9067211615051
       ],
       "size": [
         214,
@@ -1629,7 +1594,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 63,
+      "order": 65,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1667,8 +1632,8 @@
       "id": 30,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1594.8097284129046
+        1417.8719094894996,
+        1026.9067211615056
       ],
       "size": [
         214,
@@ -1677,7 +1642,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 64,
+      "order": 66,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1715,8 +1680,8 @@
       "id": 31,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1664.8097284129046
+        1417.8719094894996,
+        1096.9067211615056
       ],
       "size": [
         214,
@@ -1725,7 +1690,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 47,
+      "order": 48,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1763,8 +1728,8 @@
       "id": 32,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1734.8097284129046
+        1417.8719094894996,
+        1166.9067211615056
       ],
       "size": [
         214,
@@ -1773,7 +1738,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 49,
+      "order": 50,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1811,8 +1776,8 @@
       "id": 33,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1804.8097284129046
+        1417.8719094894996,
+        1236.9067211615056
       ],
       "size": [
         214,
@@ -1821,7 +1786,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 46,
+      "order": 47,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1859,8 +1824,8 @@
       "id": 34,
       "type": "SetNode",
       "pos": [
-        1411.6666125049487,
-        1874.8097284129046
+        1417.8719094894996,
+        1306.9067211615056
       ],
       "size": [
         214,
@@ -1869,7 +1834,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 48,
+      "order": 49,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -1907,8 +1872,8 @@
       "id": 35,
       "type": "GetNode",
       "pos": [
-        2198.079489109584,
-        -521.8714399239637
+        2212.780771021243,
+        -518.1826104104441
       ],
       "size": [
         214,
@@ -1917,7 +1882,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 11,
+      "order": 10,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -1950,8 +1915,8 @@
       "id": 36,
       "type": "GetNode",
       "pos": [
-        2198.079489109584,
-        -467.069679435656
+        2212.780771021243,
+        -463.38084992213635
       ],
       "size": [
         214,
@@ -1960,7 +1925,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 12,
+      "order": 11,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -1993,8 +1958,8 @@
       "id": 37,
       "type": "GetNode",
       "pos": [
-        2339.2086308465155,
-        -644.5956728753595
+        2578.7573451201597,
+        -518.1826104104441
       ],
       "size": [
         214,
@@ -2003,7 +1968,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 13,
+      "order": 12,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2046,7 +2011,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 14,
+      "order": 13,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2083,11 +2048,11 @@
         423.9067211615088
       ],
       "size": [
-        360,
-        120
+        260.9020540804242,
+        118.41740145738544
       ],
       "flags": {},
-      "order": 51,
+      "order": 52,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2127,7 +2092,7 @@
           "type": "VAE",
           "links": [
             42,
-            43
+            89
           ]
         },
         {
@@ -2153,7 +2118,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 15,
+      "order": 14,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2194,7 +2159,7 @@
         150
       ],
       "flags": {},
-      "order": 65,
+      "order": 67,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2273,7 +2238,7 @@
         90
       ],
       "flags": {},
-      "order": 69,
+      "order": 70,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2297,7 +2262,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            45
+            87
           ]
         }
       ],
@@ -2316,7 +2281,7 @@
       "id": 43,
       "type": "GetNode",
       "pos": [
-        2522.4810624455613,
+        2458.6977296208543,
         343.9067211615088
       ],
       "size": [
@@ -2326,7 +2291,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 16,
+      "order": 15,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2359,8 +2324,8 @@
       "id": 44,
       "type": "GetNode",
       "pos": [
-        2522.4810624455613,
-        413.9067211615088
+        2489.0143952702683,
+        394.04311564189584
       ],
       "size": [
         214,
@@ -2369,7 +2334,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 17,
+      "order": 16,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2402,8 +2367,8 @@
       "id": 45,
       "type": "GetNode",
       "pos": [
-        2522.4810624455613,
-        483.9067211615088
+        2489.0143952702683,
+        444.17951012228286
       ],
       "size": [
         214,
@@ -2412,7 +2377,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 18,
+      "order": 17,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2445,15 +2410,15 @@
       "id": 46,
       "type": "MiniMaxH3ImageConditioning",
       "pos": [
-        2653.3831165259853,
-        567.9042927062987
+        2689.0560632085007,
+        352.9067211615088
       ],
       "size": [
         210,
         196
       ],
       "flags": {},
-      "order": 70,
+      "order": 71,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2548,8 +2513,8 @@
       "id": 47,
       "type": "ConditioningZeroOut",
       "pos": [
-        2653.3831165259853,
-        863.9067211615088
+        2982.4810624455613,
+        594.5886935634439
       ],
       "size": [
         280,
@@ -2558,7 +2523,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 74,
+      "order": 76,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2603,7 +2568,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 19,
+      "order": 18,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2636,8 +2601,8 @@
       "id": 49,
       "type": "GetNode",
       "pos": [
-        2982.4810624455613,
-        413.9067211615088
+        2560.906061682622,
+        614.9067211615088
       ],
       "size": [
         214,
@@ -2646,7 +2611,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 20,
+      "order": 19,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2663,7 +2628,8 @@
           "name": "INT",
           "type": "INT",
           "links": [
-            50
+            50,
+            90
           ]
         }
       ],
@@ -2680,7 +2646,7 @@
       "type": "GetNode",
       "pos": [
         2982.4810624455613,
-        483.9067211615088
+        444.17951012228286
       ],
       "size": [
         214,
@@ -2689,7 +2655,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 21,
+      "order": 20,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2723,7 +2689,7 @@
       "type": "GetNode",
       "pos": [
         2982.4810624455613,
-        553.9067211615088
+        494.3159046026699
       ],
       "size": [
         214,
@@ -2732,7 +2698,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 22,
+      "order": 21,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2765,8 +2731,8 @@
       "id": 52,
       "type": "GetNode",
       "pos": [
-        2982.4810624455613,
-        623.9067211615088
+        2977.931067023198,
+        544.4522990830569
       ],
       "size": [
         214,
@@ -2775,7 +2741,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 23,
+      "order": 22,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -2808,8 +2774,8 @@
       "id": 53,
       "type": "ArtsyStages_StringToSamplerName",
       "pos": [
-        3222.4810624455613,
-        553.9067211615088
+        3224.531065497319,
+        494.3159046026699
       ],
       "size": [
         240,
@@ -2818,7 +2784,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 52,
+      "order": 53,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2855,8 +2821,8 @@
       "id": 54,
       "type": "ArtsyStages_StringToScheduler",
       "pos": [
-        3222.4810624455613,
-        623.9067211615088
+        3221.9810624455613,
+        544.9067211615088
       ],
       "size": [
         240,
@@ -2865,7 +2831,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 53,
+      "order": 54,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -2902,15 +2868,15 @@
       "id": 55,
       "type": "KSampler",
       "pos": [
-        2982.4810624455613,
-        703.9067211615088
+        3442.0477280949754,
+        352.9067211615088
       ],
       "size": [
         260.902054080424,
         262
       ],
       "flags": {},
-      "order": 77,
+      "order": 79,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -2926,7 +2892,7 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 45
+          "link": 88
         },
         {
           "name": "seed",
@@ -2989,7 +2955,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            56
+            105
           ]
         }
       ],
@@ -3016,61 +2982,18 @@
       "bgcolor": "#533"
     },
     {
-      "id": 56,
-      "type": "GetNode",
-      "pos": [
-        3288.2116759613145,
-        948.9067211615088
-      ],
-      "size": [
-        214,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 24,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "GetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "links": [
-            57
-          ]
-        }
-      ],
-      "title": "Get_vae",
-      "widgets_values": [
-        "vae"
-      ],
-      "widgets_values_named": {
-        "Constant": "vae"
-      }
-    },
-    {
       "id": 57,
       "type": "VAEDecode",
       "pos": [
-        3362.4810624455613,
-        703.9067211615088
+        3752.60282240548,
+        352.9067211615088
       ],
       "size": [
         210,
         60
       ],
       "flags": {},
-      "order": 79,
+      "order": 81,
       "mode": 0,
       "properties": {
         "cnr_id": "comfy-core",
@@ -3086,12 +3009,12 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 56
+          "link": 105
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 57
+          "link": 89
         }
       ],
       "outputs": [
@@ -3107,59 +3030,11 @@
       "bgcolor": "#533"
     },
     {
-      "id": 58,
-      "type": "SetNode",
-      "pos": [
-        2522.4810624455613,
-        943.9067211615088
-      ],
-      "size": [
-        214,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 66,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "SetNode",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "previousName": "vae",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "8.0.1",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "inputs": [
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "link": 43
-        }
-      ],
-      "outputs": [
-        {
-          "name": "*",
-          "type": "*",
-          "links": null
-        }
-      ],
-      "title": "Set_vae",
-      "widgets_values": [
-        "vae"
-      ],
-      "widgets_values_named": {
-        "Constant": "vae"
-      }
-    },
-    {
       "id": 59,
       "type": "SetNode",
       "pos": [
-        3362.4810624455613,
-        833.9067211615088
+        3779.1331165259853,
+        483.9067211615088
       ],
       "size": [
         214,
@@ -3168,7 +3043,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 81,
+      "order": 83,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SetNode",
@@ -3207,7 +3082,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1175.7578659312362
+        1231.9034473158326
       ],
       "size": [
         236.12727966308594,
@@ -3216,7 +3091,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 25,
+      "order": 23,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3250,7 +3125,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1245.7578659312362
+        1301.9034473158326
       ],
       "size": [
         214,
@@ -3259,7 +3134,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 26,
+      "order": 24,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3293,7 +3168,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1315.7578659312362
+        1371.9034473158326
       ],
       "size": [
         214,
@@ -3302,7 +3177,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 27,
+      "order": 25,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3336,7 +3211,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1385.7578659312362
+        1441.9034473158326
       ],
       "size": [
         214,
@@ -3345,7 +3220,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 28,
+      "order": 26,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3379,7 +3254,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1455.7578659312362
+        1511.9034473158326
       ],
       "size": [
         214,
@@ -3388,7 +3263,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 29,
+      "order": 27,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3422,7 +3297,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1525.7578659312362
+        1581.9034473158326
       ],
       "size": [
         214,
@@ -3431,7 +3306,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 30,
+      "order": 28,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3465,7 +3340,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1595.7578659312362
+        1651.9034473158326
       ],
       "size": [
         214,
@@ -3474,7 +3349,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 31,
+      "order": 29,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3508,7 +3383,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1665.7578659312362
+        1721.9034473158326
       ],
       "size": [
         214,
@@ -3517,7 +3392,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 32,
+      "order": 30,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3551,7 +3426,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1735.7578659312362
+        1791.9034473158333
       ],
       "size": [
         214,
@@ -3560,7 +3435,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 33,
+      "order": 31,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3594,7 +3469,7 @@
       "type": "GetNode",
       "pos": [
         2142.4810624455613,
-        1805.7578659312362
+        1861.9034473158317
       ],
       "size": [
         214,
@@ -3603,7 +3478,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 34,
+      "order": 32,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -3637,14 +3512,14 @@
       "type": "ArtsyStages_EmptySaveLabels",
       "pos": [
         2522.4810624455613,
-        1175.7578659312362
+        1231.9034473158326
       ],
       "size": [
         240,
         60
       ],
       "flags": {},
-      "order": 35,
+      "order": 33,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3676,14 +3551,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2522.4810624455613,
-        1265.7578659312362
+        1321.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 54,
+      "order": 55,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3754,14 +3629,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2522.4810624455613,
-        1385.7578659312362
+        1441.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 67,
+      "order": 68,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3832,14 +3707,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2522.4810624455613,
-        1505.7578659312362
+        1561.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 71,
+      "order": 72,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3910,14 +3785,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2522.4810624455613,
-        1625.7578659312362
+        1681.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 75,
+      "order": 77,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -3988,14 +3863,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2862.4810624455613,
-        1265.7578659312362
+        1321.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 78,
+      "order": 80,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4066,14 +3941,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2862.4810624455613,
-        1385.7578659312362
+        1441.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 80,
+      "order": 82,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4144,14 +4019,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2862.4810624455613,
-        1505.7578659312362
+        1561.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 82,
+      "order": 84,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4222,14 +4097,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         2862.4810624455613,
-        1625.7578659312362
+        1681.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 83,
+      "order": 85,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4300,14 +4175,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         3202.4810624455613,
-        1265.7578659312362
+        1321.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 84,
+      "order": 86,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4378,14 +4253,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         3202.4810624455613,
-        1385.7578659312362
+        1441.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 85,
+      "order": 87,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4456,14 +4331,14 @@
       "type": "ArtsyStages_AddSaveProperty",
       "pos": [
         3202.4810624455613,
-        1505.7578659312362
+        1561.9034473158326
       ],
       "size": [
         300,
         192
       ],
       "flags": {},
-      "order": 86,
+      "order": 88,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4535,14 +4410,14 @@
       "type": "ArtsyStages_ResolveGenericSavePath",
       "pos": [
         3202.4810624455613,
-        1625.7578659312362
+        1681.9034473158326
       ],
       "size": [
         340,
         210
       ],
       "flags": {},
-      "order": 87,
+      "order": 89,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4604,14 +4479,14 @@
       "type": "ArtsyStages_SaveImage",
       "pos": [
         3582.4810624455613,
-        1625.7578659312362
+        1681.9034473158326
       ],
       "size": [
         360,
         200
       ],
       "flags": {},
-      "order": 88,
+      "order": 90,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4657,7 +4532,9 @@
         {
           "name": "saved_path",
           "type": "STRING",
-          "links": []
+          "links": [
+            107
+          ]
         }
       ],
       "widgets_values": [
@@ -4673,8 +4550,8 @@
       "id": 84,
       "type": "GetNode",
       "pos": [
-        60,
-        -321.20194145036083
+        62.92665398959059,
+        -443.8202064039206
       ],
       "size": [
         210,
@@ -4683,7 +4560,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 36,
+      "order": 34,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -4716,15 +4593,15 @@
       "id": 85,
       "type": "ShowText|pysssss",
       "pos": [
-        60,
-        -260.3154739331927
+        62.92665398959059,
+        -391.08828325153985
       ],
       "size": [
-        396.928973602513,
-        239.73160562604818
+        444.97268220903413,
+        376.42088908076767
       ],
       "flags": {},
-      "order": 55,
+      "order": 56,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-custom-scripts",
@@ -4747,25 +4624,25 @@
         }
       ],
       "widgets_values": [
-        "The image is a character scene of one woman.\nA photorealistic photograph with natural skin texture, real-world lighting, and camera-like depth of field.\nFull-body shot, entire figure from head to feet in frame, facing the camera, straight-on front view at eye level.\nFu361. a Chinese woman in her mid-20s with a calm, attentive expression. white blouse. navy pleated skirt. Pose: hand on hip, confident stance, assertive posture. Her expression shows calm expression."
+        "The image is a character scene of a beautiful young girl, 18yo, with perfect smooth skin and skin colored lips.\nAAA 3D in-game CG with clean character rendering, sharp costume materials, and dramatic game-cinematic lighting.\nCowboy shot, facing the camera, straight-on front view at eye level, framed from mid-thigh to the top of the head.\nLynda361. Blue eyes. Medium bleach blonde hair in twin tails, beautifully styled. A large bust, large sized breasts. an American woman in her mid-20s with a gentle, relaxed presence. red cheerleader top. red pleated skirt. Pose: hip cocked to side, weight on one leg, S-curve body. Her expression shows lewd, sultry expression, eyes half closed.\nShe has fake breasts. Her lips are the same color as the surrounding skin."
       ],
       "widgets_values_named": {
-        "text_0": "The image is a character scene of one woman.\nA photorealistic photograph with natural skin texture, real-world lighting, and camera-like depth of field.\nFull-body shot, entire figure from head to feet in frame, facing the camera, straight-on front view at eye level.\nFu361. a Chinese woman in her mid-20s with a calm, attentive expression. white blouse. navy pleated skirt. Pose: hand on hip, confident stance, assertive posture. Her expression shows calm expression."
+        "text_0": "The image is a character scene of a beautiful young girl, 18yo, with perfect smooth skin and skin colored lips.\nAAA 3D in-game CG with clean character rendering, sharp costume materials, and dramatic game-cinematic lighting.\nCowboy shot, facing the camera, straight-on front view at eye level, framed from mid-thigh to the top of the head.\nLynda361. Blue eyes. Medium bleach blonde hair in twin tails, beautifully styled. A large bust, large sized breasts. an American woman in her mid-20s with a gentle, relaxed presence. red cheerleader top. red pleated skirt. Pose: hip cocked to side, weight on one leg, S-curve body. Her expression shows lewd, sultry expression, eyes half closed.\nShe has fake breasts. Her lips are the same color as the surrounding skin."
       }
     },
     {
       "id": 87,
       "type": "ArtsyStages_BuildOutfit",
       "pos": [
-        1249.3181390154757,
-        198.46613724562465
+        1348.627009746613,
+        -460.42425335340295
       ],
       "size": [
         347.0909118652344,
-        448
+        820
       ],
       "flags": {},
-      "order": 37,
+      "order": 35,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -4778,24 +4655,25 @@
           "name": "yaml",
           "type": "STRING",
           "links": [
-            84
+            84,
+            109
           ]
         }
       ],
       "widgets_values": [
         "female",
-        "separates",
-        "dress",
-        "white",
+        "set",
+        "negligee_dress",
+        "cyan",
         "none",
-        "blouse",
-        "white",
+        "crop_top",
+        "black",
         "none",
-        "pleated_skirt",
-        "navy",
-        "none",
-        "school_uniform",
-        "navy",
+        "shorts",
+        "blue",
+        "denim",
+        "cheerleader",
+        "red",
         "classic",
         "none",
         "match_outfit",
@@ -4809,10 +4687,10 @@
         "none",
         "match_outfit",
         "none",
-        "none",
+        "cheerleader_top",
         "match_outfit",
         "none",
-        "none",
+        "pleated_skirt",
         "match_outfit",
         "none",
         "serafuku",
@@ -4871,8 +4749,8 @@
         "none",
         "none",
         "none",
-        "none",
-        "none",
+        "sneakers",
+        "match_outfit",
         "none",
         "none",
         "none",
@@ -4885,18 +4763,18 @@
       ],
       "widgets_values_named": {
         "gender": "female",
-        "mode": "separates",
-        "one_piece_garment": "dress",
-        "one_piece_color": "white",
+        "mode": "set",
+        "one_piece_garment": "negligee_dress",
+        "one_piece_color": "cyan",
         "one_piece_fabric": "none",
-        "top_garment": "blouse",
-        "top_color": "white",
+        "top_garment": "crop_top",
+        "top_color": "black",
         "top_fabric": "none",
-        "bottoms_garment": "pleated_skirt",
-        "bottoms_color": "navy",
-        "bottoms_fabric": "none",
-        "set_kind": "school_uniform",
-        "set_shared_color": "navy",
+        "bottoms_garment": "shorts",
+        "bottoms_color": "blue",
+        "bottoms_fabric": "denim",
+        "set_kind": "cheerleader",
+        "set_shared_color": "red",
         "set_bikini_style": "classic",
         "set_bikini_top_garment": "none",
         "set_bikini_top_color": "match_outfit",
@@ -4910,10 +4788,10 @@
         "set_lingerie_bottom_garment": "none",
         "set_lingerie_bottom_color": "match_outfit",
         "set_lingerie_bottom_fabric": "none",
-        "set_cheerleader_top_garment": "none",
+        "set_cheerleader_top_garment": "cheerleader_top",
         "set_cheerleader_top_color": "match_outfit",
         "set_cheerleader_top_fabric": "none",
-        "set_cheerleader_skirt_garment": "none",
+        "set_cheerleader_skirt_garment": "pleated_skirt",
         "set_cheerleader_skirt_color": "match_outfit",
         "set_cheerleader_skirt_fabric": "none",
         "set_school_style": "serafuku",
@@ -4972,8 +4850,8 @@
         "set_idol_jacket_fabric": "none",
         "hosiery_type": "none",
         "hosiery_color": "none",
-        "footwear_type": "none",
-        "footwear_color": "none",
+        "footwear_type": "sneakers",
+        "footwear_color": "match_outfit",
         "headwear_type": "none",
         "headwear_color": "none",
         "earrings_type": "none",
@@ -4989,8 +4867,8 @@
       "id": 88,
       "type": "ArtsyStages_AssembleOutfitClothing",
       "pos": [
-        2198.079489109584,
-        -576.6732004122715
+        2212.780771021243,
+        -572.9843708987519
       ],
       "size": [
         284.1905172062029,
@@ -4999,7 +4877,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 56,
+      "order": 57,
       "mode": 0,
       "properties": {
         "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
@@ -5036,8 +4914,8 @@
       "id": 89,
       "type": "GetNode",
       "pos": [
-        17.726311055835083,
-        -977.4825409608845
+        -528.443950578569,
+        -1063.8892592574543
       ],
       "size": [
         210,
@@ -5046,7 +4924,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 38,
+      "order": 36,
       "mode": 0,
       "properties": {
         "Node name for S&R": "GetNode",
@@ -5074,15 +4952,15 @@
       "id": 90,
       "type": "easy showAnything",
       "pos": [
-        17.726311055835055,
-        -916.4933453427367
+        -528.4439505785691,
+        -1002.9000636393065
       ],
       "size": [
-        465.7877867127164,
-        411.03388949114367
+        534.4362270341206,
+        612.2134374117193
       ],
       "flags": {},
-      "order": 57,
+      "order": 59,
       "mode": 0,
       "properties": {
         "cnr_id": "comfyui-easy-use",
@@ -5105,10 +4983,270 @@
         }
       ],
       "widgets_values": [
-        "{\n    \"entries\": [\n        {\n            \"source\": \"character\",\n            \"name\": \"minimax_h3_image/characters/Fu_H3\",\n            \"model_weight\": 0.5,\n            \"clip_weight\": 0.5,\n            \"tag\": \"<lora:minimax_h3_image/characters/Fu_H3:0.5>\",\n            \"trigger\": \"Fu361\"\n        }\n    ]\n}"
+        "{\n    \"entries\": [\n        {\n            \"source\": \"character\",\n            \"name\": \"minimax_h3_image/characters/Lynda_H3\",\n            \"model_weight\": 0.5,\n            \"clip_weight\": 0.5,\n            \"tag\": \"<lora:minimax_h3_image/characters/Lynda_H3:0.5>\",\n            \"trigger\": \"Lynda361\"\n        },\n        {\n            \"source\": \"extra\",\n            \"name\": \"H3-Image_Fake_Breasts\",\n            \"model_weight\": 0.6,\n            \"clip_weight\": 0.6,\n            \"tag\": \"<lora:H3-Image_Fake_Breasts:0.6>\",\n            \"trigger\": \"\"\n        }\n    ],\n    \"style_trigger_placement\": \"prepend prompt\",\n    \"style_triggers_in_prompt\": true\n}"
       ],
       "widgets_values_named": {
-        "text": "{\n    \"entries\": [\n        {\n            \"source\": \"character\",\n            \"name\": \"minimax_h3_image/characters/Fu_H3\",\n            \"model_weight\": 0.5,\n            \"clip_weight\": 0.5,\n            \"tag\": \"<lora:minimax_h3_image/characters/Fu_H3:0.5>\",\n            \"trigger\": \"Fu361\"\n        }\n    ]\n}"
+        "text": "{\n    \"entries\": [\n        {\n            \"source\": \"character\",\n            \"name\": \"minimax_h3_image/characters/Lynda_H3\",\n            \"model_weight\": 0.5,\n            \"clip_weight\": 0.5,\n            \"tag\": \"<lora:minimax_h3_image/characters/Lynda_H3:0.5>\",\n            \"trigger\": \"Lynda361\"\n        },\n        {\n            \"source\": \"extra\",\n            \"name\": \"H3-Image_Fake_Breasts\",\n            \"model_weight\": 0.6,\n            \"clip_weight\": 0.6,\n            \"tag\": \"<lora:H3-Image_Fake_Breasts:0.6>\",\n            \"trigger\": \"\"\n        }\n    ],\n    \"style_trigger_placement\": \"prepend prompt\",\n    \"style_triggers_in_prompt\": true\n}"
+      }
+    },
+    {
+      "id": 91,
+      "type": "DualScheduledLora",
+      "pos": [
+        2689.0560632085007,
+        644.725088043831
+      ],
+      "size": [
+        686.6647182774545,
+        390
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 4,
+      "properties": {
+        "aux_id": "Alex240z/ComfyUI-DualScheduledLoRA",
+        "ver": "6349e88615d97a44ccd9318287a57000ad756676",
+        "Node name for S&R": "DualScheduledLora"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 87
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 90
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_image\\other\\h3_noise_fix_v2_lora.safetensors",
+        6,
+        1,
+        "{\"strengths\":[0.0,0.0,1.0,1.0,1.0,1.0],\"modes\":[\"hook\",\"hook\",\"bake\",\"bake\",\"bake\",\"bake\"]}",
+        true,
+        false
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_image\\other\\h3_noise_fix_v2_lora.safetensors",
+        "steps": 6,
+        "strength_scale": 1,
+        "schedule_json": "{\"strengths\":[0.0,0.0,1.0,1.0,1.0,1.0],\"modes\":[\"hook\",\"hook\",\"bake\",\"bake\",\"bake\",\"bake\"]}",
+        "preserve_sampler_state": true,
+        "skip_with_vision": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 92,
+      "type": "Note",
+      "pos": [
+        3426.7664478248134,
+        718.4661372456246
+      ],
+      "size": [
+        522.2121017605973,
+        215.99999999999997
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "H3 Noise Fix v2 — schedule_json (6 steps, CFG 1 recipe)\n\nPer denoise step (0 = first, 5 = last): strengths = LoRA strength (0 = off, 1 = full); modes = hook (cheap/off steps) or bake (fused int8 speed on plateaus).\n\nThis schedule: steps 0–1 strength 0 (layout/pose unchanged) → steps 2–5 strength 1 (clean skin/hair grain). Keep KSampler at 6 steps. Do not add the same LoRA on Apply LoRA Stack."
+      ],
+      "widgets_values_named": {
+        "text": "H3 Noise Fix v2 — schedule_json (6 steps, CFG 1 recipe)\n\nPer denoise step (0 = first, 5 = last): strengths = LoRA strength (0 = off, 1 = full); modes = hook (cheap/off steps) or bake (fused int8 speed on plateaus).\n\nThis schedule: steps 0–1 strength 0 (layout/pose unchanged) → steps 2–5 strength 1 (clean skin/hair grain). Keep KSampler at 6 steps. Do not add the same LoRA on Apply LoRA Stack."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 100,
+      "type": "ArtsyStages_BuildCharacterTraits",
+      "pos": [
+        981.2010929914815,
+        -118.99749130627049
+      ],
+      "size": [
+        270,
+        226
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "5ca3300620e101438b925c922c9a179b4c052c6b",
+        "Node name for S&R": "ArtsyStages_BuildCharacterTraits"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "yaml",
+          "type": "STRING",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "widgets_values": [
+        "blue",
+        "passthrough",
+        "bleach blonde",
+        "medium",
+        "twin tails",
+        "none",
+        true,
+        "large"
+      ],
+      "widgets_values_named": {
+        "eyes": "blue",
+        "skin": "passthrough",
+        "hair_color": "bleach blonde",
+        "hair_length": "medium",
+        "hair_style": "twin tails",
+        "bangs": "none",
+        "beautifully_styled": true,
+        "breast_size": "large"
+      }
+    },
+    {
+      "id": 102,
+      "type": "ShowText|pysssss",
+      "pos": [
+        71.50190713124516,
+        1026.9067211615056
+      ],
+      "size": [
+        420,
+        139.9999999999999
+      ],
+      "flags": {},
+      "order": 91,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 107
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "D:/ai_galleries3/minimax_h3_image/character/lynda/minimax_h3_image_pruned_int8_convrot_vanilla_hero_shooter_cg_Lynda_H3_845813130970093.png"
+      ],
+      "widgets_values_named": {
+        "text_0": "D:/ai_galleries3/minimax_h3_image/character/lynda/minimax_h3_image_pruned_int8_convrot_vanilla_hero_shooter_cg_Lynda_H3_845813130970093.png"
+      }
+    },
+    {
+      "id": 103,
+      "type": "ArtsyStages_Extra",
+      "pos": [
+        570.4716646359748,
+        181.3952226736925
+      ],
+      "size": [
+        484.68089307671664,
+        332.37789773969627
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "properties": {
+        "aux_id": "aiartsy77/ComfyUI-ArtsyStages",
+        "ver": "98ad4e7d5d8898af2e4dd62ff638bdbe1b3d6cee",
+        "Node name for S&R": "ArtsyStages_Extra"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "extra",
+          "type": "STRING",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "extra": "",
+        "extra_ui": ""
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 108,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1756.351435988668,
+        -1418.3179576870014
+      ],
+      "size": [
+        813.3659946973529,
+        654.2876737702122
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 109
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "gender: female\nmode: set\nfootwear:\n  type: sneakers\n  color: match_outfit\nheadwear:\n  type: none\n  color: none\nhosiery:\n  type: none\n  color: none\njewelry:\n  earrings:\n    type: none\n    color: none\n  necklace:\n    type: none\n    color: none\n  wrist:\n    type: none\n    color: none\nset:\n  kind: cheerleader\n  shared_color: red\n  cheerleader:\n    top:\n      garment: cheerleader_top\n      color: match_outfit\n      fabric: none\n    skirt:\n      garment: pleated_skirt\n      color: match_outfit\n      fabric: none\n    jacket:\n      garment: none\n      color: none\n      fabric: none"
+      ],
+      "widgets_values_named": {
+        "text_0": "gender: female\nmode: set\nfootwear:\n  type: sneakers\n  color: match_outfit\nheadwear:\n  type: none\n  color: none\nhosiery:\n  type: none\n  color: none\njewelry:\n  earrings:\n    type: none\n    color: none\n  necklace:\n    type: none\n    color: none\n  wrist:\n    type: none\n    color: none\nset:\n  kind: cheerleader\n  shared_color: red\n  cheerleader:\n    top:\n      garment: cheerleader_top\n      color: match_outfit\n      fabric: none\n    skirt:\n      garment: pleated_skirt\n      color: match_outfit\n      fabric: none\n    jacket:\n      garment: none\n      color: none\n      fabric: none"
       }
     }
   ],
@@ -5378,28 +5516,12 @@
       "MODEL"
     ],
     [
-      43,
-      39,
-      2,
-      58,
-      0,
-      "VAE"
-    ],
-    [
       44,
       46,
       0,
       47,
       0,
       "CONDITIONING"
-    ],
-    [
-      45,
-      42,
-      0,
-      55,
-      0,
-      "MODEL"
     ],
     [
       46,
@@ -5424,22 +5546,6 @@
       54,
       0,
       "STRING"
-    ],
-    [
-      56,
-      55,
-      0,
-      57,
-      0,
-      "LATENT"
-    ],
-    [
-      57,
-      56,
-      0,
-      57,
-      1,
-      "VAE"
     ],
     [
       58,
@@ -5546,46 +5652,6 @@
       "STRING"
     ],
     [
-      38,
-      41,
-      1,
-      46,
-      0,
-      "CLIP"
-    ],
-    [
-      39,
-      43,
-      0,
-      46,
-      1,
-      "STRING"
-    ],
-    [
-      40,
-      44,
-      0,
-      46,
-      2,
-      "INT"
-    ],
-    [
-      41,
-      45,
-      0,
-      46,
-      3,
-      "INT"
-    ],
-    [
-      42,
-      39,
-      2,
-      46,
-      4,
-      "VAE"
-    ],
-    [
       1,
       2,
       0,
@@ -5598,7 +5664,7 @@
       88,
       0,
       12,
-      5,
+      6,
       "CLOTHING_CARD"
     ],
     [
@@ -5606,7 +5672,7 @@
       35,
       0,
       12,
-      7,
+      8,
       "LORA_STACK"
     ],
     [
@@ -5614,16 +5680,8 @@
       36,
       0,
       12,
-      8,
+      9,
       "STYLE_PROMPT_CARD"
-    ],
-    [
-      13,
-      9,
-      0,
-      12,
-      9,
-      "STRING"
     ],
     [
       59,
@@ -5800,6 +5858,118 @@
       90,
       0,
       "LORA_STACK"
+    ],
+    [
+      87,
+      42,
+      0,
+      91,
+      0,
+      "MODEL"
+    ],
+    [
+      88,
+      91,
+      0,
+      55,
+      0,
+      "MODEL"
+    ],
+    [
+      89,
+      39,
+      2,
+      57,
+      1,
+      "VAE"
+    ],
+    [
+      90,
+      49,
+      0,
+      91,
+      1,
+      "INT"
+    ],
+    [
+      105,
+      55,
+      0,
+      57,
+      0,
+      "LATENT"
+    ],
+    [
+      106,
+      100,
+      0,
+      12,
+      5,
+      "STRING"
+    ],
+    [
+      107,
+      83,
+      1,
+      102,
+      0,
+      "STRING"
+    ],
+    [
+      108,
+      103,
+      0,
+      12,
+      10,
+      "STRING"
+    ],
+    [
+      38,
+      41,
+      1,
+      46,
+      0,
+      "CLIP"
+    ],
+    [
+      39,
+      43,
+      0,
+      46,
+      1,
+      "STRING"
+    ],
+    [
+      40,
+      44,
+      0,
+      46,
+      2,
+      "INT"
+    ],
+    [
+      41,
+      45,
+      0,
+      46,
+      3,
+      "INT"
+    ],
+    [
+      42,
+      39,
+      2,
+      46,
+      4,
+      "VAE"
+    ],
+    [
+      109,
+      87,
+      0,
+      108,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -5807,37 +5977,43 @@
       "id": 1,
       "title": "Review",
       "bounding": [
-        30,
-        10,
+        54.38523843007327,
+        10.304330986319144,
         453.51409776855144,
         970
       ],
       "color": "#3f789e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 2,
       "title": "Character scene composition",
       "bounding": [
-        530,
-        10,
+        533.0749969482421,
+        -551.8714399239637,
         1283.5810685490771,
         1093.7478972353865
       ],
       "color": "#3f789e",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 3,
       "title": "Select checkpoint and styles",
       "bounding": [
-        530,
-        1136.809728412908,
+        536.2052969845499,
+        568.9067211615088,
         1159.9915920138628,
         779.8763376449574
       ],
       "color": "#8A8",
-      "flags": {}
+      "flags": {
+        "pinned": true
+      }
     },
     {
       "id": 4,
@@ -5845,8 +6021,8 @@
       "bounding": [
         2112.4810624455613,
         253.9067211615088,
-        1503.1725481793346,
-        798.1032475343409
+        1860.9104622720442,
+        834.6760973620158
       ],
       "color": "#a1309b",
       "flags": {}
@@ -5856,7 +6032,7 @@
       "title": "Resolve file name and metadata and save",
       "bounding": [
         2112.4810624455613,
-        1082.0099686958497,
+        1138.1555500804461,
         1860.9104622720442,
         834.6760973620158
       ],
@@ -5867,10 +6043,10 @@
       "id": 6,
       "title": "Assemble prompt and loras",
       "bounding": [
-        2112.4810624455613,
-        -846.5956728753595,
-        914.3981552208029,
-        1069.9202575060194
+        2115.5227265690964,
+        -670.5841303207133,
+        1006.9500045776367,
+        895.9149065071213
       ],
       "color": "#3f789e",
       "flags": {}
@@ -5879,10 +6055,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.7627768444385473,
+      "scale": 0.8390545288824066,
       "offset": [
-        1123.380064291664,
-        471.3586395929101
+        892.0028313779759,
+        1216.388018316359
       ]
     },
     "frontendVersion": "1.61.21",
@@ -5897,18 +6073,19 @@
       "10": {
         "hidden": true
       },
-      "13": {
+      "84": {
         "hidden": true
       },
-      "84": {
+      "106": {
+        "hidden": true
+      },
+      "107": {
+        "hidden": true
+      },
+      "108": {
         "hidden": true
       }
     }
   },
-  "version": 0.4,
-  "seed_widgets": {
-    "7": 0,
-    "10": 0,
-    "55": 0
-  }
+  "version": 0.4
 }

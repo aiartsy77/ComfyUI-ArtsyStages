@@ -510,8 +510,8 @@ def build() -> dict:
         (2160, 40),
         (360, 160),
         title="Select Style LoRAs",
-        widgets=["[]"],
-        widgets_named={"selection": "[]"},
+        widgets=["[]", "append style prompt"],
+        widgets_named={"selection": "[]", "style_trigger_placement": "append style prompt"},
         properties=artsy_props("ArtsyStages_SelectMinimaxH3ImageStyleLoras"),
         inputs=[{"name": "selection", "type": "STRING", "widget": {"name": "selection"}, "link": None}],
         outputs=[

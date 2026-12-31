@@ -7,6 +7,7 @@ from typing import Any
 
 import yaml
 
+from ...shared.card_catalog_cache import cached_catalog_list
 from ...shared.config import PACK_ROOT, get_openpose_dir
 from ...shared.favorites import path_is_favorite, update_favorite_paths
 from .cards import get_template_yaml, load_scene_card
@@ -136,8 +137,6 @@ def _build_scene_catalog(card_type: str, *, include_template: bool) -> dict[str,
 
 def list_scene_cards(card_type: str, *, refresh: bool = False, include_template: bool = True) -> dict[str, Any]:
     """Return picker payload: cards, folders, and path configuration."""
-    from ..shared.card_catalog_cache import cached_catalog_list
-
     return cached_catalog_list(
         f"scene_cards:{card_type}",
         refresh=refresh,

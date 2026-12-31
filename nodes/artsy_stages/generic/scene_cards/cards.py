@@ -23,7 +23,12 @@ from .paths import (
     resolve_scene_card_path,
     sanitize_card_id,
 )
-from .registry import card_type_info, empty_scene_card, get_scene_cards_dir
+from .registry import (
+    card_type_info,
+    empty_scene_card,
+    get_scene_cards_dir,
+    scene_card_template_path,
+)
 from .util import as_bool, as_int, as_str_list, as_text, mapping, posix_relative
 
 def read_yaml_mapping(card_path: Path) -> dict[str, Any]:
@@ -243,7 +248,7 @@ def load_scene_card(card_type: str, filename: str | Path) -> dict[str, Any]:
 
 def load_upscale_prompt_card(filename: str | Path) -> dict[str, Any]:
     """Load a non-Illustrious upscale prompt card from cards/upscale."""
-    from ..shared.config import resolve_upscale_prompt_card_path
+    from ...shared.config import resolve_upscale_prompt_card_path
 
     card_path = resolve_upscale_prompt_card_path(filename)
     loaded = read_yaml_mapping(card_path)

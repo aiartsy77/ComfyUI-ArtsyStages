@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
 from comfy_workflow_api import (  # noqa: E402
     apply_patches_from_manifest,
     load_workflow_graph,
+    prepare_headless_api,
     strip_optional_reference_images,
     workflow_to_prompt,
 )
@@ -116,6 +117,7 @@ def build_prompt(
         params["reference_images"] = reference_images
         text_only = False
     graph = apply_patches_from_manifest(graph, manifest, params)
+    graph = prepare_headless_api(graph, manifest)
     cond_id = int((manifest.get("nodes") or {}).get("conditioning", {}).get("id", 16))
     if text_only:
         graph = strip_optional_reference_images(graph, conditioning_node_id=cond_id)

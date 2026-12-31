@@ -19,6 +19,11 @@
       }
     },
     "conditioning": { "id": 43, "title": "H3 conditioning" },
+    "review": {
+      "id": 8,
+      "title": "Review image",
+      "widgets": { "mode": "pass", "skip_pause": true }
+    },
     "reference_images": [
       { "id": 17, "title": "Picture 1 (optional)", "widget": "image" },
       { "id": 19, "title": "Picture 2 (optional)", "widget": "image" },

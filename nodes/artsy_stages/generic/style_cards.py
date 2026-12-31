@@ -19,6 +19,7 @@ from ..shared.config import (
 )
 from ..shared.favorites import path_is_favorite, update_favorite_paths
 from .loras import (
+    STYLE_TRIGGER_PLACEMENTS,
     empty_lora_stack,
     format_lora_tag,
     make_lora_entry,
@@ -957,6 +958,7 @@ def _make_select_style_loras_node(
     display_name: str,
     *,
     global_weight_override: bool = False,
+    style_trigger_placement: bool = False,
 ) -> type:
     """Create a style LoRA selector node for one card library."""
 
@@ -965,6 +967,7 @@ def _make_select_style_loras_node(
 
         _card_type = card_type
         _global_weight_override = global_weight_override
+        _style_trigger_placement = style_trigger_placement
 
         @classmethod
         def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -976,6 +979,14 @@ def _make_select_style_loras_node(
                 required["style_weight"] = (
                     "FLOAT",
                     {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05},
+                )
+            if cls._style_trigger_placement:
+                required["style_trigger_placement"] = (
+                    list(STYLE_TRIGGER_PLACEMENTS),
+                    {
+                        "default": "append style prompt",
+                        "tooltip": "Where style LoRA trigger tags are merged in Assemble Character Prompt.",
+                    },
                 )
             return {"required": required}
 
@@ -989,6 +1000,7 @@ def _make_select_style_loras_node(
             selection: str = "[]",
             override_style_weight: bool = False,
             style_weight: float = 1.0,
+            style_trigger_placement: str = "append style prompt",
         ) -> tuple[dict[str, Any], dict[str, Any], str, str]:
             resolved = resolve_style_selection(selection, card_type=self._card_type)
             if self._global_weight_override:
@@ -999,6 +1011,10 @@ def _make_select_style_loras_node(
                 )
             stack = empty_lora_stack()
             apply_style_selection(stack, resolved)
+            if self._style_trigger_placement:
+                placement = style_trigger_placement.strip()
+                if placement in STYLE_TRIGGER_PLACEMENTS:
+                    stack["style_trigger_placement"] = placement
             entries = [item for item in resolved.get("entries") or [] if isinstance(item, dict)]
             summary = "; ".join(f"{item['name']}@{item['weight']}" for item in entries)
             first = entries[0] if entries else {}
@@ -1037,6 +1053,7 @@ SelectMinimaxH3ImageStyleLoras = _make_select_style_loras_node(
     "minimax_h3_image_style",
     "ArtsyStages_SelectMinimaxH3ImageStyleLoras",
     "Select MiniMax H3 Image Style LoRAs",
+    style_trigger_placement=True,
 )
 
 

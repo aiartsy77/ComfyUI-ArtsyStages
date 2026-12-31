@@ -58,7 +58,7 @@ Pose, perspective, and expression cards are the shared natural-language librarie
 
 `{tag}` is checkpoint + first style LoRA + style prompt key + character LoRA.
 
-Character and style LoRA trigger words are merged into the sampler prompt by **Assemble Character Prompt (Natural Language)** and **Append LoRA Triggers**.
+**Select MiniMax H3 Image Style LoRAs** sets where style LoRA trigger tags land (`prepend prompt`, `prepend style prompt`, `append style prompt`, `append prompt`) via metadata on the `style_loras` `LORA_STACK`. **Assemble Character Prompt (Natural Language)** applies that placement; **Append LoRA Triggers** still adds character, location, and extra triggers (style triggers are skipped when placement is set).
 
 ## Models
 

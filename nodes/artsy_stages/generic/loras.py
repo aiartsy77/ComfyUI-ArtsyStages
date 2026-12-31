@@ -26,6 +26,14 @@ LORA_SOURCE_ORDER = (
 FACE_SOURCES = {"substrate", "bonus", "style", "character", "extra"}
 STAGE_CHOICES = ("image", "polish", "upscale", "face", "eye")
 
+STYLE_TRIGGER_PLACEMENTS = (
+    "prepend prompt",
+    "prepend style prompt",
+    "append style prompt",
+    "append prompt",
+)
+_STYLE_SOURCES = frozenset({"style"})
+
 
 def _as_text(value: Any) -> str:
     """Coerce a value to a stripped string."""
@@ -114,6 +122,20 @@ def make_lora_entry(
     }
 
 
+def add_lora_tags_only(stack: dict[str, Any], source: str, text: str) -> None:
+    """Append LoRA tags from text without storing leftover prompt words as triggers."""
+    for tag in parse_lora_tags(text):
+        stack.setdefault("entries", []).append(
+            make_lora_entry(
+                source,
+                tag["name"],
+                tag["model_weight"],
+                tag["clip_weight"],
+                "",
+            )
+        )
+
+
 def add_lora_text(
     stack: dict[str, Any],
     source: str,
@@ -138,6 +160,13 @@ def add_lora_text(
     return leftover if tags else ", ".join(part for part in (strip_lora_tags(text), extra_trigger) if part)
 
 
+def _copy_lora_stack_metadata(dest: dict[str, Any], stack: dict[str, Any]) -> None:
+    placement = _as_text(stack.get("style_trigger_placement"))
+    if placement:
+        dest["style_trigger_placement"] = placement
+        dest["style_triggers_in_prompt"] = True
+
+
 def merge_lora_stacks(*stacks: dict[str, Any] | None) -> dict[str, Any]:
     """Concatenate stack entries, keeping source order stable."""
     merged = empty_lora_stack()
@@ -145,6 +174,7 @@ def merge_lora_stacks(*stacks: dict[str, Any] | None) -> dict[str, Any]:
     for stack in stacks:
         if not isinstance(stack, dict):
             continue
+        _copy_lora_stack_metadata(merged, stack)
         for entry in stack.get("entries") or []:
             if isinstance(entry, dict) and _as_text(entry.get("name")):
                 collected.append(dict(entry))
@@ -286,6 +316,17 @@ def append_prompt_line(prompt: str, extra: str) -> str:
     return f"{base}\n{add}"
 
 
+def prepend_prompt_line(prompt: str, extra: str) -> str:
+    """Prepend extra text on a new line above the base prompt when extra is present."""
+    base = _as_text(prompt)
+    add = _as_text(extra)
+    if not add:
+        return prompt or ""
+    if not base:
+        return add
+    return f"{add}\n{base}"
+
+
 def enrich_lora_stack_triggers(stack: dict[str, Any] | None) -> dict[str, Any]:
     """Fill missing entry triggers from LoRA sidecars and safetensors metadata."""
     from ..shared.lora_library import resolve_lora_info
@@ -307,12 +348,23 @@ def enrich_lora_stack_triggers(stack: dict[str, Any] | None) -> dict[str, Any]:
     return normalized
 
 
-def lora_stack_trigger_text(stack: dict[str, Any] | None, extra: str = "") -> str:
+def lora_stack_trigger_text(
+    stack: dict[str, Any] | None,
+    extra: str = "",
+    *,
+    sources: frozenset[str] | None = None,
+    exclude_sources: frozenset[str] | None = None,
+) -> str:
     """Collect trigger words from stack entries and leftover extra text (no LoRA tags)."""
     enriched = enrich_lora_stack_triggers(stack)
     parts: list[str] = []
     seen: set[str] = set()
     for entry in enriched["entries"]:
+        source = _as_text(entry.get("source")) or "extra"
+        if sources is not None and source not in sources:
+            continue
+        if exclude_sources is not None and source in exclude_sources:
+            continue
         trigger = _as_text(entry.get("trigger"))
         if not trigger:
             continue
@@ -327,6 +379,17 @@ def lora_stack_trigger_text(stack: dict[str, Any] | None, extra: str = "") -> st
         if key not in seen:
             parts.append(extra_words)
     return ", ".join(parts)
+
+
+def lora_stack_style_trigger_text(stack: dict[str, Any] | None) -> str:
+    """Collect trigger words from style-source stack entries only."""
+    return lora_stack_trigger_text(stack, sources=_STYLE_SOURCES)
+
+
+def style_trigger_placement_on_stack(stack: dict[str, Any] | None) -> str:
+    if not isinstance(stack, dict):
+        return ""
+    return _as_text(stack.get("style_trigger_placement"))
 
 
 def build_manual_lora_stack(
@@ -557,7 +620,8 @@ class AppendLoraTriggers:
 
     def append(self, prompt: str, loras: dict[str, Any]) -> tuple[str, str]:
         stack = enrich_lora_stack_triggers(loras)
-        triggers = lora_stack_trigger_text(stack)
+        exclude = _STYLE_SOURCES if loras.get("style_triggers_in_prompt") else None
+        triggers = lora_stack_trigger_text(stack, exclude_sources=exclude)
         existing = _as_text(prompt).lower()
         missing = [
             part.strip()
@@ -594,9 +658,14 @@ class ApplyLoraStack:
         loras: dict[str, Any],
         stage: str = "image",
         enabled: bool = True,
+        character_weight: float = -1.0,
+        clothing_weight: float = -1.0,
     ) -> tuple[Any, Any, str, str]:
         if not enabled:
             return (model, clip, "", "")
+        from .stages import scale_lora_weights
+
+        loras = scale_lora_weights(loras, character_weight, clothing_weight)
         filtered = filter_lora_stack(loras, stage=stage)
         model_lora, clip_lora, applied, missing = apply_lora_stack(model, clip, filtered)
         return (model_lora, clip_lora, "; ".join(applied), ", ".join(missing))
